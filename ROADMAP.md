@@ -50,4 +50,7 @@ first, then things a deployment cannot do, then ergonomics.
   lint with it.
 - `mqtttest` can reject a `SUBSCRIBE` with `0x91 Packet identifier in use` while retained QoS 1
   messages are unacknowledged, which a user of the package could see as a flaky test.
+- `mqtttest` can deliver a retained message twice to a new subscription: mochi sends the SUBACK
+  before it replays retained messages, so one published in between arrives live and replayed.
+  `internal/wirecontract` waits for a marker of its own; the package could offer that to its users.
 - The discovery burst test runs on the in-process broker only.
