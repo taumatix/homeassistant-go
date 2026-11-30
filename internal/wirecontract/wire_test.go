@@ -88,6 +88,37 @@ func connect(t *testing.T, ctx context.Context, url string) *mqtt.Client {
 	return client
 }
 
+// observe records everything the broker routes from now on.
+//
+// A SUBACK is not enough to start: the broker (mochi) sends it before it
+// replays retained messages for the new filter, so something retained which is
+// published in between arrives twice, once live and once replayed. It handles
+// one client's packets in turn, so once the observer's own marker comes back,
+// the replay is over.
+func observe(t *testing.T, ctx context.Context, url string) *observer {
+	t.Helper()
+	const marker = "wirecontract-observer-ready"
+	watcher := connect(t, ctx, url)
+	seen := &observer{}
+	ready := make(chan struct{})
+	_, err := watcher.Subscribe(ctx, "#", func(m mqtt.Message) error {
+		if m.Topic == marker {
+			close(ready)
+			return nil
+		}
+		seen.add(m.Topic + " " + string(m.Payload))
+		return nil
+	})
+	require.NoError(t, err)
+	require.NoError(t, watcher.Publish(ctx, marker, []byte("x"), 1, false))
+	select {
+	case <-ready:
+	case <-time.After(10 * time.Second):
+		t.Fatal("the observer never saw its own marker")
+	}
+	return seen
+}
+
 // sample builds a deterministic argument for a parameter type.
 func sample(typ reflect.Type) reflect.Value {
 	value := reflect.New(typ).Elem()
@@ -231,13 +262,7 @@ func sortedKeys(m map[string]string) []string {
 func recordDevice(t *testing.T, a adapter, out *record) {
 	ctx := t.Context()
 	broker := mqtttest.New(t)
-	watcher := connect(t, ctx, broker.URL())
-	seen := &observer{}
-	_, err := watcher.Subscribe(ctx, "#", func(m mqtt.Message) error {
-		seen.add(m.Topic + " " + string(m.Payload))
-		return nil
-	})
-	require.NoError(t, err)
+	seen := observe(t, ctx, broker.URL())
 	client := connect(t, ctx, broker.URL())
 
 	device, err := a.newDevice(ctx, client, "obj")
@@ -320,13 +345,7 @@ func recordDevice(t *testing.T, a adapter, out *record) {
 func recordController(t *testing.T, a adapter, out *record) {
 	ctx := t.Context()
 	broker := mqtttest.New(t)
-	watcher := connect(t, ctx, broker.URL())
-	seen := &observer{}
-	_, err := watcher.Subscribe(ctx, "#", func(m mqtt.Message) error {
-		seen.add(m.Topic + " " + string(m.Payload))
-		return nil
-	})
-	require.NoError(t, err)
+	seen := observe(t, ctx, broker.URL())
 	client := connect(t, ctx, broker.URL())
 
 	config := a.newConfig()
