@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Serve your own devices · homeassistant-go</title>
+  <meta name="description" content="Announce entities through MQTT discovery and answer Home Assistant&#39;s commands.">
+  <link rel="canonical" href="https://homeassistant-go.taumatix.dev/guides/devices/">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <meta property="og:title" content="Serve your own devices">
+  <meta property="og:image" content="https://taumatix.dev/assets/og.png">
+  <meta property="og:url" content="https://homeassistant-go.taumatix.dev/guides/devices/">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="/assets/style.css">
+  <link rel="stylesheet" href="/assets/docs.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/">
+      <img src="/assets/logo.png" width="32" height="32" alt="">
+      homeassistant-go <small>by Taumatix</small>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <a href="/guides/" aria-current="true">Guides</a>
+      <a href="/entities/">Entities</a>
+      <a href="https://pkg.go.dev/github.com/taumatix/homeassistant-go">Go reference</a>
+      <a href="https://taumatix.dev/">taumatix.dev</a>
+    </nav>
+    <div class="header-actions">
+      <a class="btn" href="https://github.com/taumatix/homeassistant-go">
+        <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+        GitHub
+      </a>
+      <button class="btn icon-btn" id="theme" type="button" aria-label="Toggle colour theme">
+        <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 1a7 7 0 1 0 0 14V1z"/><circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<main>
+<div class="hero compact"><div class="wrap">
+  <div class="crumbs"><a href="/guides/">Guides</a></div>
+  <h1>Serve your own devices</h1>
+  <p class="lede">Announce entities through MQTT discovery and answer Home Assistant&#39;s commands.</p>
+</div></div>
+<div class="wrap docs">
+<aside class="side" aria-label="Documentation">
+  <details open>
+    <summary>Guides</summary>
+    <ul>
+      <li><a href="/guides/getting-started/">Getting started</a></li>
+      <li><a href="/guides/control/">Control entities</a></li>
+      <li><a href="/guides/devices/" aria-current="page">Serve your own devices</a></li>
+      <li><a href="/guides/discovery/">MQTT discovery</a></li>
+      <li><a href="/guides/rest-websocket/">REST and WebSocket</a></li>
+      <li><a href="/guides/operating/">Running in production</a></li>
+      <li><a href="/guides/testing/">Testing your code</a></li>
+    </ul>
+  </details>
+  <details open>
+    <summary>Entities</summary>
+    <ul>
+      <li><a href="/entities/ai_task/">ai_task</a></li>
+      <li><a href="/entities/air_quality/">air_quality</a></li>
+      <li><a href="/entities/alarm_control_panel/">alarm_control_panel</a></li>
+      <li><a href="/entities/assist_satellite/">assist_satellite</a></li>
+      <li><a href="/entities/binary_sensor/">binary_sensor</a></li>
+      <li><a href="/entities/button/">button</a></li>
+      <li><a href="/entities/calendar/">calendar</a></li>
+      <li><a href="/entities/camera/">camera</a></li>
+      <li><a href="/entities/climate/">climate</a></li>
+      <li><a href="/entities/conversation/">conversation</a></li>
+      <li><a href="/entities/cover/">cover</a></li>
+      <li><a href="/entities/date/">date</a></li>
+      <li><a href="/entities/datetime/">datetime</a></li>
+      <li><a href="/entities/device_tracker/">device_tracker</a></li>
+      <li><a href="/entities/device_trigger/">device_trigger</a></li>
+      <li><a href="/entities/event/">event</a></li>
+      <li><a href="/entities/fan/">fan</a></li>
+      <li><a href="/entities/geo_location/">geo_location</a></li>
+      <li><a href="/entities/humidifier/">humidifier</a></li>
+      <li><a href="/entities/image/">image</a></li>
+      <li><a href="/entities/image_processing/">image_processing</a></li>
+      <li><a href="/entities/infrared/">infrared</a></li>
+      <li><a href="/entities/lawn_mower/">lawn_mower</a></li>
+      <li><a href="/entities/light/">light</a></li>
+      <li><a href="/entities/lock/">lock</a></li>
+      <li><a href="/entities/media_player/">media_player</a></li>
+      <li><a href="/entities/notify/">notify</a></li>
+      <li><a href="/entities/number/">number</a></li>
+      <li><a href="/entities/radio_frequency/">radio_frequency</a></li>
+      <li><a href="/entities/remote/">remote</a></li>
+      <li><a href="/entities/scene/">scene</a></li>
+      <li><a href="/entities/select/">select</a></li>
+      <li><a href="/entities/sensor/">sensor</a></li>
+      <li><a href="/entities/siren/">siren</a></li>
+      <li><a href="/entities/stt/">stt</a></li>
+      <li><a href="/entities/switch/">switch</a></li>
+      <li><a href="/entities/tag/">tag</a></li>
+      <li><a href="/entities/text/">text</a></li>
+      <li><a href="/entities/time/">time</a></li>
+      <li><a href="/entities/todo/">todo</a></li>
+      <li><a href="/entities/tts/">tts</a></li>
+      <li><a href="/entities/update/">update</a></li>
+      <li><a href="/entities/vacuum/">vacuum</a></li>
+      <li><a href="/entities/valve/">valve</a></li>
+      <li><a href="/entities/wake_word/">wake_word</a></li>
+      <li><a href="/entities/water_heater/">water_heater</a></li>
+      <li><a href="/entities/weather/">weather</a></li>
+    </ul>
+  </details>
+</aside>
+  <div class="content">
+    <p>A served device is an entity your program owns. It announces itself through <a href="https://www.home-assistant.io/integrations/mqtt/#mqtt-discovery">MQTT discovery</a>, receives Home Assistant's commands and reports its state. It needs a connected <code>*mqtt.Client</code>, and a broker that Home Assistant's MQTT integration uses too.</p>
+<h2 id="serve">Announce a device and answer commands</h2>
+<pre><code>device, err := climate.NewDevice(ctx, client, &#34;living-room-hvac&#34;,
+	climate.WithName(&#34;Living Room HVAC&#34;),
+	climate.WithHVACModes(climate.HVACModeOff, climate.HVACModeHeat),
+	climate.WithFanModes(climate.FanModeLow, climate.FanModeHigh),
+	climate.WithTemperatureLimits(5, 30),
+)
+if err != nil {
+	return nil, err
+}
+
+// Home Assistant to the device: apply the command, then report what is now true.
+device.OnHVACModeCommand(func(ctx context.Context, mode climate.HVACMode) error {
+	return device.ReportHVACMode(ctx, mode)
+})
+device.OnTemperatureCommand(func(ctx context.Context, target float64) error {
+	return device.ReportTargetTemperature(ctx, target)
+})
+
+// The device to Home Assistant. State is retained by default.
+if err := device.ReportCurrentTemperature(ctx, 21.5); err != nil {
+	return nil, err
+}</code></pre>
+<p>Callbacks of one command topic run one at a time, in order. The context of a callback is cancelled when the client closes. An error it returns goes to the client's logger and <code>WithOnError</code>, not back to Home Assistant, so report the state that is actually true.</p>
+<h2 id="options">Options</h2>
+<p>Every <code>Device</code> has <code>WithName</code> and <code>WithConfig</code>. Most also have <code>WithDeviceDetails</code> and options for their lists of modes or limits. The domain page lists them with the discovery option each one sets.</p>
+<pre><code>// Home Assistant groups the entities that share a device identifier.
+station := ha.MQTTDeviceDetails{
+	Identifiers:  []string{&#34;weather-station-1&#34;},
+	Name:         &#34;Weather station&#34;,
+	Manufacturer: &#34;Example&#34;,
+}
+
+temperature, err := sensor.NewDevice(ctx, client, &#34;station_temperature&#34;,
+	sensor.WithName(&#34;Temperature&#34;),
+	sensor.WithDeviceDetails(station),
+	// WithConfig sets any discovery option the other options do not cover.
+	sensor.WithConfig(func(config *sensor.Config) {
+		config.UnitOfMeasurement = ha.P(&#34;°C&#34;)
+		config.ExpireAfter = ha.P(120)
+	}),
+)
+if err != nil {
+	return nil, err
+}
+// With expire_after, do not retain: the broker would replay an expired value.
+if err := temperature.ReportState(ctx, &#34;21.5&#34;, mqtt.StateRetained(false)); err != nil {
+	return nil, err
+}</code></pre>
+<h2 id="topics">Topics</h2>
+<pre><code>Discovery: &lt;discovery prefix&gt;/&lt;component&gt;/[&lt;node_id&gt;/]&lt;object_id&gt;/config
+State:     &lt;topic root&gt;/&lt;component&gt;/[&lt;node_id&gt;/]&lt;object_id&gt;/.../state
+Command:   &lt;topic root&gt;/&lt;component&gt;/[&lt;node_id&gt;/]&lt;object_id&gt;/.../set</code></pre>
+<p><code>mqtt.WithDiscoveryPrefix</code> (default <code>homeassistant</code>) moves the discovery topics. <code>mqtt.WithTopicRoot</code> (default <code>homeassistant-go</code>) moves the others, for devices announced afterwards. A broker with access rules has to allow both. Object and node ids must match <code>^[a-zA-Z0-9_-]*$</code>.</p>
+<p>Defaults are filled after your options run, so a topic you set is kept. The <em>discovery config</em> table of each domain page says which options get a default topic, and when.</p>
+<h2 id="lifecycle">Close or delete</h2>
+<ul>
+  <li><code>device.Close(ctx)</code> reports the entity offline and stops listening. The discovery config stays on the broker, so the entity comes back when you serve it again.</li>
+  <li><code>device.Delete(ctx)</code> removes it from Home Assistant: it clears the retained config, state and availability topics.</li>
+  <li>Close or delete devices before <code>client.Close</code>: they need the connection to publish.</li>
+</ul>
+<p>A process that is killed runs neither. Register a <a href="/guides/operating/#will">Last Will</a> so the broker can say it is gone.</p>
+<h2 id="anything-else">Platforms and options the packages do not cover</h2>
+<p><code>mqtt.Client.Announce</code> serves a device from your own discovery config and command routes. It subscribes to the command topics, publishes the config, then reports the device online, in that order.</p>
+    <nav class="pager" aria-label="Guides">
+      <span><a class="btn" href="/guides/control/">&larr; Control entities</a></span>
+      <span><a class="btn" href="/guides/discovery/">MQTT discovery &rarr;</a></span>
+    </nav>
+  </div>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div>&copy; 2026 Taumatix. Apache-2.0. Built against Home Assistant 2026.11.3. Not affiliated with Home Assistant or the Open Home Foundation; entity descriptions come from Home Assistant core (Apache-2.0).</div>
+    <nav aria-label="Footer">
+      <a href="https://github.com/taumatix/homeassistant-go">Source</a>
+      <a href="https://github.com/taumatix/homeassistant-go/blob/main/UPSTREAM.md">Upstream pins</a>
+      <a href="https://github.com/taumatix/homeassistant-go/blob/main/ROADMAP.md">Roadmap</a>
+      <a href="https://taumatix.dev/">taumatix.dev</a>
+    </nav>
+  </div>
+</footer>
+<script src="/assets/site.js"></script>
+<script src="/assets/docs.js"></script>
+</body>
+</html>

@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>weather entities · homeassistant-go</title>
+  <meta name="description" content="Go types for Home Assistant&#39;s weather domain: control over HTTP.">
+  <link rel="canonical" href="https://homeassistant-go.taumatix.dev/entities/weather/">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <meta property="og:title" content="weather entities">
+  <meta property="og:image" content="https://taumatix.dev/assets/og.png">
+  <meta property="og:url" content="https://homeassistant-go.taumatix.dev/entities/weather/">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="/assets/style.css">
+  <link rel="stylesheet" href="/assets/docs.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/">
+      <img src="/assets/logo.png" width="32" height="32" alt="">
+      homeassistant-go <small>by Taumatix</small>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <a href="/guides/">Guides</a>
+      <a href="/entities/" aria-current="true">Entities</a>
+      <a href="https://pkg.go.dev/github.com/taumatix/homeassistant-go">Go reference</a>
+      <a href="https://taumatix.dev/">taumatix.dev</a>
+    </nav>
+    <div class="header-actions">
+      <a class="btn" href="https://github.com/taumatix/homeassistant-go">
+        <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+        GitHub
+      </a>
+      <button class="btn icon-btn" id="theme" type="button" aria-label="Toggle colour theme">
+        <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 1a7 7 0 1 0 0 14V1z"/><circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<main>
+<div class="hero compact"><div class="wrap">
+  <div class="crumbs"><a href="/entities/">Entities</a></div>
+  <h1>weather</h1>
+  <p class="lede">Go types for Home Assistant&#39;s weather domain: control over HTTP.</p>
+  <div class="tags">
+    <span class="tag">Control: HTTP</span>
+  </div>
+  <div class="install-chip mono">import "github.com/taumatix/homeassistant-go/domains/weather"</div>
+  <div class="pill-links">
+    <a class="btn" href="https://www.home-assistant.io/integrations/weather/">Home Assistant: Integration &#8599;</a><a class="btn" href="https://contributors.home-assistant.io/core/entities/weather/">Home Assistant: Entity model (developers) &#8599;</a>
+    <a class="btn" href="https://pkg.go.dev/github.com/taumatix/homeassistant-go/domains/weather">pkg.go.dev &#8599;</a>
+  </div>
+</div></div>
+<div class="wrap docs">
+<aside class="side" aria-label="Documentation">
+  <details open>
+    <summary>Guides</summary>
+    <ul>
+      <li><a href="/guides/getting-started/">Getting started</a></li>
+      <li><a href="/guides/control/">Control entities</a></li>
+      <li><a href="/guides/devices/">Serve your own devices</a></li>
+      <li><a href="/guides/discovery/">MQTT discovery</a></li>
+      <li><a href="/guides/rest-websocket/">REST and WebSocket</a></li>
+      <li><a href="/guides/operating/">Running in production</a></li>
+      <li><a href="/guides/testing/">Testing your code</a></li>
+    </ul>
+  </details>
+  <details open>
+    <summary>Entities</summary>
+    <ul>
+      <li><a href="/entities/ai_task/">ai_task</a></li>
+      <li><a href="/entities/air_quality/">air_quality</a></li>
+      <li><a href="/entities/alarm_control_panel/">alarm_control_panel</a></li>
+      <li><a href="/entities/assist_satellite/">assist_satellite</a></li>
+      <li><a href="/entities/binary_sensor/">binary_sensor</a></li>
+      <li><a href="/entities/button/">button</a></li>
+      <li><a href="/entities/calendar/">calendar</a></li>
+      <li><a href="/entities/camera/">camera</a></li>
+      <li><a href="/entities/climate/">climate</a></li>
+      <li><a href="/entities/conversation/">conversation</a></li>
+      <li><a href="/entities/cover/">cover</a></li>
+      <li><a href="/entities/date/">date</a></li>
+      <li><a href="/entities/datetime/">datetime</a></li>
+      <li><a href="/entities/device_tracker/">device_tracker</a></li>
+      <li><a href="/entities/device_trigger/">device_trigger</a></li>
+      <li><a href="/entities/event/">event</a></li>
+      <li><a href="/entities/fan/">fan</a></li>
+      <li><a href="/entities/geo_location/">geo_location</a></li>
+      <li><a href="/entities/humidifier/">humidifier</a></li>
+      <li><a href="/entities/image/">image</a></li>
+      <li><a href="/entities/image_processing/">image_processing</a></li>
+      <li><a href="/entities/infrared/">infrared</a></li>
+      <li><a href="/entities/lawn_mower/">lawn_mower</a></li>
+      <li><a href="/entities/light/">light</a></li>
+      <li><a href="/entities/lock/">lock</a></li>
+      <li><a href="/entities/media_player/">media_player</a></li>
+      <li><a href="/entities/notify/">notify</a></li>
+      <li><a href="/entities/number/">number</a></li>
+      <li><a href="/entities/radio_frequency/">radio_frequency</a></li>
+      <li><a href="/entities/remote/">remote</a></li>
+      <li><a href="/entities/scene/">scene</a></li>
+      <li><a href="/entities/select/">select</a></li>
+      <li><a href="/entities/sensor/">sensor</a></li>
+      <li><a href="/entities/siren/">siren</a></li>
+      <li><a href="/entities/stt/">stt</a></li>
+      <li><a href="/entities/switch/">switch</a></li>
+      <li><a href="/entities/tag/">tag</a></li>
+      <li><a href="/entities/text/">text</a></li>
+      <li><a href="/entities/time/">time</a></li>
+      <li><a href="/entities/todo/">todo</a></li>
+      <li><a href="/entities/tts/">tts</a></li>
+      <li><a href="/entities/update/">update</a></li>
+      <li><a href="/entities/vacuum/">vacuum</a></li>
+      <li><a href="/entities/valve/">valve</a></li>
+      <li><a href="/entities/wake_word/">wake_word</a></li>
+      <li><a href="/entities/water_heater/">water_heater</a></li>
+      <li><a href="/entities/weather/" aria-current="page">weather</a></li>
+    </ul>
+  </details>
+</aside>
+  <div class="content">
+    <nav class="toc" aria-label="On this page">
+      <a href="#overview">Overview</a>
+      <a href="#control">Control</a><a href="#state">State and values</a>
+    </nav>
+    <section id="overview">
+      <h2>Overview</h2>
+      <p>Package weather is Home Assistant&apos;s weather domain: its types.
+<p>Entity controls one weather entity over HTTP.
+<p>No method for weather.get_forecasts, which only answer with data: call
+api.Client.CallServiceForResponse.
+<p>Home Assistant documents the domain here:
+<p>Integration: <a href="https://www.home-assistant.io/integrations/weather/">https://www.home-assistant.io/integrations/weather/</a>
+<p>Entity model (developers):
+<a href="https://contributors.home-assistant.io/core/entities/weather/">https://contributors.home-assistant.io/core/entities/weather/</a>
+      <h4>Control</h4><pre><code>// client is an *api.Client
+target := weather.Get(client, &#34;my_weather&#34;)
+state, err := target.State(ctx)</code></pre>
+    </section>
+    <section id="commands">
+      <h2>Commands</h2>
+      <h3>Services without a method</h3>
+      <p>Call these with <a href="/guides/rest-websocket/">the REST or WebSocket client</a>.</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Service</th><th>Why</th></tr></thead>
+        <tbody>
+        <tr><td><code>weather.get_forecasts</code></td><td class="desc">it only answers with data</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+    <section id="control">
+      <h2>Control</h2>
+<div class="symbol" id="Entity">
+  <pre><code>type Entity struct</code></pre>
+  <p>Entity controls one weather entity over HTTP (api.Client). State and
+Subscribe come from the embedded Handle.
+  <p>Embeds <a href="https://pkg.go.dev/github.com/taumatix/homeassistant-go/entity#Handle"><code>entity.Handle[Attributes]</code></a>, whose methods it has too.</p>
+  <div class="nested">
+<div class="symbol" id="Get">
+  <pre><code>func Get(transport entity.Transport, id string) *Entity</code></pre>
+  <p>Get returns the weather entity with the given id: an entity id over HTTP
+(the &quot;weather.&quot; prefix may be omitted). It does no I/O.
+</div>
+<div class="symbol" id="List">
+  <pre><code>func List(ctx context.Context, transport entity.Transport) ([]*Entity, error)</code></pre>
+  <p>List returns every weather entity the transport can see.
+</div>
+  </div>
+</div>
+<div class="symbol" id="State">
+  <pre><code>type State = entity.State[Attributes]</code></pre>
+  <p>State is a snapshot of one weather entity.
+</div>
+    </section>
+    <section id="state">
+      <h2>State and values</h2>
+<div class="symbol" id="Attributes">
+  <pre><code>type Attributes struct</code></pre>
+  <p>Attributes are the state attributes of a weather entity, under the names
+Home Assistant publishes them with.
+<p>See: <a href="https://www.home-assistant.io/integrations/weather/">https://www.home-assistant.io/integrations/weather/</a>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Field</th><th>Type</th><th>Wire key</th><th>Description</th></tr></thead>
+    <tbody>
+    <tr id="Attributes.ApparentTemperature"><td class="key"><code>ApparentTemperature</code></td><td><code>*float64</code></td><td><code>apparent_temperature</code></td><td class="desc"><p>Apparent
+temperature.
+</td></tr>
+    <tr id="Attributes.CloudCoverage"><td class="key"><code>CloudCoverage</code></td><td><code>*float64</code></td><td><code>cloud_coverage</code></td><td class="desc"><p>Cloud coverage.
+</td></tr>
+    <tr id="Attributes.DewPoint"><td class="key"><code>DewPoint</code></td><td><code>*float64</code></td><td><code>dew_point</code></td><td class="desc"><p>Dew point temperature.
+</td></tr>
+    <tr id="Attributes.Humidity"><td class="key"><code>Humidity</code></td><td><code>*float64</code></td><td><code>humidity</code></td><td class="desc"><p>Humidity.
+</td></tr>
+    <tr id="Attributes.Ozone"><td class="key"><code>Ozone</code></td><td><code>*float64</code></td><td><code>ozone</code></td><td class="desc"><p>Ozone.
+</td></tr>
+    <tr id="Attributes.PrecipitationUnit"><td class="key"><code>PrecipitationUnit</code></td><td><code>*string</code></td><td><code>precipitation_unit</code></td><td class="desc"><p>Precipitation
+unit.
+</td></tr>
+    <tr id="Attributes.Pressure"><td class="key"><code>Pressure</code></td><td><code>*float64</code></td><td><code>pressure</code></td><td class="desc"><p>Pressure.
+</td></tr>
+    <tr id="Attributes.PressureUnit"><td class="key"><code>PressureUnit</code></td><td><code>*string</code></td><td><code>pressure_unit</code></td><td class="desc"><p>Pressure unit.
+</td></tr>
+    <tr id="Attributes.SupportedFeatures"><td class="key"><code>SupportedFeatures</code></td><td><code>Feature</code></td><td><code>supported_features</code></td><td class="desc"><p>A set of Feature
+flags.
+</td></tr>
+    <tr id="Attributes.Temperature"><td class="key"><code>Temperature</code></td><td><code>*float64</code></td><td><code>temperature</code></td><td class="desc"><p>Temperature.
+</td></tr>
+    <tr id="Attributes.TemperatureUnit"><td class="key"><code>TemperatureUnit</code></td><td><code>*string</code></td><td><code>temperature_unit</code></td><td class="desc"><p>Temperature unit.
+</td></tr>
+    <tr id="Attributes.UvIndex"><td class="key"><code>UvIndex</code></td><td><code>*float64</code></td><td><code>uv_index</code></td><td class="desc"><p>UV index.
+</td></tr>
+    <tr id="Attributes.Visibility"><td class="key"><code>Visibility</code></td><td><code>*float64</code></td><td><code>visibility</code></td><td class="desc"><p>Visibility.
+</td></tr>
+    <tr id="Attributes.VisibilityUnit"><td class="key"><code>VisibilityUnit</code></td><td><code>*string</code></td><td><code>visibility_unit</code></td><td class="desc"><p>Visibility unit.
+</td></tr>
+    <tr id="Attributes.WindBearing"><td class="key"><code>WindBearing</code></td><td><code>any</code></td><td><code>wind_bearing</code></td><td class="desc"><p>Wind bearing.
+</td></tr>
+    <tr id="Attributes.WindGustSpeed"><td class="key"><code>WindGustSpeed</code></td><td><code>*float64</code></td><td><code>wind_gust_speed</code></td><td class="desc"><p>Wind gust speed.
+</td></tr>
+    <tr id="Attributes.WindSpeed"><td class="key"><code>WindSpeed</code></td><td><code>*float64</code></td><td><code>wind_speed</code></td><td class="desc"><p>Wind speed.
+</td></tr>
+    <tr id="Attributes.WindSpeedUnit"><td class="key"><code>WindSpeedUnit</code></td><td><code>*string</code></td><td><code>wind_speed_unit</code></td><td class="desc"><p>Wind speed unit.
+</td></tr>
+    </tbody>
+  </table></div>
+</div>
+<div class="symbol" id="Feature">
+  <h3><code>Feature</code></h3>
+  <pre><code>type Feature uint64</code></pre>
+  <p>Feature is a set of weather supported features, with the values of core&apos;s
+WeatherEntityFeature:
+the supported_features attribute decodes into it.
+  <div class="table-wrap"><table>
+    <thead><tr><th>Constant</th><th>Value</th></tr></thead>
+    <tbody>
+    <tr id="FeatureUnknown"><td><code>FeatureUnknown</code></td><td><code>0</code></td></tr>
+    <tr id="FeatureForecastDaily"><td><code>FeatureForecastDaily</code></td><td><code>1 &lt;&lt; 0</code></td></tr>
+    <tr id="FeatureForecastHourly"><td><code>FeatureForecastHourly</code></td><td><code>1 &lt;&lt; 1</code></td></tr>
+    <tr id="FeatureForecastTwiceDaily"><td><code>FeatureForecastTwiceDaily</code></td><td><code>1 &lt;&lt; 2</code></td></tr>
+    </tbody>
+  </table></div>
+  <div class="nested">
+<div class="symbol" id="FeatureFromString">
+  <pre><code>func FeatureFromString(s string) Feature</code></pre>
+  <p>FeatureFromString returns the Feature spelled s, by its value or by the
+name of core&apos;s member, and FeatureUnknown for anything else.
+</div>
+  </div>
+</div>
+<div class="symbol" id="Forecast">
+  <pre><code>type Forecast struct</code></pre>
+  <p>Forecast is core&apos;s Forecast.
+<p>See: <a href="https://www.home-assistant.io/integrations/weather/">https://www.home-assistant.io/integrations/weather/</a>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Field</th><th>Type</th><th>Wire key</th><th>Description</th></tr></thead>
+    <tbody>
+    <tr id="Forecast.ApparentTemperature"><td class="key"><code>ApparentTemperature</code></td><td><code>*float64</code></td><td><code>apparent_temperature</code></td><td class="desc"></td></tr>
+    <tr id="Forecast.CloudCoverage"><td class="key"><code>CloudCoverage</code></td><td><code>*int</code></td><td><code>cloud_coverage</code></td><td class="desc"></td></tr>
+    <tr id="Forecast.Condition"><td class="key"><code>Condition</code></td><td><code>*string</code></td><td><code>condition</code></td><td class="desc"></td></tr>
+    <tr id="Forecast.Datetime"><td class="key"><code>Datetime</code></td><td><code>string</code></td><td><code>datetime</code></td><td class="desc"></td></tr>
+    <tr id="Forecast.DewPoint"><td class="key"><code>DewPoint</code></td><td><code>*float64</code></td><td><code>dew_point</code></td><td class="desc"></td></tr>
+    <tr id="Forecast.Humidity"><td class="key"><code>Humidity</code></td><td><code>*float64</code></td><td><code>humidity</code></td><td class="desc"></td></tr>
+    <tr id="Forecast.IsDaytime"><td class="key"><code>IsDaytime</code></td><td><code>*bool</code></td><td><code>is_daytime</code></td><td class="desc"></td></tr>
+    <tr id="Forecast.Precipitation"><td class="key"><code>Precipitation</code></td><td><code>*float64</code></td><td><code>precipitation</code></td><td class="desc"></td></tr>
+    <tr id="Forecast.PrecipitationProbability"><td class="key"><code>PrecipitationProbability</code></td><td><code>*int</code></td><td><code>precipitation_probability</code></td><td class="desc"></td></tr>
+    <tr id="Forecast.Pressure"><td class="key"><code>Pressure</code></td><td><code>*float64</code></td><td><code>pressure</code></td><td class="desc"></td></tr>
+    <tr id="Forecast.Temperature"><td class="key"><code>Temperature</code></td><td><code>*float64</code></td><td><code>temperature</code></td><td class="desc"></td></tr>
+    <tr id="Forecast.Templow"><td class="key"><code>Templow</code></td><td><code>*float64</code></td><td><code>templow</code></td><td class="desc"></td></tr>
+    <tr id="Forecast.UvIndex"><td class="key"><code>UvIndex</code></td><td><code>*float64</code></td><td><code>uv_index</code></td><td class="desc"></td></tr>
+    <tr id="Forecast.WindBearing"><td class="key"><code>WindBearing</code></td><td><code>any</code></td><td><code>wind_bearing</code></td><td class="desc"></td></tr>
+    <tr id="Forecast.WindGustSpeed"><td class="key"><code>WindGustSpeed</code></td><td><code>*float64</code></td><td><code>wind_gust_speed</code></td><td class="desc"></td></tr>
+    <tr id="Forecast.WindSpeed"><td class="key"><code>WindSpeed</code></td><td><code>*float64</code></td><td><code>wind_speed</code></td><td class="desc"></td></tr>
+    </tbody>
+  </table></div>
+</div>
+<div class="symbol" id="StateValue">
+  <h3><code>StateValue</code></h3>
+  <pre><code>type StateValue string</code></pre>
+  <p>StateValue lists the built-in values of the entity state, as Home Assistant
+translates them.
+Integrations may use others, which are kept as they are.
+  <div class="table-wrap"><table>
+    <thead><tr><th>Constant</th><th>Value</th></tr></thead>
+    <tbody>
+    <tr id="StateValueUnknown"><td><code>StateValueUnknown</code></td><td><code>&#34;Unknown&#34;</code></td></tr>
+    <tr id="StateValueClearNight"><td><code>StateValueClearNight</code></td><td><code>&#34;clear-night&#34;</code></td></tr>
+    <tr id="StateValueCloudy"><td><code>StateValueCloudy</code></td><td><code>&#34;cloudy&#34;</code></td></tr>
+    <tr id="StateValueExceptional"><td><code>StateValueExceptional</code></td><td><code>&#34;exceptional&#34;</code></td></tr>
+    <tr id="StateValueFog"><td><code>StateValueFog</code></td><td><code>&#34;fog&#34;</code></td></tr>
+    <tr id="StateValueHail"><td><code>StateValueHail</code></td><td><code>&#34;hail&#34;</code></td></tr>
+    <tr id="StateValueLightning"><td><code>StateValueLightning</code></td><td><code>&#34;lightning&#34;</code></td></tr>
+    <tr id="StateValueLightningRainy"><td><code>StateValueLightningRainy</code></td><td><code>&#34;lightning-rainy&#34;</code></td></tr>
+    <tr id="StateValuePartlycloudy"><td><code>StateValuePartlycloudy</code></td><td><code>&#34;partlycloudy&#34;</code></td></tr>
+    <tr id="StateValuePouring"><td><code>StateValuePouring</code></td><td><code>&#34;pouring&#34;</code></td></tr>
+    <tr id="StateValueRainy"><td><code>StateValueRainy</code></td><td><code>&#34;rainy&#34;</code></td></tr>
+    <tr id="StateValueSnowy"><td><code>StateValueSnowy</code></td><td><code>&#34;snowy&#34;</code></td></tr>
+    <tr id="StateValueSnowyRainy"><td><code>StateValueSnowyRainy</code></td><td><code>&#34;snowy-rainy&#34;</code></td></tr>
+    <tr id="StateValueSunny"><td><code>StateValueSunny</code></td><td><code>&#34;sunny&#34;</code></td></tr>
+    <tr id="StateValueWindy"><td><code>StateValueWindy</code></td><td><code>&#34;windy&#34;</code></td></tr>
+    <tr id="StateValueWindyVariant"><td><code>StateValueWindyVariant</code></td><td><code>&#34;windy-variant&#34;</code></td></tr>
+    </tbody>
+  </table></div>
+  <div class="nested">
+<div class="symbol" id="StateValueFromString">
+  <pre><code>func StateValueFromString(s string) StateValue</code></pre>
+  <p>StateValueFromString returns s as a StateValue.
+</div>
+<div class="symbol" id="StateValue.UnmarshalJSON">
+  <pre><code>func (v *StateValue) UnmarshalJSON(data []byte) error</code></pre>
+  <p>UnmarshalJSON reads any spelling StateValueFromString accepts.
+</div>
+  </div>
+</div>
+    </section>
+  </div>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div>&copy; 2026 Taumatix. Apache-2.0. Built against Home Assistant 2026.11.3. Not affiliated with Home Assistant or the Open Home Foundation; entity descriptions come from Home Assistant core (Apache-2.0).</div>
+    <nav aria-label="Footer">
+      <a href="https://github.com/taumatix/homeassistant-go">Source</a>
+      <a href="https://github.com/taumatix/homeassistant-go/blob/main/UPSTREAM.md">Upstream pins</a>
+      <a href="https://github.com/taumatix/homeassistant-go/blob/main/ROADMAP.md">Roadmap</a>
+      <a href="https://taumatix.dev/">taumatix.dev</a>
+    </nav>
+  </div>
+</footer>
+<script src="/assets/site.js"></script>
+<script src="/assets/docs.js"></script>
+</body>
+</html>

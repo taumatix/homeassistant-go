@@ -1,5 +1,5 @@
-// Package docsite builds the documentation site served at
-// homeassistant-go.taumatix.dev. The entity reference is read from the
+// Package docsite renders the documentation site served at
+// homeassistant-go.taumatix.dev, which cmd/generate commits under docs/. The entity reference is read from the
 // generated packages and the generator's model, so it says what the code does;
 // the guides quote compiled, tested examples.
 package docsite
@@ -94,18 +94,15 @@ type page struct {
 	Previous, Next *Guide
 }
 
-// Build writes the site of the repository at root into out, which it empties
-// first.
-func Build(root, out string) error {
-	site, err := load(root)
+// Render prints every page of the site of the repository at root, keyed by
+// slash separated path relative to it. code is the generated Go the entity pages
+// describe, keyed the same way, so that one run of the generator cannot leave
+// the pages a version behind the packages. The assets beside the pages are
+// written by hand.
+func Render(root string, code map[string][]byte) (map[string][]byte, error) {
+	site, err := load(root, code)
 	if err != nil {
-		return err
-	}
-	if err := empty(out); err != nil {
-		return err
-	}
-	if err := copyDirectory(filepath.Join(root, source, "assets"), filepath.Join(out, "assets")); err != nil {
-		return err
+		return nil, err
 	}
 	pages := []struct {
 		file, template string
@@ -139,46 +136,76 @@ func Build(root, out string) error {
 			data.Next = &Guides[i+1]
 		}
 		if data.Body, err = guideBody(root, Guides[i].Slug, site); err != nil {
-			return err
+			return nil, err
 		}
 		pages = append(pages, struct {
 			file, template string
 			data           page
 		}{"guides/" + Guides[i].Slug + "/index.html", "guide", data})
 	}
-	for _, p := range pages {
-		if err := render(root, filepath.Join(out, filepath.FromSlash(p.file)), p.template, p.data); err != nil {
-			return fmt.Errorf("%s: %w", p.file, err)
-		}
+	rendered := map[string][]byte{
+		path.Join(Directory, "CNAME"):     []byte(Host + "\n"),
+		path.Join(Directory, ".nojekyll"): {},
 	}
-	return os.WriteFile(filepath.Join(out, ".nojekyll"), nil, 0o644)
+	for _, p := range pages {
+		content, err := render(root, p.template, p.data)
+		if err != nil {
+			return nil, fmt.Errorf("%s: %w", p.file, err)
+		}
+		rendered[path.Join(Directory, p.file)] = content
+	}
+	return rendered, nil
 }
 
-// empty removes an earlier build at out. Anything else with files in it is left
-// alone: the CNAME naming Host is what marks a directory as a build.
-func empty(out string) error {
-	entries, err := os.ReadDir(out)
-	switch {
-	case errors.Is(err, fs.ErrNotExist):
-	case err != nil:
-		return err
-	case len(entries) > 0:
-		marker, err := os.ReadFile(filepath.Join(out, "CNAME"))
-		if err != nil || string(marker) != Host+"\n" {
-			return fmt.Errorf("%s has files and is not a site this command built: choose another -out, or empty it", out)
+// Directory is where the site is committed and GitHub Pages serves it from.
+const Directory = "docs"
+
+// owned are the parts of Directory the generator alone writes. Everything else
+// there is hand-written and left alone.
+var owned = []string{"entities", "guides", "index.html", "404.html", "CNAME", ".nojekyll"}
+
+// Committed lists the generated files of the site under root.
+func Committed(root string) ([]string, error) {
+	found := []string{}
+	for _, name := range owned {
+		err := filepath.WalkDir(filepath.Join(root, Directory, name), func(file string, entry fs.DirEntry, err error) error {
+			if errors.Is(err, fs.ErrNotExist) {
+				return nil
+			}
+			if err != nil || entry.IsDir() {
+				return err
+			}
+			relative, err := filepath.Rel(root, file)
+			found = append(found, filepath.ToSlash(relative))
+			return err
+		})
+		if err != nil {
+			return nil, err
 		}
-		if err := os.RemoveAll(out); err != nil {
+	}
+	return found, nil
+}
+
+// Write replaces the generated files of the site under root with pages.
+func Write(root string, pages map[string][]byte) error {
+	for _, name := range owned {
+		if err := os.RemoveAll(filepath.Join(root, Directory, name)); err != nil {
 			return err
 		}
 	}
-	if err := os.MkdirAll(out, 0o755); err != nil {
-		return err
+	for name, content := range pages {
+		target := filepath.Join(root, filepath.FromSlash(name))
+		if err := os.MkdirAll(filepath.Dir(target), 0o755); err != nil {
+			return err
+		}
+		if err := os.WriteFile(target, content, 0o644); err != nil {
+			return err
+		}
 	}
-	// First, so that a build which fails halfway can be run again.
-	return os.WriteFile(filepath.Join(out, "CNAME"), []byte(Host+"\n"), 0o644)
+	return nil
 }
 
-func load(root string) (Site, error) {
+func load(root string, code map[string][]byte) (Site, error) {
 	site := Site{Guides: Guides}
 	upstream, err := spec.Load(filepath.Join(root, spec.CoreDir))
 	if err != nil {
@@ -196,7 +223,7 @@ func load(root string) (Site, error) {
 		return site, err
 	}
 	for _, p := range packages {
-		domain, err := describe(root, p)
+		domain, err := describe(p, code)
 		if err != nil {
 			return site, fmt.Errorf("%s: %w", p.Domain, err)
 		}
@@ -229,9 +256,9 @@ func homeAssistantVersion(root string) (string, error) {
 	return manifest.Version, nil
 }
 
-func describe(root string, p *model.Package) (Domain, error) {
+func describe(p *model.Package, code map[string][]byte) (Domain, error) {
 	importPath := path.Join(module, "domains", p.Name)
-	read, err := readPackage(filepath.Join(root, "domains", p.Name), importPath)
+	read, err := readPackage(code, path.Join("domains", p.Name), importPath)
 	if err != nil {
 		return Domain{}, err
 	}
@@ -317,23 +344,43 @@ func quickStart(p *model.Package) []Snippet {
 	return snippets
 }
 
-func render(root, target, name string, data page) error {
+func render(root, name string, data page) ([]byte, error) {
 	directory := filepath.Join(root, source, "templates")
 	templates, err := template.New("layout.html.tmpl").Funcs(template.FuncMap{
 		"embedURL": embedURL,
 		"join":     strings.Join,
 	}).ParseFiles(filepath.Join(directory, "layout.html.tmpl"), filepath.Join(directory, name+".html.tmpl"))
 	if err != nil {
-		return err
+		return nil, err
 	}
 	var out bytes.Buffer
 	if err := templates.Execute(&out, data); err != nil {
-		return err
+		return nil, err
 	}
-	if err := os.MkdirAll(filepath.Dir(target), 0o755); err != nil {
-		return err
+	return tidy(out.Bytes()), nil
+}
+
+// tidy drops the blank lines and trailing spaces the templates leave outside
+// code, since the pages are committed and their diffs are reviewed.
+func tidy(page []byte) []byte {
+	kept := []string{}
+	inCode := false
+	for _, line := range strings.Split(string(page), "\n") {
+		if strings.Contains(line, "<pre>") {
+			inCode = true
+		}
+		if strings.Contains(line, "</pre>") {
+			inCode = false
+		}
+		if !inCode {
+			line = strings.TrimRight(line, " \t")
+			if line == "" {
+				continue
+			}
+		}
+		kept = append(kept, line)
 	}
-	return os.WriteFile(target, out.Bytes(), 0o644)
+	return []byte(strings.Join(kept, "\n") + "\n")
 }
 
 // embedURL is where pkg.go.dev documents an embedded type of this module, such
@@ -346,25 +393,4 @@ func embedURL(embedded string) string {
 		return ""
 	}
 	return "https://pkg.go.dev/" + module + "/" + pkg + "#" + symbol
-}
-
-func copyDirectory(from, to string) error {
-	return filepath.WalkDir(from, func(file string, entry fs.DirEntry, err error) error {
-		if err != nil {
-			return err
-		}
-		relative, err := filepath.Rel(from, file)
-		if err != nil {
-			return err
-		}
-		target := filepath.Join(to, relative)
-		if entry.IsDir() {
-			return os.MkdirAll(target, 0o755)
-		}
-		content, err := os.ReadFile(file)
-		if err != nil {
-			return err
-		}
-		return os.WriteFile(target, content, 0o644)
-	})
 }

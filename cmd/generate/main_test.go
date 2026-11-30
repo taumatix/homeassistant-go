@@ -9,6 +9,7 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
+	"github.com/taumatix/homeassistant-go/internal/docsite"
 	"github.com/taumatix/homeassistant-go/internal/gen/emit"
 )
 
@@ -22,19 +23,28 @@ func TestCheckedInFilesAreWhatTheGeneratorMakes(t *testing.T) {
 	rendered, err := render(repositoryRoot)
 	require.NoError(t, err)
 
-	checkedIn, err := emit.Generated(repositoryRoot)
-	require.NoError(t, err)
-
-	names := []string{}
-	for name := range rendered {
-		names = append(names, name)
-	}
-	slices.Sort(names)
-	slices.Sort(checkedIn)
-	require.Equal(t, names, checkedIn, "run `make generate`")
-	for _, name := range names {
-		content, err := os.ReadFile(filepath.Join(repositoryRoot, name))
+	for _, output := range []struct {
+		files     map[string][]byte
+		committed func(string) ([]string, error)
+	}{
+		{rendered.code, emit.Generated},
+		{rendered.site, docsite.Committed},
+	} {
+		checkedIn, err := output.committed(repositoryRoot)
 		require.NoError(t, err)
-		assert.Equal(t, string(content), string(rendered[name]), "%s is stale: run `make generate`", name)
+
+		names := []string{}
+		for name := range output.files {
+			names = append(names, name)
+		}
+		slices.Sort(names)
+		slices.Sort(checkedIn)
+		require.Equal(t, names, checkedIn, "run `make generate`")
+		for _, name := range names {
+			content, err := os.ReadFile(filepath.Join(repositoryRoot, name))
+			require.NoError(t, err)
+			// Not assert.Equal: a stale page would print itself twice over.
+			assert.True(t, string(content) == string(output.files[name]), "%s is stale: run `make generate`", name)
+		}
 	}
 }

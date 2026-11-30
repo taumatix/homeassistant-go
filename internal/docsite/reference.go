@@ -2,6 +2,7 @@ package docsite
 
 import (
 	"bytes"
+	"fmt"
 	"go/ast"
 	"go/doc"
 	"go/format"
@@ -9,8 +10,7 @@ import (
 	"go/token"
 	"go/types"
 	"html/template"
-	"os"
-	"path/filepath"
+	"path"
 	"reflect"
 	"regexp"
 	"slices"
@@ -62,21 +62,24 @@ type reader struct {
 	pkg     *doc.Package
 }
 
-// readPackage reads the generated package in directory. It is the ground truth
-// for every signature and doc comment on a page.
-func readPackage(directory, importPath string) (*reference, error) {
-	entries, err := os.ReadDir(directory)
-	if err != nil {
-		return nil, err
+// readPackage reads the generated package in directory out of code. It is the
+// ground truth for every signature and doc comment on a page.
+func readPackage(code map[string][]byte, directory, importPath string) (*reference, error) {
+	names := []string{}
+	for name := range code {
+		if path.Dir(name) == directory {
+			names = append(names, name)
+		}
 	}
+	if len(names) == 0 {
+		return nil, fmt.Errorf("no generated code under %s", directory)
+	}
+	// The order of the files is the order of the page, so it must not vary.
+	slices.Sort(names)
 	fileset := token.NewFileSet()
 	files := []*ast.File{}
-	for _, entry := range entries {
-		name := entry.Name()
-		if !strings.HasSuffix(name, ".go") || strings.HasSuffix(name, "_test.go") {
-			continue
-		}
-		file, err := parser.ParseFile(fileset, filepath.Join(directory, name), nil, parser.ParseComments)
+	for _, name := range names {
+		file, err := parser.ParseFile(fileset, name, code[name], parser.ParseComments)
 		if err != nil {
 			return nil, err
 		}

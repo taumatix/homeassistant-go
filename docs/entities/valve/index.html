@@ -1,0 +1,541 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>valve entities · homeassistant-go</title>
+  <meta name="description" content="Go types for Home Assistant&#39;s valve domain: control over HTTP and MQTT, serve over MQTT discovery.">
+  <link rel="canonical" href="https://homeassistant-go.taumatix.dev/entities/valve/">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <meta property="og:title" content="valve entities">
+  <meta property="og:image" content="https://taumatix.dev/assets/og.png">
+  <meta property="og:url" content="https://homeassistant-go.taumatix.dev/entities/valve/">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="/assets/style.css">
+  <link rel="stylesheet" href="/assets/docs.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/">
+      <img src="/assets/logo.png" width="32" height="32" alt="">
+      homeassistant-go <small>by Taumatix</small>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <a href="/guides/">Guides</a>
+      <a href="/entities/" aria-current="true">Entities</a>
+      <a href="https://pkg.go.dev/github.com/taumatix/homeassistant-go">Go reference</a>
+      <a href="https://taumatix.dev/">taumatix.dev</a>
+    </nav>
+    <div class="header-actions">
+      <a class="btn" href="https://github.com/taumatix/homeassistant-go">
+        <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+        GitHub
+      </a>
+      <button class="btn icon-btn" id="theme" type="button" aria-label="Toggle colour theme">
+        <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 1a7 7 0 1 0 0 14V1z"/><circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<main>
+<div class="hero compact"><div class="wrap">
+  <div class="crumbs"><a href="/entities/">Entities</a></div>
+  <h1>valve</h1>
+  <p class="lede">Go types for Home Assistant&#39;s valve domain: control over HTTP and MQTT, serve over MQTT discovery.</p>
+  <div class="tags">
+    <span class="tag">Control: HTTP</span>
+    <span class="tag">Control: MQTT</span>
+    <span class="tag">Serve a device</span>
+    <span class="tag">Discovery config</span>
+  </div>
+  <div class="install-chip mono">import "github.com/taumatix/homeassistant-go/domains/valve"</div>
+  <div class="pill-links">
+    <a class="btn" href="https://www.home-assistant.io/integrations/valve/">Home Assistant: Integration &#8599;</a><a class="btn" href="https://www.home-assistant.io/integrations/valve.mqtt/">Home Assistant: MQTT discovery &#8599;</a><a class="btn" href="https://contributors.home-assistant.io/core/entities/valve/">Home Assistant: Entity model (developers) &#8599;</a>
+    <a class="btn" href="https://pkg.go.dev/github.com/taumatix/homeassistant-go/domains/valve">pkg.go.dev &#8599;</a>
+  </div>
+</div></div>
+<div class="wrap docs">
+<aside class="side" aria-label="Documentation">
+  <details open>
+    <summary>Guides</summary>
+    <ul>
+      <li><a href="/guides/getting-started/">Getting started</a></li>
+      <li><a href="/guides/control/">Control entities</a></li>
+      <li><a href="/guides/devices/">Serve your own devices</a></li>
+      <li><a href="/guides/discovery/">MQTT discovery</a></li>
+      <li><a href="/guides/rest-websocket/">REST and WebSocket</a></li>
+      <li><a href="/guides/operating/">Running in production</a></li>
+      <li><a href="/guides/testing/">Testing your code</a></li>
+    </ul>
+  </details>
+  <details open>
+    <summary>Entities</summary>
+    <ul>
+      <li><a href="/entities/ai_task/">ai_task</a></li>
+      <li><a href="/entities/air_quality/">air_quality</a></li>
+      <li><a href="/entities/alarm_control_panel/">alarm_control_panel</a></li>
+      <li><a href="/entities/assist_satellite/">assist_satellite</a></li>
+      <li><a href="/entities/binary_sensor/">binary_sensor</a></li>
+      <li><a href="/entities/button/">button</a></li>
+      <li><a href="/entities/calendar/">calendar</a></li>
+      <li><a href="/entities/camera/">camera</a></li>
+      <li><a href="/entities/climate/">climate</a></li>
+      <li><a href="/entities/conversation/">conversation</a></li>
+      <li><a href="/entities/cover/">cover</a></li>
+      <li><a href="/entities/date/">date</a></li>
+      <li><a href="/entities/datetime/">datetime</a></li>
+      <li><a href="/entities/device_tracker/">device_tracker</a></li>
+      <li><a href="/entities/device_trigger/">device_trigger</a></li>
+      <li><a href="/entities/event/">event</a></li>
+      <li><a href="/entities/fan/">fan</a></li>
+      <li><a href="/entities/geo_location/">geo_location</a></li>
+      <li><a href="/entities/humidifier/">humidifier</a></li>
+      <li><a href="/entities/image/">image</a></li>
+      <li><a href="/entities/image_processing/">image_processing</a></li>
+      <li><a href="/entities/infrared/">infrared</a></li>
+      <li><a href="/entities/lawn_mower/">lawn_mower</a></li>
+      <li><a href="/entities/light/">light</a></li>
+      <li><a href="/entities/lock/">lock</a></li>
+      <li><a href="/entities/media_player/">media_player</a></li>
+      <li><a href="/entities/notify/">notify</a></li>
+      <li><a href="/entities/number/">number</a></li>
+      <li><a href="/entities/radio_frequency/">radio_frequency</a></li>
+      <li><a href="/entities/remote/">remote</a></li>
+      <li><a href="/entities/scene/">scene</a></li>
+      <li><a href="/entities/select/">select</a></li>
+      <li><a href="/entities/sensor/">sensor</a></li>
+      <li><a href="/entities/siren/">siren</a></li>
+      <li><a href="/entities/stt/">stt</a></li>
+      <li><a href="/entities/switch/">switch</a></li>
+      <li><a href="/entities/tag/">tag</a></li>
+      <li><a href="/entities/text/">text</a></li>
+      <li><a href="/entities/time/">time</a></li>
+      <li><a href="/entities/todo/">todo</a></li>
+      <li><a href="/entities/tts/">tts</a></li>
+      <li><a href="/entities/update/">update</a></li>
+      <li><a href="/entities/vacuum/">vacuum</a></li>
+      <li><a href="/entities/valve/" aria-current="page">valve</a></li>
+      <li><a href="/entities/wake_word/">wake_word</a></li>
+      <li><a href="/entities/water_heater/">water_heater</a></li>
+      <li><a href="/entities/weather/">weather</a></li>
+    </ul>
+  </details>
+</aside>
+  <div class="content">
+    <nav class="toc" aria-label="On this page">
+      <a href="#overview">Overview</a>
+      <a href="#commands">Commands</a>
+      <a href="#control">Control</a><a href="#serve">Serve over MQTT</a><a href="#state">State and values</a><a href="#config">MQTT discovery config</a>
+    </nav>
+    <section id="overview">
+      <h2>Overview</h2>
+      <p>Package valve is Home Assistant&apos;s valve domain: its types and its MQTT
+discovery config.
+<p>Entity controls one valve entity over HTTP or MQTT.
+Device serves one over MQTT.
+<p>Home Assistant documents the domain here:
+<p>Integration: <a href="https://www.home-assistant.io/integrations/valve/">https://www.home-assistant.io/integrations/valve/</a>
+<p>MQTT discovery: <a href="https://www.home-assistant.io/integrations/valve.mqtt/">https://www.home-assistant.io/integrations/valve.mqtt/</a>
+<p>Entity model (developers):
+<a href="https://contributors.home-assistant.io/core/entities/valve/">https://contributors.home-assistant.io/core/entities/valve/</a>
+      <h4>Control</h4><pre><code>// client is an *api.Client or a connected *mqtt.Client
+target := valve.Get(client, &#34;my_valve&#34;)
+state, err := target.State(ctx)
+err = target.CloseValve(ctx)</code></pre><h4>Serve</h4><pre><code>// mqttClient is a connected *mqtt.Client
+device, err := valve.NewDevice(ctx, mqttClient, &#34;my-valve&#34;,
+	valve.WithName(&#34;My valve&#34;),
+)</code></pre>
+    </section>
+    <section id="commands">
+      <h2>Commands</h2>
+      <p>What each <code>Entity</code> method does on each transport. MQTT publishes to the topic the entity's discovery config names in that option.</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Method</th><th>Over HTTP, calls</th><th>Over MQTT, publishes to</th></tr></thead>
+        <tbody>
+        <tr>
+          <td><a href="#Entity.SetPosition"><code>SetPosition</code></a></td>
+          <td><code>valve.set_valve_position</code></td>
+          <td><a href="#config"><code>command_topic</code></a></td>
+        </tr><tr>
+          <td><a href="#Entity.CloseValve"><code>CloseValve</code></a></td>
+          <td><code>valve.close_valve</code></td>
+          <td><a href="#config"><code>command_topic</code></a></td>
+        </tr><tr>
+          <td><a href="#Entity.OpenValve"><code>OpenValve</code></a></td>
+          <td><code>valve.open_valve</code></td>
+          <td><a href="#config"><code>command_topic</code></a></td>
+        </tr><tr>
+          <td><a href="#Entity.StopValve"><code>StopValve</code></a></td>
+          <td><code>valve.stop_valve</code></td>
+          <td><a href="#config"><code>command_topic</code></a></td>
+        </tr><tr>
+          <td><a href="#Entity.Toggle"><code>Toggle</code></a></td>
+          <td><code>valve.toggle</code></td>
+          <td><span class="no">not available</span></td>
+        </tr>
+        </tbody>
+      </table></div>
+    </section>
+    <section id="control">
+      <h2>Control</h2>
+<div class="symbol" id="Entity">
+  <pre><code>type Entity struct</code></pre>
+  <p>Entity controls one valve entity over HTTP (api.Client) or MQTT
+(mqtt.Client). State and Subscribe come from the embedded Handle.
+  <p>Embeds <a href="https://pkg.go.dev/github.com/taumatix/homeassistant-go/entity#Handle"><code>entity.Handle[Attributes]</code></a>, whose methods it has too.</p>
+  <div class="nested">
+<div class="symbol" id="Get">
+  <pre><code>func Get(transport entity.Transport, id string) *Entity</code></pre>
+  <p>Get returns the valve entity with the given id: an entity id over HTTP
+(the &quot;valve.&quot; prefix may be omitted), a discovery object path or
+unique id over MQTT. It does no I/O.
+</div>
+<div class="symbol" id="List">
+  <pre><code>func List(ctx context.Context, transport entity.Transport) ([]*Entity, error)</code></pre>
+  <p>List returns every valve entity the transport can see: all of Home
+Assistant&apos;s over HTTP, the discovered ones over MQTT.
+</div>
+<div class="symbol" id="Entity.CloseValve">
+  <pre><code>func (e *Entity) CloseValve(ctx context.Context) error</code></pre>
+  <p>CloseValve calls valve.close_valve, or publishes payload_close to
+command_topic. Core describes the service: Closes a valve.
+</div>
+<div class="symbol" id="Entity.OpenValve">
+  <pre><code>func (e *Entity) OpenValve(ctx context.Context) error</code></pre>
+  <p>OpenValve calls valve.open_valve, or publishes payload_open to
+command_topic. Core describes the service: Opens a valve.
+</div>
+<div class="symbol" id="Entity.SetPosition">
+  <pre><code>func (e *Entity) SetPosition(ctx context.Context, position float64) error</code></pre>
+  <p>SetPosition calls valve.set_valve_position, or publishes to command_topic.
+Core describes the service: Moves a valve to a specific position.
+</div>
+<div class="symbol" id="Entity.StopValve">
+  <pre><code>func (e *Entity) StopValve(ctx context.Context) error</code></pre>
+  <p>StopValve calls valve.stop_valve, or publishes payload_stop to
+command_topic. Core describes the service: Stops a valve.
+</div>
+<div class="symbol" id="Entity.Toggle">
+  <pre><code>func (e *Entity) Toggle(ctx context.Context) error</code></pre>
+  <p>Toggle calls valve.toggle. It has no MQTT equivalent. Core describes the
+service: Toggles a valve open/closed.
+</div>
+  </div>
+</div>
+<div class="symbol" id="State">
+  <pre><code>type State = entity.State[Attributes]</code></pre>
+  <p>State is a snapshot of one valve entity.
+</div>
+    </section>
+    <section id="serve">
+      <h2>Serve over MQTT</h2>
+<div class="symbol" id="Device">
+  <pre><code>type Device struct</code></pre>
+  <p>Device is one valve entity served by this process over MQTT. Close, Delete
+and ReportAvailability come from the embedded mqtt.Device.
+<p>Commands from Home Assistant arrive through the On*Command callbacks. A
+callback&apos;s ctx is cancelled when the client closes; an error it returns goes
+to the client&apos;s error path (mqtt.WithLogger, mqtt.WithOnError).
+  <p>Embeds <a href="https://pkg.go.dev/github.com/taumatix/homeassistant-go/mqtt#Device"><code>*mqtt.Device</code></a>, whose methods it has too.</p>
+  <div class="nested">
+<div class="symbol" id="NewDevice">
+  <pre><code>func NewDevice(ctx context.Context, client *mqtt.Client, objectID string, options ...DeviceOption) (*Device, error)</code></pre>
+  <p>NewDevice announces a valve entity through MQTT discovery and returns
+the device serving it. objectID may carry one &quot;node_id/&quot; prefix. Command,
+state and availability topics default to
+&lt;topic root&gt;/valve/&lt;objectID&gt;/... and the options can override them.
+The client must be connected.
+</div>
+<div class="symbol" id="Device.Config">
+  <pre><code>func (d *Device) Config() Config</code></pre>
+  <p>Config returns the discovery config announced to Home Assistant.
+</div>
+<div class="symbol" id="Device.OnCloseValveCommand">
+  <pre><code>func (d *Device) OnCloseValveCommand(fn func(ctx context.Context) error)</code></pre>
+  <p>OnCloseValveCommand registers the callback for Home Assistant requesting
+close_valve.
+</div>
+<div class="symbol" id="Device.OnOpenValveCommand">
+  <pre><code>func (d *Device) OnOpenValveCommand(fn func(ctx context.Context) error)</code></pre>
+  <p>OnOpenValveCommand registers the callback for Home Assistant requesting
+open_valve.
+</div>
+<div class="symbol" id="Device.OnStopValveCommand">
+  <pre><code>func (d *Device) OnStopValveCommand(fn func(ctx context.Context) error)</code></pre>
+  <p>OnStopValveCommand registers the callback for Home Assistant requesting
+stop_valve.
+</div>
+<div class="symbol" id="Device.ReportState">
+  <pre><code>func (d *Device) ReportState(ctx context.Context, state string, opts ...mqtt.StateOption) error</code></pre>
+  <p>ReportState reports the state on state_topic. opts override the client&apos;s
+state QoS and retain defaults for this publish.
+</div>
+  </div>
+</div>
+<div class="symbol" id="DeviceOption">
+  <pre><code>type DeviceOption func(config *Config)</code></pre>
+  <p>DeviceOption customizes the discovery config of a device before it is
+announced. Options run before the default topics are derived, so a topic
+they set is kept.
+  <div class="nested">
+<div class="symbol" id="WithConfig">
+  <pre><code>func WithConfig(fn func(config *Config)) DeviceOption</code></pre>
+  <p>WithConfig applies fn to the discovery config for adjustments not covered by
+the other options.
+</div>
+<div class="symbol" id="WithDeviceDetails">
+  <pre><code>func WithDeviceDetails(details ha.MQTTDeviceDetails) DeviceOption</code></pre>
+  <p>WithDeviceDetails ties the entity to a device in the Home Assistant device
+registry.
+</div>
+<div class="symbol" id="WithName">
+  <pre><code>func WithName(name string) DeviceOption</code></pre>
+  <p>WithName sets the friendly name announced to Home Assistant.
+</div>
+  </div>
+</div>
+    </section>
+    <section id="state">
+      <h2>State and values</h2>
+<div class="symbol" id="Attributes">
+  <pre><code>type Attributes struct</code></pre>
+  <p>Attributes are the state attributes of a valve entity, under the names Home
+Assistant publishes them with.
+<p>See: <a href="https://www.home-assistant.io/integrations/valve/">https://www.home-assistant.io/integrations/valve/</a>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Field</th><th>Type</th><th>Wire key</th><th>Description</th></tr></thead>
+    <tbody>
+    <tr id="Attributes.CurrentValvePosition"><td class="key"><code>CurrentValvePosition</code></td><td><code>*int</code></td><td><code>current_position</code></td><td class="desc"><p>Position.
+</td></tr>
+    <tr id="Attributes.DeviceClass"><td class="key"><code>DeviceClass</code></td><td><code>*DeviceClass</code></td><td><code>device_class</code></td><td class="desc"><p>Over MQTT it comes from the
+device_class option.
+</td></tr>
+    <tr id="Attributes.IsClosed"><td class="key"><code>IsClosed</code></td><td><code>*bool</code></td><td><code>is_closed</code></td><td class="desc"></td></tr>
+    <tr id="Attributes.SupportedFeatures"><td class="key"><code>SupportedFeatures</code></td><td><code>Feature</code></td><td><code>supported_features</code></td><td class="desc"><p>A set of Feature
+flags.
+</td></tr>
+    </tbody>
+  </table></div>
+</div>
+<div class="symbol" id="DeviceClass">
+  <h3><code>DeviceClass</code></h3>
+  <pre><code>type DeviceClass string</code></pre>
+  <p>DeviceClass is core&apos;s ValveDeviceClass.
+  <div class="table-wrap"><table>
+    <thead><tr><th>Constant</th><th>Value</th></tr></thead>
+    <tbody>
+    <tr id="DeviceClassUnknown"><td><code>DeviceClassUnknown</code></td><td><code>&#34;Unknown&#34;</code></td></tr>
+    <tr id="DeviceClassWater"><td><code>DeviceClassWater</code></td><td><code>&#34;water&#34;</code></td></tr>
+    <tr id="DeviceClassGas"><td><code>DeviceClassGas</code></td><td><code>&#34;gas&#34;</code></td></tr>
+    </tbody>
+  </table></div>
+  <div class="nested">
+<div class="symbol" id="DeviceClassFromString">
+  <pre><code>func DeviceClassFromString(s string) DeviceClass</code></pre>
+  <p>DeviceClassFromString returns the DeviceClass spelled s, by its value or by the
+name of core&apos;s member, and DeviceClassUnknown for anything else.
+</div>
+<div class="symbol" id="DeviceClass.UnmarshalJSON">
+  <pre><code>func (v *DeviceClass) UnmarshalJSON(data []byte) error</code></pre>
+  <p>UnmarshalJSON reads any spelling DeviceClassFromString accepts.
+</div>
+  </div>
+</div>
+<div class="symbol" id="Feature">
+  <h3><code>Feature</code></h3>
+  <pre><code>type Feature uint64</code></pre>
+  <p>Feature is a set of valve supported features, with the values of core&apos;s
+ValveEntityFeature:
+the supported_features attribute decodes into it.
+  <div class="table-wrap"><table>
+    <thead><tr><th>Constant</th><th>Value</th></tr></thead>
+    <tbody>
+    <tr id="FeatureUnknown"><td><code>FeatureUnknown</code></td><td><code>0</code></td></tr>
+    <tr id="FeatureOpen"><td><code>FeatureOpen</code></td><td><code>1 &lt;&lt; 0</code></td></tr>
+    <tr id="FeatureClose"><td><code>FeatureClose</code></td><td><code>1 &lt;&lt; 1</code></td></tr>
+    <tr id="FeatureSetPosition"><td><code>FeatureSetPosition</code></td><td><code>1 &lt;&lt; 2</code></td></tr>
+    <tr id="FeatureStop"><td><code>FeatureStop</code></td><td><code>1 &lt;&lt; 3</code></td></tr>
+    </tbody>
+  </table></div>
+  <div class="nested">
+<div class="symbol" id="FeatureFromString">
+  <pre><code>func FeatureFromString(s string) Feature</code></pre>
+  <p>FeatureFromString returns the Feature spelled s, by its value or by the
+name of core&apos;s member, and FeatureUnknown for anything else.
+</div>
+  </div>
+</div>
+<div class="symbol" id="StateValue">
+  <h3><code>StateValue</code></h3>
+  <pre><code>type StateValue string</code></pre>
+  <p>StateValue is core&apos;s ValveState.
+  <div class="table-wrap"><table>
+    <thead><tr><th>Constant</th><th>Value</th></tr></thead>
+    <tbody>
+    <tr id="StateValueUnknown"><td><code>StateValueUnknown</code></td><td><code>&#34;Unknown&#34;</code></td></tr>
+    <tr id="StateValueOpening"><td><code>StateValueOpening</code></td><td><code>&#34;opening&#34;</code></td></tr>
+    <tr id="StateValueClosing"><td><code>StateValueClosing</code></td><td><code>&#34;closing&#34;</code></td></tr>
+    <tr id="StateValueClosed"><td><code>StateValueClosed</code></td><td><code>&#34;closed&#34;</code></td></tr>
+    <tr id="StateValueOpen"><td><code>StateValueOpen</code></td><td><code>&#34;open&#34;</code></td></tr>
+    </tbody>
+  </table></div>
+  <div class="nested">
+<div class="symbol" id="StateValueFromString">
+  <pre><code>func StateValueFromString(s string) StateValue</code></pre>
+  <p>StateValueFromString returns the StateValue spelled s, by its value or by the
+name of core&apos;s member, and StateValueUnknown for anything else.
+</div>
+<div class="symbol" id="StateValue.UnmarshalJSON">
+  <pre><code>func (v *StateValue) UnmarshalJSON(data []byte) error</code></pre>
+  <p>UnmarshalJSON reads any spelling StateValueFromString accepts.
+</div>
+  </div>
+</div>
+    </section>
+    <section id="config">
+      <h2>MQTT discovery config</h2>
+<div class="symbol" id="Config">
+  <pre><code>type Config struct</code></pre>
+  <p>Config is the MQTT discovery config of valve.
+<p>See: <a href="https://www.home-assistant.io/integrations/valve.mqtt/">https://www.home-assistant.io/integrations/valve.mqtt/</a>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Field</th><th>Type</th><th>Wire key</th><th>Description</th></tr></thead>
+    <tbody>
+    <tr id="Config.Availability"><td class="key"><code>Availability</code></td><td><code>[]ha.MQTTAvailability</code></td><td><code>availability</code></td><td class="desc"></td></tr>
+    <tr id="Config.AvailabilityMode"><td class="key"><code>AvailabilityMode</code></td><td><code>*string</code></td><td><code>availability_mode</code></td><td class="desc"><p>Allowed: &quot;all&quot;, &quot;any&quot;,
+&quot;latest&quot;.
+<p>Default: &quot;latest&quot;
+</td></tr>
+    <tr id="Config.AvailabilityTemplate"><td class="key"><code>AvailabilityTemplate</code></td><td><code>*ha.Template</code></td><td><code>availability_template</code></td><td class="desc"></td></tr>
+    <tr id="Config.AvailabilityTopic"><td class="key"><code>AvailabilityTopic</code></td><td><code>*string</code></td><td><code>availability_topic</code></td><td class="desc"><p>Topic to receive the
+availability payload on. NewDevice defaults it to &lt;base&gt;/availability.
+</td></tr>
+    <tr id="Config.CommandTemplate"><td class="key"><code>CommandTemplate</code></td><td><code>*ha.Template</code></td><td><code>command_template</code></td><td class="desc"><p>Only Home Assistant
+renders templates: with it set, Entity refuses to publish to command_topic.
+</td></tr>
+    <tr id="Config.CommandTopic"><td class="key"><code>CommandTopic</code></td><td><code>*string</code></td><td><code>command_topic</code></td><td class="desc"><p>Entity.SetPosition publishes to
+it. Entity.CloseValve publishes to it. Entity.OpenValve publishes to it.
+Entity.StopValve publishes to it. Device.OnCloseValveCommand receives what
+is published to it. Device.OnOpenValveCommand receives what is published to
+it. Device.OnStopValveCommand receives what is published to it. NewDevice
+defaults it to &lt;base&gt;/close_valve/set.
+</td></tr>
+    <tr id="Config.DefaultEntityId"><td class="key"><code>DefaultEntityId</code></td><td><code>*string</code></td><td><code>default_entity_id</code></td><td class="desc"></td></tr>
+    <tr id="Config.Device"><td class="key"><code>Device</code></td><td><code>*ha.MQTTDeviceDetails</code></td><td><code>device</code></td><td class="desc"></td></tr>
+    <tr id="Config.DeviceClass"><td class="key"><code>DeviceClass</code></td><td><code>DeviceClass</code></td><td><code>device_class</code></td><td class="desc"><p>Allowed: &quot;water&quot;, &quot;gas&quot;. Over
+MQTT, Entity reports it as the &quot;device_class&quot; attribute.
+</td></tr>
+    <tr id="Config.EnabledByDefault"><td class="key"><code>EnabledByDefault</code></td><td><code>*bool</code></td><td><code>enabled_by_default</code></td><td class="desc"><p>Default: true
+</td></tr>
+    <tr id="Config.Encoding"><td class="key"><code>Encoding</code></td><td><code>*string</code></td><td><code>encoding</code></td><td class="desc"><p>Default: &quot;utf-8&quot;
+</td></tr>
+    <tr id="Config.EntityCategory"><td class="key"><code>EntityCategory</code></td><td><code>*string</code></td><td><code>entity_category</code></td><td class="desc"><p>Allowed: &quot;config&quot;,
+&quot;diagnostic&quot;.
+</td></tr>
+    <tr id="Config.EntityPicture"><td class="key"><code>EntityPicture</code></td><td><code>*string</code></td><td><code>entity_picture</code></td><td class="desc"><p>An URL to a picture to be
+assigned.
+</td></tr>
+    <tr id="Config.Group"><td class="key"><code>Group</code></td><td><code>[]string</code></td><td><code>group</code></td><td class="desc"></td></tr>
+    <tr id="Config.Icon"><td class="key"><code>Icon</code></td><td><code>*ha.Icon</code></td><td><code>icon</code></td><td class="desc"></td></tr>
+    <tr id="Config.JsonAttributesTemplate"><td class="key"><code>JsonAttributesTemplate</code></td><td><code>*ha.Template</code></td><td><code>json_attributes_template</code></td><td class="desc"></td></tr>
+    <tr id="Config.JsonAttributesTopic"><td class="key"><code>JsonAttributesTopic</code></td><td><code>*string</code></td><td><code>json_attributes_topic</code></td><td class="desc"><p>The library does
+not use it: extra attributes in a JSON document, which is not offered yet.
+</td></tr>
+    <tr id="Config.MessageExpiryInterval"><td class="key"><code>MessageExpiryInterval</code></td><td><code>*map[string]any</code></td><td><code>message_expiry_interval</code></td><td class="desc"><p>Retention
+time interval for published message.
+</td></tr>
+    <tr id="Config.Name"><td class="key"><code>Name</code></td><td><code>*string</code></td><td><code>name</code></td><td class="desc"></td></tr>
+    <tr id="Config.Optimistic"><td class="key"><code>Optimistic</code></td><td><code>*bool</code></td><td><code>optimistic</code></td><td class="desc"><p>Default: false
+</td></tr>
+    <tr id="Config.Origin"><td class="key"><code>Origin</code></td><td><code>*ha.DeviceOrigin</code></td><td><code>origin</code></td><td class="desc"></td></tr>
+    <tr id="Config.PayloadAvailable"><td class="key"><code>PayloadAvailable</code></td><td><code>*string</code></td><td><code>payload_available</code></td><td class="desc"><p>The payload that
+indicates the device is available (defaults to &apos;online&apos;).
+<p>Default: &quot;online&quot;
+</td></tr>
+    <tr id="Config.PayloadClose"><td class="key"><code>PayloadClose</code></td><td><code>*string</code></td><td><code>payload_close</code></td><td class="desc"><p>The payload sent when a &quot;close&quot;
+command is issued. Entity.CloseValve publishes it.
+Device.OnCloseValveCommand matches the received payload against it.
+</td></tr>
+    <tr id="Config.PayloadNotAvailable"><td class="key"><code>PayloadNotAvailable</code></td><td><code>*string</code></td><td><code>payload_not_available</code></td><td class="desc"><p>The payload that
+indicates the device is not available (defaults to &apos;offline&apos;).
+<p>Default: &quot;offline&quot;
+</td></tr>
+    <tr id="Config.PayloadOpen"><td class="key"><code>PayloadOpen</code></td><td><code>*string</code></td><td><code>payload_open</code></td><td class="desc"><p>Entity.OpenValve publishes it.
+Device.OnOpenValveCommand matches the received payload against it.
+</td></tr>
+    <tr id="Config.PayloadStop"><td class="key"><code>PayloadStop</code></td><td><code>*string</code></td><td><code>payload_stop</code></td><td class="desc"><p>Entity.StopValve publishes it.
+Device.OnStopValveCommand matches the received payload against it.
+</td></tr>
+    <tr id="Config.PositionClosed"><td class="key"><code>PositionClosed</code></td><td><code>*int</code></td><td><code>position_closed</code></td><td class="desc"><p>Default: 0
+</td></tr>
+    <tr id="Config.PositionOpen"><td class="key"><code>PositionOpen</code></td><td><code>*int</code></td><td><code>position_open</code></td><td class="desc"><p>Default: 100
+</td></tr>
+    <tr id="Config.Qos"><td class="key"><code>Qos</code></td><td><code>*int</code></td><td><code>qos</code></td><td class="desc"><p>Default: 0
+</td></tr>
+    <tr id="Config.ReportsPosition"><td class="key"><code>ReportsPosition</code></td><td><code>*bool</code></td><td><code>reports_position</code></td><td class="desc"><p>Set this option if the
+valve reports the position or supports setting the position. Enabling this
+option will cause the position to be published instead of a payload defined
+by payload &quot;open&quot;, payload &quot;close&quot; or payload &quot;stop&quot;. When receiving
+messages, state topic will accept numeric payloads or one of the configured
+state messages.
+<p>Default: false
+</td></tr>
+    <tr id="Config.Retain"><td class="key"><code>Retain</code></td><td><code>*bool</code></td><td><code>retain</code></td><td class="desc"><p>Default: false
+</td></tr>
+    <tr id="Config.StateClosed"><td class="key"><code>StateClosed</code></td><td><code>*string</code></td><td><code>state_closed</code></td><td class="desc"><p>The payload received at the state
+topic that represents the &quot;closed&quot; state.
+</td></tr>
+    <tr id="Config.StateClosing"><td class="key"><code>StateClosing</code></td><td><code>*string</code></td><td><code>state_closing</code></td><td class="desc"><p>The payload received at the
+state topic that represents the &quot;closing&quot; state.
+<p>Default: &quot;closing&quot;
+</td></tr>
+    <tr id="Config.StateOpen"><td class="key"><code>StateOpen</code></td><td><code>*string</code></td><td><code>state_open</code></td><td class="desc"><p>The payload received at the state
+topic that represents the &quot;open&quot; state.
+</td></tr>
+    <tr id="Config.StateOpening"><td class="key"><code>StateOpening</code></td><td><code>*string</code></td><td><code>state_opening</code></td><td class="desc"><p>The payload received at the
+state topic that represents the &quot;opening&quot; state.
+<p>Default: &quot;opening&quot;
+</td></tr>
+    <tr id="Config.StateTopic"><td class="key"><code>StateTopic</code></td><td><code>*string</code></td><td><code>state_topic</code></td><td class="desc"><p>Over MQTT, Entity reads the entity
+state from it. Device.ReportState publishes to it. NewDevice defaults it to
+&lt;base&gt;/state.
+</td></tr>
+    <tr id="Config.UniqueId"><td class="key"><code>UniqueId</code></td><td><code>*string</code></td><td><code>unique_id</code></td><td class="desc"></td></tr>
+    <tr id="Config.ValueTemplate"><td class="key"><code>ValueTemplate</code></td><td><code>*ha.Template</code></td><td><code>value_template</code></td><td class="desc"><p>Only Home Assistant renders
+templates: with it set, Entity skips state_topic when reading state. It
+applies to every state topic without a template of its own; Entity skips
+those topics when reading state.
+</td></tr>
+    <tr id="Config.VisibleByDefault"><td class="key"><code>VisibleByDefault</code></td><td><code>*bool</code></td><td><code>visible_by_default</code></td><td class="desc"><p>Default: true
+</td></tr>
+    </tbody>
+  </table></div>
+  <div class="nested">
+<div class="symbol" id="Config.IsMQTTDiscoverySchema">
+  <pre><code>func (*Config) IsMQTTDiscoverySchema()</code></pre>
+  <p>IsMQTTDiscoverySchema marks Config as a discovery payload
+(ha.MQTTDiscoverySchema).
+</div>
+  </div>
+</div>
+    </section>
+  </div>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div>&copy; 2026 Taumatix. Apache-2.0. Built against Home Assistant 2026.11.3. Not affiliated with Home Assistant or the Open Home Foundation; entity descriptions come from Home Assistant core (Apache-2.0).</div>
+    <nav aria-label="Footer">
+      <a href="https://github.com/taumatix/homeassistant-go">Source</a>
+      <a href="https://github.com/taumatix/homeassistant-go/blob/main/UPSTREAM.md">Upstream pins</a>
+      <a href="https://github.com/taumatix/homeassistant-go/blob/main/ROADMAP.md">Roadmap</a>
+      <a href="https://taumatix.dev/">taumatix.dev</a>
+    </nav>
+  </div>
+</footer>
+<script src="/assets/site.js"></script>
+<script src="/assets/docs.js"></script>
+</body>
+</html>

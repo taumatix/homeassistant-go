@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>calendar entities · homeassistant-go</title>
+  <meta name="description" content="Go types for Home Assistant&#39;s calendar domain: control over HTTP.">
+  <link rel="canonical" href="https://homeassistant-go.taumatix.dev/entities/calendar/">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <meta property="og:title" content="calendar entities">
+  <meta property="og:image" content="https://taumatix.dev/assets/og.png">
+  <meta property="og:url" content="https://homeassistant-go.taumatix.dev/entities/calendar/">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="/assets/style.css">
+  <link rel="stylesheet" href="/assets/docs.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/">
+      <img src="/assets/logo.png" width="32" height="32" alt="">
+      homeassistant-go <small>by Taumatix</small>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <a href="/guides/">Guides</a>
+      <a href="/entities/" aria-current="true">Entities</a>
+      <a href="https://pkg.go.dev/github.com/taumatix/homeassistant-go">Go reference</a>
+      <a href="https://taumatix.dev/">taumatix.dev</a>
+    </nav>
+    <div class="header-actions">
+      <a class="btn" href="https://github.com/taumatix/homeassistant-go">
+        <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+        GitHub
+      </a>
+      <button class="btn icon-btn" id="theme" type="button" aria-label="Toggle colour theme">
+        <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 1a7 7 0 1 0 0 14V1z"/><circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<main>
+<div class="hero compact"><div class="wrap">
+  <div class="crumbs"><a href="/entities/">Entities</a></div>
+  <h1>calendar</h1>
+  <p class="lede">Go types for Home Assistant&#39;s calendar domain: control over HTTP.</p>
+  <div class="tags">
+    <span class="tag">Control: HTTP</span>
+  </div>
+  <div class="install-chip mono">import "github.com/taumatix/homeassistant-go/domains/calendar"</div>
+  <div class="pill-links">
+    <a class="btn" href="https://www.home-assistant.io/integrations/calendar/">Home Assistant: Integration &#8599;</a><a class="btn" href="https://contributors.home-assistant.io/core/entities/calendar/">Home Assistant: Entity model (developers) &#8599;</a>
+    <a class="btn" href="https://pkg.go.dev/github.com/taumatix/homeassistant-go/domains/calendar">pkg.go.dev &#8599;</a>
+  </div>
+</div></div>
+<div class="wrap docs">
+<aside class="side" aria-label="Documentation">
+  <details open>
+    <summary>Guides</summary>
+    <ul>
+      <li><a href="/guides/getting-started/">Getting started</a></li>
+      <li><a href="/guides/control/">Control entities</a></li>
+      <li><a href="/guides/devices/">Serve your own devices</a></li>
+      <li><a href="/guides/discovery/">MQTT discovery</a></li>
+      <li><a href="/guides/rest-websocket/">REST and WebSocket</a></li>
+      <li><a href="/guides/operating/">Running in production</a></li>
+      <li><a href="/guides/testing/">Testing your code</a></li>
+    </ul>
+  </details>
+  <details open>
+    <summary>Entities</summary>
+    <ul>
+      <li><a href="/entities/ai_task/">ai_task</a></li>
+      <li><a href="/entities/air_quality/">air_quality</a></li>
+      <li><a href="/entities/alarm_control_panel/">alarm_control_panel</a></li>
+      <li><a href="/entities/assist_satellite/">assist_satellite</a></li>
+      <li><a href="/entities/binary_sensor/">binary_sensor</a></li>
+      <li><a href="/entities/button/">button</a></li>
+      <li><a href="/entities/calendar/" aria-current="page">calendar</a></li>
+      <li><a href="/entities/camera/">camera</a></li>
+      <li><a href="/entities/climate/">climate</a></li>
+      <li><a href="/entities/conversation/">conversation</a></li>
+      <li><a href="/entities/cover/">cover</a></li>
+      <li><a href="/entities/date/">date</a></li>
+      <li><a href="/entities/datetime/">datetime</a></li>
+      <li><a href="/entities/device_tracker/">device_tracker</a></li>
+      <li><a href="/entities/device_trigger/">device_trigger</a></li>
+      <li><a href="/entities/event/">event</a></li>
+      <li><a href="/entities/fan/">fan</a></li>
+      <li><a href="/entities/geo_location/">geo_location</a></li>
+      <li><a href="/entities/humidifier/">humidifier</a></li>
+      <li><a href="/entities/image/">image</a></li>
+      <li><a href="/entities/image_processing/">image_processing</a></li>
+      <li><a href="/entities/infrared/">infrared</a></li>
+      <li><a href="/entities/lawn_mower/">lawn_mower</a></li>
+      <li><a href="/entities/light/">light</a></li>
+      <li><a href="/entities/lock/">lock</a></li>
+      <li><a href="/entities/media_player/">media_player</a></li>
+      <li><a href="/entities/notify/">notify</a></li>
+      <li><a href="/entities/number/">number</a></li>
+      <li><a href="/entities/radio_frequency/">radio_frequency</a></li>
+      <li><a href="/entities/remote/">remote</a></li>
+      <li><a href="/entities/scene/">scene</a></li>
+      <li><a href="/entities/select/">select</a></li>
+      <li><a href="/entities/sensor/">sensor</a></li>
+      <li><a href="/entities/siren/">siren</a></li>
+      <li><a href="/entities/stt/">stt</a></li>
+      <li><a href="/entities/switch/">switch</a></li>
+      <li><a href="/entities/tag/">tag</a></li>
+      <li><a href="/entities/text/">text</a></li>
+      <li><a href="/entities/time/">time</a></li>
+      <li><a href="/entities/todo/">todo</a></li>
+      <li><a href="/entities/tts/">tts</a></li>
+      <li><a href="/entities/update/">update</a></li>
+      <li><a href="/entities/vacuum/">vacuum</a></li>
+      <li><a href="/entities/valve/">valve</a></li>
+      <li><a href="/entities/wake_word/">wake_word</a></li>
+      <li><a href="/entities/water_heater/">water_heater</a></li>
+      <li><a href="/entities/weather/">weather</a></li>
+    </ul>
+  </details>
+</aside>
+  <div class="content">
+    <nav class="toc" aria-label="On this page">
+      <a href="#overview">Overview</a>
+      <a href="#commands">Commands</a>
+      <a href="#control">Control</a><a href="#state">State and values</a>
+    </nav>
+    <section id="overview">
+      <h2>Overview</h2>
+      <p>Package calendar is Home Assistant&apos;s calendar domain: its types.
+<p>Entity controls one calendar entity over HTTP.
+<p>No method for calendar.get_events, which only answer with data: call
+api.Client.CallServiceForResponse.
+<p>Home Assistant documents the domain here:
+<p>Integration: <a href="https://www.home-assistant.io/integrations/calendar/">https://www.home-assistant.io/integrations/calendar/</a>
+<p>Entity model (developers):
+<a href="https://contributors.home-assistant.io/core/entities/calendar/">https://contributors.home-assistant.io/core/entities/calendar/</a>
+      <h4>Control</h4><pre><code>// client is an *api.Client
+target := calendar.Get(client, &#34;my_calendar&#34;)
+state, err := target.State(ctx)
+err = target.CreateEvent(ctx)</code></pre>
+    </section>
+    <section id="commands">
+      <h2>Commands</h2>
+      <p>What each <code>Entity</code> method does on each transport. Home Assistant has no MQTT discovery for this domain.</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Method</th><th>Over HTTP, calls</th></tr></thead>
+        <tbody>
+        <tr>
+          <td><a href="#Entity.CreateEvent"><code>CreateEvent</code></a></td>
+          <td><code>calendar.create_event</code></td>
+        </tr>
+        </tbody>
+      </table></div>
+      <h3>Services without a method</h3>
+      <p>Call these with <a href="/guides/rest-websocket/">the REST or WebSocket client</a>.</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Service</th><th>Why</th></tr></thead>
+        <tbody>
+        <tr><td><code>calendar.get_events</code></td><td class="desc">it only answers with data</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+    <section id="control">
+      <h2>Control</h2>
+<div class="symbol" id="Entity">
+  <pre><code>type Entity struct</code></pre>
+  <p>Entity controls one calendar entity over HTTP (api.Client). State and
+Subscribe come from the embedded Handle.
+  <p>Embeds <a href="https://pkg.go.dev/github.com/taumatix/homeassistant-go/entity#Handle"><code>entity.Handle[Attributes]</code></a>, whose methods it has too.</p>
+  <div class="nested">
+<div class="symbol" id="Get">
+  <pre><code>func Get(transport entity.Transport, id string) *Entity</code></pre>
+  <p>Get returns the calendar entity with the given id: an entity id over HTTP
+(the &quot;calendar.&quot; prefix may be omitted). It does no I/O.
+</div>
+<div class="symbol" id="List">
+  <pre><code>func List(ctx context.Context, transport entity.Transport) ([]*Entity, error)</code></pre>
+  <p>List returns every calendar entity the transport can see.
+</div>
+<div class="symbol" id="Entity.CreateEvent">
+  <pre><code>func (e *Entity) CreateEvent(ctx context.Context, options ...entity.ServiceOption) error</code></pre>
+  <p>CreateEvent calls calendar.create_event. It has no MQTT equivalent. Core
+describes the service: Adds a new calendar event.
+</div>
+  </div>
+</div>
+<div class="symbol" id="State">
+  <pre><code>type State = entity.State[Attributes]</code></pre>
+  <p>State is a snapshot of one calendar entity.
+</div>
+<div class="symbol" id="Description">
+  <pre><code>func Description(value string) entity.ServiceOption</code></pre>
+  <p>Description sets the &quot;description&quot; service data field.
+</div>
+<div class="symbol" id="EndDate">
+  <pre><code>func EndDate(value string) entity.ServiceOption</code></pre>
+  <p>EndDate sets the &quot;end_date&quot; service data field.
+</div>
+<div class="symbol" id="EndDateTime">
+  <pre><code>func EndDateTime(value string) entity.ServiceOption</code></pre>
+  <p>EndDateTime sets the &quot;end_date_time&quot; service data field.
+</div>
+<div class="symbol" id="In">
+  <pre><code>func In(value map[string]any) entity.ServiceOption</code></pre>
+  <p>In sets the &quot;in&quot; service data field.
+</div>
+<div class="symbol" id="Location">
+  <pre><code>func Location(value string) entity.ServiceOption</code></pre>
+  <p>Location sets the &quot;location&quot; service data field.
+</div>
+<div class="symbol" id="StartDate">
+  <pre><code>func StartDate(value string) entity.ServiceOption</code></pre>
+  <p>StartDate sets the &quot;start_date&quot; service data field.
+</div>
+<div class="symbol" id="StartDateTime">
+  <pre><code>func StartDateTime(value string) entity.ServiceOption</code></pre>
+  <p>StartDateTime sets the &quot;start_date_time&quot; service data field.
+</div>
+<div class="symbol" id="Summary">
+  <pre><code>func Summary(value string) entity.ServiceOption</code></pre>
+  <p>Summary sets the &quot;summary&quot; service data field.
+</div>
+    </section>
+    <section id="state">
+      <h2>State and values</h2>
+<div class="symbol" id="Attributes">
+  <pre><code>type Attributes struct</code></pre>
+  <p>Attributes are the state attributes of a calendar entity, under the names
+Home Assistant publishes them with.
+<p>See: <a href="https://www.home-assistant.io/integrations/calendar/">https://www.home-assistant.io/integrations/calendar/</a>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Field</th><th>Type</th><th>Wire key</th><th>Description</th></tr></thead>
+    <tbody>
+    <tr id="Attributes.AllDay"><td class="key"><code>AllDay</code></td><td><code>bool</code></td><td><code>all_day</code></td><td class="desc"><p>All day.
+</td></tr>
+    <tr id="Attributes.Description"><td class="key"><code>Description</code></td><td><code>*string</code></td><td><code>description</code></td><td class="desc"><p>Description.
+</td></tr>
+    <tr id="Attributes.EndTime"><td class="key"><code>EndTime</code></td><td><code>string</code></td><td><code>end_time</code></td><td class="desc"><p>End time.
+</td></tr>
+    <tr id="Attributes.Location"><td class="key"><code>Location</code></td><td><code>*string</code></td><td><code>location</code></td><td class="desc"><p>Location.
+</td></tr>
+    <tr id="Attributes.Message"><td class="key"><code>Message</code></td><td><code>string</code></td><td><code>message</code></td><td class="desc"><p>Message.
+</td></tr>
+    <tr id="Attributes.StartTime"><td class="key"><code>StartTime</code></td><td><code>string</code></td><td><code>start_time</code></td><td class="desc"><p>Start time.
+</td></tr>
+    <tr id="Attributes.SupportedFeatures"><td class="key"><code>SupportedFeatures</code></td><td><code>Feature</code></td><td><code>supported_features</code></td><td class="desc"><p>A set of Feature
+flags.
+</td></tr>
+    </tbody>
+  </table></div>
+</div>
+<div class="symbol" id="Event">
+  <pre><code>type Event struct</code></pre>
+  <p>Event is core&apos;s CalendarEvent.
+<p>See: <a href="https://www.home-assistant.io/integrations/calendar/">https://www.home-assistant.io/integrations/calendar/</a>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Field</th><th>Type</th><th>Wire key</th><th>Description</th></tr></thead>
+    <tbody>
+    <tr id="Event.Description"><td class="key"><code>Description</code></td><td><code>*string</code></td><td><code>description</code></td><td class="desc"></td></tr>
+    <tr id="Event.End"><td class="key"><code>End</code></td><td><code>string</code></td><td><code>end</code></td><td class="desc"></td></tr>
+    <tr id="Event.Location"><td class="key"><code>Location</code></td><td><code>*string</code></td><td><code>location</code></td><td class="desc"></td></tr>
+    <tr id="Event.RecurrenceId"><td class="key"><code>RecurrenceId</code></td><td><code>*string</code></td><td><code>recurrence_id</code></td><td class="desc"></td></tr>
+    <tr id="Event.Rrule"><td class="key"><code>Rrule</code></td><td><code>*string</code></td><td><code>rrule</code></td><td class="desc"></td></tr>
+    <tr id="Event.Start"><td class="key"><code>Start</code></td><td><code>string</code></td><td><code>start</code></td><td class="desc"></td></tr>
+    <tr id="Event.Status"><td class="key"><code>Status</code></td><td><code>*EventStatus</code></td><td><code>status</code></td><td class="desc"></td></tr>
+    <tr id="Event.Summary"><td class="key"><code>Summary</code></td><td><code>string</code></td><td><code>summary</code></td><td class="desc"></td></tr>
+    <tr id="Event.Uid"><td class="key"><code>Uid</code></td><td><code>*string</code></td><td><code>uid</code></td><td class="desc"></td></tr>
+    </tbody>
+  </table></div>
+</div>
+<div class="symbol" id="EventStatus">
+  <h3><code>EventStatus</code></h3>
+  <pre><code>type EventStatus string</code></pre>
+  <p>EventStatus is core&apos;s CalendarEventStatus.
+  <div class="table-wrap"><table>
+    <thead><tr><th>Constant</th><th>Value</th></tr></thead>
+    <tbody>
+    <tr id="EventStatusUnknown"><td><code>EventStatusUnknown</code></td><td><code>&#34;Unknown&#34;</code></td></tr>
+    <tr id="EventStatusConfirmed"><td><code>EventStatusConfirmed</code></td><td><code>&#34;confirmed&#34;</code></td></tr>
+    <tr id="EventStatusTentative"><td><code>EventStatusTentative</code></td><td><code>&#34;tentative&#34;</code></td></tr>
+    </tbody>
+  </table></div>
+  <div class="nested">
+<div class="symbol" id="EventStatusFromString">
+  <pre><code>func EventStatusFromString(s string) EventStatus</code></pre>
+  <p>EventStatusFromString returns the EventStatus spelled s, by its value or by the
+name of core&apos;s member, and EventStatusUnknown for anything else.
+</div>
+<div class="symbol" id="EventStatus.UnmarshalJSON">
+  <pre><code>func (v *EventStatus) UnmarshalJSON(data []byte) error</code></pre>
+  <p>UnmarshalJSON reads any spelling EventStatusFromString accepts.
+</div>
+  </div>
+</div>
+<div class="symbol" id="Feature">
+  <h3><code>Feature</code></h3>
+  <pre><code>type Feature uint64</code></pre>
+  <p>Feature is a set of calendar supported features, with the values of core&apos;s
+CalendarEntityFeature:
+the supported_features attribute decodes into it.
+  <div class="table-wrap"><table>
+    <thead><tr><th>Constant</th><th>Value</th></tr></thead>
+    <tbody>
+    <tr id="FeatureUnknown"><td><code>FeatureUnknown</code></td><td><code>0</code></td></tr>
+    <tr id="FeatureCreateEvent"><td><code>FeatureCreateEvent</code></td><td><code>1 &lt;&lt; 0</code></td></tr>
+    <tr id="FeatureDeleteEvent"><td><code>FeatureDeleteEvent</code></td><td><code>1 &lt;&lt; 1</code></td></tr>
+    <tr id="FeatureUpdateEvent"><td><code>FeatureUpdateEvent</code></td><td><code>1 &lt;&lt; 2</code></td></tr>
+    </tbody>
+  </table></div>
+  <div class="nested">
+<div class="symbol" id="FeatureFromString">
+  <pre><code>func FeatureFromString(s string) Feature</code></pre>
+  <p>FeatureFromString returns the Feature spelled s, by its value or by the
+name of core&apos;s member, and FeatureUnknown for anything else.
+</div>
+  </div>
+</div>
+    </section>
+  </div>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div>&copy; 2026 Taumatix. Apache-2.0. Built against Home Assistant 2026.11.3. Not affiliated with Home Assistant or the Open Home Foundation; entity descriptions come from Home Assistant core (Apache-2.0).</div>
+    <nav aria-label="Footer">
+      <a href="https://github.com/taumatix/homeassistant-go">Source</a>
+      <a href="https://github.com/taumatix/homeassistant-go/blob/main/UPSTREAM.md">Upstream pins</a>
+      <a href="https://github.com/taumatix/homeassistant-go/blob/main/ROADMAP.md">Roadmap</a>
+      <a href="https://taumatix.dev/">taumatix.dev</a>
+    </nav>
+  </div>
+</footer>
+<script src="/assets/site.js"></script>
+<script src="/assets/docs.js"></script>
+</body>
+</html>

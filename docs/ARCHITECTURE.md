@@ -42,7 +42,7 @@ Transports never import a domain, so adding a domain touches no hand-written tra
 
 ```
 ghcr.io image --make fetch-spec--> spec/core/**.json
-spec/core + api/testdata/services.json + curate --make generate--> domains/, icons/, mqtt/internal/
+spec/core + api/testdata/services.json + curate --make generate--> domains/, icons/, mqtt/internal/, docs/
 running Home Assistant --make services-catalog--> api/testdata/services.json
 ```
 
@@ -265,8 +265,12 @@ partway takes back the ones before it.
 
 ## The documentation site
 
-`internal/docsite` builds it (`make docs`) with the standard library only, so the module gains no
-dependency. An entity page is the generated package read with `go/doc`, plus what only the model
+`go generate ./...` writes it into `docs/`, beside the code, with the standard library only, so
+the module gains no dependency. It is committed: a change to what readers see is reviewed as a
+diff, the test which catches stale code catches stale pages, and `.github/workflows/pages.yml`
+only uploads `docs/` as it is on `main`. The cost is larger diffs. The pages are rendered from the code of
+the same run. The generator removes only what it owns there (`entities/`, `guides/` and the root
+pages); the rest is hand-written. `docs/go.mod` keeps it all out of the module zip. An entity page is the generated package read with `go/doc`, plus what only the model
 knows: the links, each command's transports, and each service left without a method (the ledger
 in `model/outcomes.go`). The same ledger and derivation write the per-option and per-attribute
 sentences into the doc comments (`model/crossref.go`), so pkg.go.dev says it too. A test fails

@@ -1,0 +1,1079 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>climate entities · homeassistant-go</title>
+  <meta name="description" content="Go types for Home Assistant&#39;s climate domain: control over HTTP and MQTT, serve over MQTT discovery.">
+  <link rel="canonical" href="https://homeassistant-go.taumatix.dev/entities/climate/">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <meta property="og:title" content="climate entities">
+  <meta property="og:image" content="https://taumatix.dev/assets/og.png">
+  <meta property="og:url" content="https://homeassistant-go.taumatix.dev/entities/climate/">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="/assets/style.css">
+  <link rel="stylesheet" href="/assets/docs.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/">
+      <img src="/assets/logo.png" width="32" height="32" alt="">
+      homeassistant-go <small>by Taumatix</small>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <a href="/guides/">Guides</a>
+      <a href="/entities/" aria-current="true">Entities</a>
+      <a href="https://pkg.go.dev/github.com/taumatix/homeassistant-go">Go reference</a>
+      <a href="https://taumatix.dev/">taumatix.dev</a>
+    </nav>
+    <div class="header-actions">
+      <a class="btn" href="https://github.com/taumatix/homeassistant-go">
+        <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+        GitHub
+      </a>
+      <button class="btn icon-btn" id="theme" type="button" aria-label="Toggle colour theme">
+        <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 1a7 7 0 1 0 0 14V1z"/><circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<main>
+<div class="hero compact"><div class="wrap">
+  <div class="crumbs"><a href="/entities/">Entities</a></div>
+  <h1>climate</h1>
+  <p class="lede">Go types for Home Assistant&#39;s climate domain: control over HTTP and MQTT, serve over MQTT discovery.</p>
+  <div class="tags">
+    <span class="tag">Control: HTTP</span>
+    <span class="tag">Control: MQTT</span>
+    <span class="tag">Serve a device</span>
+    <span class="tag">Discovery config</span>
+  </div>
+  <div class="install-chip mono">import "github.com/taumatix/homeassistant-go/domains/climate"</div>
+  <div class="pill-links">
+    <a class="btn" href="https://www.home-assistant.io/integrations/climate/">Home Assistant: Integration &#8599;</a><a class="btn" href="https://www.home-assistant.io/integrations/climate.mqtt/">Home Assistant: MQTT discovery &#8599;</a><a class="btn" href="https://contributors.home-assistant.io/core/entities/climate/">Home Assistant: Entity model (developers) &#8599;</a>
+    <a class="btn" href="https://pkg.go.dev/github.com/taumatix/homeassistant-go/domains/climate">pkg.go.dev &#8599;</a>
+  </div>
+</div></div>
+<div class="wrap docs">
+<aside class="side" aria-label="Documentation">
+  <details open>
+    <summary>Guides</summary>
+    <ul>
+      <li><a href="/guides/getting-started/">Getting started</a></li>
+      <li><a href="/guides/control/">Control entities</a></li>
+      <li><a href="/guides/devices/">Serve your own devices</a></li>
+      <li><a href="/guides/discovery/">MQTT discovery</a></li>
+      <li><a href="/guides/rest-websocket/">REST and WebSocket</a></li>
+      <li><a href="/guides/operating/">Running in production</a></li>
+      <li><a href="/guides/testing/">Testing your code</a></li>
+    </ul>
+  </details>
+  <details open>
+    <summary>Entities</summary>
+    <ul>
+      <li><a href="/entities/ai_task/">ai_task</a></li>
+      <li><a href="/entities/air_quality/">air_quality</a></li>
+      <li><a href="/entities/alarm_control_panel/">alarm_control_panel</a></li>
+      <li><a href="/entities/assist_satellite/">assist_satellite</a></li>
+      <li><a href="/entities/binary_sensor/">binary_sensor</a></li>
+      <li><a href="/entities/button/">button</a></li>
+      <li><a href="/entities/calendar/">calendar</a></li>
+      <li><a href="/entities/camera/">camera</a></li>
+      <li><a href="/entities/climate/" aria-current="page">climate</a></li>
+      <li><a href="/entities/conversation/">conversation</a></li>
+      <li><a href="/entities/cover/">cover</a></li>
+      <li><a href="/entities/date/">date</a></li>
+      <li><a href="/entities/datetime/">datetime</a></li>
+      <li><a href="/entities/device_tracker/">device_tracker</a></li>
+      <li><a href="/entities/device_trigger/">device_trigger</a></li>
+      <li><a href="/entities/event/">event</a></li>
+      <li><a href="/entities/fan/">fan</a></li>
+      <li><a href="/entities/geo_location/">geo_location</a></li>
+      <li><a href="/entities/humidifier/">humidifier</a></li>
+      <li><a href="/entities/image/">image</a></li>
+      <li><a href="/entities/image_processing/">image_processing</a></li>
+      <li><a href="/entities/infrared/">infrared</a></li>
+      <li><a href="/entities/lawn_mower/">lawn_mower</a></li>
+      <li><a href="/entities/light/">light</a></li>
+      <li><a href="/entities/lock/">lock</a></li>
+      <li><a href="/entities/media_player/">media_player</a></li>
+      <li><a href="/entities/notify/">notify</a></li>
+      <li><a href="/entities/number/">number</a></li>
+      <li><a href="/entities/radio_frequency/">radio_frequency</a></li>
+      <li><a href="/entities/remote/">remote</a></li>
+      <li><a href="/entities/scene/">scene</a></li>
+      <li><a href="/entities/select/">select</a></li>
+      <li><a href="/entities/sensor/">sensor</a></li>
+      <li><a href="/entities/siren/">siren</a></li>
+      <li><a href="/entities/stt/">stt</a></li>
+      <li><a href="/entities/switch/">switch</a></li>
+      <li><a href="/entities/tag/">tag</a></li>
+      <li><a href="/entities/text/">text</a></li>
+      <li><a href="/entities/time/">time</a></li>
+      <li><a href="/entities/todo/">todo</a></li>
+      <li><a href="/entities/tts/">tts</a></li>
+      <li><a href="/entities/update/">update</a></li>
+      <li><a href="/entities/vacuum/">vacuum</a></li>
+      <li><a href="/entities/valve/">valve</a></li>
+      <li><a href="/entities/wake_word/">wake_word</a></li>
+      <li><a href="/entities/water_heater/">water_heater</a></li>
+      <li><a href="/entities/weather/">weather</a></li>
+    </ul>
+  </details>
+</aside>
+  <div class="content">
+    <nav class="toc" aria-label="On this page">
+      <a href="#overview">Overview</a>
+      <a href="#commands">Commands</a>
+      <a href="#control">Control</a><a href="#serve">Serve over MQTT</a><a href="#state">State and values</a><a href="#config">MQTT discovery config</a>
+    </nav>
+    <section id="overview">
+      <h2>Overview</h2>
+      <p>Package climate is Home Assistant&apos;s climate domain: its types and its MQTT
+discovery config.
+<p>Entity controls one climate entity over HTTP or MQTT.
+Device serves one over MQTT.
+<p>Home Assistant documents the domain here:
+<p>Integration: <a href="https://www.home-assistant.io/integrations/climate/">https://www.home-assistant.io/integrations/climate/</a>
+<p>MQTT discovery: <a href="https://www.home-assistant.io/integrations/climate.mqtt/">https://www.home-assistant.io/integrations/climate.mqtt/</a>
+<p>Entity model (developers):
+<a href="https://contributors.home-assistant.io/core/entities/climate/">https://contributors.home-assistant.io/core/entities/climate/</a>
+      <h4>Control</h4><pre><code>// client is an *api.Client or a connected *mqtt.Client
+target := climate.Get(client, &#34;my_climate&#34;)
+state, err := target.State(ctx)
+err = target.Toggle(ctx)</code></pre><h4>Serve</h4><pre><code>// mqttClient is a connected *mqtt.Client
+device, err := climate.NewDevice(ctx, mqttClient, &#34;my-climate&#34;,
+	climate.WithName(&#34;My climate&#34;),
+)</code></pre>
+    </section>
+    <section id="commands">
+      <h2>Commands</h2>
+      <p>What each <code>Entity</code> method does on each transport. MQTT publishes to the topic the entity's discovery config names in that option.</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Method</th><th>Over HTTP, calls</th><th>Over MQTT, publishes to</th></tr></thead>
+        <tbody>
+        <tr>
+          <td><a href="#Entity.SetFanMode"><code>SetFanMode</code></a></td>
+          <td><code>climate.set_fan_mode</code></td>
+          <td><a href="#config"><code>fan_mode_command_topic</code></a></td>
+        </tr><tr>
+          <td><a href="#Entity.SetHVACMode"><code>SetHVACMode</code></a></td>
+          <td><code>climate.set_hvac_mode</code></td>
+          <td><a href="#config"><code>mode_command_topic</code></a></td>
+        </tr><tr>
+          <td><a href="#Entity.SetPresetMode"><code>SetPresetMode</code></a></td>
+          <td><code>climate.set_preset_mode</code></td>
+          <td><a href="#config"><code>preset_mode_command_topic</code></a></td>
+        </tr><tr>
+          <td><a href="#Entity.SetSwingHorizontalMode"><code>SetSwingHorizontalMode</code></a></td>
+          <td><code>climate.set_swing_horizontal_mode</code></td>
+          <td><a href="#config"><code>swing_horizontal_mode_command_topic</code></a></td>
+        </tr><tr>
+          <td><a href="#Entity.SetSwingMode"><code>SetSwingMode</code></a></td>
+          <td><code>climate.set_swing_mode</code></td>
+          <td><a href="#config"><code>swing_mode_command_topic</code></a></td>
+        </tr><tr>
+          <td><a href="#Entity.SetHumidity"><code>SetHumidity</code></a></td>
+          <td><code>climate.set_humidity</code></td>
+          <td><a href="#config"><code>target_humidity_command_topic</code></a></td>
+        </tr><tr>
+          <td><a href="#Entity.SetTemperature"><code>SetTemperature</code></a></td>
+          <td><code>climate.set_temperature</code></td>
+          <td><a href="#config"><code>temperature_command_topic</code></a></td>
+        </tr><tr>
+          <td><a href="#Entity.SetTemperatureRange"><code>SetTemperatureRange</code></a></td>
+          <td><code>climate.set_temperature</code></td>
+          <td><a href="#config"><code>temperature_low_command_topic</code></a>, <a href="#config"><code>temperature_high_command_topic</code></a></td>
+        </tr><tr>
+          <td><a href="#Entity.Toggle"><code>Toggle</code></a></td>
+          <td><code>climate.toggle</code></td>
+          <td><span class="no">not available</span></td>
+        </tr><tr>
+          <td><a href="#Entity.TurnOff"><code>TurnOff</code></a></td>
+          <td><code>climate.turn_off</code></td>
+          <td><a href="#config"><code>power_command_topic</code></a></td>
+        </tr><tr>
+          <td><a href="#Entity.TurnOn"><code>TurnOn</code></a></td>
+          <td><code>climate.turn_on</code></td>
+          <td><a href="#config"><code>power_command_topic</code></a></td>
+        </tr>
+        </tbody>
+      </table></div>
+    </section>
+    <section id="control">
+      <h2>Control</h2>
+<div class="symbol" id="Entity">
+  <pre><code>type Entity struct</code></pre>
+  <p>Entity controls one climate entity over HTTP (api.Client) or MQTT
+(mqtt.Client). State and Subscribe come from the embedded Handle.
+  <p>Embeds <a href="https://pkg.go.dev/github.com/taumatix/homeassistant-go/entity#Handle"><code>entity.Handle[Attributes]</code></a>, whose methods it has too.</p>
+  <div class="nested">
+<div class="symbol" id="Get">
+  <pre><code>func Get(transport entity.Transport, id string) *Entity</code></pre>
+  <p>Get returns the climate entity with the given id: an entity id over HTTP
+(the &quot;climate.&quot; prefix may be omitted), a discovery object path or
+unique id over MQTT. It does no I/O.
+</div>
+<div class="symbol" id="List">
+  <pre><code>func List(ctx context.Context, transport entity.Transport) ([]*Entity, error)</code></pre>
+  <p>List returns every climate entity the transport can see: all of Home
+Assistant&apos;s over HTTP, the discovered ones over MQTT.
+</div>
+<div class="symbol" id="Entity.SetFanMode">
+  <pre><code>func (e *Entity) SetFanMode(ctx context.Context, mode FanMode) error</code></pre>
+  <p>SetFanMode calls climate.set_fan_mode, or publishes to
+fan_mode_command_topic. Core describes the service: Sets the fan mode of a
+thermostat.
+</div>
+<div class="symbol" id="Entity.SetHVACMode">
+  <pre><code>func (e *Entity) SetHVACMode(ctx context.Context, mode HVACMode) error</code></pre>
+  <p>SetHVACMode calls climate.set_hvac_mode, or publishes to
+mode_command_topic. Core describes the service: Sets the HVAC mode of a
+thermostat.
+</div>
+<div class="symbol" id="Entity.SetHumidity">
+  <pre><code>func (e *Entity) SetHumidity(ctx context.Context, humidity float64) error</code></pre>
+  <p>SetHumidity calls climate.set_humidity, or publishes to
+target_humidity_command_topic. Core describes the service: Sets the target
+humidity of a thermostat.
+</div>
+<div class="symbol" id="Entity.SetPresetMode">
+  <pre><code>func (e *Entity) SetPresetMode(ctx context.Context, mode PresetMode) error</code></pre>
+  <p>SetPresetMode calls climate.set_preset_mode, or publishes to
+preset_mode_command_topic. Core describes the service: Sets the preset mode
+of a thermostat.
+</div>
+<div class="symbol" id="Entity.SetSwingHorizontalMode">
+  <pre><code>func (e *Entity) SetSwingHorizontalMode(ctx context.Context, mode SwingHorizontalMode) error</code></pre>
+  <p>SetSwingHorizontalMode calls climate.set_swing_horizontal_mode, or
+publishes to swing_horizontal_mode_command_topic. Core describes the
+service: Sets the horizontal swing mode of a thermostat.
+</div>
+<div class="symbol" id="Entity.SetSwingMode">
+  <pre><code>func (e *Entity) SetSwingMode(ctx context.Context, mode SwingMode) error</code></pre>
+  <p>SetSwingMode calls climate.set_swing_mode, or publishes to
+swing_mode_command_topic. Core describes the service: Sets the swing mode
+of a thermostat.
+</div>
+<div class="symbol" id="Entity.SetTemperature">
+  <pre><code>func (e *Entity) SetTemperature(ctx context.Context, temperature float64) error</code></pre>
+  <p>SetTemperature calls climate.set_temperature, or publishes to
+temperature_command_topic. Core describes the service: Sets the target
+temperature of a thermostat.
+</div>
+<div class="symbol" id="Entity.SetTemperatureRange">
+  <pre><code>func (e *Entity) SetTemperatureRange(ctx context.Context, low, high float64) error</code></pre>
+  <p>SetTemperatureRange calls climate.set_temperature, or publishes to
+temperature_low_command_topic and temperature_high_command_topic. Core
+describes the service: Sets the target temperature of a thermostat.
+</div>
+<div class="symbol" id="Entity.Toggle">
+  <pre><code>func (e *Entity) Toggle(ctx context.Context) error</code></pre>
+  <p>Toggle calls climate.toggle. It has no MQTT equivalent. Core describes the
+service: Toggles a thermostat on/off.
+</div>
+<div class="symbol" id="Entity.TurnOff">
+  <pre><code>func (e *Entity) TurnOff(ctx context.Context) error</code></pre>
+  <p>TurnOff calls climate.turn_off, or publishes payload_off to
+power_command_topic. Core describes the service: Turns off a thermostat.
+</div>
+<div class="symbol" id="Entity.TurnOn">
+  <pre><code>func (e *Entity) TurnOn(ctx context.Context) error</code></pre>
+  <p>TurnOn calls climate.turn_on, or publishes payload_on to
+power_command_topic. Core describes the service: Turns on a thermostat.
+</div>
+  </div>
+</div>
+<div class="symbol" id="State">
+  <pre><code>type State = entity.State[Attributes]</code></pre>
+  <p>State is a snapshot of one climate entity. Its State field holds a value of
+HVACMode, &quot;unavailable&quot; or &quot;unknown&quot;; see HVACModeOf.
+</div>
+    </section>
+    <section id="serve">
+      <h2>Serve over MQTT</h2>
+<div class="symbol" id="Device">
+  <pre><code>type Device struct</code></pre>
+  <p>Device is one climate entity served by this process over MQTT. Close,
+Delete and ReportAvailability come from the embedded mqtt.Device.
+<p>Commands from Home Assistant arrive through the On*Command callbacks. A
+callback&apos;s ctx is cancelled when the client closes; an error it returns goes
+to the client&apos;s error path (mqtt.WithLogger, mqtt.WithOnError).
+  <p>Embeds <a href="https://pkg.go.dev/github.com/taumatix/homeassistant-go/mqtt#Device"><code>*mqtt.Device</code></a>, whose methods it has too.</p>
+  <div class="nested">
+<div class="symbol" id="NewDevice">
+  <pre><code>func NewDevice(ctx context.Context, client *mqtt.Client, objectID string, options ...DeviceOption) (*Device, error)</code></pre>
+  <p>NewDevice announces a climate entity through MQTT discovery and returns
+the device serving it. objectID may carry one &quot;node_id/&quot; prefix. Command,
+state and availability topics default to
+&lt;topic root&gt;/climate/&lt;objectID&gt;/... and the options can override them.
+The client must be connected.
+</div>
+<div class="symbol" id="Device.Config">
+  <pre><code>func (d *Device) Config() Config</code></pre>
+  <p>Config returns the discovery config announced to Home Assistant.
+</div>
+<div class="symbol" id="Device.OnFanModeCommand">
+  <pre><code>func (d *Device) OnFanModeCommand(fn func(ctx context.Context, mode FanMode) error)</code></pre>
+  <p>OnFanModeCommand registers the callback for Home Assistant requesting a
+change of fan_mode.
+</div>
+<div class="symbol" id="Device.OnHVACModeCommand">
+  <pre><code>func (d *Device) OnHVACModeCommand(fn func(ctx context.Context, mode HVACMode) error)</code></pre>
+  <p>OnHVACModeCommand registers the callback for Home Assistant requesting a
+change of hvac_mode.
+</div>
+<div class="symbol" id="Device.OnHumidityCommand">
+  <pre><code>func (d *Device) OnHumidityCommand(fn func(ctx context.Context, humidity float64) error)</code></pre>
+  <p>OnHumidityCommand registers the callback for Home Assistant requesting a
+change of humidity.
+</div>
+<div class="symbol" id="Device.OnPowerCommand">
+  <pre><code>func (d *Device) OnPowerCommand(fn func(ctx context.Context, on bool) error)</code></pre>
+  <p>OnPowerCommand registers the callback for Home Assistant turning the device
+on or off.
+</div>
+<div class="symbol" id="Device.OnPresetModeCommand">
+  <pre><code>func (d *Device) OnPresetModeCommand(fn func(ctx context.Context, mode PresetMode) error)</code></pre>
+  <p>OnPresetModeCommand registers the callback for Home Assistant requesting a
+change of preset_mode.
+</div>
+<div class="symbol" id="Device.OnSwingHorizontalModeCommand">
+  <pre><code>func (d *Device) OnSwingHorizontalModeCommand(fn func(ctx context.Context, mode SwingHorizontalMode) error)</code></pre>
+  <p>OnSwingHorizontalModeCommand registers the callback for Home Assistant
+requesting a change of swing_horizontal_mode.
+</div>
+<div class="symbol" id="Device.OnSwingModeCommand">
+  <pre><code>func (d *Device) OnSwingModeCommand(fn func(ctx context.Context, mode SwingMode) error)</code></pre>
+  <p>OnSwingModeCommand registers the callback for Home Assistant requesting a
+change of swing_mode.
+</div>
+<div class="symbol" id="Device.OnTemperatureCommand">
+  <pre><code>func (d *Device) OnTemperatureCommand(fn func(ctx context.Context, temperature float64) error)</code></pre>
+  <p>OnTemperatureCommand registers the callback for Home Assistant requesting a
+change of temperature.
+</div>
+<div class="symbol" id="Device.ReportCurrentHumidity">
+  <pre><code>func (d *Device) ReportCurrentHumidity(ctx context.Context, currentHumidity float64, opts ...mqtt.StateOption) error</code></pre>
+  <p>ReportCurrentHumidity reports the current_humidity on
+current_humidity_topic. opts override the client&apos;s state QoS and retain
+defaults for this publish.
+</div>
+<div class="symbol" id="Device.ReportCurrentTemperature">
+  <pre><code>func (d *Device) ReportCurrentTemperature(ctx context.Context, currentTemperature float64, opts ...mqtt.StateOption) error</code></pre>
+  <p>ReportCurrentTemperature reports the current_temperature on
+current_temperature_topic. opts override the client&apos;s state QoS and retain
+defaults for this publish.
+</div>
+<div class="symbol" id="Device.ReportFanMode">
+  <pre><code>func (d *Device) ReportFanMode(ctx context.Context, mode FanMode, opts ...mqtt.StateOption) error</code></pre>
+  <p>ReportFanMode reports the fan_mode on fan_mode_state_topic. opts override
+the client&apos;s state QoS and retain defaults for this publish.
+</div>
+<div class="symbol" id="Device.ReportHVACMode">
+  <pre><code>func (d *Device) ReportHVACMode(ctx context.Context, mode HVACMode, opts ...mqtt.StateOption) error</code></pre>
+  <p>ReportHVACMode reports the hvac_mode on mode_state_topic. opts override the
+client&apos;s state QoS and retain defaults for this publish.
+</div>
+<div class="symbol" id="Device.ReportPresetMode">
+  <pre><code>func (d *Device) ReportPresetMode(ctx context.Context, mode PresetMode, opts ...mqtt.StateOption) error</code></pre>
+  <p>ReportPresetMode reports the preset_mode on preset_mode_state_topic. opts
+override the client&apos;s state QoS and retain defaults for this publish.
+</div>
+<div class="symbol" id="Device.ReportSwingHorizontalMode">
+  <pre><code>func (d *Device) ReportSwingHorizontalMode(ctx context.Context, mode SwingHorizontalMode, opts ...mqtt.StateOption) error</code></pre>
+  <p>ReportSwingHorizontalMode reports the swing_horizontal_mode on
+swing_horizontal_mode_state_topic. opts override the client&apos;s state QoS and
+retain defaults for this publish.
+</div>
+<div class="symbol" id="Device.ReportSwingMode">
+  <pre><code>func (d *Device) ReportSwingMode(ctx context.Context, mode SwingMode, opts ...mqtt.StateOption) error</code></pre>
+  <p>ReportSwingMode reports the swing_mode on swing_mode_state_topic. opts
+override the client&apos;s state QoS and retain defaults for this publish.
+</div>
+<div class="symbol" id="Device.ReportTargetHumidity">
+  <pre><code>func (d *Device) ReportTargetHumidity(ctx context.Context, humidity float64, opts ...mqtt.StateOption) error</code></pre>
+  <p>ReportTargetHumidity reports the target_humidity on
+target_humidity_state_topic. opts override the client&apos;s state QoS and
+retain defaults for this publish.
+</div>
+<div class="symbol" id="Device.ReportTargetTemperature">
+  <pre><code>func (d *Device) ReportTargetTemperature(ctx context.Context, temperature float64, opts ...mqtt.StateOption) error</code></pre>
+  <p>ReportTargetTemperature reports the target_temperature on
+temperature_state_topic. opts override the client&apos;s state QoS and retain
+defaults for this publish.
+</div>
+  </div>
+</div>
+<div class="symbol" id="DeviceOption">
+  <pre><code>type DeviceOption func(config *Config)</code></pre>
+  <p>DeviceOption customizes the discovery config of a device before it is
+announced. Options run before the default topics are derived, so a topic
+they set is kept.
+  <div class="nested">
+<div class="symbol" id="WithConfig">
+  <pre><code>func WithConfig(fn func(config *Config)) DeviceOption</code></pre>
+  <p>WithConfig applies fn to the discovery config for adjustments not covered by
+the other options.
+</div>
+<div class="symbol" id="WithDeviceDetails">
+  <pre><code>func WithDeviceDetails(details ha.MQTTDeviceDetails) DeviceOption</code></pre>
+  <p>WithDeviceDetails ties the entity to a device in the Home Assistant device
+registry.
+</div>
+<div class="symbol" id="WithFanModes">
+  <pre><code>func WithFanModes(modes ...FanMode) DeviceOption</code></pre>
+  <p>WithFanModes declares the supported fan_mode options and enables their
+topics.
+</div>
+<div class="symbol" id="WithHVACModes">
+  <pre><code>func WithHVACModes(modes ...HVACMode) DeviceOption</code></pre>
+  <p>WithHVACModes declares the supported hvac_mode options.
+</div>
+<div class="symbol" id="WithHumidity">
+  <pre><code>func WithHumidity(min, max float64) DeviceOption</code></pre>
+  <p>WithHumidity sets min_humidity and max_humidity.
+</div>
+<div class="symbol" id="WithName">
+  <pre><code>func WithName(name string) DeviceOption</code></pre>
+  <p>WithName sets the friendly name announced to Home Assistant.
+</div>
+<div class="symbol" id="WithPresetModes">
+  <pre><code>func WithPresetModes(modes ...PresetMode) DeviceOption</code></pre>
+  <p>WithPresetModes declares the supported preset_mode options and enables
+their topics.
+</div>
+<div class="symbol" id="WithSwingHorizontalModes">
+  <pre><code>func WithSwingHorizontalModes(modes ...SwingHorizontalMode) DeviceOption</code></pre>
+  <p>WithSwingHorizontalModes declares the supported swing_horizontal_mode
+options and enables their topics.
+</div>
+<div class="symbol" id="WithSwingModes">
+  <pre><code>func WithSwingModes(modes ...SwingMode) DeviceOption</code></pre>
+  <p>WithSwingModes declares the supported swing_mode options and enables their
+topics.
+</div>
+<div class="symbol" id="WithTemperatureLimits">
+  <pre><code>func WithTemperatureLimits(min, max float64) DeviceOption</code></pre>
+  <p>WithTemperatureLimits sets min_temp and max_temp.
+</div>
+  </div>
+</div>
+    </section>
+    <section id="state">
+      <h2>State and values</h2>
+<div class="symbol" id="Attributes">
+  <pre><code>type Attributes struct</code></pre>
+  <p>Attributes are the state attributes of a climate entity, under the names
+Home Assistant publishes them with.
+<p>See: <a href="https://www.home-assistant.io/integrations/climate/">https://www.home-assistant.io/integrations/climate/</a>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Field</th><th>Type</th><th>Wire key</th><th>Description</th></tr></thead>
+    <tbody>
+    <tr id="Attributes.CurrentHumidity"><td class="key"><code>CurrentHumidity</code></td><td><code>*float64</code></td><td><code>current_humidity</code></td><td class="desc"><p>Current humidity.
+Over MQTT it comes from current_humidity_topic.
+</td></tr>
+    <tr id="Attributes.CurrentTemperature"><td class="key"><code>CurrentTemperature</code></td><td><code>*float64</code></td><td><code>current_temperature</code></td><td class="desc"><p>Current
+temperature. Over MQTT it comes from current_temperature_topic.
+</td></tr>
+    <tr id="Attributes.FanMode"><td class="key"><code>FanMode</code></td><td><code>*string</code></td><td><code>fan_mode</code></td><td class="desc"><p>Fan mode. Over MQTT it comes from
+fan_mode_state_topic.
+</td></tr>
+    <tr id="Attributes.FanModes"><td class="key"><code>FanModes</code></td><td><code>*[]string</code></td><td><code>fan_modes</code></td><td class="desc"><p>Fan modes. Over MQTT it comes from
+the fan_modes option.
+</td></tr>
+    <tr id="Attributes.TargetHumidity"><td class="key"><code>TargetHumidity</code></td><td><code>*float64</code></td><td><code>humidity</code></td><td class="desc"><p>Target humidity. Over MQTT it
+comes from target_humidity_state_topic.
+</td></tr>
+    <tr id="Attributes.HVACAction"><td class="key"><code>HVACAction</code></td><td><code>*HVACAction</code></td><td><code>hvac_action</code></td><td class="desc"><p>Current action. Over MQTT it
+comes from action_topic.
+</td></tr>
+    <tr id="Attributes.HVACModes"><td class="key"><code>HVACModes</code></td><td><code>[]HVACMode</code></td><td><code>hvac_modes</code></td><td class="desc"><p>HVAC modes. Over MQTT it comes
+from the modes option.
+</td></tr>
+    <tr id="Attributes.MaxHumidity"><td class="key"><code>MaxHumidity</code></td><td><code>float64</code></td><td><code>max_humidity</code></td><td class="desc"><p>Max target humidity. Over
+MQTT it comes from the max_humidity option.
+</td></tr>
+    <tr id="Attributes.MaxTemp"><td class="key"><code>MaxTemp</code></td><td><code>float64</code></td><td><code>max_temp</code></td><td class="desc"><p>Max target temperature. Over MQTT it
+comes from the max_temp option.
+</td></tr>
+    <tr id="Attributes.MinHumidity"><td class="key"><code>MinHumidity</code></td><td><code>float64</code></td><td><code>min_humidity</code></td><td class="desc"><p>Min target humidity. Over
+MQTT it comes from the min_humidity option.
+</td></tr>
+    <tr id="Attributes.MinTemp"><td class="key"><code>MinTemp</code></td><td><code>float64</code></td><td><code>min_temp</code></td><td class="desc"><p>Min target temperature. Over MQTT it
+comes from the min_temp option.
+</td></tr>
+    <tr id="Attributes.PresetMode"><td class="key"><code>PresetMode</code></td><td><code>*string</code></td><td><code>preset_mode</code></td><td class="desc"><p>Preset. Over MQTT it comes from
+preset_mode_state_topic.
+</td></tr>
+    <tr id="Attributes.PresetModes"><td class="key"><code>PresetModes</code></td><td><code>*[]string</code></td><td><code>preset_modes</code></td><td class="desc"><p>Presets. Over MQTT it comes
+from the preset_modes option.
+</td></tr>
+    <tr id="Attributes.SupportedFeatures"><td class="key"><code>SupportedFeatures</code></td><td><code>Feature</code></td><td><code>supported_features</code></td><td class="desc"><p>A set of Feature
+flags.
+</td></tr>
+    <tr id="Attributes.SwingHorizontalMode"><td class="key"><code>SwingHorizontalMode</code></td><td><code>*string</code></td><td><code>swing_horizontal_mode</code></td><td class="desc"><p>Horizontal
+swing mode. Over MQTT it comes from swing_horizontal_mode_state_topic.
+</td></tr>
+    <tr id="Attributes.SwingHorizontalModes"><td class="key"><code>SwingHorizontalModes</code></td><td><code>*[]string</code></td><td><code>swing_horizontal_modes</code></td><td class="desc"><p>Horizontal
+swing modes. Over MQTT it comes from the swing_horizontal_modes option.
+</td></tr>
+    <tr id="Attributes.SwingMode"><td class="key"><code>SwingMode</code></td><td><code>*string</code></td><td><code>swing_mode</code></td><td class="desc"><p>Swing mode. Over MQTT it comes
+from swing_mode_state_topic.
+</td></tr>
+    <tr id="Attributes.SwingModes"><td class="key"><code>SwingModes</code></td><td><code>*[]string</code></td><td><code>swing_modes</code></td><td class="desc"><p>Swing modes. Over MQTT it comes
+from the swing_modes option.
+</td></tr>
+    <tr id="Attributes.TargetHumidityStep"><td class="key"><code>TargetHumidityStep</code></td><td><code>*int</code></td><td><code>target_humidity_step</code></td><td class="desc"></td></tr>
+    <tr id="Attributes.TargetTemperatureHigh"><td class="key"><code>TargetTemperatureHigh</code></td><td><code>*float64</code></td><td><code>target_temp_high</code></td><td class="desc"><p>Upper target
+temperature.
+</td></tr>
+    <tr id="Attributes.TargetTemperatureLow"><td class="key"><code>TargetTemperatureLow</code></td><td><code>*float64</code></td><td><code>target_temp_low</code></td><td class="desc"><p>Lower target
+temperature.
+</td></tr>
+    <tr id="Attributes.TargetTemperatureStep"><td class="key"><code>TargetTemperatureStep</code></td><td><code>*float64</code></td><td><code>target_temp_step</code></td><td class="desc"><p>Target
+temperature step. Over MQTT it comes from the temp_step option.
+</td></tr>
+    <tr id="Attributes.TargetTemperature"><td class="key"><code>TargetTemperature</code></td><td><code>*float64</code></td><td><code>temperature</code></td><td class="desc"><p>Target temperature. Over
+MQTT it comes from temperature_state_topic.
+</td></tr>
+    <tr id="Attributes.TemperatureUnit"><td class="key"><code>TemperatureUnit</code></td><td><code>string</code></td><td><code>temperature_unit</code></td><td class="desc"><p>Over MQTT it comes
+from the temperature_unit option.
+</td></tr>
+    </tbody>
+  </table></div>
+</div>
+<div class="symbol" id="FanMode">
+  <h3><code>FanMode</code></h3>
+  <pre><code>type FanMode string</code></pre>
+  <p>FanMode lists the built-in values of the fan_mode attribute, as Home
+Assistant translates them.
+Integrations may use others, which are kept as they are.
+  <div class="table-wrap"><table>
+    <thead><tr><th>Constant</th><th>Value</th></tr></thead>
+    <tbody>
+    <tr id="FanModeUnknown"><td><code>FanModeUnknown</code></td><td><code>&#34;Unknown&#34;</code></td></tr>
+    <tr id="FanModeAuto"><td><code>FanModeAuto</code></td><td><code>&#34;auto&#34;</code></td></tr>
+    <tr id="FanModeDiffuse"><td><code>FanModeDiffuse</code></td><td><code>&#34;diffuse&#34;</code></td></tr>
+    <tr id="FanModeFocus"><td><code>FanModeFocus</code></td><td><code>&#34;focus&#34;</code></td></tr>
+    <tr id="FanModeHigh"><td><code>FanModeHigh</code></td><td><code>&#34;high&#34;</code></td></tr>
+    <tr id="FanModeLow"><td><code>FanModeLow</code></td><td><code>&#34;low&#34;</code></td></tr>
+    <tr id="FanModeMedium"><td><code>FanModeMedium</code></td><td><code>&#34;medium&#34;</code></td></tr>
+    <tr id="FanModeMiddle"><td><code>FanModeMiddle</code></td><td><code>&#34;middle&#34;</code></td></tr>
+    <tr id="FanModeOff"><td><code>FanModeOff</code></td><td><code>&#34;off&#34;</code></td></tr>
+    <tr id="FanModeOn"><td><code>FanModeOn</code></td><td><code>&#34;on&#34;</code></td></tr>
+    <tr id="FanModeTop"><td><code>FanModeTop</code></td><td><code>&#34;top&#34;</code></td></tr>
+    </tbody>
+  </table></div>
+  <div class="nested">
+<div class="symbol" id="FanModeFromString">
+  <pre><code>func FanModeFromString(s string) FanMode</code></pre>
+  <p>FanModeFromString returns s as a FanMode.
+</div>
+<div class="symbol" id="FanMode.UnmarshalJSON">
+  <pre><code>func (v *FanMode) UnmarshalJSON(data []byte) error</code></pre>
+  <p>UnmarshalJSON reads any spelling FanModeFromString accepts.
+</div>
+  </div>
+</div>
+<div class="symbol" id="Feature">
+  <h3><code>Feature</code></h3>
+  <pre><code>type Feature uint64</code></pre>
+  <p>Feature is a set of climate supported features, with the values of core&apos;s
+ClimateEntityFeature:
+the supported_features attribute decodes into it.
+  <div class="table-wrap"><table>
+    <thead><tr><th>Constant</th><th>Value</th></tr></thead>
+    <tbody>
+    <tr id="FeatureUnknown"><td><code>FeatureUnknown</code></td><td><code>0</code></td></tr>
+    <tr id="FeatureTargetTemperature"><td><code>FeatureTargetTemperature</code></td><td><code>1 &lt;&lt; 0</code></td></tr>
+    <tr id="FeatureTargetTemperatureRange"><td><code>FeatureTargetTemperatureRange</code></td><td><code>1 &lt;&lt; 1</code></td></tr>
+    <tr id="FeatureTargetHumidity"><td><code>FeatureTargetHumidity</code></td><td><code>1 &lt;&lt; 2</code></td></tr>
+    <tr id="FeatureFanMode"><td><code>FeatureFanMode</code></td><td><code>1 &lt;&lt; 3</code></td></tr>
+    <tr id="FeaturePresetMode"><td><code>FeaturePresetMode</code></td><td><code>1 &lt;&lt; 4</code></td></tr>
+    <tr id="FeatureSwingMode"><td><code>FeatureSwingMode</code></td><td><code>1 &lt;&lt; 5</code></td></tr>
+    <tr id="FeatureTurnOff"><td><code>FeatureTurnOff</code></td><td><code>1 &lt;&lt; 7</code></td></tr>
+    <tr id="FeatureTurnOn"><td><code>FeatureTurnOn</code></td><td><code>1 &lt;&lt; 8</code></td></tr>
+    <tr id="FeatureSwingHorizontalMode"><td><code>FeatureSwingHorizontalMode</code></td><td><code>1 &lt;&lt; 9</code></td></tr>
+    </tbody>
+  </table></div>
+  <div class="nested">
+<div class="symbol" id="FeatureFromString">
+  <pre><code>func FeatureFromString(s string) Feature</code></pre>
+  <p>FeatureFromString returns the Feature spelled s, by its value or by the
+name of core&apos;s member, and FeatureUnknown for anything else.
+</div>
+  </div>
+</div>
+<div class="symbol" id="HVACAction">
+  <h3><code>HVACAction</code></h3>
+  <pre><code>type HVACAction string</code></pre>
+  <p>HVACAction is core&apos;s HVACAction.
+  <div class="table-wrap"><table>
+    <thead><tr><th>Constant</th><th>Value</th></tr></thead>
+    <tbody>
+    <tr id="HVACActionUnknown"><td><code>HVACActionUnknown</code></td><td><code>&#34;Unknown&#34;</code></td></tr>
+    <tr id="HVACActionCooling"><td><code>HVACActionCooling</code></td><td><code>&#34;cooling&#34;</code></td></tr>
+    <tr id="HVACActionDefrosting"><td><code>HVACActionDefrosting</code></td><td><code>&#34;defrosting&#34;</code></td></tr>
+    <tr id="HVACActionDrying"><td><code>HVACActionDrying</code></td><td><code>&#34;drying&#34;</code></td></tr>
+    <tr id="HVACActionFan"><td><code>HVACActionFan</code></td><td><code>&#34;fan&#34;</code></td></tr>
+    <tr id="HVACActionHeating"><td><code>HVACActionHeating</code></td><td><code>&#34;heating&#34;</code></td></tr>
+    <tr id="HVACActionIdle"><td><code>HVACActionIdle</code></td><td><code>&#34;idle&#34;</code></td></tr>
+    <tr id="HVACActionOff"><td><code>HVACActionOff</code></td><td><code>&#34;off&#34;</code></td></tr>
+    <tr id="HVACActionPreheating"><td><code>HVACActionPreheating</code></td><td><code>&#34;preheating&#34;</code></td></tr>
+    </tbody>
+  </table></div>
+  <div class="nested">
+<div class="symbol" id="HVACActionFromString">
+  <pre><code>func HVACActionFromString(s string) HVACAction</code></pre>
+  <p>HVACActionFromString returns the HVACAction spelled s, by its value or by the
+name of core&apos;s member, and HVACActionUnknown for anything else.
+</div>
+<div class="symbol" id="HVACAction.UnmarshalJSON">
+  <pre><code>func (v *HVACAction) UnmarshalJSON(data []byte) error</code></pre>
+  <p>UnmarshalJSON reads any spelling HVACActionFromString accepts.
+</div>
+  </div>
+</div>
+<div class="symbol" id="HVACMode">
+  <h3><code>HVACMode</code></h3>
+  <pre><code>type HVACMode string</code></pre>
+  <p>HVACMode is core&apos;s HVACMode.
+  <div class="table-wrap"><table>
+    <thead><tr><th>Constant</th><th>Value</th></tr></thead>
+    <tbody>
+    <tr id="HVACModeUnknown"><td><code>HVACModeUnknown</code></td><td><code>&#34;Unknown&#34;</code></td></tr>
+    <tr id="HVACModeOff"><td><code>HVACModeOff</code></td><td><code>&#34;off&#34;</code></td></tr>
+    <tr id="HVACModeHeat"><td><code>HVACModeHeat</code></td><td><code>&#34;heat&#34;</code></td></tr>
+    <tr id="HVACModeCool"><td><code>HVACModeCool</code></td><td><code>&#34;cool&#34;</code></td></tr>
+    <tr id="HVACModeHeatCool"><td><code>HVACModeHeatCool</code></td><td><code>&#34;heat_cool&#34;</code></td></tr>
+    <tr id="HVACModeAuto"><td><code>HVACModeAuto</code></td><td><code>&#34;auto&#34;</code></td></tr>
+    <tr id="HVACModeDry"><td><code>HVACModeDry</code></td><td><code>&#34;dry&#34;</code></td></tr>
+    <tr id="HVACModeFanOnly"><td><code>HVACModeFanOnly</code></td><td><code>&#34;fan_only&#34;</code></td></tr>
+    </tbody>
+  </table></div>
+  <div class="nested">
+<div class="symbol" id="HVACModeFromString">
+  <pre><code>func HVACModeFromString(s string) HVACMode</code></pre>
+  <p>HVACModeFromString returns the HVACMode spelled s, by its value or by the
+name of core&apos;s member, and HVACModeUnknown for anything else.
+</div>
+<div class="symbol" id="HVACModeOf">
+  <pre><code>func HVACModeOf(state *State) HVACMode</code></pre>
+  <p>HVACModeOf returns the entity state as HVACMode. Unavailable and unknown
+states are HVACModeUnknown.
+</div>
+<div class="symbol" id="HVACMode.UnmarshalJSON">
+  <pre><code>func (v *HVACMode) UnmarshalJSON(data []byte) error</code></pre>
+  <p>UnmarshalJSON reads any spelling HVACModeFromString accepts.
+</div>
+  </div>
+</div>
+<div class="symbol" id="PresetMode">
+  <h3><code>PresetMode</code></h3>
+  <pre><code>type PresetMode string</code></pre>
+  <p>PresetMode lists the built-in values of the preset_mode attribute, as Home
+Assistant translates them.
+Integrations may use others, which are kept as they are.
+  <div class="table-wrap"><table>
+    <thead><tr><th>Constant</th><th>Value</th></tr></thead>
+    <tbody>
+    <tr id="PresetModeUnknown"><td><code>PresetModeUnknown</code></td><td><code>&#34;Unknown&#34;</code></td></tr>
+    <tr id="PresetModeActivity"><td><code>PresetModeActivity</code></td><td><code>&#34;activity&#34;</code></td></tr>
+    <tr id="PresetModeAway"><td><code>PresetModeAway</code></td><td><code>&#34;away&#34;</code></td></tr>
+    <tr id="PresetModeBoost"><td><code>PresetModeBoost</code></td><td><code>&#34;boost&#34;</code></td></tr>
+    <tr id="PresetModeComfort"><td><code>PresetModeComfort</code></td><td><code>&#34;comfort&#34;</code></td></tr>
+    <tr id="PresetModeEco"><td><code>PresetModeEco</code></td><td><code>&#34;eco&#34;</code></td></tr>
+    <tr id="PresetModeHome"><td><code>PresetModeHome</code></td><td><code>&#34;home&#34;</code></td></tr>
+    <tr id="PresetModeNone"><td><code>PresetModeNone</code></td><td><code>&#34;none&#34;</code></td></tr>
+    <tr id="PresetModeSleep"><td><code>PresetModeSleep</code></td><td><code>&#34;sleep&#34;</code></td></tr>
+    </tbody>
+  </table></div>
+  <div class="nested">
+<div class="symbol" id="PresetModeFromString">
+  <pre><code>func PresetModeFromString(s string) PresetMode</code></pre>
+  <p>PresetModeFromString returns s as a PresetMode.
+</div>
+<div class="symbol" id="PresetMode.UnmarshalJSON">
+  <pre><code>func (v *PresetMode) UnmarshalJSON(data []byte) error</code></pre>
+  <p>UnmarshalJSON reads any spelling PresetModeFromString accepts.
+</div>
+  </div>
+</div>
+<div class="symbol" id="SwingHorizontalMode">
+  <h3><code>SwingHorizontalMode</code></h3>
+  <pre><code>type SwingHorizontalMode string</code></pre>
+  <p>SwingHorizontalMode lists the built-in values of the swing_horizontal_mode
+attribute, as Home Assistant translates them.
+Integrations may use others, which are kept as they are.
+  <div class="table-wrap"><table>
+    <thead><tr><th>Constant</th><th>Value</th></tr></thead>
+    <tbody>
+    <tr id="SwingHorizontalModeUnknown"><td><code>SwingHorizontalModeUnknown</code></td><td><code>&#34;Unknown&#34;</code></td></tr>
+    <tr id="SwingHorizontalModeOff"><td><code>SwingHorizontalModeOff</code></td><td><code>&#34;off&#34;</code></td></tr>
+    <tr id="SwingHorizontalModeOn"><td><code>SwingHorizontalModeOn</code></td><td><code>&#34;on&#34;</code></td></tr>
+    </tbody>
+  </table></div>
+  <div class="nested">
+<div class="symbol" id="SwingHorizontalModeFromString">
+  <pre><code>func SwingHorizontalModeFromString(s string) SwingHorizontalMode</code></pre>
+  <p>SwingHorizontalModeFromString returns s as a SwingHorizontalMode.
+</div>
+<div class="symbol" id="SwingHorizontalMode.UnmarshalJSON">
+  <pre><code>func (v *SwingHorizontalMode) UnmarshalJSON(data []byte) error</code></pre>
+  <p>UnmarshalJSON reads any spelling SwingHorizontalModeFromString accepts.
+</div>
+  </div>
+</div>
+<div class="symbol" id="SwingMode">
+  <h3><code>SwingMode</code></h3>
+  <pre><code>type SwingMode string</code></pre>
+  <p>SwingMode lists the built-in values of the swing_mode attribute, as Home
+Assistant translates them.
+Integrations may use others, which are kept as they are.
+  <div class="table-wrap"><table>
+    <thead><tr><th>Constant</th><th>Value</th></tr></thead>
+    <tbody>
+    <tr id="SwingModeUnknown"><td><code>SwingModeUnknown</code></td><td><code>&#34;Unknown&#34;</code></td></tr>
+    <tr id="SwingModeBoth"><td><code>SwingModeBoth</code></td><td><code>&#34;both&#34;</code></td></tr>
+    <tr id="SwingModeHorizontal"><td><code>SwingModeHorizontal</code></td><td><code>&#34;horizontal&#34;</code></td></tr>
+    <tr id="SwingModeOff"><td><code>SwingModeOff</code></td><td><code>&#34;off&#34;</code></td></tr>
+    <tr id="SwingModeOn"><td><code>SwingModeOn</code></td><td><code>&#34;on&#34;</code></td></tr>
+    <tr id="SwingModeVertical"><td><code>SwingModeVertical</code></td><td><code>&#34;vertical&#34;</code></td></tr>
+    </tbody>
+  </table></div>
+  <div class="nested">
+<div class="symbol" id="SwingModeFromString">
+  <pre><code>func SwingModeFromString(s string) SwingMode</code></pre>
+  <p>SwingModeFromString returns s as a SwingMode.
+</div>
+<div class="symbol" id="SwingMode.UnmarshalJSON">
+  <pre><code>func (v *SwingMode) UnmarshalJSON(data []byte) error</code></pre>
+  <p>UnmarshalJSON reads any spelling SwingModeFromString accepts.
+</div>
+  </div>
+</div>
+    </section>
+    <section id="config">
+      <h2>MQTT discovery config</h2>
+<div class="symbol" id="Config">
+  <pre><code>type Config struct</code></pre>
+  <p>Config is the MQTT discovery config of climate.
+<p>See: <a href="https://www.home-assistant.io/integrations/climate.mqtt/">https://www.home-assistant.io/integrations/climate.mqtt/</a>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Field</th><th>Type</th><th>Wire key</th><th>Description</th></tr></thead>
+    <tbody>
+    <tr id="Config.ActionTemplate"><td class="key"><code>ActionTemplate</code></td><td><code>*ha.Template</code></td><td><code>action_template</code></td><td class="desc"><p>Only Home Assistant renders
+templates: with it set, Entity skips action_topic when reading state.
+</td></tr>
+    <tr id="Config.ActionTopic"><td class="key"><code>ActionTopic</code></td><td><code>*string</code></td><td><code>action_topic</code></td><td class="desc"><p>Over MQTT, Entity reads the
+&quot;hvac_action&quot; attribute from it.
+</td></tr>
+    <tr id="Config.Availability"><td class="key"><code>Availability</code></td><td><code>[]ha.MQTTAvailability</code></td><td><code>availability</code></td><td class="desc"></td></tr>
+    <tr id="Config.AvailabilityMode"><td class="key"><code>AvailabilityMode</code></td><td><code>*string</code></td><td><code>availability_mode</code></td><td class="desc"><p>Allowed: &quot;all&quot;, &quot;any&quot;,
+&quot;latest&quot;.
+<p>Default: &quot;latest&quot;
+</td></tr>
+    <tr id="Config.AvailabilityTemplate"><td class="key"><code>AvailabilityTemplate</code></td><td><code>*ha.Template</code></td><td><code>availability_template</code></td><td class="desc"></td></tr>
+    <tr id="Config.AvailabilityTopic"><td class="key"><code>AvailabilityTopic</code></td><td><code>*string</code></td><td><code>availability_topic</code></td><td class="desc"><p>Topic to receive the
+availability payload on. NewDevice defaults it to &lt;base&gt;/availability.
+</td></tr>
+    <tr id="Config.CurrentHumidityTemplate"><td class="key"><code>CurrentHumidityTemplate</code></td><td><code>*ha.Template</code></td><td><code>current_humidity_template</code></td><td class="desc"><p>Only
+Home Assistant renders templates: with it set, Entity skips
+current_humidity_topic when reading state.
+</td></tr>
+    <tr id="Config.CurrentHumidityTopic"><td class="key"><code>CurrentHumidityTopic</code></td><td><code>*string</code></td><td><code>current_humidity_topic</code></td><td class="desc"><p>Over MQTT,
+Entity reads the &quot;current_humidity&quot; attribute from it.
+Device.ReportCurrentHumidity publishes to it. NewDevice defaults it to
+&lt;base&gt;/current_humidity/state when min_humidity or max_humidity is set.
+</td></tr>
+    <tr id="Config.CurrentTemperatureTemplate"><td class="key"><code>CurrentTemperatureTemplate</code></td><td><code>*ha.Template</code></td><td><code>current_temperature_template</code></td><td class="desc"><p>Only Home Assistant renders templates: with it set, Entity skips
+current_temperature_topic when reading state.
+</td></tr>
+    <tr id="Config.CurrentTemperatureTopic"><td class="key"><code>CurrentTemperatureTopic</code></td><td><code>*string</code></td><td><code>current_temperature_topic</code></td><td class="desc"><p>Over
+MQTT, Entity reads the &quot;current_temperature&quot; attribute from it.
+Device.ReportCurrentTemperature publishes to it. NewDevice defaults it to
+&lt;base&gt;/current_temperature/state.
+</td></tr>
+    <tr id="Config.DefaultEntityId"><td class="key"><code>DefaultEntityId</code></td><td><code>*string</code></td><td><code>default_entity_id</code></td><td class="desc"></td></tr>
+    <tr id="Config.Device"><td class="key"><code>Device</code></td><td><code>*ha.MQTTDeviceDetails</code></td><td><code>device</code></td><td class="desc"></td></tr>
+    <tr id="Config.EnabledByDefault"><td class="key"><code>EnabledByDefault</code></td><td><code>*bool</code></td><td><code>enabled_by_default</code></td><td class="desc"><p>Default: true
+</td></tr>
+    <tr id="Config.Encoding"><td class="key"><code>Encoding</code></td><td><code>*string</code></td><td><code>encoding</code></td><td class="desc"><p>Default: &quot;utf-8&quot;
+</td></tr>
+    <tr id="Config.EntityCategory"><td class="key"><code>EntityCategory</code></td><td><code>*string</code></td><td><code>entity_category</code></td><td class="desc"><p>Allowed: &quot;config&quot;,
+&quot;diagnostic&quot;.
+</td></tr>
+    <tr id="Config.EntityPicture"><td class="key"><code>EntityPicture</code></td><td><code>*string</code></td><td><code>entity_picture</code></td><td class="desc"><p>An URL to a picture to be
+assigned.
+</td></tr>
+    <tr id="Config.FanModeCommandTemplate"><td class="key"><code>FanModeCommandTemplate</code></td><td><code>*ha.Template</code></td><td><code>fan_mode_command_template</code></td><td class="desc"><p>Only Home
+Assistant renders templates: with it set, Entity refuses to publish to
+fan_mode_command_topic.
+</td></tr>
+    <tr id="Config.FanModeCommandTopic"><td class="key"><code>FanModeCommandTopic</code></td><td><code>*string</code></td><td><code>fan_mode_command_topic</code></td><td class="desc"><p>Entity.SetFanMode publishes to it. Device.OnFanModeCommand receives what is
+published to it. NewDevice defaults it to &lt;base&gt;/fan_mode/set when
+fan_modes is set.
+</td></tr>
+    <tr id="Config.FanModeStateTemplate"><td class="key"><code>FanModeStateTemplate</code></td><td><code>*ha.Template</code></td><td><code>fan_mode_state_template</code></td><td class="desc"><p>Only Home
+Assistant renders templates: with it set, Entity skips fan_mode_state_topic
+when reading state.
+</td></tr>
+    <tr id="Config.FanModeStateTopic"><td class="key"><code>FanModeStateTopic</code></td><td><code>*string</code></td><td><code>fan_mode_state_topic</code></td><td class="desc"><p>Over MQTT, Entity
+reads the &quot;fan_mode&quot; attribute from it. Device.ReportFanMode publishes to
+it. NewDevice defaults it to &lt;base&gt;/fan_mode/state when fan_modes is set.
+</td></tr>
+    <tr id="Config.FanModes"><td class="key"><code>FanModes</code></td><td><code>[]string</code></td><td><code>fan_modes</code></td><td class="desc"><p>List of fan modes this climate is
+capable of running at. Common fan modes that offer translations are <code>off</code>,
+<code>on</code>, <code>auto</code>, <code>low</code>, <code>medium</code>, <code>high</code>, <code>middle</code>, <code>focus</code> and <code>diffuse</code>.
+Over MQTT, Entity reports it as the &quot;fan_modes&quot; attribute. Set it with
+WithFanModes.
+<p>Default: [ &quot;auto&quot;, &quot;low&quot;, &quot;medium&quot;, &quot;high&quot; ]
+</td></tr>
+    <tr id="Config.Group"><td class="key"><code>Group</code></td><td><code>[]string</code></td><td><code>group</code></td><td class="desc"></td></tr>
+    <tr id="Config.Icon"><td class="key"><code>Icon</code></td><td><code>*ha.Icon</code></td><td><code>icon</code></td><td class="desc"></td></tr>
+    <tr id="Config.Initial"><td class="key"><code>Initial</code></td><td><code>*float64</code></td><td><code>initial</code></td><td class="desc"><p>The device initializes with this target
+temperature.
+</td></tr>
+    <tr id="Config.JsonAttributesTemplate"><td class="key"><code>JsonAttributesTemplate</code></td><td><code>*ha.Template</code></td><td><code>json_attributes_template</code></td><td class="desc"></td></tr>
+    <tr id="Config.JsonAttributesTopic"><td class="key"><code>JsonAttributesTopic</code></td><td><code>*string</code></td><td><code>json_attributes_topic</code></td><td class="desc"><p>The library does
+not use it: extra attributes in a JSON document, which is not offered yet.
+</td></tr>
+    <tr id="Config.MaxHumidity"><td class="key"><code>MaxHumidity</code></td><td><code>*float64</code></td><td><code>max_humidity</code></td><td class="desc"><p>The maximum target humidity that
+can be set. Over MQTT, Entity reports it as the &quot;max_humidity&quot; attribute.
+Set it with WithHumidity.
+<p>Default: 99
+</td></tr>
+    <tr id="Config.MaxTemp"><td class="key"><code>MaxTemp</code></td><td><code>*float64</code></td><td><code>max_temp</code></td><td class="desc"><p>The maximum target temperature that can
+be set. Over MQTT, Entity reports it as the &quot;max_temp&quot; attribute. Set it
+with WithTemperatureLimits.
+</td></tr>
+    <tr id="Config.MessageExpiryInterval"><td class="key"><code>MessageExpiryInterval</code></td><td><code>*map[string]any</code></td><td><code>message_expiry_interval</code></td><td class="desc"><p>Retention
+time interval for published message.
+</td></tr>
+    <tr id="Config.MinHumidity"><td class="key"><code>MinHumidity</code></td><td><code>*float64</code></td><td><code>min_humidity</code></td><td class="desc"><p>The minimum target humidity that
+can be set. Over MQTT, Entity reports it as the &quot;min_humidity&quot; attribute.
+Set it with WithHumidity.
+<p>Default: 30
+</td></tr>
+    <tr id="Config.MinTemp"><td class="key"><code>MinTemp</code></td><td><code>*float64</code></td><td><code>min_temp</code></td><td class="desc"><p>The minimum target temperature that can
+be set. Over MQTT, Entity reports it as the &quot;min_temp&quot; attribute. Set it
+with WithTemperatureLimits.
+</td></tr>
+    <tr id="Config.ModeCommandTemplate"><td class="key"><code>ModeCommandTemplate</code></td><td><code>*ha.Template</code></td><td><code>mode_command_template</code></td><td class="desc"><p>Only Home
+Assistant renders templates: with it set, Entity refuses to publish to
+mode_command_topic.
+</td></tr>
+    <tr id="Config.ModeCommandTopic"><td class="key"><code>ModeCommandTopic</code></td><td><code>*string</code></td><td><code>mode_command_topic</code></td><td class="desc"><p>Entity.SetHVACMode
+publishes to it. Device.OnHVACModeCommand receives what is published to it.
+NewDevice defaults it to &lt;base&gt;/mode/set.
+</td></tr>
+    <tr id="Config.ModeStateTemplate"><td class="key"><code>ModeStateTemplate</code></td><td><code>*ha.Template</code></td><td><code>mode_state_template</code></td><td class="desc"><p>Only Home Assistant
+renders templates: with it set, Entity skips mode_state_topic when reading
+state.
+</td></tr>
+    <tr id="Config.ModeStateTopic"><td class="key"><code>ModeStateTopic</code></td><td><code>*string</code></td><td><code>mode_state_topic</code></td><td class="desc"><p>Over MQTT, Entity reads
+the entity state from it. Device.ReportHVACMode publishes to it. NewDevice
+defaults it to &lt;base&gt;/mode/state.
+</td></tr>
+    <tr id="Config.Modes"><td class="key"><code>Modes</code></td><td><code>[]string</code></td><td><code>modes</code></td><td class="desc"><p>Over MQTT, Entity reports it as the
+&quot;hvac_modes&quot; attribute. Set it with WithHVACModes.
+<p>Default: [ &quot;auto&quot;, &quot;off&quot;, &quot;cool&quot;, &quot;heat&quot;, &quot;dry&quot;, &quot;fan_only&quot; ]
+</td></tr>
+    <tr id="Config.Name"><td class="key"><code>Name</code></td><td><code>*string</code></td><td><code>name</code></td><td class="desc"></td></tr>
+    <tr id="Config.Optimistic"><td class="key"><code>Optimistic</code></td><td><code>*bool</code></td><td><code>optimistic</code></td><td class="desc"><p>Default: false
+</td></tr>
+    <tr id="Config.Origin"><td class="key"><code>Origin</code></td><td><code>*ha.DeviceOrigin</code></td><td><code>origin</code></td><td class="desc"></td></tr>
+    <tr id="Config.PayloadAvailable"><td class="key"><code>PayloadAvailable</code></td><td><code>*string</code></td><td><code>payload_available</code></td><td class="desc"><p>The payload that
+indicates the device is available (defaults to &apos;online&apos;).
+<p>Default: &quot;online&quot;
+</td></tr>
+    <tr id="Config.PayloadNotAvailable"><td class="key"><code>PayloadNotAvailable</code></td><td><code>*string</code></td><td><code>payload_not_available</code></td><td class="desc"><p>The payload that
+indicates the device is not available (defaults to &apos;offline&apos;).
+<p>Default: &quot;offline&quot;
+</td></tr>
+    <tr id="Config.PayloadOff"><td class="key"><code>PayloadOff</code></td><td><code>*string</code></td><td><code>payload_off</code></td><td class="desc"><p>The payload that represents the
+&quot;off&quot; state. Entity.TurnOff publishes it. Device.OnPowerCommand matches the
+received payload against it.
+<p>Default: &quot;OFF&quot;
+</td></tr>
+    <tr id="Config.PayloadOn"><td class="key"><code>PayloadOn</code></td><td><code>*string</code></td><td><code>payload_on</code></td><td class="desc"><p>The payload that represents the &quot;on&quot;
+state. Entity.TurnOn publishes it. Device.OnPowerCommand matches the
+received payload against it.
+<p>Default: &quot;ON&quot;
+</td></tr>
+    <tr id="Config.PowerCommandTemplate"><td class="key"><code>PowerCommandTemplate</code></td><td><code>*ha.Template</code></td><td><code>power_command_template</code></td><td class="desc"><p>Only Home
+Assistant renders templates: with it set, Entity refuses to publish to
+power_command_topic.
+</td></tr>
+    <tr id="Config.PowerCommandTopic"><td class="key"><code>PowerCommandTopic</code></td><td><code>*string</code></td><td><code>power_command_topic</code></td><td class="desc"><p>Entity.TurnOff
+publishes to it. Entity.TurnOn publishes to it. Device.OnPowerCommand
+receives what is published to it. NewDevice defaults it to
+&lt;base&gt;/power/set.
+</td></tr>
+    <tr id="Config.Precision"><td class="key"><code>Precision</code></td><td><code>*float64</code></td><td><code>precision</code></td><td class="desc"><p>The precision in degrees the
+thermostat is working at. Allowed: 0.1, 0.5, 1.
+</td></tr>
+    <tr id="Config.PresetModeCommandTemplate"><td class="key"><code>PresetModeCommandTemplate</code></td><td><code>*ha.Template</code></td><td><code>preset_mode_command_template</code></td><td class="desc"><p>Only Home Assistant renders templates: with it set, Entity refuses to
+publish to preset_mode_command_topic.
+</td></tr>
+    <tr id="Config.PresetModeCommandTopic"><td class="key"><code>PresetModeCommandTopic</code></td><td><code>*string</code></td><td><code>preset_mode_command_topic</code></td><td class="desc"><p>Entity.SetPresetMode publishes to it. Device.OnPresetModeCommand receives
+what is published to it. NewDevice defaults it to &lt;base&gt;/preset_mode/set
+when preset_modes is set.
+</td></tr>
+    <tr id="Config.PresetModeStateTopic"><td class="key"><code>PresetModeStateTopic</code></td><td><code>*string</code></td><td><code>preset_mode_state_topic</code></td><td class="desc"><p>Over MQTT,
+Entity reads the &quot;preset_mode&quot; attribute from it. Device.ReportPresetMode
+publishes to it. NewDevice defaults it to &lt;base&gt;/preset_mode/state when
+preset_modes is set.
+</td></tr>
+    <tr id="Config.PresetModeValueTemplate"><td class="key"><code>PresetModeValueTemplate</code></td><td><code>*ha.Template</code></td><td><code>preset_mode_value_template</code></td><td class="desc"><p>Only
+Home Assistant renders templates: with it set, Entity skips
+preset_mode_state_topic when reading state.
+</td></tr>
+    <tr id="Config.PresetModes"><td class="key"><code>PresetModes</code></td><td><code>[]string</code></td><td><code>preset_modes</code></td><td class="desc"><p>Over MQTT, Entity reports it as
+the &quot;preset_modes&quot; attribute. Set it with WithPresetModes.
+</td></tr>
+    <tr id="Config.Qos"><td class="key"><code>Qos</code></td><td><code>*int</code></td><td><code>qos</code></td><td class="desc"><p>Default: 0
+</td></tr>
+    <tr id="Config.Retain"><td class="key"><code>Retain</code></td><td><code>*bool</code></td><td><code>retain</code></td><td class="desc"><p>Default: false
+</td></tr>
+    <tr id="Config.SwingHorizontalModeCommandTemplate"><td class="key"><code>SwingHorizontalModeCommandTemplate</code></td><td><code>*ha.Template</code></td><td><code>swing_horizontal_mode_command_template</code></td><td class="desc"><p>Only Home Assistant
+renders templates: with it set, Entity refuses to publish to
+swing_horizontal_mode_command_topic.
+</td></tr>
+    <tr id="Config.SwingHorizontalModeCommandTopic"><td class="key"><code>SwingHorizontalModeCommandTopic</code></td><td><code>*string</code></td><td><code>swing_horizontal_mode_command_topic</code></td><td class="desc"><p>Entity.SetSwingHorizontalMode
+publishes to it. Device.OnSwingHorizontalModeCommand receives what is
+published to it. NewDevice defaults it to &lt;base&gt;/swing_horizontal_mode/set
+when swing_horizontal_modes is set.
+</td></tr>
+    <tr id="Config.SwingHorizontalModeStateTemplate"><td class="key"><code>SwingHorizontalModeStateTemplate</code></td><td><code>*ha.Template</code></td><td><code>swing_horizontal_mode_state_template</code></td><td class="desc"><p>Only Home Assistant renders
+templates: with it set, Entity skips swing_horizontal_mode_state_topic when
+reading state.
+</td></tr>
+    <tr id="Config.SwingHorizontalModeStateTopic"><td class="key"><code>SwingHorizontalModeStateTopic</code></td><td><code>*string</code></td><td><code>swing_horizontal_mode_state_topic</code></td><td class="desc"><p>Over MQTT, Entity reads the &quot;swing_horizontal_mode&quot; attribute from
+it. Device.ReportSwingHorizontalMode publishes to it. NewDevice defaults it
+to &lt;base&gt;/swing_horizontal_mode/state when swing_horizontal_modes is set.
+</td></tr>
+    <tr id="Config.SwingHorizontalModes"><td class="key"><code>SwingHorizontalModes</code></td><td><code>[]string</code></td><td><code>swing_horizontal_modes</code></td><td class="desc"><p>List of
+horizontal swing modes this climate is capable of running at. Common
+horizontal swing modes that offer translations are <code>off</code> and <code>on</code>. Over
+MQTT, Entity reports it as the &quot;swing_horizontal_modes&quot; attribute. Set it
+with WithSwingHorizontalModes.
+<p>Default: [ &quot;on&quot;, &quot;off&quot; ]
+</td></tr>
+    <tr id="Config.SwingModeCommandTemplate"><td class="key"><code>SwingModeCommandTemplate</code></td><td><code>*ha.Template</code></td><td><code>swing_mode_command_template</code></td><td class="desc"><p>Only
+Home Assistant renders templates: with it set, Entity refuses to publish to
+swing_mode_command_topic.
+</td></tr>
+    <tr id="Config.SwingModeCommandTopic"><td class="key"><code>SwingModeCommandTopic</code></td><td><code>*string</code></td><td><code>swing_mode_command_topic</code></td><td class="desc"><p>Entity.SetSwingMode publishes to it. Device.OnSwingModeCommand receives
+what is published to it. NewDevice defaults it to &lt;base&gt;/swing_mode/set
+when swing_modes is set.
+</td></tr>
+    <tr id="Config.SwingModeStateTemplate"><td class="key"><code>SwingModeStateTemplate</code></td><td><code>*ha.Template</code></td><td><code>swing_mode_state_template</code></td><td class="desc"><p>Only Home
+Assistant renders templates: with it set, Entity skips
+swing_mode_state_topic when reading state.
+</td></tr>
+    <tr id="Config.SwingModeStateTopic"><td class="key"><code>SwingModeStateTopic</code></td><td><code>*string</code></td><td><code>swing_mode_state_topic</code></td><td class="desc"><p>Over MQTT,
+Entity reads the &quot;swing_mode&quot; attribute from it. Device.ReportSwingMode
+publishes to it. NewDevice defaults it to &lt;base&gt;/swing_mode/state when
+swing_modes is set.
+</td></tr>
+    <tr id="Config.SwingModes"><td class="key"><code>SwingModes</code></td><td><code>[]string</code></td><td><code>swing_modes</code></td><td class="desc"><p>List of swing modes this climate is
+capable of running at. Common swing modes that offer translations are
+<code>off</code>, <code>on</code>, <code>vertical</code>, <code>horizontal</code> and <code>both</code>. Over MQTT, Entity reports
+it as the &quot;swing_modes&quot; attribute. Set it with WithSwingModes.
+<p>Default: [ &quot;on&quot;, &quot;off&quot; ]
+</td></tr>
+    <tr id="Config.TargetHumidityCommandTemplate"><td class="key"><code>TargetHumidityCommandTemplate</code></td><td><code>*ha.Template</code></td><td><code>target_humidity_command_template</code></td><td class="desc"><p>Only Home Assistant renders templates: with it set, Entity refuses
+to publish to target_humidity_command_topic.
+</td></tr>
+    <tr id="Config.TargetHumidityCommandTopic"><td class="key"><code>TargetHumidityCommandTopic</code></td><td><code>*string</code></td><td><code>target_humidity_command_topic</code></td><td class="desc"><p>Entity.SetHumidity publishes to it. Device.OnHumidityCommand receives what
+is published to it. NewDevice defaults it to &lt;base&gt;/target_humidity/set
+when min_humidity or max_humidity is set.
+</td></tr>
+    <tr id="Config.TargetHumidityStateTemplate"><td class="key"><code>TargetHumidityStateTemplate</code></td><td><code>*ha.Template</code></td><td><code>target_humidity_state_template</code></td><td class="desc"><p>Only Home Assistant renders templates: with it set, Entity skips
+target_humidity_state_topic when reading state.
+</td></tr>
+    <tr id="Config.TargetHumidityStateTopic"><td class="key"><code>TargetHumidityStateTopic</code></td><td><code>*string</code></td><td><code>target_humidity_state_topic</code></td><td class="desc"><p>Over
+MQTT, Entity reads the &quot;humidity&quot; attribute from it.
+Device.ReportTargetHumidity publishes to it. NewDevice defaults it to
+&lt;base&gt;/target_humidity/state when min_humidity or max_humidity is set.
+</td></tr>
+    <tr id="Config.TempStep"><td class="key"><code>TempStep</code></td><td><code>*float64</code></td><td><code>temp_step</code></td><td class="desc"><p>The target temperature step in degrees
+Celsius or Fahrenheit. Over MQTT, Entity reports it as the
+&quot;target_temp_step&quot; attribute.
+<p>Default: 1.0
+</td></tr>
+    <tr id="Config.TemperatureCommandTemplate"><td class="key"><code>TemperatureCommandTemplate</code></td><td><code>*ha.Template</code></td><td><code>temperature_command_template</code></td><td class="desc"><p>Only Home Assistant renders templates: with it set, Entity refuses to
+publish to temperature_command_topic.
+</td></tr>
+    <tr id="Config.TemperatureCommandTopic"><td class="key"><code>TemperatureCommandTopic</code></td><td><code>*string</code></td><td><code>temperature_command_topic</code></td><td class="desc"><p>Entity.SetTemperature publishes to it. Device.OnTemperatureCommand receives
+what is published to it. NewDevice defaults it to &lt;base&gt;/temperature/set.
+</td></tr>
+    <tr id="Config.TemperatureHighCommandTemplate"><td class="key"><code>TemperatureHighCommandTemplate</code></td><td><code>*ha.Template</code></td><td><code>temperature_high_command_template</code></td><td class="desc"></td></tr>
+    <tr id="Config.TemperatureHighCommandTopic"><td class="key"><code>TemperatureHighCommandTopic</code></td><td><code>*string</code></td><td><code>temperature_high_command_topic</code></td><td class="desc"><p>Entity.SetTemperatureRange publishes to it.
+</td></tr>
+    <tr id="Config.TemperatureHighStateTemplate"><td class="key"><code>TemperatureHighStateTemplate</code></td><td><code>*ha.Template</code></td><td><code>temperature_high_state_template</code></td><td class="desc"></td></tr>
+    <tr id="Config.TemperatureHighStateTopic"><td class="key"><code>TemperatureHighStateTopic</code></td><td><code>*string</code></td><td><code>temperature_high_state_topic</code></td><td class="desc"><p>The
+library does not use it: it reports a value only a setter with several
+parameters sets, which is not decoded yet.
+</td></tr>
+    <tr id="Config.TemperatureLowCommandTemplate"><td class="key"><code>TemperatureLowCommandTemplate</code></td><td><code>*ha.Template</code></td><td><code>temperature_low_command_template</code></td><td class="desc"></td></tr>
+    <tr id="Config.TemperatureLowCommandTopic"><td class="key"><code>TemperatureLowCommandTopic</code></td><td><code>*string</code></td><td><code>temperature_low_command_topic</code></td><td class="desc"><p>Entity.SetTemperatureRange publishes to it.
+</td></tr>
+    <tr id="Config.TemperatureLowStateTemplate"><td class="key"><code>TemperatureLowStateTemplate</code></td><td><code>*ha.Template</code></td><td><code>temperature_low_state_template</code></td><td class="desc"></td></tr>
+    <tr id="Config.TemperatureLowStateTopic"><td class="key"><code>TemperatureLowStateTopic</code></td><td><code>*string</code></td><td><code>temperature_low_state_topic</code></td><td class="desc"><p>The
+library does not use it: it reports a value only a setter with several
+parameters sets, which is not decoded yet.
+</td></tr>
+    <tr id="Config.TemperatureStateTemplate"><td class="key"><code>TemperatureStateTemplate</code></td><td><code>*ha.Template</code></td><td><code>temperature_state_template</code></td><td class="desc"><p>Only
+Home Assistant renders templates: with it set, Entity skips
+temperature_state_topic when reading state.
+</td></tr>
+    <tr id="Config.TemperatureStateTopic"><td class="key"><code>TemperatureStateTopic</code></td><td><code>*string</code></td><td><code>temperature_state_topic</code></td><td class="desc"><p>Over MQTT,
+Entity reads the &quot;temperature&quot; attribute from it.
+Device.ReportTargetTemperature publishes to it. NewDevice defaults it to
+&lt;base&gt;/temperature/state.
+</td></tr>
+    <tr id="Config.TemperatureUnit"><td class="key"><code>TemperatureUnit</code></td><td><code>*string</code></td><td><code>temperature_unit</code></td><td class="desc"><p>This determines the
+native unit of measurement the MQTT device works with. Over MQTT, Entity
+reports it as the &quot;temperature_unit&quot; attribute.
+</td></tr>
+    <tr id="Config.UniqueId"><td class="key"><code>UniqueId</code></td><td><code>*string</code></td><td><code>unique_id</code></td><td class="desc"></td></tr>
+    <tr id="Config.ValueTemplate"><td class="key"><code>ValueTemplate</code></td><td><code>*ha.Template</code></td><td><code>value_template</code></td><td class="desc"><p>It applies to every state
+topic without a template of its own; Entity skips those topics when reading
+state.
+</td></tr>
+    <tr id="Config.VisibleByDefault"><td class="key"><code>VisibleByDefault</code></td><td><code>*bool</code></td><td><code>visible_by_default</code></td><td class="desc"><p>Default: true
+</td></tr>
+    </tbody>
+  </table></div>
+  <div class="nested">
+<div class="symbol" id="Config.IsMQTTDiscoverySchema">
+  <pre><code>func (*Config) IsMQTTDiscoverySchema()</code></pre>
+  <p>IsMQTTDiscoverySchema marks Config as a discovery payload
+(ha.MQTTDiscoverySchema).
+</div>
+  </div>
+</div>
+    </section>
+  </div>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div>&copy; 2026 Taumatix. Apache-2.0. Built against Home Assistant 2026.11.3. Not affiliated with Home Assistant or the Open Home Foundation; entity descriptions come from Home Assistant core (Apache-2.0).</div>
+    <nav aria-label="Footer">
+      <a href="https://github.com/taumatix/homeassistant-go">Source</a>
+      <a href="https://github.com/taumatix/homeassistant-go/blob/main/UPSTREAM.md">Upstream pins</a>
+      <a href="https://github.com/taumatix/homeassistant-go/blob/main/ROADMAP.md">Roadmap</a>
+      <a href="https://taumatix.dev/">taumatix.dev</a>
+    </nav>
+  </div>
+</footer>
+<script src="/assets/site.js"></script>
+<script src="/assets/docs.js"></script>
+</body>
+</html>

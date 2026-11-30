@@ -59,6 +59,22 @@ jobs:
       - name: Generated code matches the spec, the service catalog and the curation
         run: make generate-check
 
+  # The one thing about the documentation site that needs the network. It runs
+  # nightly too: Home Assistant moves its pages without telling anyone.
+  docs-links:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
+          cache: true
+
+      - name: Every external link of the site leads where it says
+        run: make docs-links
+
   lint:
     runs-on: ubuntu-latest
     steps:

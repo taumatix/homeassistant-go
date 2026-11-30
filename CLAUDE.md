@@ -15,20 +15,23 @@ behaviour by hand.** If a template needs an `if` about behaviour, the behaviour 
 ```
 make test            # unit tests, no containers
 make integration     # real Home Assistant + Mosquitto (build tag `integration`); CI runs it on every PR
-make generate        # rebuild domains/ and icons/ from the committed spec (offline)
+make generate        # go generate ./...: domains/, icons/ and the docs/ site (offline)
 make generate-check  # CI: committed output matches its inputs
 make fetch-spec      # re-read internal/gen/spec/core from Home Assistant's image
 make spec-drift      # CI nightly, against `stable`
 make services-catalog  # re-take api/testdata/services.json from the pinned Home Assistant
 make extract-test    # the extractor's rules
-make docs-links      # build the site and fetch every page it links to
+make docs-links      # fetch every page the site links to (network)
 ```
 
-The site (`internal/docsite`, https://homeassistant-go.taumatix.dev) deploys on every merge to
-`main`. The reference pages come from the generated code; guide code comes from
-`internal/docsite/examples`, which the tests run. Never write code or an external anchor into a
-guide from memory. `assets/style.css` and `site.js` are copies of taumatix.dev's; docs-only rules
-go in `docs.css`.
+The site (https://homeassistant-go.taumatix.dev) is committed under `docs/`: `go generate ./...`
+writes its pages from `internal/docsite`, and `pages.yml` publishes `docs/` as committed on
+`main`, building nothing. Never edit a
+generated page; after changing a guide, template or example, generate and commit. The reference
+pages come from the generated code, guide code from `internal/docsite/examples`, which the tests
+run. Never write code or an external anchor into a guide from memory. `docs/assets/` is edited by
+hand: `style.css` and `site.js` are copies of taumatix.dev's, docs-only rules go in `docs.css`.
+`docs/go.mod` keeps the site out of the module zip; leave it.
 
 Without Docker, `eval "$(internal/test/testdata/container.sh up)"` starts Home Assistant and
 Mosquitto with Apple `container`; run `make integration`, then `container.sh down`. The container
