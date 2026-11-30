@@ -80,18 +80,23 @@ func FeatureFromString(s string) Feature {
 //
 // See: https://www.home-assistant.io/integrations/fan/
 type Attributes struct {
-	// CurrentDirection is the "direction" attribute (Direction).
+	// CurrentDirection is the "direction" attribute (Direction). Over MQTT it
+	// comes from direction_state_topic.
 	CurrentDirection *string `json:"direction,omitempty"`
 	// Oscillating is the "oscillating" attribute (Oscillating).
 	Oscillating *bool `json:"oscillating,omitempty"`
-	// Percentage is the "percentage" attribute (Speed).
+	// Percentage is the "percentage" attribute (Speed). Over MQTT it comes from
+	// percentage_state_topic.
 	Percentage *int `json:"percentage,omitempty"`
 	// PercentageStep is the "percentage_step" attribute (Speed step).
 	PercentageStep float64 `json:"percentage_step,omitempty"`
-	// PresetMode is the "preset_mode" attribute (Preset mode).
+	// PresetMode is the "preset_mode" attribute (Preset mode). Over MQTT it comes
+	// from preset_mode_state_topic.
 	PresetMode *string `json:"preset_mode,omitempty"`
-	// PresetModes is the "preset_modes" attribute (Available preset modes).
+	// PresetModes is the "preset_modes" attribute (Available preset modes). Over
+	// MQTT it comes from the preset_modes option.
 	PresetModes *[]string `json:"preset_modes,omitempty"`
-	// SupportedFeatures is the "supported_features" attribute.
+	// SupportedFeatures is the "supported_features" attribute. A set of Feature
+	// flags.
 	SupportedFeatures Feature `json:"supported_features,omitempty"`
 }

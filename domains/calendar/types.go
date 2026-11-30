@@ -82,7 +82,8 @@ type Attributes struct {
 	Message string `json:"message,omitempty"`
 	// StartTime is the "start_time" attribute (Start time).
 	StartTime string `json:"start_time,omitempty"`
-	// SupportedFeatures is the "supported_features" attribute.
+	// SupportedFeatures is the "supported_features" attribute. A set of Feature
+	// flags.
 	SupportedFeatures Feature `json:"supported_features,omitempty"`
 }
 

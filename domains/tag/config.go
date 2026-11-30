@@ -2,6 +2,12 @@
 
 // Package tag is Home Assistant's tag domain: its types and its MQTT
 // discovery config.
+//
+// Home Assistant documents the domain here:
+//
+// Integration: https://www.home-assistant.io/integrations/tag/
+//
+// MQTT discovery: https://www.home-assistant.io/integrations/tag.mqtt/
 package tag
 
 import (

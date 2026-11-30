@@ -6,6 +6,13 @@
 //
 // No method for media_player.browse_media and media_player.search_media,
 // which only answer with data: call api.Client.CallServiceForResponse.
+//
+// Home Assistant documents the domain here:
+//
+// Integration: https://www.home-assistant.io/integrations/media_player/
+//
+// Entity model (developers):
+// https://contributors.home-assistant.io/core/entities/media-player/
 package mediaplayer
 
 import (

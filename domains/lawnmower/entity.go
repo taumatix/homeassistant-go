@@ -5,6 +5,15 @@
 //
 // Entity controls one lawn_mower entity over HTTP or MQTT.
 // Device serves one over MQTT.
+//
+// Home Assistant documents the domain here:
+//
+// Integration: https://www.home-assistant.io/integrations/lawn_mower/
+//
+// MQTT discovery: https://www.home-assistant.io/integrations/lawn_mower.mqtt/
+//
+// Entity model (developers):
+// https://contributors.home-assistant.io/core/entities/lawn-mower/
 package lawnmower
 
 import (

@@ -8,6 +8,9 @@ entity domain. The packages are generated from Home Assistant's own code, at the
 go get github.com/taumatix/homeassistant-go@v1.0.0
 ```
 
+**Documentation: [homeassistant-go.taumatix.dev](https://homeassistant-go.taumatix.dev)**, with
+guides and a [reference page for every entity domain](https://homeassistant-go.taumatix.dev/entities/).
+
 Coming from an earlier copy of this library? The API changed completely: see
 [MIGRATION.md](MIGRATION.md).
 
@@ -146,6 +149,8 @@ make generate-check  # fail if the committed output differs
 make fetch-spec      # re-read the spec from Home Assistant's container image
 make spec-drift      # fail if that image declares something else than the committed spec
 make extract-test    # the extractor's own tests
+make docs-serve      # build the documentation site and serve it on :8000
+make docs-links      # also fetch every page the site links to
 ```
 
 [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) explains the design and the generator. The one rule:

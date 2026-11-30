@@ -21,7 +21,14 @@ make fetch-spec      # re-read internal/gen/spec/core from Home Assistant's imag
 make spec-drift      # CI nightly, against `stable`
 make services-catalog  # re-take api/testdata/services.json from the pinned Home Assistant
 make extract-test    # the extractor's rules
+make docs-links      # build the site and fetch every page it links to
 ```
+
+The site (`internal/docsite`, https://homeassistant-go.taumatix.dev) deploys on every merge to
+`main`. The reference pages come from the generated code; guide code comes from
+`internal/docsite/examples`, which the tests run. Never write code or an external anchor into a
+guide from memory. `assets/style.css` and `site.js` are copies of taumatix.dev's; docs-only rules
+go in `docs.css`.
 
 Without Docker, `eval "$(internal/test/testdata/container.sh up)"` starts Home Assistant and
 Mosquitto with Apple `container`; run `make integration`, then `container.sh down`. The container

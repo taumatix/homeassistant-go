@@ -81,9 +81,9 @@ type MQTTError ReasonCode
 type MessageCallback func(message Message) error
 
 // Client talks to Home Assistant over an MQTT broker. It can act as a
-// device (publish discovery configs and serve state/command topics, see
-// NewClimate) and as a controller for MQTT-discovered entities. For the HTTP
-// REST and WebSocket APIs, see Client.
+// device (publish discovery configs and serve state/command topics, see Device
+// and the domain packages' NewDevice) and as a controller for MQTT-discovered
+// entities. For the HTTP REST and WebSocket APIs, see package api.
 //
 // # Options and live settings
 //

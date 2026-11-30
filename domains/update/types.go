@@ -75,9 +75,11 @@ func FeatureFromString(s string) Feature {
 type Attributes struct {
 	// AutoUpdate is the "auto_update" attribute (Auto update).
 	AutoUpdate bool `json:"auto_update,omitempty"`
-	// DeviceClass is the "device_class" attribute.
+	// DeviceClass is the "device_class" attribute. Over MQTT it comes from the
+	// device_class option.
 	DeviceClass *DeviceClass `json:"device_class,omitempty"`
-	// DisplayPrecision is the "display_precision" attribute.
+	// DisplayPrecision is the "display_precision" attribute. Over MQTT it comes
+	// from the display_precision option.
 	DisplayPrecision int `json:"display_precision,omitempty"`
 	// InProgress is the "in_progress" attribute (In progress).
 	InProgress *bool `json:"in_progress,omitempty"`
@@ -85,15 +87,19 @@ type Attributes struct {
 	InstalledVersion *string `json:"installed_version,omitempty"`
 	// LatestVersion is the "latest_version" attribute (Latest version).
 	LatestVersion *string `json:"latest_version,omitempty"`
-	// ReleaseSummary is the "release_summary" attribute (Release summary).
+	// ReleaseSummary is the "release_summary" attribute (Release summary). Over
+	// MQTT it comes from the release_summary option.
 	ReleaseSummary *string `json:"release_summary,omitempty"`
-	// ReleaseUrl is the "release_url" attribute (Release URL).
+	// ReleaseUrl is the "release_url" attribute (Release URL). Over MQTT it comes
+	// from the release_url option.
 	ReleaseUrl *string `json:"release_url,omitempty"`
 	// SkippedVersion is the "skipped_version" attribute (Skipped version).
 	SkippedVersion *string `json:"skipped_version,omitempty"`
-	// SupportedFeatures is the "supported_features" attribute.
+	// SupportedFeatures is the "supported_features" attribute. A set of Feature
+	// flags.
 	SupportedFeatures Feature `json:"supported_features,omitempty"`
-	// Title is the "title" attribute (Title).
+	// Title is the "title" attribute (Title). Over MQTT it comes from the title
+	// option.
 	Title *string `json:"title,omitempty"`
 	// UpdatePercentage is the "update_percentage" attribute.
 	UpdatePercentage *float64 `json:"update_percentage,omitempty"`

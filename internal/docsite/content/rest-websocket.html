@@ -1,0 +1,13 @@
+<p><code>api.Client</code> is also a plain client of Home Assistant's <a href="https://contributors.home-assistant.io/core/internals/rest-api/">REST API</a> and <a href="https://contributors.home-assistant.io/core/internals/websocket-api/">WebSocket API</a>.</p>
+
+<h2 id="rest">REST</h2>
+{{snippet "rest"}}
+<p>Every REST method returns <code>*api.StatusError</code> for a status other than 2xx, with the start of the response body, where Home Assistant puts its reason.</p>
+<p>A service that answers with data, such as <code>weather.get_forecasts</code>, has no typed method. Use <code>CallServiceForResponse</code>.</p>
+
+<h2 id="websocket">WebSocket events</h2>
+{{snippet "websocket"}}
+<p>For a command without a helper, <code>WSConn.Call</code> sends any message type and returns the raw result.</p>
+
+<h2 id="reference">All methods</h2>
+<p>The full list is on <a href="https://pkg.go.dev/github.com/taumatix/homeassistant-go/api">pkg.go.dev</a>.</p>

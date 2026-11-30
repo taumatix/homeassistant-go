@@ -246,16 +246,22 @@ func (v *Mode) UnmarshalJSON(data []byte) error {
 //
 // See: https://www.home-assistant.io/integrations/number/
 type Attributes struct {
-	// DeviceClass is the "device_class" attribute.
+	// DeviceClass is the "device_class" attribute. Over MQTT it comes from the
+	// device_class option.
 	DeviceClass *DeviceClass `json:"device_class,omitempty"`
-	// MaxValue is the "max" attribute (Maximum).
+	// MaxValue is the "max" attribute (Maximum). Over MQTT it comes from the max
+	// option.
 	MaxValue float64 `json:"max,omitempty"`
-	// MinValue is the "min" attribute (Minimum).
+	// MinValue is the "min" attribute (Minimum). Over MQTT it comes from the min
+	// option.
 	MinValue float64 `json:"min,omitempty"`
-	// Mode is the "mode" attribute (Mode).
+	// Mode is the "mode" attribute (Mode). Over MQTT it comes from the mode
+	// option.
 	Mode Mode `json:"mode,omitempty"`
-	// Step is the "step" attribute (Step).
+	// Step is the "step" attribute (Step). Over MQTT it comes from the step
+	// option.
 	Step *float64 `json:"step,omitempty"`
-	// UnitOfMeasurement is the "unit_of_measurement" attribute.
+	// UnitOfMeasurement is the "unit_of_measurement" attribute. Over MQTT it
+	// comes from the unit_of_measurement option.
 	UnitOfMeasurement *string `json:"unit_of_measurement,omitempty"`
 }

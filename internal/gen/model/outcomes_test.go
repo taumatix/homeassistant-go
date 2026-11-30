@@ -14,7 +14,8 @@ func oneService() source {
 }
 
 func accounted(derived interactions, omitted omissions) error {
-	return account(oneService(), omitted, reservations{}, nil, derived)
+	_, err := account(oneService(), omitted, reservations{}, nil, derived)
+	return err
 }
 
 func TestAServiceNoStepReturnsFails(t *testing.T) {

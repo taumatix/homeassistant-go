@@ -8,6 +8,15 @@
 //
 // No method for scene.apply, scene.create and scene.reload, which target no
 // entity: call api.Client.CallService.
+//
+// Home Assistant documents the domain here:
+//
+// Integration: https://www.home-assistant.io/integrations/scene/
+//
+// MQTT discovery: https://www.home-assistant.io/integrations/scene.mqtt/
+//
+// Entity model (developers):
+// https://contributors.home-assistant.io/core/entities/scene/
 package scene
 
 import (

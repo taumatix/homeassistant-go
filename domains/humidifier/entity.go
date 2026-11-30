@@ -5,6 +5,15 @@
 //
 // Entity controls one humidifier entity over HTTP or MQTT.
 // Device serves one over MQTT.
+//
+// Home Assistant documents the domain here:
+//
+// Integration: https://www.home-assistant.io/integrations/humidifier/
+//
+// MQTT discovery: https://www.home-assistant.io/integrations/humidifier.mqtt/
+//
+// Entity model (developers):
+// https://contributors.home-assistant.io/core/entities/humidifier/
 package humidifier
 
 import (

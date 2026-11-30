@@ -3,6 +3,13 @@
 // Package airquality is Home Assistant's air_quality domain: its types.
 //
 // Entity controls one air_quality entity over HTTP.
+//
+// Home Assistant documents the domain here:
+//
+// Integration: https://www.home-assistant.io/integrations/air_quality/
+//
+// Entity model (developers):
+// https://contributors.home-assistant.io/core/entities/air-quality/
 package airquality
 
 import (

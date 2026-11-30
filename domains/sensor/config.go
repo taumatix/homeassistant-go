@@ -20,7 +20,7 @@ type Config struct {
 	// AvailabilityTemplate is the "availability_template" option.
 	AvailabilityTemplate *ha.Template `json:"availability_template,omitempty"`
 	// AvailabilityTopic is the "availability_topic" option. Topic to receive the
-	// availability payload on.
+	// availability payload on. NewDevice defaults it to <base>/availability.
 	AvailabilityTopic *string `json:"availability_topic,omitempty"`
 	// DefaultEntityId is the "default_entity_id" option.
 	DefaultEntityId *string `json:"default_entity_id,omitempty"`
@@ -39,7 +39,8 @@ type Config struct {
 	// "signal_strength", "sound_pressure", "speed", "sulphur_dioxide",
 	// "temperature", "temperature_delta", "volatile_organic_compounds",
 	// "volatile_organic_compounds_parts", "voltage", "volume", "volume_storage",
-	// "volume_flow_rate", "water", "weight", "wind_direction", "wind_speed".
+	// "volume_flow_rate", "water", "weight", "wind_direction", "wind_speed". Over
+	// MQTT, Entity reports it as the "device_class" attribute.
 	DeviceClass DeviceClass `json:"device_class,omitempty"`
 	// EnabledByDefault is the "enabled_by_default" option.
 	//
@@ -66,7 +67,8 @@ type Config struct {
 	Icon *ha.Icon `json:"icon,omitempty"`
 	// JsonAttributesTemplate is the "json_attributes_template" option.
 	JsonAttributesTemplate *ha.Template `json:"json_attributes_template,omitempty"`
-	// JsonAttributesTopic is the "json_attributes_topic" option.
+	// JsonAttributesTopic is the "json_attributes_topic" option. The library does
+	// not use it: extra attributes in a JSON document, which is not offered yet.
 	JsonAttributesTopic *string `json:"json_attributes_topic,omitempty"`
 	// LastResetValueTemplate is the "last_reset_value_template" option.
 	LastResetValueTemplate *ha.Template `json:"last_reset_value_template,omitempty"`
@@ -75,7 +77,8 @@ type Config struct {
 	MessageExpiryInterval *map[string]any `json:"message_expiry_interval,omitempty"`
 	// Name is the "name" option.
 	Name *string `json:"name,omitempty"`
-	// Options is the "options" option.
+	// Options is the "options" option. Over MQTT, Entity reports it as the
+	// "options" attribute.
 	Options []string `json:"options,omitempty"`
 	// Origin is the "origin" option.
 	Origin *ha.DeviceOrigin `json:"origin,omitempty"`
@@ -94,18 +97,25 @@ type Config struct {
 	// Default: 0
 	Qos *int `json:"qos,omitempty"`
 	// StateClass is the "state_class" option. Allowed: "measurement",
-	// "measurement_angle", "total", "total_increasing".
+	// "measurement_angle", "total", "total_increasing". Over MQTT, Entity reports
+	// it as the "state_class" attribute.
 	StateClass *string `json:"state_class,omitempty"`
-	// StateTopic is the "state_topic" option. Required.
+	// StateTopic is the "state_topic" option. Required. Over MQTT, Entity reads
+	// the entity state from it. Device.ReportState publishes to it. NewDevice
+	// defaults it to <base>/state.
 	StateTopic string `json:"state_topic,omitempty"`
 	// SuggestedDisplayPrecision is the "suggested_display_precision" option.
 	SuggestedDisplayPrecision *int `json:"suggested_display_precision,omitempty"`
 	// UniqueId is the "unique_id" option.
 	UniqueId *string `json:"unique_id,omitempty"`
 	// UnitOfMeasurement is the "unit_of_measurement" option. Defines the unit of
-	// measurement, if any.
+	// measurement, if any. Over MQTT, Entity reports it as the
+	// "unit_of_measurement" attribute.
 	UnitOfMeasurement *string `json:"unit_of_measurement,omitempty"`
-	// ValueTemplate is the "value_template" option.
+	// ValueTemplate is the "value_template" option. Only Home Assistant renders
+	// templates: with it set, Entity skips state_topic when reading state. It
+	// applies to every state topic without a template of its own; Entity skips
+	// those topics when reading state.
 	ValueTemplate *ha.Template `json:"value_template,omitempty"`
 	// VisibleByDefault is the "visible_by_default" option.
 	//

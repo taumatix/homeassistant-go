@@ -20,23 +20,35 @@ type Config struct {
 	// AvailabilityTemplate is the "availability_template" option.
 	AvailabilityTemplate *ha.Template `json:"availability_template,omitempty"`
 	// AvailabilityTopic is the "availability_topic" option. Topic to receive the
-	// availability payload on.
+	// availability payload on. NewDevice defaults it to <base>/availability.
 	AvailabilityTopic *string `json:"availability_topic,omitempty"`
-	// CommandTemplate is the "command_template" option.
+	// CommandTemplate is the "command_template" option. Only Home Assistant
+	// renders templates: with it set, Entity refuses to publish to command_topic.
 	CommandTemplate *ha.Template `json:"command_template,omitempty"`
-	// CommandTopic is the "command_topic" option. Required.
+	// CommandTopic is the "command_topic" option. Required. Entity.TurnOff
+	// publishes to it. Entity.TurnOn publishes to it. Device.OnPowerCommand
+	// receives what is published to it. NewDevice defaults it to <base>/set.
 	CommandTopic string `json:"command_topic,omitempty"`
 	// DefaultEntityId is the "default_entity_id" option.
 	DefaultEntityId *string `json:"default_entity_id,omitempty"`
 	// Device is the "device" option.
 	Device *ha.MQTTDeviceDetails `json:"device,omitempty"`
-	// DirectionCommandTemplate is the "direction_command_template" option.
+	// DirectionCommandTemplate is the "direction_command_template" option. Only
+	// Home Assistant renders templates: with it set, Entity refuses to publish to
+	// direction_command_topic.
 	DirectionCommandTemplate *ha.Template `json:"direction_command_template,omitempty"`
 	// DirectionCommandTopic is the "direction_command_topic" option.
+	// Entity.SetDirection publishes to it. Device.OnDirectionCommand receives
+	// what is published to it. NewDevice defaults it to <base>/direction/set.
 	DirectionCommandTopic *string `json:"direction_command_topic,omitempty"`
-	// DirectionStateTopic is the "direction_state_topic" option.
+	// DirectionStateTopic is the "direction_state_topic" option. Over MQTT,
+	// Entity reads the "direction" attribute from it.
+	// Device.ReportCurrentDirection publishes to it. NewDevice defaults it to
+	// <base>/direction/state.
 	DirectionStateTopic *string `json:"direction_state_topic,omitempty"`
-	// DirectionValueTemplate is the "direction_value_template" option.
+	// DirectionValueTemplate is the "direction_value_template" option. Only Home
+	// Assistant renders templates: with it set, Entity skips
+	// direction_state_topic when reading state.
 	DirectionValueTemplate *ha.Template `json:"direction_value_template,omitempty"`
 	// EnabledByDefault is the "enabled_by_default" option.
 	//
@@ -58,7 +70,8 @@ type Config struct {
 	Icon *ha.Icon `json:"icon,omitempty"`
 	// JsonAttributesTemplate is the "json_attributes_template" option.
 	JsonAttributesTemplate *ha.Template `json:"json_attributes_template,omitempty"`
-	// JsonAttributesTopic is the "json_attributes_topic" option.
+	// JsonAttributesTopic is the "json_attributes_topic" option. The library does
+	// not use it: extra attributes in a JSON document, which is not offered yet.
 	JsonAttributesTopic *string `json:"json_attributes_topic,omitempty"`
 	// MessageExpiryInterval is the "message_expiry_interval" option. Retention
 	// time interval for published message.
@@ -73,11 +86,17 @@ type Config struct {
 	Origin *ha.DeviceOrigin `json:"origin,omitempty"`
 	// OscillationCommandTemplate is the "oscillation_command_template" option.
 	OscillationCommandTemplate *ha.Template `json:"oscillation_command_template,omitempty"`
-	// OscillationCommandTopic is the "oscillation_command_topic" option.
+	// OscillationCommandTopic is the "oscillation_command_topic" option. The
+	// library does not use it: a boolean over payloads the config chooses, which
+	// no setter can pick between.
 	OscillationCommandTopic *string `json:"oscillation_command_topic,omitempty"`
-	// OscillationStateTopic is the "oscillation_state_topic" option.
+	// OscillationStateTopic is the "oscillation_state_topic" option. Over MQTT,
+	// Entity watches it but does not decode its payload. Device.ReportOscillation
+	// publishes to it. NewDevice defaults it to <base>/oscillation/state.
 	OscillationStateTopic *string `json:"oscillation_state_topic,omitempty"`
-	// OscillationValueTemplate is the "oscillation_value_template" option.
+	// OscillationValueTemplate is the "oscillation_value_template" option. Only
+	// Home Assistant renders templates: with it set, Entity skips
+	// oscillation_state_topic when reading state.
 	OscillationValueTemplate *ha.Template `json:"oscillation_value_template,omitempty"`
 	// PayloadAvailable is the "payload_available" option. The payload that
 	// indicates the device is available (defaults to 'online').
@@ -90,12 +109,16 @@ type Config struct {
 	// Default: "offline"
 	PayloadNotAvailable *string `json:"payload_not_available,omitempty"`
 	// PayloadOff is the "payload_off" option. The payload that represents the
-	// "off" state.
+	// "off" state. Entity.TurnOff publishes it. Entity compares what state_topic
+	// says with it. Device.OnPowerCommand matches the received payload against
+	// it. Device.ReportState publishes it.
 	//
 	// Default: "OFF"
 	PayloadOff *string `json:"payload_off,omitempty"`
 	// PayloadOn is the "payload_on" option. The payload that represents the "on"
-	// state.
+	// state. Entity.TurnOn publishes it. Entity compares what state_topic says
+	// with it. Device.OnPowerCommand matches the received payload against it.
+	// Device.ReportState publishes it.
 	//
 	// Default: "ON"
 	PayloadOn *string `json:"payload_on,omitempty"`
@@ -121,23 +144,42 @@ type Config struct {
 	//
 	// Default: "None"
 	PayloadResetPresetMode *string `json:"payload_reset_preset_mode,omitempty"`
-	// PercentageCommandTemplate is the "percentage_command_template" option.
+	// PercentageCommandTemplate is the "percentage_command_template" option. Only
+	// Home Assistant renders templates: with it set, Entity refuses to publish to
+	// percentage_command_topic.
 	PercentageCommandTemplate *ha.Template `json:"percentage_command_template,omitempty"`
 	// PercentageCommandTopic is the "percentage_command_topic" option.
+	// Entity.SetPercentage publishes to it. Device.OnPercentageCommand receives
+	// what is published to it. NewDevice defaults it to <base>/percentage/set.
 	PercentageCommandTopic *string `json:"percentage_command_topic,omitempty"`
-	// PercentageStateTopic is the "percentage_state_topic" option.
+	// PercentageStateTopic is the "percentage_state_topic" option. Over MQTT,
+	// Entity reads the "percentage" attribute from it. Device.ReportPercentage
+	// publishes to it. NewDevice defaults it to <base>/percentage/state.
 	PercentageStateTopic *string `json:"percentage_state_topic,omitempty"`
-	// PercentageValueTemplate is the "percentage_value_template" option.
+	// PercentageValueTemplate is the "percentage_value_template" option. Only
+	// Home Assistant renders templates: with it set, Entity skips
+	// percentage_state_topic when reading state.
 	PercentageValueTemplate *ha.Template `json:"percentage_value_template,omitempty"`
 	// PresetModeCommandTemplate is the "preset_mode_command_template" option.
+	// Only Home Assistant renders templates: with it set, Entity refuses to
+	// publish to preset_mode_command_topic.
 	PresetModeCommandTemplate *ha.Template `json:"preset_mode_command_template,omitempty"`
 	// PresetModeCommandTopic is the "preset_mode_command_topic" option.
+	// Entity.SetPresetMode publishes to it. Device.OnPresetModeCommand receives
+	// what is published to it. NewDevice defaults it to <base>/preset_mode/set
+	// when preset_modes is set.
 	PresetModeCommandTopic *string `json:"preset_mode_command_topic,omitempty"`
-	// PresetModeStateTopic is the "preset_mode_state_topic" option.
+	// PresetModeStateTopic is the "preset_mode_state_topic" option. Over MQTT,
+	// Entity reads the "preset_mode" attribute from it. Device.ReportPresetMode
+	// publishes to it. NewDevice defaults it to <base>/preset_mode/state when
+	// preset_modes is set.
 	PresetModeStateTopic *string `json:"preset_mode_state_topic,omitempty"`
-	// PresetModeValueTemplate is the "preset_mode_value_template" option.
+	// PresetModeValueTemplate is the "preset_mode_value_template" option. Only
+	// Home Assistant renders templates: with it set, Entity skips
+	// preset_mode_state_topic when reading state.
 	PresetModeValueTemplate *ha.Template `json:"preset_mode_value_template,omitempty"`
-	// PresetModes is the "preset_modes" option.
+	// PresetModes is the "preset_modes" option. Over MQTT, Entity reports it as
+	// the "preset_modes" attribute. Set it with WithPresetModes.
 	PresetModes []string `json:"preset_modes,omitempty"`
 	// Qos is the "qos" option.
 	//
@@ -159,9 +201,13 @@ type Config struct {
 	//
 	// Default: 1
 	SpeedRangeMin *int `json:"speed_range_min,omitempty"`
-	// StateTopic is the "state_topic" option.
+	// StateTopic is the "state_topic" option. Over MQTT, Entity reads the entity
+	// state from it. Device.ReportState publishes to it. NewDevice defaults it to
+	// <base>/state.
 	StateTopic *string `json:"state_topic,omitempty"`
-	// StateValueTemplate is the "state_value_template" option.
+	// StateValueTemplate is the "state_value_template" option. Only Home
+	// Assistant renders templates: with it set, Entity skips state_topic when
+	// reading state.
 	StateValueTemplate *ha.Template `json:"state_value_template,omitempty"`
 	// UniqueId is the "unique_id" option.
 	UniqueId *string `json:"unique_id,omitempty"`

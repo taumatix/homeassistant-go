@@ -1,0 +1,25 @@
+<h2 id="client">Configure for a long-running service</h2>
+{{snippet "resilient-client"}}
+<p><code>WithOnConnectionUp</code> runs on its own goroutine, so it may publish. It runs more than once, so make it safe to repeat.</p>
+<p>The context given to <code>Connect</code> bounds only the dial. The connection then lasts until <code>Close</code>, so a cancelled context does not stop a device from reporting itself offline.</p>
+
+<h2 id="errors">Errors with no caller</h2>
+<p>The library writes nothing to standard output. Without <code>WithLogger</code> its diagnostics are discarded.</p>
+<ul>
+  <li>A subscription the broker refuses is a <code>*mqtt.SubscribeError</code>. <code>Subscribe</code> returns it.</li>
+  <li>A failed re-subscribe after a reconnect goes to <code>WithOnError</code>, and <code>client.Err()</code> reports it until a later attempt succeeds. While it is set, the connection is up but some callbacks will not fire. Filters the broker refuses for good are dropped from the retry loop.</li>
+  <li>An error from a device's command callback, and a state change that does not decode, go to the same path.</li>
+</ul>
+
+<h2 id="ordering">Ordering and slow callbacks</h2>
+<p>Each MQTT subscription has one worker and a queue of 256 messages. A callback never races itself, and a slow one stalls only its own subscription. When the queue is full the oldest message is dropped and logged. Discovery has no queue and drops nothing: it runs on the receive path.</p>
+
+<h2 id="http-subscriptions">HTTP subscriptions and a dropped connection</h2>
+<p>Over HTTP, <code>Subscribe</code> uses one WebSocket shared by the client. <strong>If that connection drops, existing subscriptions stop and are not restored, and the callback is not told.</strong> The client opens a new connection only for the next <code>Subscribe</code>. Where that matters, <a href="/guides/rest-websocket/#websocket">use <code>ConnectWebSocket</code> directly</a>, wait on <code>conn.Done()</code>, then reconnect, subscribe again and re-read the state. This is on the <a href="https://github.com/taumatix/homeassistant-go/blob/main/ROADMAP.md">roadmap</a>.</p>
+
+<h2 id="will">Last Will</h2>
+<p>A killed process cannot report itself offline. <code>mqtt.WithWill</code> asks the broker to publish for it. Retain the will, so Home Assistant sees it after a restart too. A client has one will, so if your program serves several devices, list a shared availability topic in each one's discovery config.</p>
+<p>A device that sets <code>ExpireAfter</code> should report with <code>mqtt.StateRetained(false)</code>. Otherwise the broker replays a state after it expired.</p>
+
+<h2 id="nats">NATS as the MQTT broker</h2>
+<p>NATS's MQTT gateway speaks MQTT 3.1.1, so use <code>mqtt.WithProtocolVersion(mqtt.V311)</code>. With its default <code>max_ack_pending</code>, one session holds about 63 plain QoS 1 subscriptions. NATS refuses the next one without an error that Home Assistant shows: the entity appears and never receives state. <code>Client.WatchSubscriptionBudget</code> warns before you get there. See <a href="https://docs.nats.io/learn/mqtt/qos-sessions-and-retained#how-many-messages-can-be-in-flight">NATS on how many messages can be in flight</a>.</p>

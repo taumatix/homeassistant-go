@@ -113,10 +113,12 @@ func (v *StateValue) UnmarshalJSON(data []byte) error {
 type Attributes struct {
 	// CurrentValvePosition is the "current_position" attribute (Position).
 	CurrentValvePosition *int `json:"current_position,omitempty"`
-	// DeviceClass is the "device_class" attribute.
+	// DeviceClass is the "device_class" attribute. Over MQTT it comes from the
+	// device_class option.
 	DeviceClass *DeviceClass `json:"device_class,omitempty"`
 	// IsClosed is the "is_closed" attribute.
 	IsClosed *bool `json:"is_closed,omitempty"`
-	// SupportedFeatures is the "supported_features" attribute.
+	// SupportedFeatures is the "supported_features" attribute. A set of Feature
+	// flags.
 	SupportedFeatures Feature `json:"supported_features,omitempty"`
 }

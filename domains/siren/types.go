@@ -42,6 +42,7 @@ func FeatureFromString(s string) Feature {
 type Attributes struct {
 	// AvailableTones is the "available_tones" attribute (Available tones).
 	AvailableTones any `json:"available_tones,omitempty"`
-	// SupportedFeatures is the "supported_features" attribute.
+	// SupportedFeatures is the "supported_features" attribute. A set of Feature
+	// flags.
 	SupportedFeatures Feature `json:"supported_features,omitempty"`
 }

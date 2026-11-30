@@ -3,6 +3,13 @@
 // Package geolocation is Home Assistant's geo_location domain: its types.
 //
 // Entity controls one geo_location entity over HTTP.
+//
+// Home Assistant documents the domain here:
+//
+// Integration: https://www.home-assistant.io/integrations/geo_location/
+//
+// Entity model (developers):
+// https://contributors.home-assistant.io/core/entities/geo-location/
 package geolocation
 
 import (

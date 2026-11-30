@@ -1,0 +1,15 @@
+{{define "main"}}
+<div class="hero compact"><div class="wrap">
+  <h1>Guides</h1>
+  <p class="lede">How to use the library. For every type and method of a domain, see <a href="/entities/">Entities</a>.</p>
+</div></div>
+<div class="wrap docs">
+  <div class="content">
+    <div class="cards">
+      {{range .Guides}}<article class="card"><div class="card-top"><h3><a href="/guides/{{.Slug}}/">{{.Title}}</a></h3></div><p>{{.Summary}}</p></article>
+      {{end}}
+    </div>
+  </div>
+  {{template "side" .}}
+</div>
+{{end}}

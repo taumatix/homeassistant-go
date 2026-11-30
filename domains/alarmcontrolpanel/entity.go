@@ -5,6 +5,17 @@
 //
 // Entity controls one alarm_control_panel entity over HTTP or MQTT.
 // Device serves one over MQTT.
+//
+// Home Assistant documents the domain here:
+//
+// Integration:
+// https://www.home-assistant.io/integrations/alarm_control_panel/
+//
+// MQTT discovery:
+// https://www.home-assistant.io/integrations/alarm_control_panel.mqtt/
+//
+// Entity model (developers):
+// https://contributors.home-assistant.io/core/entities/alarm-control-panel/
 package alarmcontrolpanel
 
 import (

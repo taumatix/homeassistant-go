@@ -24,7 +24,7 @@ func (t *authTransport) RoundTrip(req *http.Request) (*http.Response, error) {
 // Client talks to Home Assistant over its HTTP APIs: REST for reads and
 // service calls, WebSocket for real-time event subscriptions. For the MQTT
 // transport (acting as a device or controlling MQTT-discovered entities), see
-// MQTTClient.
+// package mqtt.
 type Client struct {
 	client    *http.Client
 	baseURL   string

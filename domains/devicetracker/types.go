@@ -130,7 +130,8 @@ type Attributes struct {
 	Longitude *float64 `json:"longitude,omitempty"`
 	// MacAddress is the "mac" attribute.
 	MacAddress *string `json:"mac,omitempty"`
-	// SourceType is the "source_type" attribute (Source).
+	// SourceType is the "source_type" attribute (Source). Over MQTT it comes from
+	// the source_type option.
 	SourceType SourceType `json:"source_type,omitempty"`
 	// TrackingType is the "tracking_type" attribute (Tracking type).
 	TrackingType TrackingType `json:"tracking_type,omitempty"`

@@ -5,6 +5,15 @@
 //
 // Entity controls one datetime entity over HTTP or MQTT.
 // Device serves one over MQTT.
+//
+// Home Assistant documents the domain here:
+//
+// Integration: https://www.home-assistant.io/integrations/datetime/
+//
+// MQTT discovery: https://www.home-assistant.io/integrations/datetime.mqtt/
+//
+// Entity model (developers):
+// https://contributors.home-assistant.io/core/entities/datetime/
 package datetime
 
 import (

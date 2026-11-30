@@ -3,6 +3,13 @@
 // Package remote is Home Assistant's remote domain: its types.
 //
 // Entity controls one remote entity over HTTP.
+//
+// Home Assistant documents the domain here:
+//
+// Integration: https://www.home-assistant.io/integrations/remote/
+//
+// Entity model (developers):
+// https://contributors.home-assistant.io/core/entities/remote/
 package remote
 
 import (

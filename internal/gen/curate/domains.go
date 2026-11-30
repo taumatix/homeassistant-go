@@ -26,6 +26,7 @@ var Domains = map[string]Domain{
 			"faces":       forced(Any.List(), "a list of FaceInformation dicts; the legacy class annotates no property"),
 			"total_faces": forced(Int.Opt(), "a count; the legacy class annotates no property"),
 		},
+		NoDeveloperPage: noEntityPage,
 	},
 	"scene": {
 		Attributes: map[string]Field{
@@ -159,8 +160,9 @@ var Domains = map[string]Domain{
 	"ai_task":      {SkipStructs: skipped(pythonOnly, "GenImageTaskResult")},
 	"conversation": {SkipStructs: skipped(pythonOnly, "ConversationResult")},
 	"wake_word": {
-		NoServices:  "wake word engines define no services",
-		SkipStructs: skipped(pythonOnly, "DetectionResult"),
+		NoServices:      "wake word engines define no services",
+		SkipStructs:     skipped(pythonOnly, "DetectionResult"),
+		NoDeveloperPage: noEntityPage,
 	},
 
 	// ---- Why a domain has no services ----
@@ -174,9 +176,14 @@ var Domains = map[string]Domain{
 
 	// ---- Not entities ----
 
-	"device_trigger": {NoDevice: "not an entity: Home Assistant only reads trigger events from the configured topic"},
-	"tag":            {NoDevice: "not an entity: Home Assistant only reads scans from the configured topic"},
+	"device_trigger": {
+		NoDevice:          "not an entity: Home Assistant only reads trigger events from the configured topic",
+		NoIntegrationPage: "only the MQTT page exists; /integrations/device_trigger/ answered 404 on 2026-11-30",
+	},
+	"tag": {NoDevice: "not an entity: Home Assistant only reads scans from the configured topic"},
 }
+
+const noEntityPage = "its developer documentation URL redirected to the site root on 2026-11-30"
 
 var assistMedia = forced(Any, "a media id, or the object a media selector produces")
 

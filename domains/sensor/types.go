@@ -294,14 +294,18 @@ func (v *StateValue) UnmarshalJSON(data []byte) error {
 //
 // See: https://www.home-assistant.io/integrations/sensor/
 type Attributes struct {
-	// DeviceClass is the "device_class" attribute.
+	// DeviceClass is the "device_class" attribute. Over MQTT it comes from the
+	// device_class option.
 	DeviceClass *DeviceClass `json:"device_class,omitempty"`
 	// LastReset is the "last_reset" attribute (Last reset).
 	LastReset *string `json:"last_reset,omitempty"`
-	// Options is the "options" attribute (Possible states).
+	// Options is the "options" attribute (Possible states). Over MQTT it comes
+	// from the options option.
 	Options *[]string `json:"options,omitempty"`
-	// StateClass is the "state_class" attribute (State class).
+	// StateClass is the "state_class" attribute (State class). Over MQTT it comes
+	// from the state_class option.
 	StateClass *StateClass `json:"state_class,omitempty"`
-	// UnitOfMeasurement is the "unit_of_measurement" attribute.
+	// UnitOfMeasurement is the "unit_of_measurement" attribute. Over MQTT it
+	// comes from the unit_of_measurement option.
 	UnitOfMeasurement *string `json:"unit_of_measurement,omitempty"`
 }

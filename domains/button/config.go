@@ -20,18 +20,21 @@ type Config struct {
 	// AvailabilityTemplate is the "availability_template" option.
 	AvailabilityTemplate *ha.Template `json:"availability_template,omitempty"`
 	// AvailabilityTopic is the "availability_topic" option. Topic to receive the
-	// availability payload on.
+	// availability payload on. NewDevice defaults it to <base>/availability.
 	AvailabilityTopic *string `json:"availability_topic,omitempty"`
-	// CommandTemplate is the "command_template" option.
+	// CommandTemplate is the "command_template" option. Only Home Assistant
+	// renders templates: with it set, Entity refuses to publish to command_topic.
 	CommandTemplate *ha.Template `json:"command_template,omitempty"`
-	// CommandTopic is the "command_topic" option. Required.
+	// CommandTopic is the "command_topic" option. Required. Entity.Press
+	// publishes to it. Device.OnPressCommand receives what is published to it.
+	// NewDevice defaults it to <base>/press/set.
 	CommandTopic string `json:"command_topic,omitempty"`
 	// DefaultEntityId is the "default_entity_id" option.
 	DefaultEntityId *string `json:"default_entity_id,omitempty"`
 	// Device is the "device" option.
 	Device *ha.MQTTDeviceDetails `json:"device,omitempty"`
 	// DeviceClass is the "device_class" option. Allowed: "identify", "restart",
-	// "update".
+	// "update". Over MQTT, Entity reports it as the "device_class" attribute.
 	DeviceClass DeviceClass `json:"device_class,omitempty"`
 	// EnabledByDefault is the "enabled_by_default" option.
 	//
@@ -53,7 +56,8 @@ type Config struct {
 	Icon *ha.Icon `json:"icon,omitempty"`
 	// JsonAttributesTemplate is the "json_attributes_template" option.
 	JsonAttributesTemplate *ha.Template `json:"json_attributes_template,omitempty"`
-	// JsonAttributesTopic is the "json_attributes_topic" option.
+	// JsonAttributesTopic is the "json_attributes_topic" option. The library does
+	// not use it: extra attributes in a JSON document, which is not offered yet.
 	JsonAttributesTopic *string `json:"json_attributes_topic,omitempty"`
 	// MessageExpiryInterval is the "message_expiry_interval" option. Retention
 	// time interval for published message.
@@ -73,7 +77,8 @@ type Config struct {
 	// Default: "offline"
 	PayloadNotAvailable *string `json:"payload_not_available,omitempty"`
 	// PayloadPress is the "payload_press" option. The payload to send when the
-	// button is triggered.
+	// button is triggered. Entity.Press publishes it. Device.OnPressCommand
+	// matches the received payload against it.
 	//
 	// Default: "PRESS"
 	PayloadPress *string `json:"payload_press,omitempty"`

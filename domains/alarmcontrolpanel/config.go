@@ -20,12 +20,13 @@ type Config struct {
 	// AvailabilityTemplate is the "availability_template" option.
 	AvailabilityTemplate *ha.Template `json:"availability_template,omitempty"`
 	// AvailabilityTopic is the "availability_topic" option. Topic to receive the
-	// availability payload on.
+	// availability payload on. NewDevice defaults it to <base>/availability.
 	AvailabilityTopic *string `json:"availability_topic,omitempty"`
 	// Code is the "code" option.
 	Code *string `json:"code,omitempty"`
 	// CodeArmRequired is the "code_arm_required" option. If set, the code is
-	// required to arm the alarm. If not set, the code is not validated.
+	// required to arm the alarm. If not set, the code is not validated. Over
+	// MQTT, Entity reports it as the "code_arm_required" attribute.
 	//
 	// Default: true
 	CodeArmRequired *bool `json:"code_arm_required,omitempty"`
@@ -40,11 +41,23 @@ type Config struct {
 	//
 	// Default: true
 	CodeTriggerRequired *bool `json:"code_trigger_required,omitempty"`
-	// CommandTemplate is the "command_template" option.
+	// CommandTemplate is the "command_template" option. Only Home Assistant
+	// renders templates: with it set, Entity refuses to publish to command_topic.
 	//
 	// Default: "{{action}}"
 	CommandTemplate *ha.Template `json:"command_template,omitempty"`
-	// CommandTopic is the "command_topic" option. Required.
+	// CommandTopic is the "command_topic" option. Required. Entity.AlarmArmAway
+	// publishes to it. Entity.AlarmArmCustomBypass publishes to it.
+	// Entity.AlarmArmHome publishes to it. Entity.AlarmArmNight publishes to it.
+	// Entity.AlarmArmVacation publishes to it. Entity.AlarmDisarm publishes to
+	// it. Entity.AlarmTrigger publishes to it. Device.OnAlarmArmAwayCommand
+	// receives what is published to it. Device.OnAlarmArmCustomBypassCommand
+	// receives what is published to it. Device.OnAlarmArmHomeCommand receives
+	// what is published to it. Device.OnAlarmArmNightCommand receives what is
+	// published to it. Device.OnAlarmArmVacationCommand receives what is
+	// published to it. Device.OnAlarmDisarmCommand receives what is published to
+	// it. Device.OnAlarmTriggerCommand receives what is published to it.
+	// NewDevice defaults it to <base>/alarm_arm_away/set.
 	CommandTopic string `json:"command_topic,omitempty"`
 	// DefaultEntityId is the "default_entity_id" option.
 	DefaultEntityId *string `json:"default_entity_id,omitempty"`
@@ -70,7 +83,8 @@ type Config struct {
 	Icon *ha.Icon `json:"icon,omitempty"`
 	// JsonAttributesTemplate is the "json_attributes_template" option.
 	JsonAttributesTemplate *ha.Template `json:"json_attributes_template,omitempty"`
-	// JsonAttributesTopic is the "json_attributes_topic" option.
+	// JsonAttributesTopic is the "json_attributes_topic" option. The library does
+	// not use it: extra attributes in a JSON document, which is not offered yet.
 	JsonAttributesTopic *string `json:"json_attributes_topic,omitempty"`
 	// MessageExpiryInterval is the "message_expiry_interval" option. Retention
 	// time interval for published message.
@@ -80,27 +94,35 @@ type Config struct {
 	// Origin is the "origin" option.
 	Origin *ha.DeviceOrigin `json:"origin,omitempty"`
 	// PayloadArmAway is the "payload_arm_away" option. The payload sent when an
-	// "arm away" command is issued.
+	// "arm away" command is issued. Entity.AlarmArmAway publishes it.
+	// Device.OnAlarmArmAwayCommand matches the received payload against it.
 	//
 	// Default: "ARM_AWAY"
 	PayloadArmAway *string `json:"payload_arm_away,omitempty"`
 	// PayloadArmCustomBypass is the "payload_arm_custom_bypass" option. The
 	// payload sent when an "arm custom bypass" command is issued.
+	// Entity.AlarmArmCustomBypass publishes it.
+	// Device.OnAlarmArmCustomBypassCommand matches the received payload against
+	// it.
 	//
 	// Default: "ARM_CUSTOM_BYPASS"
 	PayloadArmCustomBypass *string `json:"payload_arm_custom_bypass,omitempty"`
 	// PayloadArmHome is the "payload_arm_home" option. The payload sent when an
-	// "arm home" command is issued.
+	// "arm home" command is issued. Entity.AlarmArmHome publishes it.
+	// Device.OnAlarmArmHomeCommand matches the received payload against it.
 	//
 	// Default: "ARM_HOME"
 	PayloadArmHome *string `json:"payload_arm_home,omitempty"`
 	// PayloadArmNight is the "payload_arm_night" option. The payload sent when an
-	// "arm night" command is issued.
+	// "arm night" command is issued. Entity.AlarmArmNight publishes it.
+	// Device.OnAlarmArmNightCommand matches the received payload against it.
 	//
 	// Default: "ARM_NIGHT"
 	PayloadArmNight *string `json:"payload_arm_night,omitempty"`
 	// PayloadArmVacation is the "payload_arm_vacation" option. The payload sent
-	// when an "arm vacation" command is issued.
+	// when an "arm vacation" command is issued. Entity.AlarmArmVacation publishes
+	// it. Device.OnAlarmArmVacationCommand matches the received payload against
+	// it.
 	//
 	// Default: "ARM_VACATION"
 	PayloadArmVacation *string `json:"payload_arm_vacation,omitempty"`
@@ -109,7 +131,8 @@ type Config struct {
 	//
 	// Default: "online"
 	PayloadAvailable *string `json:"payload_available,omitempty"`
-	// PayloadDisarm is the "payload_disarm" option.
+	// PayloadDisarm is the "payload_disarm" option. Entity.AlarmDisarm publishes
+	// it. Device.OnAlarmDisarmCommand matches the received payload against it.
 	//
 	// Default: "DISARM"
 	PayloadDisarm *string `json:"payload_disarm,omitempty"`
@@ -119,7 +142,8 @@ type Config struct {
 	// Default: "offline"
 	PayloadNotAvailable *string `json:"payload_not_available,omitempty"`
 	// PayloadTrigger is the "payload_trigger" option. The payload sent when a
-	// "trigger alarm" command is issued.
+	// "trigger alarm" command is issued. Entity.AlarmTrigger publishes it.
+	// Device.OnAlarmTriggerCommand matches the received payload against it.
 	//
 	// Default: "TRIGGER"
 	PayloadTrigger *string `json:"payload_trigger,omitempty"`
@@ -131,7 +155,9 @@ type Config struct {
 	//
 	// Default: false
 	Retain *bool `json:"retain,omitempty"`
-	// StateTopic is the "state_topic" option. Required.
+	// StateTopic is the "state_topic" option. Required. Over MQTT, Entity reads
+	// the entity state from it. Device.ReportState publishes to it. NewDevice
+	// defaults it to <base>/state.
 	StateTopic string `json:"state_topic,omitempty"`
 	// SupportedFeatures is the "supported_features" option. The features that the
 	// entity supports. Allowed: "arm_home", "arm_away", "arm_night",
@@ -142,7 +168,10 @@ type Config struct {
 	SupportedFeatures []string `json:"supported_features,omitempty"`
 	// UniqueId is the "unique_id" option.
 	UniqueId *string `json:"unique_id,omitempty"`
-	// ValueTemplate is the "value_template" option.
+	// ValueTemplate is the "value_template" option. Only Home Assistant renders
+	// templates: with it set, Entity skips state_topic when reading state. It
+	// applies to every state topic without a template of its own; Entity skips
+	// those topics when reading state.
 	ValueTemplate *ha.Template `json:"value_template,omitempty"`
 	// VisibleByDefault is the "visible_by_default" option.
 	//

@@ -20,14 +20,24 @@ type Config struct {
 	// AvailabilityTemplate is the "availability_template" option.
 	AvailabilityTemplate *ha.Template `json:"availability_template,omitempty"`
 	// AvailabilityTopic is the "availability_topic" option. Topic to receive the
-	// availability payload on.
+	// availability payload on. NewDevice defaults it to <base>/availability.
 	AvailabilityTopic *string `json:"availability_topic,omitempty"`
 	// CleanSegmentsCommandTemplate is the "clean_segments_command_template"
 	// option.
 	CleanSegmentsCommandTemplate *ha.Template `json:"clean_segments_command_template,omitempty"`
-	// CleanSegmentsCommandTopic is the "clean_segments_command_topic" option.
+	// CleanSegmentsCommandTopic is the "clean_segments_command_topic" option. The
+	// library does not use it: not offered yet; adding it is additive.
 	CleanSegmentsCommandTopic *string `json:"clean_segments_command_topic,omitempty"`
-	// CommandTopic is the "command_topic" option.
+	// CommandTopic is the "command_topic" option. Entity.CleanSpot publishes to
+	// it. Entity.Locate publishes to it. Entity.Pause publishes to it.
+	// Entity.ReturnToBase publishes to it. Entity.Start publishes to it.
+	// Entity.Stop publishes to it. Device.OnCleanSpotCommand receives what is
+	// published to it. Device.OnLocateCommand receives what is published to it.
+	// Device.OnPauseCommand receives what is published to it.
+	// Device.OnReturnToBaseCommand receives what is published to it.
+	// Device.OnStartCommand receives what is published to it.
+	// Device.OnStopCommand receives what is published to it. NewDevice defaults
+	// it to <base>/clean_spot/set.
 	CommandTopic *string `json:"command_topic,omitempty"`
 	// DefaultEntityId is the "default_entity_id" option.
 	DefaultEntityId *string `json:"default_entity_id,omitempty"`
@@ -47,7 +57,8 @@ type Config struct {
 	// EntityPicture is the "entity_picture" option. An URL to a picture to be
 	// assigned.
 	EntityPicture *string `json:"entity_picture,omitempty"`
-	// FanSpeedList is the "fan_speed_list" option.
+	// FanSpeedList is the "fan_speed_list" option. Over MQTT, Entity reports it
+	// as the "fan_speed_list" attribute.
 	FanSpeedList []string `json:"fan_speed_list,omitempty"`
 	// Group is the "group" option.
 	Group []string `json:"group,omitempty"`
@@ -55,7 +66,8 @@ type Config struct {
 	Icon *ha.Icon `json:"icon,omitempty"`
 	// JsonAttributesTemplate is the "json_attributes_template" option.
 	JsonAttributesTemplate *ha.Template `json:"json_attributes_template,omitempty"`
-	// JsonAttributesTopic is the "json_attributes_topic" option.
+	// JsonAttributesTopic is the "json_attributes_topic" option. The library does
+	// not use it: extra attributes in a JSON document, which is not offered yet.
 	JsonAttributesTopic *string `json:"json_attributes_topic,omitempty"`
 	// MessageExpiryInterval is the "message_expiry_interval" option. Retention
 	// time interval for published message.
@@ -69,11 +81,14 @@ type Config struct {
 	//
 	// Default: "online"
 	PayloadAvailable *string `json:"payload_available,omitempty"`
-	// PayloadCleanSpot is the "payload_clean_spot" option.
+	// PayloadCleanSpot is the "payload_clean_spot" option. Entity.CleanSpot
+	// publishes it. Device.OnCleanSpotCommand matches the received payload
+	// against it.
 	//
 	// Default: "clean_spot"
 	PayloadCleanSpot *string `json:"payload_clean_spot,omitempty"`
-	// PayloadLocate is the "payload_locate" option.
+	// PayloadLocate is the "payload_locate" option. Entity.Locate publishes it.
+	// Device.OnLocateCommand matches the received payload against it.
 	//
 	// Default: "locate"
 	PayloadLocate *string `json:"payload_locate,omitempty"`
@@ -82,19 +97,24 @@ type Config struct {
 	//
 	// Default: "offline"
 	PayloadNotAvailable *string `json:"payload_not_available,omitempty"`
-	// PayloadPause is the "payload_pause" option.
+	// PayloadPause is the "payload_pause" option. Entity.Pause publishes it.
+	// Device.OnPauseCommand matches the received payload against it.
 	//
 	// Default: "pause"
 	PayloadPause *string `json:"payload_pause,omitempty"`
 	// PayloadReturnToBase is the "payload_return_to_base" option.
+	// Entity.ReturnToBase publishes it. Device.OnReturnToBaseCommand matches the
+	// received payload against it.
 	//
 	// Default: "return_to_base"
 	PayloadReturnToBase *string `json:"payload_return_to_base,omitempty"`
-	// PayloadStart is the "payload_start" option.
+	// PayloadStart is the "payload_start" option. Entity.Start publishes it.
+	// Device.OnStartCommand matches the received payload against it.
 	//
 	// Default: "start"
 	PayloadStart *string `json:"payload_start,omitempty"`
-	// PayloadStop is the "payload_stop" option.
+	// PayloadStop is the "payload_stop" option. Entity.Stop publishes it.
+	// Device.OnStopCommand matches the received payload against it.
 	//
 	// Default: "stop"
 	PayloadStop *string `json:"payload_stop,omitempty"`
@@ -106,11 +126,15 @@ type Config struct {
 	//
 	// Default: false
 	Retain *bool `json:"retain,omitempty"`
-	// SendCommandTopic is the "send_command_topic" option.
+	// SendCommandTopic is the "send_command_topic" option. The library does not
+	// use it: not offered yet; adding it is additive.
 	SendCommandTopic *string `json:"send_command_topic,omitempty"`
-	// SetFanSpeedTopic is the "set_fan_speed_topic" option.
+	// SetFanSpeedTopic is the "set_fan_speed_topic" option. Entity.SetFanSpeed
+	// publishes to it. Device.OnFanSpeedCommand receives what is published to it.
+	// NewDevice defaults it to <base>/set_fan_speed/set.
 	SetFanSpeedTopic *string `json:"set_fan_speed_topic,omitempty"`
-	// StateTopic is the "state_topic" option.
+	// StateTopic is the "state_topic" option. The library does not use it:
+	// carries a JSON document, which is not decoded yet.
 	StateTopic *string `json:"state_topic,omitempty"`
 	// SupportedFeatures is the "supported_features" option. The features that the
 	// entity supports. Allowed: "start", "pause", "stop", "return_home",

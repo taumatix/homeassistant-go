@@ -7,6 +7,13 @@
 //
 // No method for assist_satellite.ask_question, which only answer with data:
 // call api.Client.CallServiceForResponse.
+//
+// Home Assistant documents the domain here:
+//
+// Integration: https://www.home-assistant.io/integrations/assist_satellite/
+//
+// Entity model (developers):
+// https://contributors.home-assistant.io/core/entities/assist-satellite/
 package assistsatellite
 
 import (

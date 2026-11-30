@@ -7,6 +7,15 @@
 // Device serves one over MQTT.
 //
 // The MQTT event payload is a JSON document and is not decoded yet.
+//
+// Home Assistant documents the domain here:
+//
+// Integration: https://www.home-assistant.io/integrations/event/
+//
+// MQTT discovery: https://www.home-assistant.io/integrations/event.mqtt/
+//
+// Entity model (developers):
+// https://contributors.home-assistant.io/core/entities/event/
 package event
 
 import (

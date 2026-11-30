@@ -1,0 +1,14 @@
+<p>You can test code that uses the library without a Home Assistant, at two levels.</p>
+
+<h2 id="above-the-wire">Above the wire: fake the transport</h2>
+<p>Implement <code>entity.Transport</code> and <code>entity.Link</code> and pass your fake to any domain package. These two interfaces do not gain methods within a major version.</p>
+
+<h2 id="rest">At the wire: a fake REST API</h2>
+<p><code>api/apitest</code> is an HTTP server that answers as you script it and records each request. A real <code>api.Client</code> talks to it.</p>
+{{file "api/apitest/example_test.go"}}
+
+<h2 id="mqtt">At the wire: a real MQTT broker</h2>
+<p><code>mqtt/mqtttest</code> starts a broker inside the test process. A real <code>mqtt.Client</code> connects to it, and the broker can publish commands, refuse or stall subscriptions, and drop a connection.</p>
+{{file "mqtt/mqtttest/example_test.go"}}
+
+<p>Neither fake behaves like Home Assistant. For that, run your code against a real one, for example from its <a href="https://www.home-assistant.io/installation/">container image</a>.</p>

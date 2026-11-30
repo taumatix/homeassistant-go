@@ -38,6 +38,7 @@ type Attributes struct {
 	ActivityList *[]string `json:"activity_list,omitempty"`
 	// CurrentActivity is the "current_activity" attribute.
 	CurrentActivity *string `json:"current_activity,omitempty"`
-	// SupportedFeatures is the "supported_features" attribute.
+	// SupportedFeatures is the "supported_features" attribute. A set of Feature
+	// flags.
 	SupportedFeatures Feature `json:"supported_features,omitempty"`
 }

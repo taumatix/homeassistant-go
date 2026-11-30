@@ -138,9 +138,11 @@ type Attributes struct {
 	// ChangedBy is the "changed_by" attribute (Changed by).
 	ChangedBy *string `json:"changed_by,omitempty"`
 	// CodeArmRequired is the "code_arm_required" attribute (Code for arming).
+	// Over MQTT it comes from the code_arm_required option.
 	CodeArmRequired bool `json:"code_arm_required,omitempty"`
 	// CodeFormat is the "code_format" attribute (Code format).
 	CodeFormat *CodeFormat `json:"code_format,omitempty"`
-	// SupportedFeatures is the "supported_features" attribute.
+	// SupportedFeatures is the "supported_features" attribute. A set of Feature
+	// flags.
 	SupportedFeatures Feature `json:"supported_features,omitempty"`
 }

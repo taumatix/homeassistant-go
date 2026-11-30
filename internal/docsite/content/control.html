@@ -1,0 +1,33 @@
+<p>A domain package takes any <code>entity.Transport</code>. Both <code>*api.Client</code> and <code>*mqtt.Client</code> are one, so the calls below are the same for either.</p>
+
+<h2 id="get">Get and command</h2>
+{{snippet "command"}}
+<p><code>Get</code> does no I/O. An id that does not exist is reported by the first method that needs it. The id means:</p>
+<ul>
+  <li><strong>over HTTP</strong>, an entity id, with or without its <code>domain.</code> prefix;</li>
+  <li><strong>over MQTT</strong>, a discovery object path (<code>object_id</code> or <code>node_id/object_id</code>) or a <code>unique_id</code>.</li>
+</ul>
+
+<h2 id="state">Read the state</h2>
+{{snippet "read-state"}}
+
+<h2 id="watch">Watch changes</h2>
+{{snippet "watch"}}
+<p>Call the returned function to stop. A change whose attributes do not decode into the typed struct is not delivered. It goes to <code>WithOnError</code> instead, so set it. Read <a href="/guides/operating/#http-subscriptions">what happens to HTTP subscriptions when the connection drops</a>.</p>
+
+<h2 id="list">List entities</h2>
+{{snippet "list"}}
+<p>Over HTTP this is every entity of the domain that Home Assistant has. Over MQTT it is the entities announced through discovery.</p>
+
+<h2 id="mqtt">Switch to MQTT</h2>
+{{snippet "over-mqtt"}}
+<p>Over MQTT, commands go to the topics in the entity's discovery config, and the state is assembled from its state topics. Two things only Home Assistant can do:</p>
+<ul>
+  <li><strong>Services without a topic</strong> return <code>ha.ErrNotSupportedOverMQTT</code>.</li>
+  <li><strong>Jinja templates.</strong> A command whose topic has a template is refused. A state topic with a template, including through <code>value_template</code>, is skipped, so the attributes it would fill stay empty.</li>
+</ul>
+{{snippet "not-over-mqtt"}}
+<p>Each domain page has a table of which command works on which transport, for example <a href="/entities/cover/#commands">cover</a>.</p>
+
+<h2 id="untyped">Commands the packages do not cover</h2>
+<p><code>Entity.Execute</code> takes an <code>entity.Command</code> naming a service, MQTT topics, or both. Over HTTP you can also <a href="/guides/rest-websocket/">call any service by name</a>.</p>

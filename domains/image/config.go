@@ -20,7 +20,7 @@ type Config struct {
 	// AvailabilityTemplate is the "availability_template" option.
 	AvailabilityTemplate *ha.Template `json:"availability_template,omitempty"`
 	// AvailabilityTopic is the "availability_topic" option. Topic to receive the
-	// availability payload on.
+	// availability payload on. NewDevice defaults it to <base>/availability.
 	AvailabilityTopic *string `json:"availability_topic,omitempty"`
 	// ContentType is the "content_type" option. The content type or the image
 	// data that is received at the image topic.
@@ -50,11 +50,13 @@ type Config struct {
 	// ImageEncoding is the "image_encoding" option. Select the encoding of the
 	// received image data. Allowed: "b64", "raw".
 	ImageEncoding *string `json:"image_encoding,omitempty"`
-	// ImageTopic is the "image_topic" option.
+	// ImageTopic is the "image_topic" option. The library does not use it:
+	// carries image bytes or their URL, which have no state representation.
 	ImageTopic *string `json:"image_topic,omitempty"`
 	// JsonAttributesTemplate is the "json_attributes_template" option.
 	JsonAttributesTemplate *ha.Template `json:"json_attributes_template,omitempty"`
-	// JsonAttributesTopic is the "json_attributes_topic" option.
+	// JsonAttributesTopic is the "json_attributes_topic" option. The library does
+	// not use it: extra attributes in a JSON document, which is not offered yet.
 	JsonAttributesTopic *string `json:"json_attributes_topic,omitempty"`
 	// MessageExpiryInterval is the "message_expiry_interval" option. Retention
 	// time interval for published message.
@@ -81,7 +83,9 @@ type Config struct {
 	UniqueId *string `json:"unique_id,omitempty"`
 	// UrlTemplate is the "url_template" option.
 	UrlTemplate *ha.Template `json:"url_template,omitempty"`
-	// UrlTopic is the "url_topic" option.
+	// UrlTopic is the "url_topic" option. NewDevice defaults it to <base>/url
+	// unless image_topic is set. The library does not use it: carries image bytes
+	// or their URL, which have no state representation.
 	UrlTopic *string `json:"url_topic,omitempty"`
 	// VisibleByDefault is the "visible_by_default" option.
 	//

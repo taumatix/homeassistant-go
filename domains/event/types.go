@@ -119,10 +119,12 @@ func (v *DoorbellEventType) UnmarshalJSON(data []byte) error {
 //
 // See: https://www.home-assistant.io/integrations/event/
 type Attributes struct {
-	// DeviceClass is the "device_class" attribute.
+	// DeviceClass is the "device_class" attribute. Over MQTT it comes from the
+	// device_class option.
 	DeviceClass *DeviceClass `json:"device_class,omitempty"`
 	// EventType is the "event_type" attribute (Event type).
 	EventType *string `json:"event_type,omitempty"`
-	// EventTypes is the "event_types" attribute (Event types).
+	// EventTypes is the "event_types" attribute (Event types). Over MQTT it comes
+	// from the event_types option.
 	EventTypes []string `json:"event_types,omitempty"`
 }

@@ -1,4 +1,15 @@
-.PHONY: test integration services-catalog compose-down generate generate-check fetch-spec spec-drift extract-test
+.PHONY: test integration services-catalog compose-down generate generate-check fetch-spec spec-drift extract-test docs docs-links docs-serve
+
+# docs builds the site served at homeassistant-go.taumatix.dev into _site/.
+docs:
+	go run ./cmd/docs -out _site
+
+# docs-links also fetches every page the site links to elsewhere (network).
+docs-links:
+	go run ./cmd/docs -out _site -check-links
+
+docs-serve: docs
+	python3 -m http.server --directory _site --bind 127.0.0.1 8000
 
 test:
 	go test ./...

@@ -5,6 +5,16 @@
 //
 // Entity controls one binary_sensor entity over HTTP or MQTT.
 // Device serves one over MQTT.
+//
+// Home Assistant documents the domain here:
+//
+// Integration: https://www.home-assistant.io/integrations/binary_sensor/
+//
+// MQTT discovery:
+// https://www.home-assistant.io/integrations/binary_sensor.mqtt/
+//
+// Entity model (developers):
+// https://contributors.home-assistant.io/core/entities/binary-sensor/
 package binarysensor
 
 import (

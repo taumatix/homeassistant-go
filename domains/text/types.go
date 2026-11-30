@@ -43,12 +43,16 @@ func (v *Mode) UnmarshalJSON(data []byte) error {
 //
 // See: https://www.home-assistant.io/integrations/text/
 type Attributes struct {
-	// Max is the "max" attribute (Max length).
+	// Max is the "max" attribute (Max length). Over MQTT it comes from the max
+	// option.
 	Max int `json:"max,omitempty"`
-	// Min is the "min" attribute (Min length).
+	// Min is the "min" attribute (Min length). Over MQTT it comes from the min
+	// option.
 	Min int `json:"min,omitempty"`
-	// Mode is the "mode" attribute (Mode).
+	// Mode is the "mode" attribute (Mode). Over MQTT it comes from the mode
+	// option.
 	Mode Mode `json:"mode,omitempty"`
-	// Pattern is the "pattern" attribute (Pattern).
+	// Pattern is the "pattern" attribute (Pattern). Over MQTT it comes from the
+	// pattern option.
 	Pattern *string `json:"pattern,omitempty"`
 }

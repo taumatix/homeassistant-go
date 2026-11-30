@@ -2,7 +2,7 @@
 {{commentLines .Doc}}
 type {{.Name}} struct {
 {{- range .Fields}}
-{{fieldDoc .Name .Doc .Default}}
+{{fieldDoc .Name (described .Doc .Usage) .Default}}
 {{.Name}} {{.Type}} `json:"{{.JSON}},omitempty"`
 {{- end}}
 }

@@ -1,0 +1,109 @@
+{{define "main"}}
+{{with .Domain}}
+<div class="hero compact"><div class="wrap">
+  <div class="crumbs"><a href="/entities/">Entities</a></div>
+  <h1>{{.Kind}}</h1>
+  <p class="lede">{{.Synopsis}}</p>
+  <div class="tags">
+    {{if .HTTP}}<span class="tag">Control: HTTP</span>{{end}}
+    {{if .MQTT}}<span class="tag">Control: MQTT</span>{{end}}
+    {{if .Serves}}<span class="tag">Serve a device</span>{{end}}
+    {{if .Config}}<span class="tag">Discovery config</span>{{end}}
+  </div>
+  <div class="install-chip mono">import "{{.ImportPath}}"</div>
+  <div class="pill-links">
+    {{range .Links}}<a class="btn" href="{{.URL}}">Home Assistant: {{.Title}} &#8599;</a>{{end}}
+    <a class="btn" href="https://pkg.go.dev/{{.ImportPath}}">pkg.go.dev &#8599;</a>
+  </div>
+</div></div>
+{{end}}
+<div class="wrap docs">
+  {{template "side" .}}
+  <div class="content">
+  {{with .Domain}}
+    <nav class="toc" aria-label="On this page">
+      <a href="#overview">Overview</a>
+      {{if .Commands}}<a href="#commands">Commands</a>{{end}}
+      {{range .Sections}}<a href="#{{.ID}}">{{.Title}}</a>{{end}}
+    </nav>
+
+    <section id="overview">
+      <h2>Overview</h2>
+      {{.Overview}}
+      {{range .QuickStart}}<h4>{{.Title}}</h4><pre><code>{{.Code}}</code></pre>{{end}}
+    </section>
+
+    {{if or .Commands .LeftOut}}
+    <section id="commands">
+      <h2>Commands</h2>
+      {{$mqtt := .MQTT}}
+      {{if .Commands}}
+      <p>What each <code>Entity</code> method does on each transport. {{if $mqtt}}MQTT publishes to the topic the entity's discovery config names in that option.{{else}}Home Assistant has no MQTT discovery for this domain.{{end}}</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Method</th><th>Over HTTP, calls</th>{{if $mqtt}}<th>Over MQTT, publishes to</th>{{end}}</tr></thead>
+        <tbody>
+        {{range .Commands}}<tr>
+          <td><a href="#Entity.{{.Method}}"><code>{{.Method}}</code></a></td>
+          <td>{{with .Service}}<code>{{.}}</code>{{else}}<span class="no">not available</span>{{end}}</td>
+          {{if $mqtt}}<td>{{range $i, $topic := .Topics}}{{if $i}}, {{end}}<a href="#config"><code>{{$topic}}</code></a>{{else}}<span class="no">not available</span>{{end}}</td>{{end}}
+        </tr>{{end}}
+        </tbody>
+      </table></div>
+      {{end}}
+      {{if .LeftOut}}
+      <h3>Services without a method</h3>
+      <p>Call these with <a href="/guides/rest-websocket/">the REST or WebSocket client</a>.</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Service</th><th>Why</th></tr></thead>
+        <tbody>
+        {{$kind := .Kind}}
+        {{range .LeftOut}}<tr><td><code>{{$kind}}.{{.Service}}</code></td><td class="desc">{{.LeftOut}}</td></tr>{{end}}
+        </tbody>
+      </table></div>
+      {{end}}
+    </section>
+    {{end}}
+
+    {{range .Sections}}
+    <section id="{{.ID}}">
+      <h2>{{.Title}}</h2>
+      {{range .Symbols}}{{template "symbol" .}}{{end}}
+    </section>
+    {{end}}
+  {{end}}
+  </div>
+</div>
+{{end}}
+
+{{define "symbol"}}
+<div class="symbol" id="{{.ID}}">
+  {{if .Values}}<h3><code>{{.Name}}</code></h3>{{end}}
+  <pre><code>{{.Signature}}</code></pre>
+  {{.Doc}}
+  {{with .Embeds}}<p>Embeds {{range $i, $e := .}}{{if $i}} and {{end}}{{with embedURL $e}}<a href="{{.}}"><code>{{$e}}</code></a>{{else}}<code>{{$e}}</code>{{end}}{{end}}, whose methods it has too.</p>{{end}}
+  {{if .Fields}}
+  <div class="table-wrap"><table>
+    <thead><tr><th>Field</th><th>Type</th><th>Wire key</th><th>Description</th></tr></thead>
+    <tbody>
+    {{range .Fields}}<tr id="{{.ID}}"><td class="key"><code>{{.Name}}</code></td><td><code>{{.Type}}</code></td><td><code>{{.Key}}</code></td><td class="desc">{{.Doc}}</td></tr>
+    {{end}}
+    </tbody>
+  </table></div>
+  {{end}}
+  {{if .Values}}
+  <div class="table-wrap"><table>
+    <thead><tr><th>Constant</th><th>Value</th></tr></thead>
+    <tbody>
+    {{range .Values}}<tr id="{{.ID}}"><td><code>{{.Name}}</code></td><td><code>{{.Value}}</code></td></tr>
+    {{end}}
+    </tbody>
+  </table></div>
+  {{end}}
+  {{if or .Funcs .Methods}}
+  <div class="nested">
+    {{range .Funcs}}{{template "symbol" .}}{{end}}
+    {{range .Methods}}{{template "symbol" .}}{{end}}
+  </div>
+  {{end}}
+</div>
+{{end}}

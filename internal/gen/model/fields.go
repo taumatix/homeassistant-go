@@ -41,7 +41,7 @@ func (b *builder) buildTypes() error {
 	for _, s := range structs {
 		built := Struct{
 			Name: b.structNames[s.Name],
-			Doc:  []string{fmt.Sprintf("%s is core's %s.", b.structNames[s.Name], s.Name), "", "See: " + b.url("")},
+			Doc:  append([]string{fmt.Sprintf("%s is core's %s.", b.structNames[s.Name], s.Name)}, b.seeAlso()...),
 		}
 		for _, f := range s.Fields {
 			fieldType, err := b.goType(f.Type)
@@ -135,10 +135,9 @@ func (b *builder) buildAttributes() error {
 	names := attributeNames(b.domain.Entity.Attributes)
 	built := &Struct{
 		Name: "Attributes",
-		Doc: []string{
+		Doc: append([]string{
 			fmt.Sprintf("Attributes are the state attributes of a %s entity, under the names Home Assistant publishes them with.", b.kind),
-			"", "See: " + b.url(""),
-		},
+		}, b.seeAlso()...),
 	}
 	failures := []error{}
 	for _, a := range b.domain.Entity.Attributes {
