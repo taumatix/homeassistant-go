@@ -1,0 +1,172 @@
+{
+  "entity": {
+    "attributes": [
+      {
+        "name": "entity_id",
+        "property": "entity_id",
+        "unresolved": "no annotated property found"
+      },
+      {
+        "name": "id",
+        "property": "id",
+        "unresolved": "no annotated property found"
+      }
+    ],
+    "enums": [],
+    "state": {
+      "reads": [
+        "__last_activated"
+      ]
+    }
+  },
+  "kind": "scene",
+  "mqtt": {
+    "fields": [
+      {
+        "group": "availability",
+        "name": "availability",
+        "type": "list[availability]"
+      },
+      {
+        "default": "latest",
+        "name": "availability_mode",
+        "type": "string",
+        "values": [
+          "all",
+          "any",
+          "latest"
+        ]
+      },
+      {
+        "name": "availability_template",
+        "type": "template"
+      },
+      {
+        "description": "Topic to receive the availability payload on",
+        "group": "availability",
+        "name": "availability_topic",
+        "type": "subscribe-topic"
+      },
+      {
+        "name": "command_topic",
+        "required": true,
+        "type": "publish-topic"
+      },
+      {
+        "name": "default_entity_id",
+        "type": "string"
+      },
+      {
+        "name": "device",
+        "type": "device"
+      },
+      {
+        "default": true,
+        "name": "enabled_by_default",
+        "type": "bool"
+      },
+      {
+        "default": "utf-8",
+        "name": "encoding",
+        "type": "string"
+      },
+      {
+        "name": "entity_category",
+        "type": "string",
+        "values": [
+          "config",
+          "diagnostic"
+        ]
+      },
+      {
+        "description": "An URL to a picture to be assigned.",
+        "name": "entity_picture",
+        "type": "string"
+      },
+      {
+        "name": "group",
+        "type": "list[string]"
+      },
+      {
+        "name": "icon",
+        "type": "icon"
+      },
+      {
+        "name": "json_attributes_template",
+        "type": "template"
+      },
+      {
+        "name": "json_attributes_topic",
+        "type": "subscribe-topic"
+      },
+      {
+        "description": "Retention time interval for published message.",
+        "name": "message_expiry_interval",
+        "type": "map[any]"
+      },
+      {
+        "name": "name",
+        "nullable": true,
+        "type": "string"
+      },
+      {
+        "name": "origin",
+        "type": "origin"
+      },
+      {
+        "default": "online",
+        "description": "The payload that indicates the device is available (defaults to 'online')",
+        "name": "payload_available",
+        "type": "string"
+      },
+      {
+        "default": "offline",
+        "description": "The payload that indicates the device is not available (defaults to 'offline')",
+        "name": "payload_not_available",
+        "type": "string"
+      },
+      {
+        "description": "The payload that represents the \"on\" state.",
+        "name": "payload_on",
+        "type": "string"
+      },
+      {
+        "default": 0,
+        "name": "qos",
+        "type": "int"
+      },
+      {
+        "default": false,
+        "name": "retain",
+        "type": "bool"
+      },
+      {
+        "name": "unique_id",
+        "type": "string"
+      },
+      {
+        "default": true,
+        "name": "visible_by_default",
+        "type": "bool"
+      }
+    ],
+    "wiring": {
+      "commands": {
+        "activate": [
+          "command_topic",
+          "payload_on"
+        ]
+      },
+      "fallbacks": {},
+      "seeds": {},
+      "subscriptions": {}
+    }
+  },
+  "serviceDescriptions": {
+    "apply": "Activates a scene with configuration.",
+    "create": "Creates a new scene.",
+    "delete": "Deletes a dynamically created scene.",
+    "reload": "Reloads the scenes from the YAML-configuration.",
+    "turn_on": "Activates a scene."
+  }
+}

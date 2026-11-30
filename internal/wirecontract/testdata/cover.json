@@ -1,0 +1,159 @@
+{
+  "discovery": {
+    "availability_topic": "homeassistant-go/cover/obj/availability",
+    "command_topic": "homeassistant-go/cover/obj/close_cover/set",
+    "name": "obj",
+    "position_topic": "homeassistant-go/cover/obj/position/state",
+    "set_position_topic": "homeassistant-go/cover/obj/set_position/set",
+    "state_topic": "homeassistant-go/cover/obj/state",
+    "tilt_command_topic": "homeassistant-go/cover/obj/tilt/set",
+    "tilt_status_topic": "homeassistant-go/cover/obj/tilt_status/state",
+    "unique_id": "obj"
+  },
+  "discoveryAllOptionsSet": {
+    "availability_mode": "cfg-availability_mode",
+    "availability_topic": "homeassistant-go/cover/full/availability",
+    "command_topic": "homeassistant-go/cover/full/close_cover/set",
+    "default_entity_id": "cfg-default_entity_id",
+    "encoding": "cfg-encoding",
+    "entity_category": "cfg-entity_category",
+    "entity_picture": "cfg-entity_picture",
+    "group": [
+      "sample"
+    ],
+    "icon": "cfg-icon",
+    "name": "full",
+    "position_closed": 5,
+    "position_open": 5,
+    "position_topic": "homeassistant-go/cover/full/position/state",
+    "qos": 5,
+    "set_position_topic": "homeassistant-go/cover/full/set_position/set",
+    "state_closed": "cfg-state_closed",
+    "state_closing": "cfg-state_closing",
+    "state_stopped": "cfg-state_stopped",
+    "state_topic": "homeassistant-go/cover/full/state",
+    "tilt_closed_value": 5,
+    "tilt_command_topic": "homeassistant-go/cover/full/tilt/set",
+    "tilt_max": 5,
+    "tilt_min": 5,
+    "tilt_opened_value": 5,
+    "tilt_status_topic": "homeassistant-go/cover/full/tilt_status/state",
+    "unique_id": "full"
+  },
+  "deviceStartup": [
+    "homeassistant-go/cover/obj/availability online",
+    "homeassistant/cover/obj/config {\"availability_topic\":\"homeassistant-go/cover/obj/availability\",\"command_topic\":\"homeassistant-go/cover/obj/close_cover/set\",\"name\":\"obj\",\"position_topic\":\"homeassistant-go/cover/obj/position/state\",\"set_position_topic\":\"homeassistant-go/cover/obj/set_position/set\",\"state_topic\":\"homeassistant-go/cover/obj/state\",\"tilt_command_topic\":\"homeassistant-go/cover/obj/tilt/set\",\"tilt_status_topic\":\"homeassistant-go/cover/obj/tilt_status/state\",\"unique_id\":\"obj\"}"
+  ],
+  "deviceCommands": [
+    "homeassistant-go/cover/obj/close_cover/set OPEN -\u003e OnOpenCoverCommand()",
+    "homeassistant-go/cover/obj/close_cover/set CLOSE -\u003e OnCloseCoverCommand()",
+    "homeassistant-go/cover/obj/close_cover/set STOP -\u003e OnStopCoverCommand()",
+    "homeassistant-go/cover/obj/set_position/set 21.5 -\u003e OnPositionCommand(21.5)",
+    "homeassistant-go/cover/obj/tilt/set 21.5 -\u003e OnTiltPositionCommand(21.5)"
+  ],
+  "deviceReports": {
+    "ReportAvailability": [
+      "homeassistant-go/cover/obj/availability online"
+    ],
+    "ReportCurrentCoverPosition": [
+      "homeassistant-go/cover/obj/position/state 21.5"
+    ],
+    "ReportCurrentCoverTiltPosition": [
+      "homeassistant-go/cover/obj/tilt_status/state 21.5"
+    ],
+    "ReportState": [
+      "homeassistant-go/cover/obj/state sample"
+    ]
+  },
+  "deviceDelete": [
+    "homeassistant-go/cover/obj/availability ",
+    "homeassistant-go/cover/obj/position/state ",
+    "homeassistant-go/cover/obj/state ",
+    "homeassistant-go/cover/obj/tilt_status/state ",
+    "homeassistant/cover/obj/config "
+  ],
+  "controllerCalls": {
+    "CloseCover": [
+      "ctl/command_topic CLOSE"
+    ],
+    "CloseCoverTilt": [
+      "error: not supported over MQTT"
+    ],
+    "OpenCover": [
+      "ctl/command_topic OPEN"
+    ],
+    "OpenCoverTilt": [
+      "error: not supported over MQTT"
+    ],
+    "SetPosition": [
+      "ctl/set_position_topic 21.5"
+    ],
+    "SetTiltPosition": [
+      "ctl/tilt_command_topic 21.5"
+    ],
+    "StopCover": [
+      "ctl/command_topic STOP"
+    ],
+    "StopCoverTilt": [
+      "error: not supported over MQTT"
+    ],
+    "Toggle": [
+      "error: not supported over MQTT"
+    ],
+    "ToggleCoverTilt": [
+      "error: not supported over MQTT"
+    ]
+  },
+  "controllerStates": [
+    "initial {\"EntityID\":\"ctl\",\"State\":\"unknown\",\"Attributes\":{}}",
+    "position_topic=21 {\"EntityID\":\"ctl\",\"State\":\"unknown\",\"Attributes\":{\"current_position\":21}}",
+    "position_topic=heat {\"EntityID\":\"ctl\",\"State\":\"unknown\",\"Attributes\":{}}",
+    "position_topic=ON {\"EntityID\":\"ctl\",\"State\":\"unknown\",\"Attributes\":{}}",
+    "position_topic=None {\"EntityID\":\"ctl\",\"State\":\"unknown\",\"Attributes\":{}}",
+    "state_topic=21 {\"EntityID\":\"ctl\",\"State\":\"21\",\"Attributes\":{}}",
+    "state_topic=heat {\"EntityID\":\"ctl\",\"State\":\"heat\",\"Attributes\":{}}",
+    "state_topic=ON {\"EntityID\":\"ctl\",\"State\":\"on\",\"Attributes\":{}}",
+    "state_topic=None {\"EntityID\":\"ctl\",\"State\":\"none\",\"Attributes\":{}}",
+    "tilt_status_topic=21 {\"EntityID\":\"ctl\",\"State\":\"none\",\"Attributes\":{\"current_tilt_position\":21}}",
+    "tilt_status_topic=heat {\"EntityID\":\"ctl\",\"State\":\"none\",\"Attributes\":{}}",
+    "tilt_status_topic=ON {\"EntityID\":\"ctl\",\"State\":\"none\",\"Attributes\":{}}",
+    "tilt_status_topic=None {\"EntityID\":\"ctl\",\"State\":\"none\",\"Attributes\":{}}"
+  ],
+  "httpCalls": {
+    "CloseCover": [
+      "POST /api/services/cover/close_cover {\"entity_id\":\"cover.obj\"}"
+    ],
+    "CloseCoverTilt": [
+      "POST /api/services/cover/close_cover_tilt {\"entity_id\":\"cover.obj\"}"
+    ],
+    "OpenCover": [
+      "POST /api/services/cover/open_cover {\"entity_id\":\"cover.obj\"}"
+    ],
+    "OpenCoverTilt": [
+      "POST /api/services/cover/open_cover_tilt {\"entity_id\":\"cover.obj\"}"
+    ],
+    "SetPosition": [
+      "POST /api/services/cover/set_cover_position {\"entity_id\":\"cover.obj\",\"position\":21.5}"
+    ],
+    "SetTiltPosition": [
+      "POST /api/services/cover/set_cover_tilt_position {\"entity_id\":\"cover.obj\",\"tilt_position\":21.5}"
+    ],
+    "StopCover": [
+      "POST /api/services/cover/stop_cover {\"entity_id\":\"cover.obj\"}"
+    ],
+    "StopCoverTilt": [
+      "POST /api/services/cover/stop_cover_tilt {\"entity_id\":\"cover.obj\"}"
+    ],
+    "Toggle": [
+      "POST /api/services/cover/toggle {\"entity_id\":\"cover.obj\"}"
+    ],
+    "ToggleCoverTilt": [
+      "POST /api/services/cover/toggle_cover_tilt {\"entity_id\":\"cover.obj\"}"
+    ]
+  },
+  "httpState": {
+    "EntityID": "cover.obj",
+    "State": "heat",
+    "Attributes": {}
+  }
+}

@@ -1,0 +1,112 @@
+{
+  "entity": {
+    "attributes": [
+      {
+        "name": "supported_features",
+        "property": "supported_features",
+        "type": "flags"
+      }
+    ],
+    "enums": [
+      {
+        "members": [
+          {
+            "name": "INITIAL_STATE",
+            "value": "initial_state"
+          },
+          {
+            "name": "CREATED",
+            "value": "created"
+          },
+          {
+            "name": "UPDATED",
+            "value": "updated"
+          },
+          {
+            "name": "DELETED",
+            "value": "deleted"
+          },
+          {
+            "name": "CONTENT_ADDED",
+            "value": "content_added"
+          }
+        ],
+        "name": "ChatLogEventType"
+      },
+      {
+        "flags": true,
+        "members": [
+          {
+            "name": "CONTROL",
+            "value": 1
+          }
+        ],
+        "name": "ConversationEntityFeature"
+      },
+      {
+        "members": [
+          {
+            "name": "ASYNC_PROCESS",
+            "value": "async_process"
+          },
+          {
+            "name": "AGENT_DETAIL",
+            "value": "agent_detail"
+          },
+          {
+            "name": "TOOL_CALL",
+            "value": "tool_call"
+          },
+          {
+            "name": "TURN_CONTENT",
+            "value": "turn_content"
+          }
+        ],
+        "name": "ConversationTraceEventType"
+      },
+      {
+        "members": [
+          {
+            "name": "CONFIG",
+            "value": "config"
+          },
+          {
+            "name": "TRIGGER",
+            "value": "trigger"
+          }
+        ],
+        "name": "IntentSource"
+      }
+    ],
+    "state": {
+      "reads": [
+        "__last_activity"
+      ]
+    },
+    "structs": [
+      {
+        "fields": [
+          {
+            "name": "response"
+          },
+          {
+            "name": "conversation_id",
+            "nullable": true,
+            "type": "string"
+          },
+          {
+            "name": "continue_conversation",
+            "type": "bool"
+          }
+        ],
+        "name": "ConversationResult",
+        "notOnTheWire": "response: <class 'homeassistant.helpers.intent.IntentResponse'>"
+      }
+    ]
+  },
+  "kind": "conversation",
+  "serviceDescriptions": {
+    "process": "Sends text to a conversation agent for processing.",
+    "reload": "Reloads the intent configuration of conversation agents."
+  }
+}

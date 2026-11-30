@@ -1,0 +1,353 @@
+{
+  "entity": {
+    "attributes": [
+      {
+        "description": "Position",
+        "name": "current_position",
+        "nullable": true,
+        "property": "current_valve_position",
+        "type": "int"
+      },
+      {
+        "name": "device_class",
+        "nullable": true,
+        "property": "device_class",
+        "type": "enum:ValveDeviceClass"
+      },
+      {
+        "name": "is_closed",
+        "nullable": true,
+        "property": "is_closed",
+        "type": "bool"
+      },
+      {
+        "name": "supported_features",
+        "property": "supported_features",
+        "type": "flags"
+      }
+    ],
+    "enums": [
+      {
+        "members": [
+          {
+            "name": "WATER",
+            "value": "water"
+          },
+          {
+            "name": "GAS",
+            "value": "gas"
+          }
+        ],
+        "name": "ValveDeviceClass"
+      },
+      {
+        "flags": true,
+        "members": [
+          {
+            "name": "OPEN",
+            "value": 1
+          },
+          {
+            "name": "CLOSE",
+            "value": 2
+          },
+          {
+            "name": "SET_POSITION",
+            "value": 4
+          },
+          {
+            "name": "STOP",
+            "value": 8
+          }
+        ],
+        "name": "ValveEntityFeature"
+      },
+      {
+        "members": [
+          {
+            "name": "OPENING",
+            "value": "opening"
+          },
+          {
+            "name": "CLOSING",
+            "value": "closing"
+          },
+          {
+            "name": "CLOSED",
+            "value": "closed"
+          },
+          {
+            "name": "OPEN",
+            "value": "open"
+          }
+        ],
+        "name": "ValveState"
+      }
+    ],
+    "state": {
+      "enum": "ValveState",
+      "reads": [
+        "reports_position",
+        "is_opening",
+        "__is_last_toggle_direction_open",
+        "is_closing",
+        "current_valve_position",
+        "is_closed"
+      ],
+      "values": [
+        "closed",
+        "closing",
+        "open",
+        "opening",
+        "stopped"
+      ]
+    }
+  },
+  "kind": "valve",
+  "mqtt": {
+    "fields": [
+      {
+        "group": "availability",
+        "name": "availability",
+        "type": "list[availability]"
+      },
+      {
+        "default": "latest",
+        "name": "availability_mode",
+        "type": "string",
+        "values": [
+          "all",
+          "any",
+          "latest"
+        ]
+      },
+      {
+        "name": "availability_template",
+        "type": "template"
+      },
+      {
+        "description": "Topic to receive the availability payload on",
+        "group": "availability",
+        "name": "availability_topic",
+        "type": "subscribe-topic"
+      },
+      {
+        "name": "command_template",
+        "type": "template"
+      },
+      {
+        "name": "command_topic",
+        "type": "publish-topic"
+      },
+      {
+        "name": "default_entity_id",
+        "type": "string"
+      },
+      {
+        "name": "device",
+        "type": "device"
+      },
+      {
+        "name": "device_class",
+        "nullable": true,
+        "type": "string",
+        "values": [
+          "water",
+          "gas"
+        ]
+      },
+      {
+        "default": true,
+        "name": "enabled_by_default",
+        "type": "bool"
+      },
+      {
+        "default": "utf-8",
+        "name": "encoding",
+        "type": "string"
+      },
+      {
+        "name": "entity_category",
+        "type": "string",
+        "values": [
+          "config",
+          "diagnostic"
+        ]
+      },
+      {
+        "description": "An URL to a picture to be assigned.",
+        "name": "entity_picture",
+        "type": "string"
+      },
+      {
+        "name": "group",
+        "type": "list[string]"
+      },
+      {
+        "name": "icon",
+        "type": "icon"
+      },
+      {
+        "name": "json_attributes_template",
+        "type": "template"
+      },
+      {
+        "name": "json_attributes_topic",
+        "type": "subscribe-topic"
+      },
+      {
+        "description": "Retention time interval for published message.",
+        "name": "message_expiry_interval",
+        "type": "map[any]"
+      },
+      {
+        "name": "name",
+        "nullable": true,
+        "type": "string"
+      },
+      {
+        "default": false,
+        "name": "optimistic",
+        "type": "bool"
+      },
+      {
+        "name": "origin",
+        "type": "origin"
+      },
+      {
+        "default": "online",
+        "description": "The payload that indicates the device is available (defaults to 'online')",
+        "name": "payload_available",
+        "type": "string"
+      },
+      {
+        "description": "The payload sent when a \"close\" command is issued.",
+        "name": "payload_close",
+        "nullable": true,
+        "type": "string"
+      },
+      {
+        "default": "offline",
+        "description": "The payload that indicates the device is not available (defaults to 'offline')",
+        "name": "payload_not_available",
+        "type": "string"
+      },
+      {
+        "name": "payload_open",
+        "nullable": true,
+        "type": "string"
+      },
+      {
+        "name": "payload_stop",
+        "nullable": true,
+        "type": "string"
+      },
+      {
+        "default": 0,
+        "name": "position_closed",
+        "type": "int"
+      },
+      {
+        "default": 100,
+        "name": "position_open",
+        "type": "int"
+      },
+      {
+        "default": 0,
+        "name": "qos",
+        "type": "int"
+      },
+      {
+        "default": false,
+        "description": "Set this option if the valve reports the position or supports setting the position. Enabling this option will cause the position to be published instead of a payload defined by payload \"open\", payload \"close\" or payload \"stop\". When receiving messages, state topic will accept numeric payloads or one of the configured state messages.",
+        "name": "reports_position",
+        "type": "bool"
+      },
+      {
+        "default": false,
+        "name": "retain",
+        "type": "bool"
+      },
+      {
+        "description": "The payload received at the state topic that represents the \"closed\" state.",
+        "name": "state_closed",
+        "type": "string"
+      },
+      {
+        "default": "closing",
+        "description": "The payload received at the state topic that represents the \"closing\" state.",
+        "name": "state_closing",
+        "type": "string"
+      },
+      {
+        "description": "The payload received at the state topic that represents the \"open\" state.",
+        "name": "state_open",
+        "type": "string"
+      },
+      {
+        "default": "opening",
+        "description": "The payload received at the state topic that represents the \"opening\" state.",
+        "name": "state_opening",
+        "type": "string"
+      },
+      {
+        "name": "state_topic",
+        "type": "subscribe-topic"
+      },
+      {
+        "name": "unique_id",
+        "type": "string"
+      },
+      {
+        "name": "value_template",
+        "type": "template"
+      },
+      {
+        "default": true,
+        "name": "visible_by_default",
+        "type": "bool"
+      }
+    ],
+    "wiring": {
+      "commands": {
+        "close_valve": [
+          "payload_close",
+          "command_topic"
+        ],
+        "open_valve": [
+          "payload_open",
+          "command_topic"
+        ],
+        "set_valve_position": [
+          "position_open",
+          "position_closed",
+          "command_topic"
+        ],
+        "stop_valve": [
+          "payload_stop",
+          "command_topic"
+        ]
+      },
+      "fallbacks": {},
+      "seeds": {
+        "device_class": "device_class",
+        "reports_position": "reports_position"
+      },
+      "subscriptions": {
+        "state_topic": [
+          "current_valve_position",
+          "is_closed",
+          "is_closing",
+          "is_opening"
+        ]
+      }
+    }
+  },
+  "serviceDescriptions": {
+    "close_valve": "Closes a valve.",
+    "open_valve": "Opens a valve.",
+    "set_valve_position": "Moves a valve to a specific position.",
+    "stop_valve": "Stops a valve.",
+    "toggle": "Toggles a valve open/closed."
+  }
+}

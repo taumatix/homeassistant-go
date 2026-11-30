@@ -1,0 +1,87 @@
+{
+  "entity": {
+    "attributes": [
+      {
+        "name": "air_quality_index",
+        "nullable": true,
+        "property": "air_quality_index",
+        "type": "any"
+      },
+      {
+        "name": "carbon_dioxide",
+        "nullable": true,
+        "property": "carbon_dioxide",
+        "type": "any"
+      },
+      {
+        "name": "carbon_monoxide",
+        "nullable": true,
+        "property": "carbon_monoxide",
+        "type": "any"
+      },
+      {
+        "name": "nitrogen_dioxide",
+        "nullable": true,
+        "property": "nitrogen_dioxide",
+        "type": "any"
+      },
+      {
+        "name": "nitrogen_monoxide",
+        "nullable": true,
+        "property": "nitrogen_monoxide",
+        "type": "any"
+      },
+      {
+        "name": "nitrogen_oxide",
+        "nullable": true,
+        "property": "nitrogen_oxide",
+        "type": "any"
+      },
+      {
+        "name": "ozone",
+        "nullable": true,
+        "property": "ozone",
+        "type": "any"
+      },
+      {
+        "name": "particulate_matter_0_1",
+        "nullable": true,
+        "property": "particulate_matter_0_1",
+        "type": "any"
+      },
+      {
+        "name": "particulate_matter_10",
+        "nullable": true,
+        "property": "particulate_matter_10",
+        "type": "any"
+      },
+      {
+        "name": "particulate_matter_2_5",
+        "nullable": true,
+        "property": "particulate_matter_2_5",
+        "type": "any"
+      },
+      {
+        "name": "sulphur_dioxide",
+        "nullable": true,
+        "property": "sulphur_dioxide",
+        "type": "any"
+      },
+      {
+        "name": "unit_of_measurement",
+        "nullable": true,
+        "property": "unit_of_measurement",
+        "type": "string"
+      }
+    ],
+    "enums": [],
+    "state": {
+      "property": "particulate_matter_2_5",
+      "reads": [
+        "particulate_matter_2_5"
+      ],
+      "type": "any"
+    }
+  },
+  "kind": "air_quality"
+}

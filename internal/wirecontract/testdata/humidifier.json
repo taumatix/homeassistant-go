@@ -1,0 +1,142 @@
+{
+  "discovery": {
+    "action_topic": "homeassistant-go/humidifier/obj/action/state",
+    "availability_topic": "homeassistant-go/humidifier/obj/availability",
+    "command_topic": "homeassistant-go/humidifier/obj/set",
+    "current_humidity_topic": "homeassistant-go/humidifier/obj/current_humidity/state",
+    "name": "obj",
+    "state_topic": "homeassistant-go/humidifier/obj/state",
+    "target_humidity_command_topic": "homeassistant-go/humidifier/obj/target_humidity/set",
+    "target_humidity_state_topic": "homeassistant-go/humidifier/obj/target_humidity/state",
+    "unique_id": "obj"
+  },
+  "discoveryAllOptionsSet": {
+    "action_topic": "homeassistant-go/humidifier/full/action/state",
+    "availability_mode": "cfg-availability_mode",
+    "availability_topic": "homeassistant-go/humidifier/full/availability",
+    "command_topic": "homeassistant-go/humidifier/full/set",
+    "current_humidity_topic": "homeassistant-go/humidifier/full/current_humidity/state",
+    "default_entity_id": "cfg-default_entity_id",
+    "encoding": "cfg-encoding",
+    "entity_category": "cfg-entity_category",
+    "entity_picture": "cfg-entity_picture",
+    "group": [
+      "sample"
+    ],
+    "icon": "cfg-icon",
+    "max_humidity": 5,
+    "min_humidity": 5,
+    "mode_command_topic": "homeassistant-go/humidifier/full/mode/set",
+    "mode_state_topic": "homeassistant-go/humidifier/full/mode/state",
+    "modes": [
+      "sample"
+    ],
+    "name": "full",
+    "qos": 5,
+    "state_topic": "homeassistant-go/humidifier/full/state",
+    "target_humidity_command_topic": "homeassistant-go/humidifier/full/target_humidity/set",
+    "target_humidity_state_topic": "homeassistant-go/humidifier/full/target_humidity/state",
+    "unique_id": "full"
+  },
+  "deviceStartup": [
+    "homeassistant-go/humidifier/obj/availability online",
+    "homeassistant/humidifier/obj/config {\"action_topic\":\"homeassistant-go/humidifier/obj/action/state\",\"availability_topic\":\"homeassistant-go/humidifier/obj/availability\",\"command_topic\":\"homeassistant-go/humidifier/obj/set\",\"current_humidity_topic\":\"homeassistant-go/humidifier/obj/current_humidity/state\",\"name\":\"obj\",\"state_topic\":\"homeassistant-go/humidifier/obj/state\",\"target_humidity_command_topic\":\"homeassistant-go/humidifier/obj/target_humidity/set\",\"target_humidity_state_topic\":\"homeassistant-go/humidifier/obj/target_humidity/state\",\"unique_id\":\"obj\"}"
+  ],
+  "deviceCommands": [
+    "homeassistant-go/humidifier/obj/set ON -\u003e OnPowerCommand(true)",
+    "homeassistant-go/humidifier/obj/set OFF -\u003e OnPowerCommand(false)",
+    "homeassistant-go/humidifier/obj/target_humidity/set 21.5 -\u003e OnHumidityCommand(21.5)"
+  ],
+  "deviceReports": {
+    "ReportAction": [
+      "homeassistant-go/humidifier/obj/action/state sample"
+    ],
+    "ReportAvailability": [
+      "homeassistant-go/humidifier/obj/availability online"
+    ],
+    "ReportCurrentHumidity": [
+      "homeassistant-go/humidifier/obj/current_humidity/state 21.5"
+    ],
+    "ReportMode": [
+      "error: humidifier \"obj\": no mode state topic configured"
+    ],
+    "ReportState": [
+      "homeassistant-go/humidifier/obj/state ON"
+    ],
+    "ReportTargetHumidity": [
+      "homeassistant-go/humidifier/obj/target_humidity/state 21.5"
+    ]
+  },
+  "deviceDelete": [
+    "homeassistant-go/humidifier/obj/action/state ",
+    "homeassistant-go/humidifier/obj/availability ",
+    "homeassistant-go/humidifier/obj/current_humidity/state ",
+    "homeassistant-go/humidifier/obj/state ",
+    "homeassistant-go/humidifier/obj/target_humidity/state ",
+    "homeassistant/humidifier/obj/config "
+  ],
+  "controllerCalls": {
+    "SetHumidity": [
+      "ctl/target_humidity_command_topic 21.5"
+    ],
+    "SetMode": [
+      "ctl/mode_command_topic sample"
+    ],
+    "Toggle": [
+      "error: not supported over MQTT"
+    ],
+    "TurnOff": [
+      "ctl/command_topic OFF"
+    ],
+    "TurnOn": [
+      "ctl/command_topic ON"
+    ]
+  },
+  "controllerStates": [
+    "initial {\"EntityID\":\"ctl\",\"State\":\"unknown\",\"Attributes\":{\"available_modes\":[\"sample\"],\"max_humidity\":5,\"min_humidity\":5}}",
+    "action_topic=21 {\"EntityID\":\"ctl\",\"State\":\"unknown\",\"Attributes\":{\"action\":\"Unknown\",\"available_modes\":[\"sample\"],\"max_humidity\":5,\"min_humidity\":5}}",
+    "action_topic=heat {\"EntityID\":\"ctl\",\"State\":\"unknown\",\"Attributes\":{\"action\":\"Unknown\",\"available_modes\":[\"sample\"],\"max_humidity\":5,\"min_humidity\":5}}",
+    "action_topic=ON {\"EntityID\":\"ctl\",\"State\":\"unknown\",\"Attributes\":{\"action\":\"Unknown\",\"available_modes\":[\"sample\"],\"max_humidity\":5,\"min_humidity\":5}}",
+    "action_topic=None {\"EntityID\":\"ctl\",\"State\":\"unknown\",\"Attributes\":{\"available_modes\":[\"sample\"],\"max_humidity\":5,\"min_humidity\":5}}",
+    "current_humidity_topic=21 {\"EntityID\":\"ctl\",\"State\":\"unknown\",\"Attributes\":{\"available_modes\":[\"sample\"],\"current_humidity\":21,\"max_humidity\":5,\"min_humidity\":5}}",
+    "current_humidity_topic=heat {\"EntityID\":\"ctl\",\"State\":\"unknown\",\"Attributes\":{\"available_modes\":[\"sample\"],\"max_humidity\":5,\"min_humidity\":5}}",
+    "current_humidity_topic=ON {\"EntityID\":\"ctl\",\"State\":\"unknown\",\"Attributes\":{\"available_modes\":[\"sample\"],\"max_humidity\":5,\"min_humidity\":5}}",
+    "current_humidity_topic=None {\"EntityID\":\"ctl\",\"State\":\"unknown\",\"Attributes\":{\"available_modes\":[\"sample\"],\"max_humidity\":5,\"min_humidity\":5}}",
+    "mode_state_topic=21 {\"EntityID\":\"ctl\",\"State\":\"unknown\",\"Attributes\":{\"available_modes\":[\"sample\"],\"max_humidity\":5,\"min_humidity\":5,\"mode\":\"21\"}}",
+    "mode_state_topic=heat {\"EntityID\":\"ctl\",\"State\":\"unknown\",\"Attributes\":{\"available_modes\":[\"sample\"],\"max_humidity\":5,\"min_humidity\":5,\"mode\":\"heat\"}}",
+    "mode_state_topic=ON {\"EntityID\":\"ctl\",\"State\":\"unknown\",\"Attributes\":{\"available_modes\":[\"sample\"],\"max_humidity\":5,\"min_humidity\":5,\"mode\":\"ON\"}}",
+    "mode_state_topic=None {\"EntityID\":\"ctl\",\"State\":\"unknown\",\"Attributes\":{\"available_modes\":[\"sample\"],\"max_humidity\":5,\"min_humidity\":5}}",
+    "state_topic=21 {\"EntityID\":\"ctl\",\"State\":\"21\",\"Attributes\":{\"available_modes\":[\"sample\"],\"max_humidity\":5,\"min_humidity\":5}}",
+    "state_topic=heat {\"EntityID\":\"ctl\",\"State\":\"heat\",\"Attributes\":{\"available_modes\":[\"sample\"],\"max_humidity\":5,\"min_humidity\":5}}",
+    "state_topic=ON {\"EntityID\":\"ctl\",\"State\":\"on\",\"Attributes\":{\"available_modes\":[\"sample\"],\"max_humidity\":5,\"min_humidity\":5}}",
+    "state_topic=None {\"EntityID\":\"ctl\",\"State\":\"none\",\"Attributes\":{\"available_modes\":[\"sample\"],\"max_humidity\":5,\"min_humidity\":5}}",
+    "target_humidity_state_topic=21 {\"EntityID\":\"ctl\",\"State\":\"none\",\"Attributes\":{\"available_modes\":[\"sample\"],\"humidity\":21,\"max_humidity\":5,\"min_humidity\":5}}",
+    "target_humidity_state_topic=heat {\"EntityID\":\"ctl\",\"State\":\"none\",\"Attributes\":{\"available_modes\":[\"sample\"],\"max_humidity\":5,\"min_humidity\":5}}",
+    "target_humidity_state_topic=ON {\"EntityID\":\"ctl\",\"State\":\"none\",\"Attributes\":{\"available_modes\":[\"sample\"],\"max_humidity\":5,\"min_humidity\":5}}",
+    "target_humidity_state_topic=None {\"EntityID\":\"ctl\",\"State\":\"none\",\"Attributes\":{\"available_modes\":[\"sample\"],\"max_humidity\":5,\"min_humidity\":5}}"
+  ],
+  "httpCalls": {
+    "SetHumidity": [
+      "POST /api/services/humidifier/set_humidity {\"entity_id\":\"humidifier.obj\",\"humidity\":21.5}"
+    ],
+    "SetMode": [
+      "POST /api/services/humidifier/set_mode {\"entity_id\":\"humidifier.obj\",\"mode\":\"sample\"}"
+    ],
+    "Toggle": [
+      "POST /api/services/humidifier/toggle {\"entity_id\":\"humidifier.obj\"}"
+    ],
+    "TurnOff": [
+      "POST /api/services/humidifier/turn_off {\"entity_id\":\"humidifier.obj\"}"
+    ],
+    "TurnOn": [
+      "POST /api/services/humidifier/turn_on {\"entity_id\":\"humidifier.obj\"}"
+    ]
+  },
+  "httpState": {
+    "EntityID": "humidifier.obj",
+    "State": "heat",
+    "Attributes": {
+      "humidity": 5
+    }
+  }
+}

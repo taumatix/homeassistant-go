@@ -1,0 +1,187 @@
+{
+  "discovery": {
+    "availability_topic": "homeassistant-go/fan/obj/availability",
+    "command_topic": "homeassistant-go/fan/obj/set",
+    "direction_command_topic": "homeassistant-go/fan/obj/direction/set",
+    "direction_state_topic": "homeassistant-go/fan/obj/direction/state",
+    "name": "obj",
+    "oscillation_state_topic": "homeassistant-go/fan/obj/oscillation/state",
+    "percentage_command_topic": "homeassistant-go/fan/obj/percentage/set",
+    "percentage_state_topic": "homeassistant-go/fan/obj/percentage/state",
+    "state_topic": "homeassistant-go/fan/obj/state",
+    "unique_id": "obj"
+  },
+  "discoveryAllOptionsSet": {
+    "availability_mode": "cfg-availability_mode",
+    "availability_topic": "homeassistant-go/fan/full/availability",
+    "command_topic": "homeassistant-go/fan/full/set",
+    "default_entity_id": "cfg-default_entity_id",
+    "direction_command_topic": "homeassistant-go/fan/full/direction/set",
+    "direction_state_topic": "homeassistant-go/fan/full/direction/state",
+    "encoding": "cfg-encoding",
+    "entity_category": "cfg-entity_category",
+    "entity_picture": "cfg-entity_picture",
+    "group": [
+      "sample"
+    ],
+    "icon": "cfg-icon",
+    "name": "full",
+    "oscillation_state_topic": "homeassistant-go/fan/full/oscillation/state",
+    "percentage_command_topic": "homeassistant-go/fan/full/percentage/set",
+    "percentage_state_topic": "homeassistant-go/fan/full/percentage/state",
+    "preset_mode_command_topic": "homeassistant-go/fan/full/preset_mode/set",
+    "preset_mode_state_topic": "homeassistant-go/fan/full/preset_mode/state",
+    "preset_modes": [
+      "sample"
+    ],
+    "qos": 5,
+    "speed_range_max": 5,
+    "speed_range_min": 5,
+    "state_topic": "homeassistant-go/fan/full/state",
+    "unique_id": "full"
+  },
+  "deviceStartup": [
+    "homeassistant-go/fan/obj/availability online",
+    "homeassistant/fan/obj/config {\"availability_topic\":\"homeassistant-go/fan/obj/availability\",\"command_topic\":\"homeassistant-go/fan/obj/set\",\"direction_command_topic\":\"homeassistant-go/fan/obj/direction/set\",\"direction_state_topic\":\"homeassistant-go/fan/obj/direction/state\",\"name\":\"obj\",\"oscillation_state_topic\":\"homeassistant-go/fan/obj/oscillation/state\",\"percentage_command_topic\":\"homeassistant-go/fan/obj/percentage/set\",\"percentage_state_topic\":\"homeassistant-go/fan/obj/percentage/state\",\"state_topic\":\"homeassistant-go/fan/obj/state\",\"unique_id\":\"obj\"}"
+  ],
+  "deviceCommands": [
+    "homeassistant-go/fan/obj/set ON -\u003e OnPowerCommand(true)",
+    "homeassistant-go/fan/obj/set OFF -\u003e OnPowerCommand(false)",
+    "homeassistant-go/fan/obj/direction/set ON -\u003e OnDirectionCommand(ON)",
+    "homeassistant-go/fan/obj/direction/set OFF -\u003e OnDirectionCommand(OFF)",
+    "homeassistant-go/fan/obj/direction/set 21.5 -\u003e OnDirectionCommand(21.5)",
+    "homeassistant-go/fan/obj/direction/set sample -\u003e OnDirectionCommand(sample)",
+    "homeassistant-go/fan/obj/direction/set heat -\u003e OnDirectionCommand(heat)",
+    "homeassistant-go/fan/obj/direction/set PRESS -\u003e OnDirectionCommand(PRESS)",
+    "homeassistant-go/fan/obj/direction/set OPEN -\u003e OnDirectionCommand(OPEN)",
+    "homeassistant-go/fan/obj/direction/set CLOSE -\u003e OnDirectionCommand(CLOSE)",
+    "homeassistant-go/fan/obj/direction/set STOP -\u003e OnDirectionCommand(STOP)",
+    "homeassistant-go/fan/obj/direction/set LOCK -\u003e OnDirectionCommand(LOCK)",
+    "homeassistant-go/fan/obj/direction/set UNLOCK -\u003e OnDirectionCommand(UNLOCK)",
+    "homeassistant-go/fan/obj/direction/set ARM_AWAY -\u003e OnDirectionCommand(ARM_AWAY)",
+    "homeassistant-go/fan/obj/direction/set ARM_HOME -\u003e OnDirectionCommand(ARM_HOME)",
+    "homeassistant-go/fan/obj/direction/set ARM_NIGHT -\u003e OnDirectionCommand(ARM_NIGHT)",
+    "homeassistant-go/fan/obj/direction/set ARM_VACATION -\u003e OnDirectionCommand(ARM_VACATION)",
+    "homeassistant-go/fan/obj/direction/set ARM_CUSTOM_BYPASS -\u003e OnDirectionCommand(ARM_CUSTOM_BYPASS)",
+    "homeassistant-go/fan/obj/direction/set DISARM -\u003e OnDirectionCommand(DISARM)",
+    "homeassistant-go/fan/obj/direction/set TRIGGER -\u003e OnDirectionCommand(TRIGGER)",
+    "homeassistant-go/fan/obj/direction/set start -\u003e OnDirectionCommand(start)",
+    "homeassistant-go/fan/obj/direction/set stop -\u003e OnDirectionCommand(stop)",
+    "homeassistant-go/fan/obj/direction/set pause -\u003e OnDirectionCommand(pause)",
+    "homeassistant-go/fan/obj/direction/set return_to_base -\u003e OnDirectionCommand(return_to_base)",
+    "homeassistant-go/fan/obj/direction/set clean_spot -\u003e OnDirectionCommand(clean_spot)",
+    "homeassistant-go/fan/obj/direction/set locate -\u003e OnDirectionCommand(locate)",
+    "homeassistant-go/fan/obj/direction/set install -\u003e OnDirectionCommand(install)",
+    "homeassistant-go/fan/obj/direction/set start_mowing -\u003e OnDirectionCommand(start_mowing)",
+    "homeassistant-go/fan/obj/direction/set dock -\u003e OnDirectionCommand(dock)",
+    "homeassistant-go/fan/obj/percentage/set 21.5 -\u003e OnPercentageCommand(21.5)"
+  ],
+  "deviceReports": {
+    "ReportAvailability": [
+      "homeassistant-go/fan/obj/availability online"
+    ],
+    "ReportCurrentDirection": [
+      "homeassistant-go/fan/obj/direction/state sample"
+    ],
+    "ReportOscillation": [
+      "homeassistant-go/fan/obj/oscillation/state sample"
+    ],
+    "ReportPercentage": [
+      "homeassistant-go/fan/obj/percentage/state 21.5"
+    ],
+    "ReportPresetMode": [
+      "error: fan \"obj\": no preset_mode state topic configured"
+    ],
+    "ReportState": [
+      "homeassistant-go/fan/obj/state ON"
+    ]
+  },
+  "deviceDelete": [
+    "homeassistant-go/fan/obj/availability ",
+    "homeassistant-go/fan/obj/direction/state ",
+    "homeassistant-go/fan/obj/oscillation/state ",
+    "homeassistant-go/fan/obj/percentage/state ",
+    "homeassistant-go/fan/obj/state ",
+    "homeassistant/fan/obj/config "
+  ],
+  "controllerCalls": {
+    "DecreaseSpeed": [
+      "error: not supported over MQTT"
+    ],
+    "IncreaseSpeed": [
+      "error: not supported over MQTT"
+    ],
+    "SetDirection": [
+      "ctl/direction_command_topic sample"
+    ],
+    "SetPercentage": [
+      "ctl/percentage_command_topic 21.5"
+    ],
+    "SetPresetMode": [
+      "ctl/preset_mode_command_topic sample"
+    ],
+    "Toggle": [
+      "error: not supported over MQTT"
+    ],
+    "TurnOff": [
+      "ctl/command_topic OFF"
+    ],
+    "TurnOn": [
+      "ctl/command_topic ON"
+    ]
+  },
+  "controllerStates": [
+    "initial {\"EntityID\":\"ctl\",\"State\":\"unknown\",\"Attributes\":{\"preset_modes\":[\"sample\"]}}",
+    "direction_state_topic=21 {\"EntityID\":\"ctl\",\"State\":\"unknown\",\"Attributes\":{\"direction\":\"21\",\"preset_modes\":[\"sample\"]}}",
+    "direction_state_topic=heat {\"EntityID\":\"ctl\",\"State\":\"unknown\",\"Attributes\":{\"direction\":\"heat\",\"preset_modes\":[\"sample\"]}}",
+    "direction_state_topic=ON {\"EntityID\":\"ctl\",\"State\":\"unknown\",\"Attributes\":{\"direction\":\"ON\",\"preset_modes\":[\"sample\"]}}",
+    "direction_state_topic=None {\"EntityID\":\"ctl\",\"State\":\"unknown\",\"Attributes\":{\"preset_modes\":[\"sample\"]}}",
+    "oscillation_state_topic=21 {\"EntityID\":\"ctl\",\"State\":\"unknown\",\"Attributes\":{\"preset_modes\":[\"sample\"]}}",
+    "oscillation_state_topic=heat {\"EntityID\":\"ctl\",\"State\":\"unknown\",\"Attributes\":{\"preset_modes\":[\"sample\"]}}",
+    "oscillation_state_topic=ON {\"EntityID\":\"ctl\",\"State\":\"unknown\",\"Attributes\":{\"preset_modes\":[\"sample\"]}}",
+    "oscillation_state_topic=None {\"EntityID\":\"ctl\",\"State\":\"unknown\",\"Attributes\":{\"preset_modes\":[\"sample\"]}}",
+    "percentage_state_topic=21 {\"EntityID\":\"ctl\",\"State\":\"unknown\",\"Attributes\":{\"percentage\":21,\"preset_modes\":[\"sample\"]}}",
+    "percentage_state_topic=heat {\"EntityID\":\"ctl\",\"State\":\"unknown\",\"Attributes\":{\"preset_modes\":[\"sample\"]}}",
+    "percentage_state_topic=ON {\"EntityID\":\"ctl\",\"State\":\"unknown\",\"Attributes\":{\"preset_modes\":[\"sample\"]}}",
+    "percentage_state_topic=None {\"EntityID\":\"ctl\",\"State\":\"unknown\",\"Attributes\":{\"preset_modes\":[\"sample\"]}}",
+    "preset_mode_state_topic=21 {\"EntityID\":\"ctl\",\"State\":\"unknown\",\"Attributes\":{\"preset_mode\":\"21\",\"preset_modes\":[\"sample\"]}}",
+    "preset_mode_state_topic=heat {\"EntityID\":\"ctl\",\"State\":\"unknown\",\"Attributes\":{\"preset_mode\":\"heat\",\"preset_modes\":[\"sample\"]}}",
+    "preset_mode_state_topic=ON {\"EntityID\":\"ctl\",\"State\":\"unknown\",\"Attributes\":{\"preset_mode\":\"ON\",\"preset_modes\":[\"sample\"]}}",
+    "preset_mode_state_topic=None {\"EntityID\":\"ctl\",\"State\":\"unknown\",\"Attributes\":{\"preset_modes\":[\"sample\"]}}",
+    "state_topic=21 {\"EntityID\":\"ctl\",\"State\":\"21\",\"Attributes\":{\"preset_modes\":[\"sample\"]}}",
+    "state_topic=heat {\"EntityID\":\"ctl\",\"State\":\"heat\",\"Attributes\":{\"preset_modes\":[\"sample\"]}}",
+    "state_topic=ON {\"EntityID\":\"ctl\",\"State\":\"on\",\"Attributes\":{\"preset_modes\":[\"sample\"]}}",
+    "state_topic=None {\"EntityID\":\"ctl\",\"State\":\"none\",\"Attributes\":{\"preset_modes\":[\"sample\"]}}"
+  ],
+  "httpCalls": {
+    "DecreaseSpeed": [
+      "POST /api/services/fan/decrease_speed {\"entity_id\":\"fan.obj\"}"
+    ],
+    "IncreaseSpeed": [
+      "POST /api/services/fan/increase_speed {\"entity_id\":\"fan.obj\"}"
+    ],
+    "SetDirection": [
+      "POST /api/services/fan/set_direction {\"direction\":\"sample\",\"entity_id\":\"fan.obj\"}"
+    ],
+    "SetPercentage": [
+      "POST /api/services/fan/set_percentage {\"entity_id\":\"fan.obj\",\"percentage\":21.5}"
+    ],
+    "SetPresetMode": [
+      "POST /api/services/fan/set_preset_mode {\"entity_id\":\"fan.obj\",\"preset_mode\":\"sample\"}"
+    ],
+    "Toggle": [
+      "POST /api/services/fan/toggle {\"entity_id\":\"fan.obj\"}"
+    ],
+    "TurnOff": [
+      "POST /api/services/fan/turn_off {\"entity_id\":\"fan.obj\"}"
+    ],
+    "TurnOn": [
+      "POST /api/services/fan/turn_on {\"entity_id\":\"fan.obj\"}"
+    ]
+  },
+  "httpState": {
+    "EntityID": "fan.obj",
+    "State": "heat",
+    "Attributes": {}
+  }
+}

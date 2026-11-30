@@ -1,0 +1,64 @@
+{{define "struct"}}
+{{commentLines .Doc}}
+type {{.Name}} struct {
+{{- range .Fields}}
+{{fieldDoc .Name .Doc .Default}}
+{{.Name}} {{.Type}} `json:"{{.JSON}},omitempty"`
+{{- end}}
+}
+{{end}}
+
+{{define "domain"}}
+// Domain is Home Assistant's name for {{.Domain}} entities.
+const Domain = "{{.Domain}}"
+{{end}}
+
+{{define "enum"}}
+{{$enum := .}}
+{{commentLines .Doc}}
+type {{.Name}} {{if .Flags}}uint64{{else}}string{{end}}
+
+// The {{.Name}} values.
+const (
+{{- if .DeclareUnknown}}
+{{.Name}}Unknown {{.Name}} = {{if .Flags}}0{{else}}"Unknown"{{end}}
+{{- end}}
+{{- range .Values}}
+{{- if .Doc}}
+{{fieldDoc .Name .Doc ""}}
+{{- end}}
+{{.Name}} {{$enum.Name}} = {{if $enum.Flags}}1 << {{.Bit}}{{else}}{{quote .Wire}}{{end}}
+{{- end}}
+)
+
+{{if .Open -}}
+// {{.Name}}FromString returns s as a {{.Name}}.
+{{- else -}}
+// {{.Name}}FromString returns the {{.Name}} spelled s, by its value or by the
+// name of core's member, and {{.Name}}Unknown for anything else.
+{{- end}}
+func {{.Name}}FromString(s string) {{.Name}} {
+switch s {
+{{- range .Values}}
+case {{quoteAll .Spellings}}:
+return {{.Name}}
+{{- end}}
+}
+{{- if .Open}}
+return {{.Name}}(s)
+{{- else}}
+return {{.Name}}Unknown
+{{- end}}
+}
+{{if not .Flags}}
+// UnmarshalJSON reads any spelling {{.Name}}FromString accepts.
+func (v *{{.Name}}) UnmarshalJSON(data []byte) error {
+var s string
+if err := json.Unmarshal(data, &s); err != nil {
+return err
+}
+*v = {{.Name}}FromString(s)
+return nil
+}
+{{end}}
+{{end}}

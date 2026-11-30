@@ -1,0 +1,35 @@
+{
+  "discovery": null,
+  "discoveryAllOptionsSet": null,
+  "deviceStartup": null,
+  "deviceCommands": null,
+  "deviceReports": null,
+  "deviceDelete": null,
+  "controllerCalls": null,
+  "controllerStates": null,
+  "httpCalls": {
+    "DeleteCommand": [
+      "POST /api/services/remote/delete_command {\"entity_id\":\"remote.obj\"}"
+    ],
+    "LearnCommand": [
+      "POST /api/services/remote/learn_command {\"entity_id\":\"remote.obj\"}"
+    ],
+    "SendCommand": [
+      "POST /api/services/remote/send_command {\"entity_id\":\"remote.obj\"}"
+    ],
+    "Toggle": [
+      "POST /api/services/remote/toggle {\"entity_id\":\"remote.obj\"}"
+    ],
+    "TurnOff": [
+      "POST /api/services/remote/turn_off {\"entity_id\":\"remote.obj\"}"
+    ],
+    "TurnOn": [
+      "POST /api/services/remote/turn_on {\"entity_id\":\"remote.obj\"}"
+    ]
+  },
+  "httpState": {
+    "EntityID": "remote.obj",
+    "State": "heat",
+    "Attributes": {}
+  }
+}

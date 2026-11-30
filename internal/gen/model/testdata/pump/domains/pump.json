@@ -1,0 +1,50 @@
+{
+  "kind": "pump",
+  "entity": {
+    "attributes": [
+      {"name": "available_modes", "property": "available_modes", "type": "list[string]", "nullable": true},
+      {"name": "current_flow", "property": "native_current_flow", "type": "float", "nullable": true, "description": "Current flow"},
+      {"name": "mode", "property": "mode", "type": "string", "nullable": true, "values": ["boost", "eco"]},
+      {"name": "speed", "property": "target_speed", "type": "int", "nullable": true},
+      {"name": "supported_features", "property": "supported_features", "type": "flags"}
+    ],
+    "state": {"onOff": true, "reads": ["is_on"], "values": ["off", "on"]},
+    "enums": [
+      {"name": "PumpEntityFeature", "flags": true, "members": [{"name": "MODES", "value": 1}, {"name": "BOOST", "value": 4}]}
+    ]
+  },
+  "mqtt": {
+    "fields": [
+      {"name": "availability_topic", "type": "subscribe-topic"},
+      {"name": "command_topic", "type": "publish-topic", "required": true},
+      {"name": "current_flow_template", "type": "template"},
+      {"name": "current_flow_topic", "type": "subscribe-topic"},
+      {"name": "device", "type": "device"},
+      {"name": "mode_command_template", "type": "template"},
+      {"name": "mode_command_topic", "type": "publish-topic"},
+      {"name": "mode_state_topic", "type": "subscribe-topic"},
+      {"name": "modes", "type": "list[string]", "default": []},
+      {"name": "name", "type": "string", "nullable": true},
+      {"name": "payload_available", "type": "string", "default": "online"},
+      {"name": "payload_not_available", "type": "string", "default": "offline"},
+      {"name": "payload_off", "type": "string", "default": "OFF"},
+      {"name": "payload_on", "type": "string", "default": "ON"},
+      {"name": "speed_command_topic", "type": "publish-topic"},
+      {"name": "speed_state_topic", "type": "subscribe-topic"},
+      {"name": "state_topic", "type": "subscribe-topic"},
+      {"name": "unique_id", "type": "string"},
+      {"name": "value_template", "type": "template"}
+    ],
+    "wiring": {
+      "subscriptions": {
+        "current_flow_topic": ["native_current_flow"],
+        "mode_state_topic": ["mode"],
+        "speed_state_topic": ["target_speed"],
+        "state_topic": ["is_on"]
+      },
+      "commands": {},
+      "seeds": {"modes": "available_modes"}
+    }
+  },
+  "serviceDescriptions": {"set_speed": "Sets the speed of a pump."}
+}

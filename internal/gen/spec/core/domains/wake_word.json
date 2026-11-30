@@ -1,0 +1,54 @@
+{
+  "entity": {
+    "attributes": [],
+    "enums": [],
+    "state": {
+      "reads": [
+        "__last_detected"
+      ]
+    },
+    "structs": [
+      {
+        "fields": [
+          {
+            "name": "wake_word_id",
+            "type": "string"
+          },
+          {
+            "name": "wake_word_phrase",
+            "type": "string"
+          },
+          {
+            "name": "timestamp",
+            "nullable": true,
+            "type": "int"
+          },
+          {
+            "name": "queued_audio"
+          }
+        ],
+        "name": "DetectionResult",
+        "notOnTheWire": "queued_audio: <class 'bytes'>"
+      },
+      {
+        "fields": [
+          {
+            "name": "id",
+            "type": "string"
+          },
+          {
+            "name": "name",
+            "type": "string"
+          },
+          {
+            "name": "phrase",
+            "nullable": true,
+            "type": "string"
+          }
+        ],
+        "name": "WakeWord"
+      }
+    ]
+  },
+  "kind": "wake_word"
+}

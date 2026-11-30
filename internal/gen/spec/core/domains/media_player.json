@@ -1,0 +1,652 @@
+{
+  "entity": {
+    "attributes": [
+      {
+        "description": "App ID",
+        "name": "app_id",
+        "nullable": true,
+        "property": "app_id",
+        "type": "string"
+      },
+      {
+        "description": "App",
+        "name": "app_name",
+        "nullable": true,
+        "property": "app_name",
+        "type": "string"
+      },
+      {
+        "name": "device_class",
+        "nullable": true,
+        "property": "device_class",
+        "type": "enum:MediaPlayerDeviceClass"
+      },
+      {
+        "description": "Local accessible entity picture",
+        "name": "entity_picture_local",
+        "nullable": true,
+        "property": "media_image_local",
+        "type": "string"
+      },
+      {
+        "name": "group_members",
+        "nullable": true,
+        "property": "group_members",
+        "type": "list[string]"
+      },
+      {
+        "description": "Muted",
+        "name": "is_volume_muted",
+        "nullable": true,
+        "property": "is_volume_muted",
+        "type": "bool"
+      },
+      {
+        "description": "Album artist",
+        "name": "media_album_artist",
+        "nullable": true,
+        "property": "media_album_artist",
+        "type": "string"
+      },
+      {
+        "description": "Album",
+        "name": "media_album_name",
+        "nullable": true,
+        "property": "media_album_name",
+        "type": "string"
+      },
+      {
+        "description": "Artist",
+        "name": "media_artist",
+        "nullable": true,
+        "property": "media_artist",
+        "type": "string"
+      },
+      {
+        "description": "Channel",
+        "name": "media_channel",
+        "nullable": true,
+        "property": "media_channel",
+        "type": "string"
+      },
+      {
+        "description": "Content ID",
+        "name": "media_content_id",
+        "nullable": true,
+        "property": "media_content_id",
+        "type": "string"
+      },
+      {
+        "description": "Content type",
+        "name": "media_content_type",
+        "nullable": true,
+        "property": "media_content_type",
+        "type": "string",
+        "values": [
+          "album",
+          "app",
+          "artist",
+          "channel",
+          "channels",
+          "composer",
+          "contributing_artist",
+          "episode",
+          "game",
+          "genre",
+          "image",
+          "movie",
+          "music",
+          "playlist",
+          "podcast",
+          "season",
+          "track",
+          "tvshow",
+          "url",
+          "video"
+        ]
+      },
+      {
+        "description": "Duration",
+        "name": "media_duration",
+        "nullable": true,
+        "property": "media_duration",
+        "type": "int"
+      },
+      {
+        "description": "Episode",
+        "name": "media_episode",
+        "nullable": true,
+        "property": "media_episode",
+        "type": "string"
+      },
+      {
+        "description": "Playlist",
+        "name": "media_playlist",
+        "nullable": true,
+        "property": "media_playlist",
+        "type": "string"
+      },
+      {
+        "description": "Position",
+        "name": "media_position",
+        "nullable": true,
+        "property": "media_position",
+        "type": "int"
+      },
+      {
+        "description": "Position updated",
+        "name": "media_position_updated_at",
+        "nullable": true,
+        "property": "media_position_updated_at",
+        "type": "datetime"
+      },
+      {
+        "description": "Season",
+        "name": "media_season",
+        "nullable": true,
+        "property": "media_season",
+        "type": "string"
+      },
+      {
+        "description": "Series",
+        "name": "media_series_title",
+        "nullable": true,
+        "property": "media_series_title",
+        "type": "string"
+      },
+      {
+        "description": "Title",
+        "name": "media_title",
+        "nullable": true,
+        "property": "media_title",
+        "type": "string"
+      },
+      {
+        "description": "Track",
+        "name": "media_track",
+        "nullable": true,
+        "property": "media_track",
+        "type": "int"
+      },
+      {
+        "description": "Repeat",
+        "name": "repeat",
+        "nullable": true,
+        "property": "repeat",
+        "type": "string",
+        "values": [
+          "all",
+          "off",
+          "one"
+        ]
+      },
+      {
+        "description": "Shuffle",
+        "name": "shuffle",
+        "nullable": true,
+        "property": "shuffle",
+        "type": "bool"
+      },
+      {
+        "description": "Sound mode",
+        "name": "sound_mode",
+        "nullable": true,
+        "property": "sound_mode",
+        "type": "string"
+      },
+      {
+        "description": "Available sound modes",
+        "name": "sound_mode_list",
+        "nullable": true,
+        "property": "sound_mode_list",
+        "type": "list[string]"
+      },
+      {
+        "description": "Source",
+        "name": "source",
+        "nullable": true,
+        "property": "source",
+        "type": "string"
+      },
+      {
+        "description": "Available sources",
+        "name": "source_list",
+        "nullable": true,
+        "property": "source_list",
+        "type": "list[string]"
+      },
+      {
+        "name": "supported_features",
+        "property": "supported_features",
+        "type": "flags"
+      },
+      {
+        "description": "Volume",
+        "name": "volume_level",
+        "nullable": true,
+        "property": "volume_level",
+        "type": "float"
+      }
+    ],
+    "enums": [
+      {
+        "members": [
+          {
+            "name": "ALBUM",
+            "value": "album"
+          },
+          {
+            "name": "APP",
+            "value": "app"
+          },
+          {
+            "name": "ARTIST",
+            "value": "artist"
+          },
+          {
+            "name": "CHANNEL",
+            "value": "channel"
+          },
+          {
+            "name": "COMPOSER",
+            "value": "composer"
+          },
+          {
+            "name": "CONTRIBUTING_ARTIST",
+            "value": "contributing_artist"
+          },
+          {
+            "name": "DIRECTORY",
+            "value": "directory"
+          },
+          {
+            "name": "EPISODE",
+            "value": "episode"
+          },
+          {
+            "name": "GAME",
+            "value": "game"
+          },
+          {
+            "name": "GENRE",
+            "value": "genre"
+          },
+          {
+            "name": "IMAGE",
+            "value": "image"
+          },
+          {
+            "name": "MOVIE",
+            "value": "movie"
+          },
+          {
+            "name": "MUSIC",
+            "value": "music"
+          },
+          {
+            "name": "PLAYLIST",
+            "value": "playlist"
+          },
+          {
+            "name": "PODCAST",
+            "value": "podcast"
+          },
+          {
+            "name": "SEASON",
+            "value": "season"
+          },
+          {
+            "name": "TRACK",
+            "value": "track"
+          },
+          {
+            "name": "TV_SHOW",
+            "value": "tv_show"
+          },
+          {
+            "name": "URL",
+            "value": "url"
+          },
+          {
+            "name": "VIDEO",
+            "value": "video"
+          }
+        ],
+        "name": "MediaClass"
+      },
+      {
+        "members": [
+          {
+            "name": "TV",
+            "value": "tv"
+          },
+          {
+            "name": "SPEAKER",
+            "value": "speaker"
+          },
+          {
+            "name": "RECEIVER",
+            "value": "receiver"
+          },
+          {
+            "name": "PROJECTOR",
+            "value": "projector"
+          }
+        ],
+        "name": "MediaPlayerDeviceClass"
+      },
+      {
+        "members": [
+          {
+            "name": "ADD",
+            "value": "add"
+          },
+          {
+            "name": "NEXT",
+            "value": "next"
+          },
+          {
+            "name": "PLAY",
+            "value": "play"
+          },
+          {
+            "name": "REPLACE",
+            "value": "replace"
+          }
+        ],
+        "name": "MediaPlayerEnqueue"
+      },
+      {
+        "flags": true,
+        "members": [
+          {
+            "name": "PAUSE",
+            "value": 1
+          },
+          {
+            "name": "SEEK",
+            "value": 2
+          },
+          {
+            "name": "VOLUME_SET",
+            "value": 4
+          },
+          {
+            "name": "VOLUME_MUTE",
+            "value": 8
+          },
+          {
+            "name": "PREVIOUS_TRACK",
+            "value": 16
+          },
+          {
+            "name": "NEXT_TRACK",
+            "value": 32
+          },
+          {
+            "name": "TURN_ON",
+            "value": 128
+          },
+          {
+            "name": "TURN_OFF",
+            "value": 256
+          },
+          {
+            "name": "PLAY_MEDIA",
+            "value": 512
+          },
+          {
+            "name": "VOLUME_STEP",
+            "value": 1024
+          },
+          {
+            "name": "SELECT_SOURCE",
+            "value": 2048
+          },
+          {
+            "name": "STOP",
+            "value": 4096
+          },
+          {
+            "name": "CLEAR_PLAYLIST",
+            "value": 8192
+          },
+          {
+            "name": "PLAY",
+            "value": 16384
+          },
+          {
+            "name": "SHUFFLE_SET",
+            "value": 32768
+          },
+          {
+            "name": "SELECT_SOUND_MODE",
+            "value": 65536
+          },
+          {
+            "name": "BROWSE_MEDIA",
+            "value": 131072
+          },
+          {
+            "name": "REPEAT_SET",
+            "value": 262144
+          },
+          {
+            "name": "GROUPING",
+            "value": 524288
+          },
+          {
+            "name": "MEDIA_ANNOUNCE",
+            "value": 1048576
+          },
+          {
+            "name": "MEDIA_ENQUEUE",
+            "value": 2097152
+          },
+          {
+            "name": "SEARCH_MEDIA",
+            "value": 4194304
+          }
+        ],
+        "name": "MediaPlayerEntityFeature"
+      },
+      {
+        "members": [
+          {
+            "name": "OFF",
+            "value": "off"
+          },
+          {
+            "name": "ON",
+            "value": "on"
+          },
+          {
+            "name": "IDLE",
+            "value": "idle"
+          },
+          {
+            "name": "PLAYING",
+            "value": "playing"
+          },
+          {
+            "name": "PAUSED",
+            "value": "paused"
+          },
+          {
+            "name": "STANDBY",
+            "value": "standby"
+          },
+          {
+            "name": "BUFFERING",
+            "value": "buffering"
+          }
+        ],
+        "name": "MediaPlayerState"
+      },
+      {
+        "members": [
+          {
+            "name": "ALBUM",
+            "value": "album"
+          },
+          {
+            "name": "APP",
+            "value": "app"
+          },
+          {
+            "name": "APPS",
+            "value": "apps"
+          },
+          {
+            "name": "ARTIST",
+            "value": "artist"
+          },
+          {
+            "name": "CHANNEL",
+            "value": "channel"
+          },
+          {
+            "name": "CHANNELS",
+            "value": "channels"
+          },
+          {
+            "name": "COMPOSER",
+            "value": "composer"
+          },
+          {
+            "name": "CONTRIBUTING_ARTIST",
+            "value": "contributing_artist"
+          },
+          {
+            "name": "EPISODE",
+            "value": "episode"
+          },
+          {
+            "name": "GAME",
+            "value": "game"
+          },
+          {
+            "name": "GENRE",
+            "value": "genre"
+          },
+          {
+            "name": "IMAGE",
+            "value": "image"
+          },
+          {
+            "name": "MOVIE",
+            "value": "movie"
+          },
+          {
+            "name": "MUSIC",
+            "value": "music"
+          },
+          {
+            "name": "PLAYLIST",
+            "value": "playlist"
+          },
+          {
+            "name": "PODCAST",
+            "value": "podcast"
+          },
+          {
+            "name": "SEASON",
+            "value": "season"
+          },
+          {
+            "name": "TRACK",
+            "value": "track"
+          },
+          {
+            "name": "TVSHOW",
+            "value": "tvshow"
+          },
+          {
+            "name": "URL",
+            "value": "url"
+          },
+          {
+            "name": "VIDEO",
+            "value": "video"
+          }
+        ],
+        "name": "MediaType"
+      },
+      {
+        "members": [
+          {
+            "name": "ALL",
+            "value": "all"
+          },
+          {
+            "name": "OFF",
+            "value": "off"
+          },
+          {
+            "name": "ONE",
+            "value": "one"
+          }
+        ],
+        "name": "RepeatMode"
+      }
+    ],
+    "state": {
+      "property": "state",
+      "reads": [
+        "_attr_state"
+      ],
+      "type": "enum:MediaPlayerState",
+      "values": [
+        "buffering",
+        "idle",
+        "off",
+        "on",
+        "paused",
+        "playing",
+        "standby"
+      ]
+    },
+    "structs": [
+      {
+        "fields": [
+          {
+            "name": "version",
+            "type": "int"
+          },
+          {
+            "name": "result"
+          }
+        ],
+        "name": "SearchMedia",
+        "notOnTheWire": "result: <class 'homeassistant.components.media_player.browse_media.BrowseMedia'>"
+      }
+    ]
+  },
+  "kind": "media_player",
+  "serviceDescriptions": {
+    "browse_media": "Browses the available media.",
+    "clear_playlist": "Removes all items from a media player's playlist.",
+    "join": "Groups media players together for synchronous playback. Only works on supported multiroom audio systems.",
+    "media_next_track": "Selects the next track on a media player.",
+    "media_pause": "Pauses playback on a media player.",
+    "media_play": "Starts playback on a media player.",
+    "media_play_pause": "Toggles play/pause on a media player.",
+    "media_previous_track": "Selects the previous track on a media player.",
+    "media_seek": "Allows you to go to a different part of the media that is currently playing on a media player.",
+    "media_stop": "Stops playback on a media player.",
+    "play_media": "Starts playing specified media on a media player.",
+    "repeat_set": "Sets the repeat mode of a media player.",
+    "search_media": "Searches the available media.",
+    "select_sound_mode": "Selects a specific sound mode of a media player.",
+    "select_source": "Sends a media player the command to change the input source.",
+    "shuffle_set": "Enables or disables the shuffle mode of a media player.",
+    "toggle": "Toggles a media player on/off.",
+    "turn_off": "Turns off the power of a media player.",
+    "turn_on": "Turns on the power of a media player.",
+    "unjoin": "Removes a media player from a group. Only works on platforms which support player groups.",
+    "volume_down": "Turns down the volume of a media player.",
+    "volume_mute": "Mutes or unmutes a media player.",
+    "volume_set": "Sets the volume level of a media player.",
+    "volume_up": "Turns up the volume of a media player."
+  }
+}

@@ -1,0 +1,98 @@
+{
+  "entity": {
+    "attributes": [
+      {
+        "name": "supported_features",
+        "property": "supported_features",
+        "type": "flags"
+      }
+    ],
+    "enums": [
+      {
+        "flags": true,
+        "members": [
+          {
+            "name": "ANNOUNCE",
+            "value": 1
+          },
+          {
+            "name": "START_CONVERSATION",
+            "value": 2
+          }
+        ],
+        "name": "AssistSatelliteEntityFeature"
+      }
+    ],
+    "state": {
+      "reads": [
+        "__assist_satellite_state"
+      ],
+      "values": [
+        "idle",
+        "listening",
+        "processing",
+        "responding"
+      ]
+    },
+    "structs": [
+      {
+        "fields": [
+          {
+            "name": "id",
+            "nullable": true,
+            "type": "string"
+          },
+          {
+            "name": "sentence",
+            "type": "string"
+          },
+          {
+            "name": "slots",
+            "type": "map[any]"
+          }
+        ],
+        "name": "AssistSatelliteAnswer"
+      },
+      {
+        "fields": [
+          {
+            "name": "available_wake_words",
+            "type": "list[struct:AssistSatelliteWakeWord]"
+          },
+          {
+            "name": "active_wake_words",
+            "type": "list[string]"
+          },
+          {
+            "name": "max_active_wake_words",
+            "type": "int"
+          }
+        ],
+        "name": "AssistSatelliteConfiguration"
+      },
+      {
+        "fields": [
+          {
+            "name": "id",
+            "type": "string"
+          },
+          {
+            "name": "wake_word",
+            "type": "string"
+          },
+          {
+            "name": "trained_languages",
+            "type": "list[string]"
+          }
+        ],
+        "name": "AssistSatelliteWakeWord"
+      }
+    ]
+  },
+  "kind": "assist_satellite",
+  "serviceDescriptions": {
+    "announce": "Lets an Assist satellite announce a message.",
+    "ask_question": "Lets an Assist satellite ask a question and get the user's response.",
+    "start_conversation": "Starts a conversation from an Assist satellite."
+  }
+}

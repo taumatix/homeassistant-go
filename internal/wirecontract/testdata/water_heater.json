@@ -1,0 +1,152 @@
+{
+  "discovery": {
+    "availability_topic": "homeassistant-go/water_heater/obj/availability",
+    "current_temperature_topic": "homeassistant-go/water_heater/obj/current_temperature/state",
+    "mode_command_topic": "homeassistant-go/water_heater/obj/mode/set",
+    "mode_state_topic": "homeassistant-go/water_heater/obj/mode/state",
+    "name": "obj",
+    "power_command_topic": "homeassistant-go/water_heater/obj/power/set",
+    "temperature_command_topic": "homeassistant-go/water_heater/obj/temperature/set",
+    "temperature_state_topic": "homeassistant-go/water_heater/obj/temperature/state",
+    "unique_id": "obj"
+  },
+  "discoveryAllOptionsSet": {
+    "availability_mode": "cfg-availability_mode",
+    "availability_topic": "homeassistant-go/water_heater/full/availability",
+    "current_temperature_topic": "homeassistant-go/water_heater/full/current_temperature/state",
+    "default_entity_id": "cfg-default_entity_id",
+    "encoding": "cfg-encoding",
+    "entity_category": "cfg-entity_category",
+    "entity_picture": "cfg-entity_picture",
+    "group": [
+      "sample"
+    ],
+    "icon": "cfg-icon",
+    "initial": 5,
+    "max_temp": 5,
+    "min_temp": 5,
+    "mode_command_topic": "homeassistant-go/water_heater/full/mode/set",
+    "mode_state_topic": "homeassistant-go/water_heater/full/mode/state",
+    "modes": [
+      "sample"
+    ],
+    "name": "full",
+    "power_command_topic": "homeassistant-go/water_heater/full/power/set",
+    "precision": 5,
+    "qos": 5,
+    "temperature_command_topic": "homeassistant-go/water_heater/full/temperature/set",
+    "temperature_state_topic": "homeassistant-go/water_heater/full/temperature/state",
+    "temperature_unit": "cfg-temperature_unit",
+    "unique_id": "full"
+  },
+  "deviceStartup": [
+    "homeassistant-go/water_heater/obj/availability online",
+    "homeassistant/water_heater/obj/config {\"availability_topic\":\"homeassistant-go/water_heater/obj/availability\",\"current_temperature_topic\":\"homeassistant-go/water_heater/obj/current_temperature/state\",\"mode_command_topic\":\"homeassistant-go/water_heater/obj/mode/set\",\"mode_state_topic\":\"homeassistant-go/water_heater/obj/mode/state\",\"name\":\"obj\",\"power_command_topic\":\"homeassistant-go/water_heater/obj/power/set\",\"temperature_command_topic\":\"homeassistant-go/water_heater/obj/temperature/set\",\"temperature_state_topic\":\"homeassistant-go/water_heater/obj/temperature/state\",\"unique_id\":\"obj\"}"
+  ],
+  "deviceCommands": [
+    "homeassistant-go/water_heater/obj/mode/set ON -\u003e OnOperationModeCommand(ON)",
+    "homeassistant-go/water_heater/obj/mode/set OFF -\u003e OnOperationModeCommand(OFF)",
+    "homeassistant-go/water_heater/obj/mode/set 21.5 -\u003e OnOperationModeCommand(21.5)",
+    "homeassistant-go/water_heater/obj/mode/set sample -\u003e OnOperationModeCommand(sample)",
+    "homeassistant-go/water_heater/obj/mode/set heat -\u003e OnOperationModeCommand(heat)",
+    "homeassistant-go/water_heater/obj/mode/set PRESS -\u003e OnOperationModeCommand(PRESS)",
+    "homeassistant-go/water_heater/obj/mode/set OPEN -\u003e OnOperationModeCommand(OPEN)",
+    "homeassistant-go/water_heater/obj/mode/set CLOSE -\u003e OnOperationModeCommand(CLOSE)",
+    "homeassistant-go/water_heater/obj/mode/set STOP -\u003e OnOperationModeCommand(STOP)",
+    "homeassistant-go/water_heater/obj/mode/set LOCK -\u003e OnOperationModeCommand(LOCK)",
+    "homeassistant-go/water_heater/obj/mode/set UNLOCK -\u003e OnOperationModeCommand(UNLOCK)",
+    "homeassistant-go/water_heater/obj/mode/set ARM_AWAY -\u003e OnOperationModeCommand(ARM_AWAY)",
+    "homeassistant-go/water_heater/obj/mode/set ARM_HOME -\u003e OnOperationModeCommand(ARM_HOME)",
+    "homeassistant-go/water_heater/obj/mode/set ARM_NIGHT -\u003e OnOperationModeCommand(ARM_NIGHT)",
+    "homeassistant-go/water_heater/obj/mode/set ARM_VACATION -\u003e OnOperationModeCommand(ARM_VACATION)",
+    "homeassistant-go/water_heater/obj/mode/set ARM_CUSTOM_BYPASS -\u003e OnOperationModeCommand(ARM_CUSTOM_BYPASS)",
+    "homeassistant-go/water_heater/obj/mode/set DISARM -\u003e OnOperationModeCommand(DISARM)",
+    "homeassistant-go/water_heater/obj/mode/set TRIGGER -\u003e OnOperationModeCommand(TRIGGER)",
+    "homeassistant-go/water_heater/obj/mode/set start -\u003e OnOperationModeCommand(start)",
+    "homeassistant-go/water_heater/obj/mode/set stop -\u003e OnOperationModeCommand(stop)",
+    "homeassistant-go/water_heater/obj/mode/set pause -\u003e OnOperationModeCommand(pause)",
+    "homeassistant-go/water_heater/obj/mode/set return_to_base -\u003e OnOperationModeCommand(return_to_base)",
+    "homeassistant-go/water_heater/obj/mode/set clean_spot -\u003e OnOperationModeCommand(clean_spot)",
+    "homeassistant-go/water_heater/obj/mode/set locate -\u003e OnOperationModeCommand(locate)",
+    "homeassistant-go/water_heater/obj/mode/set install -\u003e OnOperationModeCommand(install)",
+    "homeassistant-go/water_heater/obj/mode/set start_mowing -\u003e OnOperationModeCommand(start_mowing)",
+    "homeassistant-go/water_heater/obj/mode/set dock -\u003e OnOperationModeCommand(dock)",
+    "homeassistant-go/water_heater/obj/power/set ON -\u003e OnPowerCommand(true)",
+    "homeassistant-go/water_heater/obj/power/set OFF -\u003e OnPowerCommand(false)",
+    "homeassistant-go/water_heater/obj/temperature/set 21.5 -\u003e OnTemperatureCommand(21.5)"
+  ],
+  "deviceReports": {
+    "ReportAvailability": [
+      "homeassistant-go/water_heater/obj/availability online"
+    ],
+    "ReportCurrentTemperature": [
+      "homeassistant-go/water_heater/obj/current_temperature/state 21.5"
+    ],
+    "ReportOperationMode": [
+      "homeassistant-go/water_heater/obj/mode/state sample"
+    ],
+    "ReportTargetTemperature": [
+      "homeassistant-go/water_heater/obj/temperature/state 21.5"
+    ]
+  },
+  "deviceDelete": [
+    "homeassistant-go/water_heater/obj/availability ",
+    "homeassistant-go/water_heater/obj/current_temperature/state ",
+    "homeassistant-go/water_heater/obj/mode/state ",
+    "homeassistant-go/water_heater/obj/temperature/state ",
+    "homeassistant/water_heater/obj/config "
+  ],
+  "controllerCalls": {
+    "SetOperationMode": [
+      "ctl/mode_command_topic sample"
+    ],
+    "SetTemperature": [
+      "ctl/temperature_command_topic 21.5"
+    ],
+    "TurnOff": [
+      "ctl/power_command_topic OFF"
+    ],
+    "TurnOn": [
+      "ctl/power_command_topic ON"
+    ]
+  },
+  "controllerStates": [
+    "initial {\"EntityID\":\"ctl\",\"State\":\"unknown\",\"Attributes\":{\"max_temp\":5,\"min_temp\":5,\"operation_list\":[\"sample\"],\"temperature_unit\":\"cfg-temperature_unit\"}}",
+    "current_temperature_topic=21 {\"EntityID\":\"ctl\",\"State\":\"unknown\",\"Attributes\":{\"current_temperature\":21,\"max_temp\":5,\"min_temp\":5,\"operation_list\":[\"sample\"],\"temperature_unit\":\"cfg-temperature_unit\"}}",
+    "current_temperature_topic=heat {\"EntityID\":\"ctl\",\"State\":\"unknown\",\"Attributes\":{\"max_temp\":5,\"min_temp\":5,\"operation_list\":[\"sample\"],\"temperature_unit\":\"cfg-temperature_unit\"}}",
+    "current_temperature_topic=ON {\"EntityID\":\"ctl\",\"State\":\"unknown\",\"Attributes\":{\"max_temp\":5,\"min_temp\":5,\"operation_list\":[\"sample\"],\"temperature_unit\":\"cfg-temperature_unit\"}}",
+    "current_temperature_topic=None {\"EntityID\":\"ctl\",\"State\":\"unknown\",\"Attributes\":{\"max_temp\":5,\"min_temp\":5,\"operation_list\":[\"sample\"],\"temperature_unit\":\"cfg-temperature_unit\"}}",
+    "mode_state_topic=21 {\"EntityID\":\"ctl\",\"State\":\"21\",\"Attributes\":{\"max_temp\":5,\"min_temp\":5,\"operation_list\":[\"sample\"],\"temperature_unit\":\"cfg-temperature_unit\"}}",
+    "mode_state_topic=heat {\"EntityID\":\"ctl\",\"State\":\"heat\",\"Attributes\":{\"max_temp\":5,\"min_temp\":5,\"operation_list\":[\"sample\"],\"temperature_unit\":\"cfg-temperature_unit\"}}",
+    "mode_state_topic=ON {\"EntityID\":\"ctl\",\"State\":\"ON\",\"Attributes\":{\"max_temp\":5,\"min_temp\":5,\"operation_list\":[\"sample\"],\"temperature_unit\":\"cfg-temperature_unit\"}}",
+    "mode_state_topic=None {\"EntityID\":\"ctl\",\"State\":\"None\",\"Attributes\":{\"max_temp\":5,\"min_temp\":5,\"operation_list\":[\"sample\"],\"temperature_unit\":\"cfg-temperature_unit\"}}",
+    "temperature_state_topic=21 {\"EntityID\":\"ctl\",\"State\":\"None\",\"Attributes\":{\"max_temp\":5,\"min_temp\":5,\"operation_list\":[\"sample\"],\"temperature\":21,\"temperature_unit\":\"cfg-temperature_unit\"}}",
+    "temperature_state_topic=heat {\"EntityID\":\"ctl\",\"State\":\"None\",\"Attributes\":{\"max_temp\":5,\"min_temp\":5,\"operation_list\":[\"sample\"],\"temperature_unit\":\"cfg-temperature_unit\"}}",
+    "temperature_state_topic=ON {\"EntityID\":\"ctl\",\"State\":\"None\",\"Attributes\":{\"max_temp\":5,\"min_temp\":5,\"operation_list\":[\"sample\"],\"temperature_unit\":\"cfg-temperature_unit\"}}",
+    "temperature_state_topic=None {\"EntityID\":\"ctl\",\"State\":\"None\",\"Attributes\":{\"max_temp\":5,\"min_temp\":5,\"operation_list\":[\"sample\"],\"temperature_unit\":\"cfg-temperature_unit\"}}"
+  ],
+  "httpCalls": {
+    "SetOperationMode": [
+      "POST /api/services/water_heater/set_operation_mode {\"entity_id\":\"water_heater.obj\",\"operation_mode\":\"sample\"}"
+    ],
+    "SetTemperature": [
+      "POST /api/services/water_heater/set_temperature {\"entity_id\":\"water_heater.obj\",\"temperature\":21.5}"
+    ],
+    "TurnOff": [
+      "POST /api/services/water_heater/turn_off {\"entity_id\":\"water_heater.obj\"}"
+    ],
+    "TurnOn": [
+      "POST /api/services/water_heater/turn_on {\"entity_id\":\"water_heater.obj\"}"
+    ]
+  },
+  "httpState": {
+    "EntityID": "water_heater.obj",
+    "State": "heat",
+    "Attributes": {
+      "target_temp_high": 3,
+      "target_temp_low": 2,
+      "target_temp_step": 4,
+      "temperature": 1
+    }
+  }
+}

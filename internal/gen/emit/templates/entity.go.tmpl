@@ -1,0 +1,84 @@
+{{template "domain" .}}
+{{with .Entity.StateEnum -}}
+{{comment (print "State is a snapshot of one " $.Domain " entity. Its State field holds a value of " . `, "unavailable" or "unknown"; see ` . "Of.")}}
+type State = entity.State[Attributes]
+
+{{comment (print . "Of returns the entity state as " . ". Unavailable and unknown states are " . "Unknown.")}}
+func {{.}}Of(state *State) {{.}} { return {{.}}FromString(state.State) }
+{{else -}}
+// State is a snapshot of one {{.Domain}} entity.
+type State = entity.State[Attributes]
+{{end}}
+{{comment (print "Entity controls one " .Domain " entity over " (transports .Package) ". State and Subscribe come from the embedded Handle.")}}
+type Entity struct {
+entity.Handle[Attributes]
+}
+
+// Get returns the {{.Domain}} entity with the given id: an entity id over HTTP
+// (the "{{.Domain}}." prefix may be omitted){{if .Config}}, a discovery object path or
+// unique id over MQTT{{end}}. It does no I/O.
+func Get(transport entity.Transport, id string) *Entity {
+return &Entity{entity.NewHandle[Attributes](transport, &description, id)}
+}
+
+// List returns every {{.Domain}} entity the transport can see{{if .Config}}: all of Home
+// Assistant's over HTTP, the discovered ones over MQTT{{end}}.
+func List(ctx context.Context, transport entity.Transport) ([]*Entity, error) {
+return entity.List(ctx, transport, &description, func(id string) *Entity { return Get(transport, id) })
+}
+{{range .Entity.Methods}}
+{{comment .Doc}}
+func (e *Entity) {{.Name}}(ctx context.Context{{if .Params}}, {{signatureOf .Params}}{{end}}{{if .Options}}, options ...entity.ServiceOption{{end}}) error {
+return e.Execute(ctx, entity.Command{
+Name: {{quote .Command}},
+{{- if .Service}}
+Service: {{quote .Service}},
+{{- end}}
+{{- if .Data}}
+Data: entity.Data{ {{- range $i, $d := .Data}}{{if $i}}, {{end}}{{quote $d.Key}}: {{$d.Param}}{{end -}} },
+{{- else if .Options}}
+Data: entity.Data{}.Apply(options),
+{{- end}}
+{{- if .Publishes}}
+Publishes: []entity.Publish{
+{{- range .Publishes}}
+{ {{- if .Name}}Name: {{quote .Name}}, {{end}}TopicKey: {{quote .TopicKey}}{{if .TemplateKey}}, TemplateKey: {{quote .TemplateKey}}{{end}}, Payload: {{payload .Payload}}{{if .PayloadKey}}, PayloadKey: {{quote .PayloadKey}}{{end -}} },
+{{- end}}
+},
+{{- end}}
+})
+}
+{{end -}}
+{{range .Entity.ServiceOptions}}
+// {{.Name}} sets the {{quote .Key}} service data field.
+func {{.Name}}(value {{.Type}}) entity.ServiceOption {
+return func(data entity.Data) { data[{{quote .Key}}] = value }
+}
+{{end}}
+// description is how a transport assembles the state of a {{.Domain}} entity.
+var description = entity.Description{
+Domain: Domain,
+{{- with .Entity.Description}}
+{{- if or .Seeds .Topics .ValueTemplate}}
+MQTT: entity.MQTTState{
+{{- if .Seeds}}
+Seeds: []entity.Seed{
+{{- range .Seeds}}
+{ConfigKey: {{quote .ConfigKey}}, Attribute: {{quote .Attribute}}, Type: entity.{{.Type}}},
+{{- end}}
+},
+{{- end}}
+{{- if .Topics}}
+Topics: []entity.StateTopic{
+{{- range .Topics}}
+{TopicKey: {{quote .TopicKey}}{{if .TemplateKey}}, TemplateKey: {{quote .TemplateKey}}{{end}}{{if .Decoder}}, Decode: {{decoder .Decoder}}{{end -}} },
+{{- end}}
+},
+{{- end}}
+{{- if .ValueTemplate}}
+ValueTemplate: true,
+{{- end}}
+},
+{{- end}}
+{{- end}}
+}

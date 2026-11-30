@@ -1,0 +1,554 @@
+{
+  "entity": {
+    "attributes": [
+      {
+        "description": "Position",
+        "name": "current_position",
+        "nullable": true,
+        "property": "current_cover_position",
+        "type": "int"
+      },
+      {
+        "description": "Tilt position",
+        "name": "current_tilt_position",
+        "nullable": true,
+        "property": "current_cover_tilt_position",
+        "type": "int"
+      },
+      {
+        "name": "device_class",
+        "nullable": true,
+        "property": "device_class",
+        "type": "enum:CoverDeviceClass"
+      },
+      {
+        "name": "is_closed",
+        "nullable": true,
+        "property": "is_closed",
+        "type": "bool"
+      },
+      {
+        "name": "supported_features",
+        "property": "supported_features",
+        "type": "flags"
+      },
+      {
+        "name": "supported_speeds",
+        "nullable": true,
+        "property": "supported_speeds",
+        "type": "list[string]"
+      }
+    ],
+    "enums": [
+      {
+        "members": [
+          {
+            "name": "AWNING",
+            "value": "awning"
+          },
+          {
+            "name": "BLIND",
+            "value": "blind"
+          },
+          {
+            "name": "CURTAIN",
+            "value": "curtain"
+          },
+          {
+            "name": "DAMPER",
+            "value": "damper"
+          },
+          {
+            "name": "DOOR",
+            "value": "door"
+          },
+          {
+            "name": "GARAGE",
+            "value": "garage"
+          },
+          {
+            "name": "GATE",
+            "value": "gate"
+          },
+          {
+            "name": "SHADE",
+            "value": "shade"
+          },
+          {
+            "name": "SHUTTER",
+            "value": "shutter"
+          },
+          {
+            "name": "WINDOW",
+            "value": "window"
+          }
+        ],
+        "name": "CoverDeviceClass"
+      },
+      {
+        "flags": true,
+        "members": [
+          {
+            "name": "OPEN",
+            "value": 1
+          },
+          {
+            "name": "CLOSE",
+            "value": 2
+          },
+          {
+            "name": "SET_POSITION",
+            "value": 4
+          },
+          {
+            "name": "STOP",
+            "value": 8
+          },
+          {
+            "name": "OPEN_TILT",
+            "value": 16
+          },
+          {
+            "name": "CLOSE_TILT",
+            "value": 32
+          },
+          {
+            "name": "STOP_TILT",
+            "value": 64
+          },
+          {
+            "name": "SET_TILT_POSITION",
+            "value": 128
+          },
+          {
+            "name": "SPEED",
+            "value": 256
+          }
+        ],
+        "name": "CoverEntityFeature"
+      },
+      {
+        "members": [
+          {
+            "name": "FAST",
+            "value": "fast"
+          },
+          {
+            "name": "MEDIUM",
+            "value": "medium"
+          },
+          {
+            "name": "SLOW",
+            "value": "slow"
+          }
+        ],
+        "name": "CoverSpeed"
+      },
+      {
+        "members": [
+          {
+            "name": "CLOSED",
+            "value": "closed"
+          },
+          {
+            "name": "CLOSING",
+            "value": "closing"
+          },
+          {
+            "name": "OPEN",
+            "value": "open"
+          },
+          {
+            "name": "OPENING",
+            "value": "opening"
+          }
+        ],
+        "name": "CoverState"
+      }
+    ],
+    "state": {
+      "enum": "CoverState",
+      "reads": [
+        "is_opening",
+        "_cover_is_last_toggle_direction_open",
+        "is_closing",
+        "is_closed"
+      ],
+      "values": [
+        "closed",
+        "closing",
+        "open",
+        "opening",
+        "stopped"
+      ]
+    }
+  },
+  "kind": "cover",
+  "mqtt": {
+    "fields": [
+      {
+        "group": "availability",
+        "name": "availability",
+        "type": "list[availability]"
+      },
+      {
+        "default": "latest",
+        "name": "availability_mode",
+        "type": "string",
+        "values": [
+          "all",
+          "any",
+          "latest"
+        ]
+      },
+      {
+        "name": "availability_template",
+        "type": "template"
+      },
+      {
+        "description": "Topic to receive the availability payload on",
+        "group": "availability",
+        "name": "availability_topic",
+        "type": "subscribe-topic"
+      },
+      {
+        "name": "command_topic",
+        "type": "publish-topic"
+      },
+      {
+        "name": "default_entity_id",
+        "type": "string"
+      },
+      {
+        "name": "device",
+        "type": "device"
+      },
+      {
+        "name": "device_class",
+        "nullable": true,
+        "type": "string",
+        "values": [
+          "awning",
+          "blind",
+          "curtain",
+          "damper",
+          "door",
+          "garage",
+          "gate",
+          "shade",
+          "shutter",
+          "window"
+        ]
+      },
+      {
+        "default": true,
+        "name": "enabled_by_default",
+        "type": "bool"
+      },
+      {
+        "default": "utf-8",
+        "name": "encoding",
+        "type": "string"
+      },
+      {
+        "name": "entity_category",
+        "type": "string",
+        "values": [
+          "config",
+          "diagnostic"
+        ]
+      },
+      {
+        "description": "An URL to a picture to be assigned.",
+        "name": "entity_picture",
+        "type": "string"
+      },
+      {
+        "name": "group",
+        "type": "list[string]"
+      },
+      {
+        "name": "icon",
+        "type": "icon"
+      },
+      {
+        "name": "json_attributes_template",
+        "type": "template"
+      },
+      {
+        "name": "json_attributes_topic",
+        "type": "subscribe-topic"
+      },
+      {
+        "description": "Retention time interval for published message.",
+        "name": "message_expiry_interval",
+        "type": "map[any]"
+      },
+      {
+        "name": "name",
+        "nullable": true,
+        "type": "string"
+      },
+      {
+        "default": false,
+        "name": "optimistic",
+        "type": "bool"
+      },
+      {
+        "name": "origin",
+        "type": "origin"
+      },
+      {
+        "default": "online",
+        "description": "The payload that indicates the device is available (defaults to 'online')",
+        "name": "payload_available",
+        "type": "string"
+      },
+      {
+        "default": "CLOSE",
+        "description": "The payload sent when a \"close\" command is issued.",
+        "name": "payload_close",
+        "nullable": true,
+        "type": "string"
+      },
+      {
+        "default": "offline",
+        "description": "The payload that indicates the device is not available (defaults to 'offline')",
+        "name": "payload_not_available",
+        "type": "string"
+      },
+      {
+        "default": "OPEN",
+        "name": "payload_open",
+        "nullable": true,
+        "type": "string"
+      },
+      {
+        "default": "STOP",
+        "name": "payload_stop",
+        "nullable": true,
+        "type": "string"
+      },
+      {
+        "default": "STOP",
+        "description": "The payload sent when a \"stop tilt\" command is issued.",
+        "name": "payload_stop_tilt",
+        "nullable": true,
+        "type": "string"
+      },
+      {
+        "default": 0,
+        "name": "position_closed",
+        "type": "int"
+      },
+      {
+        "default": 100,
+        "name": "position_open",
+        "type": "int"
+      },
+      {
+        "name": "position_template",
+        "type": "template"
+      },
+      {
+        "name": "position_topic",
+        "type": "subscribe-topic"
+      },
+      {
+        "default": 0,
+        "name": "qos",
+        "type": "int"
+      },
+      {
+        "default": false,
+        "name": "retain",
+        "type": "bool"
+      },
+      {
+        "name": "set_position_template",
+        "type": "template"
+      },
+      {
+        "name": "set_position_topic",
+        "type": "publish-topic"
+      },
+      {
+        "default": "closed",
+        "description": "The payload received at the state topic that represents the \"closed\" state.",
+        "name": "state_closed",
+        "type": "string"
+      },
+      {
+        "default": "closing",
+        "description": "The payload received at the state topic that represents the \"closing\" state.",
+        "name": "state_closing",
+        "type": "string"
+      },
+      {
+        "default": "open",
+        "description": "The payload received at the state topic that represents the \"open\" state.",
+        "name": "state_open",
+        "type": "string"
+      },
+      {
+        "default": "opening",
+        "description": "The payload received at the state topic that represents the \"opening\" state.",
+        "name": "state_opening",
+        "type": "string"
+      },
+      {
+        "default": "stopped",
+        "description": "The payload received at the state topic that represents the \"stopped\" state (for covers that do not report \"open\"/\"closed\" state).",
+        "name": "state_stopped",
+        "type": "string"
+      },
+      {
+        "name": "state_topic",
+        "type": "subscribe-topic"
+      },
+      {
+        "default": 0,
+        "description": "The value that will be sent to the \"tilt command topic\" when the cover tilt is closed.",
+        "name": "tilt_closed_value",
+        "type": "int"
+      },
+      {
+        "name": "tilt_command_template",
+        "type": "template"
+      },
+      {
+        "name": "tilt_command_topic",
+        "type": "publish-topic"
+      },
+      {
+        "default": 100,
+        "description": "The maximum tilt value.",
+        "name": "tilt_max",
+        "type": "int"
+      },
+      {
+        "default": 0,
+        "description": "The minimum tilt value.",
+        "name": "tilt_min",
+        "type": "int"
+      },
+      {
+        "default": 100,
+        "description": "The value that will be sent to the \"tilt command topic\" when the cover tilt is opened.",
+        "name": "tilt_opened_value",
+        "type": "int"
+      },
+      {
+        "default": false,
+        "name": "tilt_optimistic",
+        "type": "bool"
+      },
+      {
+        "name": "tilt_status_template",
+        "type": "template"
+      },
+      {
+        "name": "tilt_status_topic",
+        "type": "subscribe-topic"
+      },
+      {
+        "name": "unique_id",
+        "type": "string"
+      },
+      {
+        "name": "value_template",
+        "type": "template"
+      },
+      {
+        "default": true,
+        "name": "visible_by_default",
+        "type": "bool"
+      }
+    ],
+    "wiring": {
+      "commands": {
+        "close_cover": [
+          "command_topic",
+          "payload_close",
+          "position_topic"
+        ],
+        "close_cover_tilt": [
+          "tilt_closed_value",
+          "position_open",
+          "position_closed",
+          "tilt_min",
+          "tilt_max",
+          "tilt_command_topic"
+        ],
+        "open_cover": [
+          "command_topic",
+          "payload_open",
+          "position_topic"
+        ],
+        "open_cover_tilt": [
+          "tilt_opened_value",
+          "position_open",
+          "position_closed",
+          "tilt_min",
+          "tilt_max",
+          "tilt_command_topic"
+        ],
+        "set_cover_position": [
+          "position_open",
+          "position_closed",
+          "tilt_min",
+          "tilt_max",
+          "set_position_topic"
+        ],
+        "set_cover_tilt_position": [
+          "position_open",
+          "position_closed",
+          "tilt_min",
+          "tilt_max",
+          "tilt_command_topic"
+        ],
+        "stop_cover": [
+          "command_topic",
+          "payload_stop"
+        ],
+        "stop_cover_tilt": [
+          "tilt_command_topic",
+          "payload_stop_tilt"
+        ]
+      },
+      "fallbacks": {},
+      "seeds": {
+        "device_class": "device_class"
+      },
+      "subscriptions": {
+        "position_topic": [
+          "current_cover_position",
+          "current_cover_tilt_position",
+          "is_closed",
+          "is_closing",
+          "is_opening"
+        ],
+        "state_topic": [
+          "is_closed",
+          "is_closing",
+          "is_opening"
+        ],
+        "tilt_status_topic": [
+          "current_cover_tilt_position"
+        ]
+      }
+    }
+  },
+  "serviceDescriptions": {
+    "close_cover": "Closes a cover.",
+    "close_cover_tilt": "Tilts a cover to close.",
+    "open_cover": "Opens a cover.",
+    "open_cover_tilt": "Tilts a cover open.",
+    "set_cover_position": "Moves a cover to a specific position.",
+    "set_cover_tilt_position": "Moves a cover tilt to a specific position.",
+    "stop_cover": "Stops a cover's movement.",
+    "stop_cover_tilt": "Stops a tilting cover movement.",
+    "toggle": "Toggles a cover open/closed.",
+    "toggle_cover_tilt": "Toggles a cover tilt open/closed."
+  }
+}

@@ -1,0 +1,144 @@
+{
+  "discovery": {
+    "availability_topic": "homeassistant-go/vacuum/obj/availability",
+    "command_topic": "homeassistant-go/vacuum/obj/clean_spot/set",
+    "name": "obj",
+    "set_fan_speed_topic": "homeassistant-go/vacuum/obj/set_fan_speed/set",
+    "unique_id": "obj"
+  },
+  "discoveryAllOptionsSet": {
+    "availability_mode": "cfg-availability_mode",
+    "availability_topic": "homeassistant-go/vacuum/full/availability",
+    "command_topic": "homeassistant-go/vacuum/full/clean_spot/set",
+    "default_entity_id": "cfg-default_entity_id",
+    "encoding": "cfg-encoding",
+    "entity_category": "cfg-entity_category",
+    "entity_picture": "cfg-entity_picture",
+    "fan_speed_list": [
+      "sample"
+    ],
+    "group": [
+      "sample"
+    ],
+    "icon": "cfg-icon",
+    "name": "full",
+    "qos": 5,
+    "set_fan_speed_topic": "homeassistant-go/vacuum/full/set_fan_speed/set",
+    "supported_features": [
+      "sample"
+    ],
+    "unique_id": "full"
+  },
+  "deviceStartup": [
+    "homeassistant-go/vacuum/obj/availability online",
+    "homeassistant/vacuum/obj/config {\"availability_topic\":\"homeassistant-go/vacuum/obj/availability\",\"command_topic\":\"homeassistant-go/vacuum/obj/clean_spot/set\",\"name\":\"obj\",\"set_fan_speed_topic\":\"homeassistant-go/vacuum/obj/set_fan_speed/set\",\"unique_id\":\"obj\"}"
+  ],
+  "deviceCommands": [
+    "homeassistant-go/vacuum/obj/clean_spot/set start -\u003e OnStartCommand()",
+    "homeassistant-go/vacuum/obj/clean_spot/set stop -\u003e OnStopCommand()",
+    "homeassistant-go/vacuum/obj/clean_spot/set pause -\u003e OnPauseCommand()",
+    "homeassistant-go/vacuum/obj/clean_spot/set return_to_base -\u003e OnReturnToBaseCommand()",
+    "homeassistant-go/vacuum/obj/clean_spot/set clean_spot -\u003e OnCleanSpotCommand()",
+    "homeassistant-go/vacuum/obj/clean_spot/set locate -\u003e OnLocateCommand()",
+    "homeassistant-go/vacuum/obj/set_fan_speed/set ON -\u003e OnFanSpeedCommand(ON)",
+    "homeassistant-go/vacuum/obj/set_fan_speed/set OFF -\u003e OnFanSpeedCommand(OFF)",
+    "homeassistant-go/vacuum/obj/set_fan_speed/set 21.5 -\u003e OnFanSpeedCommand(21.5)",
+    "homeassistant-go/vacuum/obj/set_fan_speed/set sample -\u003e OnFanSpeedCommand(sample)",
+    "homeassistant-go/vacuum/obj/set_fan_speed/set heat -\u003e OnFanSpeedCommand(heat)",
+    "homeassistant-go/vacuum/obj/set_fan_speed/set PRESS -\u003e OnFanSpeedCommand(PRESS)",
+    "homeassistant-go/vacuum/obj/set_fan_speed/set OPEN -\u003e OnFanSpeedCommand(OPEN)",
+    "homeassistant-go/vacuum/obj/set_fan_speed/set CLOSE -\u003e OnFanSpeedCommand(CLOSE)",
+    "homeassistant-go/vacuum/obj/set_fan_speed/set STOP -\u003e OnFanSpeedCommand(STOP)",
+    "homeassistant-go/vacuum/obj/set_fan_speed/set LOCK -\u003e OnFanSpeedCommand(LOCK)",
+    "homeassistant-go/vacuum/obj/set_fan_speed/set UNLOCK -\u003e OnFanSpeedCommand(UNLOCK)",
+    "homeassistant-go/vacuum/obj/set_fan_speed/set ARM_AWAY -\u003e OnFanSpeedCommand(ARM_AWAY)",
+    "homeassistant-go/vacuum/obj/set_fan_speed/set ARM_HOME -\u003e OnFanSpeedCommand(ARM_HOME)",
+    "homeassistant-go/vacuum/obj/set_fan_speed/set ARM_NIGHT -\u003e OnFanSpeedCommand(ARM_NIGHT)",
+    "homeassistant-go/vacuum/obj/set_fan_speed/set ARM_VACATION -\u003e OnFanSpeedCommand(ARM_VACATION)",
+    "homeassistant-go/vacuum/obj/set_fan_speed/set ARM_CUSTOM_BYPASS -\u003e OnFanSpeedCommand(ARM_CUSTOM_BYPASS)",
+    "homeassistant-go/vacuum/obj/set_fan_speed/set DISARM -\u003e OnFanSpeedCommand(DISARM)",
+    "homeassistant-go/vacuum/obj/set_fan_speed/set TRIGGER -\u003e OnFanSpeedCommand(TRIGGER)",
+    "homeassistant-go/vacuum/obj/set_fan_speed/set start -\u003e OnFanSpeedCommand(start)",
+    "homeassistant-go/vacuum/obj/set_fan_speed/set stop -\u003e OnFanSpeedCommand(stop)",
+    "homeassistant-go/vacuum/obj/set_fan_speed/set pause -\u003e OnFanSpeedCommand(pause)",
+    "homeassistant-go/vacuum/obj/set_fan_speed/set return_to_base -\u003e OnFanSpeedCommand(return_to_base)",
+    "homeassistant-go/vacuum/obj/set_fan_speed/set clean_spot -\u003e OnFanSpeedCommand(clean_spot)",
+    "homeassistant-go/vacuum/obj/set_fan_speed/set locate -\u003e OnFanSpeedCommand(locate)",
+    "homeassistant-go/vacuum/obj/set_fan_speed/set install -\u003e OnFanSpeedCommand(install)",
+    "homeassistant-go/vacuum/obj/set_fan_speed/set start_mowing -\u003e OnFanSpeedCommand(start_mowing)",
+    "homeassistant-go/vacuum/obj/set_fan_speed/set dock -\u003e OnFanSpeedCommand(dock)"
+  ],
+  "deviceReports": {
+    "ReportAvailability": [
+      "homeassistant-go/vacuum/obj/availability online"
+    ]
+  },
+  "deviceDelete": [
+    "homeassistant-go/vacuum/obj/availability ",
+    "homeassistant/vacuum/obj/config "
+  ],
+  "controllerCalls": {
+    "CleanArea": [
+      "error: not supported over MQTT"
+    ],
+    "CleanSpot": [
+      "ctl/command_topic clean_spot"
+    ],
+    "Locate": [
+      "ctl/command_topic locate"
+    ],
+    "Pause": [
+      "ctl/command_topic pause"
+    ],
+    "ReturnToBase": [
+      "ctl/command_topic return_to_base"
+    ],
+    "SetFanSpeed": [
+      "ctl/set_fan_speed_topic sample"
+    ],
+    "Start": [
+      "ctl/command_topic start"
+    ],
+    "Stop": [
+      "ctl/command_topic stop"
+    ]
+  },
+  "controllerStates": [
+    "initial {\"EntityID\":\"ctl\",\"State\":\"unknown\",\"Attributes\":{\"fan_speed_list\":[\"sample\"]}}",
+    "state_topic=21 {\"EntityID\":\"ctl\",\"State\":\"unknown\",\"Attributes\":{\"fan_speed_list\":[\"sample\"]}}",
+    "state_topic=heat {\"EntityID\":\"ctl\",\"State\":\"unknown\",\"Attributes\":{\"fan_speed_list\":[\"sample\"]}}",
+    "state_topic=ON {\"EntityID\":\"ctl\",\"State\":\"unknown\",\"Attributes\":{\"fan_speed_list\":[\"sample\"]}}",
+    "state_topic=None {\"EntityID\":\"ctl\",\"State\":\"unknown\",\"Attributes\":{\"fan_speed_list\":[\"sample\"]}}"
+  ],
+  "httpCalls": {
+    "CleanArea": [
+      "POST /api/services/vacuum/clean_area {\"entity_id\":\"vacuum.obj\"}"
+    ],
+    "CleanSpot": [
+      "POST /api/services/vacuum/clean_spot {\"entity_id\":\"vacuum.obj\"}"
+    ],
+    "Locate": [
+      "POST /api/services/vacuum/locate {\"entity_id\":\"vacuum.obj\"}"
+    ],
+    "Pause": [
+      "POST /api/services/vacuum/pause {\"entity_id\":\"vacuum.obj\"}"
+    ],
+    "ReturnToBase": [
+      "POST /api/services/vacuum/return_to_base {\"entity_id\":\"vacuum.obj\"}"
+    ],
+    "SetFanSpeed": [
+      "POST /api/services/vacuum/set_fan_speed {\"entity_id\":\"vacuum.obj\",\"fan_speed\":\"sample\"}"
+    ],
+    "Start": [
+      "POST /api/services/vacuum/start {\"entity_id\":\"vacuum.obj\"}"
+    ],
+    "Stop": [
+      "POST /api/services/vacuum/stop {\"entity_id\":\"vacuum.obj\"}"
+    ]
+  },
+  "httpState": {
+    "EntityID": "vacuum.obj",
+    "State": "heat",
+    "Attributes": {}
+  }
+}

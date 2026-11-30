@@ -1,0 +1,45 @@
+{
+  "entity": {
+    "attributes": [],
+    "enums": [],
+    "state": {
+      "reads": [
+        "__last_tts_loaded"
+      ]
+    },
+    "structs": [
+      {
+        "fields": [
+          {
+            "name": "extension",
+            "type": "string"
+          },
+          {
+            "name": "data_gen"
+          }
+        ],
+        "name": "TTSAudioResponse",
+        "notOnTheWire": "data_gen: collections.abc.AsyncGenerator[bytes]"
+      },
+      {
+        "fields": [
+          {
+            "name": "voice_id",
+            "type": "string"
+          },
+          {
+            "name": "name",
+            "type": "string"
+          }
+        ],
+        "name": "Voice"
+      }
+    ]
+  },
+  "kind": "tts",
+  "serviceDescriptions": {
+    "clear_cache": "Removes cached text-to-speech files. When all files are removed, also purges the memory.",
+    "say": "Says something using text-to-speech on a media player.",
+    "speak": "Speaks something using text-to-speech on a media player."
+  }
+}

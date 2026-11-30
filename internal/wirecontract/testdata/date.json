@@ -1,0 +1,94 @@
+{
+  "discovery": {
+    "availability_topic": "homeassistant-go/date/obj/availability",
+    "command_topic": "homeassistant-go/date/obj/set",
+    "name": "obj",
+    "state_topic": "homeassistant-go/date/obj/state",
+    "unique_id": "obj"
+  },
+  "discoveryAllOptionsSet": {
+    "availability_mode": "cfg-availability_mode",
+    "availability_topic": "homeassistant-go/date/full/availability",
+    "command_topic": "homeassistant-go/date/full/set",
+    "default_entity_id": "cfg-default_entity_id",
+    "encoding": "cfg-encoding",
+    "entity_category": "cfg-entity_category",
+    "entity_picture": "cfg-entity_picture",
+    "group": [
+      "sample"
+    ],
+    "icon": "cfg-icon",
+    "name": "full",
+    "qos": 5,
+    "state_topic": "homeassistant-go/date/full/state",
+    "unique_id": "full"
+  },
+  "deviceStartup": [
+    "homeassistant-go/date/obj/availability online",
+    "homeassistant/date/obj/config {\"availability_topic\":\"homeassistant-go/date/obj/availability\",\"command_topic\":\"homeassistant-go/date/obj/set\",\"name\":\"obj\",\"state_topic\":\"homeassistant-go/date/obj/state\",\"unique_id\":\"obj\"}"
+  ],
+  "deviceCommands": [
+    "homeassistant-go/date/obj/set ON -\u003e OnValueCommand(ON)",
+    "homeassistant-go/date/obj/set OFF -\u003e OnValueCommand(OFF)",
+    "homeassistant-go/date/obj/set 21.5 -\u003e OnValueCommand(21.5)",
+    "homeassistant-go/date/obj/set sample -\u003e OnValueCommand(sample)",
+    "homeassistant-go/date/obj/set heat -\u003e OnValueCommand(heat)",
+    "homeassistant-go/date/obj/set PRESS -\u003e OnValueCommand(PRESS)",
+    "homeassistant-go/date/obj/set OPEN -\u003e OnValueCommand(OPEN)",
+    "homeassistant-go/date/obj/set CLOSE -\u003e OnValueCommand(CLOSE)",
+    "homeassistant-go/date/obj/set STOP -\u003e OnValueCommand(STOP)",
+    "homeassistant-go/date/obj/set LOCK -\u003e OnValueCommand(LOCK)",
+    "homeassistant-go/date/obj/set UNLOCK -\u003e OnValueCommand(UNLOCK)",
+    "homeassistant-go/date/obj/set ARM_AWAY -\u003e OnValueCommand(ARM_AWAY)",
+    "homeassistant-go/date/obj/set ARM_HOME -\u003e OnValueCommand(ARM_HOME)",
+    "homeassistant-go/date/obj/set ARM_NIGHT -\u003e OnValueCommand(ARM_NIGHT)",
+    "homeassistant-go/date/obj/set ARM_VACATION -\u003e OnValueCommand(ARM_VACATION)",
+    "homeassistant-go/date/obj/set ARM_CUSTOM_BYPASS -\u003e OnValueCommand(ARM_CUSTOM_BYPASS)",
+    "homeassistant-go/date/obj/set DISARM -\u003e OnValueCommand(DISARM)",
+    "homeassistant-go/date/obj/set TRIGGER -\u003e OnValueCommand(TRIGGER)",
+    "homeassistant-go/date/obj/set start -\u003e OnValueCommand(start)",
+    "homeassistant-go/date/obj/set stop -\u003e OnValueCommand(stop)",
+    "homeassistant-go/date/obj/set pause -\u003e OnValueCommand(pause)",
+    "homeassistant-go/date/obj/set return_to_base -\u003e OnValueCommand(return_to_base)",
+    "homeassistant-go/date/obj/set clean_spot -\u003e OnValueCommand(clean_spot)",
+    "homeassistant-go/date/obj/set locate -\u003e OnValueCommand(locate)",
+    "homeassistant-go/date/obj/set install -\u003e OnValueCommand(install)",
+    "homeassistant-go/date/obj/set start_mowing -\u003e OnValueCommand(start_mowing)",
+    "homeassistant-go/date/obj/set dock -\u003e OnValueCommand(dock)"
+  ],
+  "deviceReports": {
+    "ReportAvailability": [
+      "homeassistant-go/date/obj/availability online"
+    ],
+    "ReportValue": [
+      "homeassistant-go/date/obj/state sample"
+    ]
+  },
+  "deviceDelete": [
+    "homeassistant-go/date/obj/availability ",
+    "homeassistant-go/date/obj/state ",
+    "homeassistant/date/obj/config "
+  ],
+  "controllerCalls": {
+    "SetValue": [
+      "ctl/command_topic sample"
+    ]
+  },
+  "controllerStates": [
+    "initial {\"EntityID\":\"ctl\",\"State\":\"unknown\",\"Attributes\":{}}",
+    "state_topic=21 {\"EntityID\":\"ctl\",\"State\":\"21\",\"Attributes\":{}}",
+    "state_topic=heat {\"EntityID\":\"ctl\",\"State\":\"heat\",\"Attributes\":{}}",
+    "state_topic=ON {\"EntityID\":\"ctl\",\"State\":\"ON\",\"Attributes\":{}}",
+    "state_topic=None {\"EntityID\":\"ctl\",\"State\":\"None\",\"Attributes\":{}}"
+  ],
+  "httpCalls": {
+    "SetValue": [
+      "POST /api/services/date/set_value {\"date\":\"sample\",\"entity_id\":\"date.obj\"}"
+    ]
+  },
+  "httpState": {
+    "EntityID": "date.obj",
+    "State": "heat",
+    "Attributes": {}
+  }
+}

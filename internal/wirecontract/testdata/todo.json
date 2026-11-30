@@ -1,0 +1,29 @@
+{
+  "discovery": null,
+  "discoveryAllOptionsSet": null,
+  "deviceStartup": null,
+  "deviceCommands": null,
+  "deviceReports": null,
+  "deviceDelete": null,
+  "controllerCalls": null,
+  "controllerStates": null,
+  "httpCalls": {
+    "AddItem": [
+      "POST /api/services/todo/add_item {\"entity_id\":\"todo.obj\"}"
+    ],
+    "RemoveCompletedItems": [
+      "POST /api/services/todo/remove_completed_items {\"entity_id\":\"todo.obj\"}"
+    ],
+    "RemoveItem": [
+      "POST /api/services/todo/remove_item {\"entity_id\":\"todo.obj\"}"
+    ],
+    "UpdateItem": [
+      "POST /api/services/todo/update_item {\"entity_id\":\"todo.obj\"}"
+    ]
+  },
+  "httpState": {
+    "EntityID": "todo.obj",
+    "State": "heat",
+    "Attributes": {}
+  }
+}

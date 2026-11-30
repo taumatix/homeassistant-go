@@ -1,0 +1,110 @@
+{
+  "entity": {
+    "attributes": [
+      {
+        "name": "supported_features",
+        "property": "supported_features",
+        "type": "flags"
+      }
+    ],
+    "enums": [
+      {
+        "members": [
+          {
+            "name": "NEEDS_ACTION",
+            "value": "needs_action"
+          },
+          {
+            "name": "COMPLETED",
+            "value": "completed"
+          }
+        ],
+        "name": "TodoItemStatus"
+      },
+      {
+        "flags": true,
+        "members": [
+          {
+            "name": "CREATE_TODO_ITEM",
+            "value": 1
+          },
+          {
+            "name": "DELETE_TODO_ITEM",
+            "value": 2
+          },
+          {
+            "name": "UPDATE_TODO_ITEM",
+            "value": 4
+          },
+          {
+            "name": "MOVE_TODO_ITEM",
+            "value": 8
+          },
+          {
+            "name": "SET_DUE_DATE_ON_ITEM",
+            "value": 16
+          },
+          {
+            "name": "SET_DUE_DATETIME_ON_ITEM",
+            "value": 32
+          },
+          {
+            "name": "SET_DESCRIPTION_ON_ITEM",
+            "value": 64
+          }
+        ],
+        "name": "TodoListEntityFeature"
+      }
+    ],
+    "state": {
+      "reads": [
+        "todo_items"
+      ]
+    },
+    "structs": [
+      {
+        "fields": [
+          {
+            "name": "summary",
+            "nullable": true,
+            "type": "string"
+          },
+          {
+            "name": "uid",
+            "nullable": true,
+            "type": "string"
+          },
+          {
+            "name": "status",
+            "nullable": true,
+            "type": "enum:TodoItemStatus"
+          },
+          {
+            "name": "due",
+            "nullable": true,
+            "type": "string"
+          },
+          {
+            "name": "description",
+            "nullable": true,
+            "type": "string"
+          },
+          {
+            "name": "completed",
+            "nullable": true,
+            "type": "datetime"
+          }
+        ],
+        "name": "TodoItem"
+      }
+    ]
+  },
+  "kind": "todo",
+  "serviceDescriptions": {
+    "add_item": "Adds a new to-do list item.",
+    "get_items": "Gets items on a to-do list.",
+    "remove_completed_items": "Removes all to-do list items that have been completed.",
+    "remove_item": "Removes an existing to-do list item by its name or UID.",
+    "update_item": "Updates an existing to-do list item based on its name or UID."
+  }
+}

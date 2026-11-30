@@ -1,0 +1,84 @@
+{
+  "discovery": {
+    "availability_topic": "homeassistant-go/siren/obj/availability",
+    "command_topic": "homeassistant-go/siren/obj/set",
+    "name": "obj",
+    "state_topic": "homeassistant-go/siren/obj/state",
+    "unique_id": "obj"
+  },
+  "discoveryAllOptionsSet": {
+    "availability_mode": "cfg-availability_mode",
+    "availability_topic": "homeassistant-go/siren/full/availability",
+    "available_tones": [
+      "sample"
+    ],
+    "command_topic": "homeassistant-go/siren/full/set",
+    "default_entity_id": "cfg-default_entity_id",
+    "encoding": "cfg-encoding",
+    "entity_category": "cfg-entity_category",
+    "entity_picture": "cfg-entity_picture",
+    "group": [
+      "sample"
+    ],
+    "icon": "cfg-icon",
+    "name": "full",
+    "qos": 5,
+    "state_topic": "homeassistant-go/siren/full/state",
+    "unique_id": "full"
+  },
+  "deviceStartup": [
+    "homeassistant-go/siren/obj/availability online",
+    "homeassistant/siren/obj/config {\"availability_topic\":\"homeassistant-go/siren/obj/availability\",\"command_topic\":\"homeassistant-go/siren/obj/set\",\"name\":\"obj\",\"state_topic\":\"homeassistant-go/siren/obj/state\",\"unique_id\":\"obj\"}"
+  ],
+  "deviceCommands": [
+    "homeassistant-go/siren/obj/set ON -\u003e OnPowerCommand(true)",
+    "homeassistant-go/siren/obj/set OFF -\u003e OnPowerCommand(false)"
+  ],
+  "deviceReports": {
+    "ReportAvailability": [
+      "homeassistant-go/siren/obj/availability online"
+    ],
+    "ReportState": [
+      "homeassistant-go/siren/obj/state ON"
+    ]
+  },
+  "deviceDelete": [
+    "homeassistant-go/siren/obj/availability ",
+    "homeassistant-go/siren/obj/state ",
+    "homeassistant/siren/obj/config "
+  ],
+  "controllerCalls": {
+    "Toggle": [
+      "error: not supported over MQTT"
+    ],
+    "TurnOff": [
+      "ctl/command_topic OFF"
+    ],
+    "TurnOn": [
+      "ctl/command_topic ON"
+    ]
+  },
+  "controllerStates": [
+    "initial {\"EntityID\":\"ctl\",\"State\":\"unknown\",\"Attributes\":{}}",
+    "state_topic=21 {\"EntityID\":\"ctl\",\"State\":\"21\",\"Attributes\":{}}",
+    "state_topic=heat {\"EntityID\":\"ctl\",\"State\":\"heat\",\"Attributes\":{}}",
+    "state_topic=ON {\"EntityID\":\"ctl\",\"State\":\"on\",\"Attributes\":{}}",
+    "state_topic=None {\"EntityID\":\"ctl\",\"State\":\"none\",\"Attributes\":{}}"
+  ],
+  "httpCalls": {
+    "Toggle": [
+      "POST /api/services/siren/toggle {\"entity_id\":\"siren.obj\"}"
+    ],
+    "TurnOff": [
+      "POST /api/services/siren/turn_off {\"entity_id\":\"siren.obj\"}"
+    ],
+    "TurnOn": [
+      "POST /api/services/siren/turn_on {\"entity_id\":\"siren.obj\"}"
+    ]
+  },
+  "httpState": {
+    "EntityID": "siren.obj",
+    "State": "heat",
+    "Attributes": {}
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "discovery": null,
+  "discoveryAllOptionsSet": null,
+  "deviceStartup": null,
+  "deviceCommands": null,
+  "deviceReports": null,
+  "deviceDelete": null,
+  "controllerCalls": null,
+  "controllerStates": null,
+  "httpCalls": {
+    "ClearPlaylist": [
+      "POST /api/services/media_player/clear_playlist {\"entity_id\":\"media_player.obj\"}"
+    ],
+    "Join": [
+      "POST /api/services/media_player/join {\"entity_id\":\"media_player.obj\"}"
+    ],
+    "MediaNextTrack": [
+      "POST /api/services/media_player/media_next_track {\"entity_id\":\"media_player.obj\"}"
+    ],
+    "MediaPause": [
+      "POST /api/services/media_player/media_pause {\"entity_id\":\"media_player.obj\"}"
+    ],
+    "MediaPlay": [
+      "POST /api/services/media_player/media_play {\"entity_id\":\"media_player.obj\"}"
+    ],
+    "MediaPlayPause": [
+      "POST /api/services/media_player/media_play_pause {\"entity_id\":\"media_player.obj\"}"
+    ],
+    "MediaPreviousTrack": [
+      "POST /api/services/media_player/media_previous_track {\"entity_id\":\"media_player.obj\"}"
+    ],
+    "MediaSeek": [
+      "POST /api/services/media_player/media_seek {\"entity_id\":\"media_player.obj\"}"
+    ],
+    "MediaStop": [
+      "POST /api/services/media_player/media_stop {\"entity_id\":\"media_player.obj\"}"
+    ],
+    "PlayMedia": [
+      "POST /api/services/media_player/play_media {\"entity_id\":\"media_player.obj\"}"
+    ],
+    "RepeatSet": [
+      "POST /api/services/media_player/repeat_set {\"entity_id\":\"media_player.obj\"}"
+    ],
+    "SelectSoundMode": [
+      "POST /api/services/media_player/select_sound_mode {\"entity_id\":\"media_player.obj\"}"
+    ],
+    "SelectSource": [
+      "POST /api/services/media_player/select_source {\"entity_id\":\"media_player.obj\"}"
+    ],
+    "ShuffleSet": [
+      "POST /api/services/media_player/shuffle_set {\"entity_id\":\"media_player.obj\"}"
+    ],
+    "Toggle": [
+      "POST /api/services/media_player/toggle {\"entity_id\":\"media_player.obj\"}"
+    ],
+    "TurnOff": [
+      "POST /api/services/media_player/turn_off {\"entity_id\":\"media_player.obj\"}"
+    ],
+    "TurnOn": [
+      "POST /api/services/media_player/turn_on {\"entity_id\":\"media_player.obj\"}"
+    ],
+    "Unjoin": [
+      "POST /api/services/media_player/unjoin {\"entity_id\":\"media_player.obj\"}"
+    ],
+    "VolumeDown": [
+      "POST /api/services/media_player/volume_down {\"entity_id\":\"media_player.obj\"}"
+    ],
+    "VolumeMute": [
+      "POST /api/services/media_player/volume_mute {\"entity_id\":\"media_player.obj\"}"
+    ],
+    "VolumeSet": [
+      "POST /api/services/media_player/volume_set {\"entity_id\":\"media_player.obj\"}"
+    ],
+    "VolumeUp": [
+      "POST /api/services/media_player/volume_up {\"entity_id\":\"media_player.obj\"}"
+    ]
+  },
+  "httpState": {
+    "EntityID": "media_player.obj",
+    "State": "heat",
+    "Attributes": {}
+  }
+}

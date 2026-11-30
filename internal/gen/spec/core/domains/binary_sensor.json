@@ -1,0 +1,343 @@
+{
+  "entity": {
+    "attributes": [
+      {
+        "name": "device_class",
+        "nullable": true,
+        "property": "device_class",
+        "type": "enum:BinarySensorDeviceClass"
+      }
+    ],
+    "enums": [
+      {
+        "members": [
+          {
+            "name": "BATTERY",
+            "value": "battery"
+          },
+          {
+            "name": "BATTERY_CHARGING",
+            "value": "battery_charging"
+          },
+          {
+            "name": "CO",
+            "value": "carbon_monoxide"
+          },
+          {
+            "name": "COLD",
+            "value": "cold"
+          },
+          {
+            "name": "CONNECTIVITY",
+            "value": "connectivity"
+          },
+          {
+            "name": "DOOR",
+            "value": "door"
+          },
+          {
+            "name": "GARAGE_DOOR",
+            "value": "garage_door"
+          },
+          {
+            "name": "GAS",
+            "value": "gas"
+          },
+          {
+            "name": "GLASS_BREAK",
+            "value": "glass_break"
+          },
+          {
+            "name": "HEAT",
+            "value": "heat"
+          },
+          {
+            "name": "LIGHT",
+            "value": "light"
+          },
+          {
+            "name": "LOCK",
+            "value": "lock"
+          },
+          {
+            "name": "MOISTURE",
+            "value": "moisture"
+          },
+          {
+            "name": "MOTION",
+            "value": "motion"
+          },
+          {
+            "name": "MOVING",
+            "value": "moving"
+          },
+          {
+            "name": "OCCUPANCY",
+            "value": "occupancy"
+          },
+          {
+            "name": "OPENING",
+            "value": "opening"
+          },
+          {
+            "name": "PLUG",
+            "value": "plug"
+          },
+          {
+            "name": "POWER",
+            "value": "power"
+          },
+          {
+            "name": "PRESENCE",
+            "value": "presence"
+          },
+          {
+            "name": "PROBLEM",
+            "value": "problem"
+          },
+          {
+            "name": "RUNNING",
+            "value": "running"
+          },
+          {
+            "name": "SAFETY",
+            "value": "safety"
+          },
+          {
+            "name": "SMOKE",
+            "value": "smoke"
+          },
+          {
+            "name": "SOUND",
+            "value": "sound"
+          },
+          {
+            "name": "TAMPER",
+            "value": "tamper"
+          },
+          {
+            "name": "UPDATE",
+            "value": "update"
+          },
+          {
+            "name": "VIBRATION",
+            "value": "vibration"
+          },
+          {
+            "name": "WINDOW",
+            "value": "window"
+          }
+        ],
+        "name": "BinarySensorDeviceClass"
+      }
+    ],
+    "state": {
+      "onOff": true,
+      "reads": [
+        "is_on"
+      ],
+      "values": [
+        "off",
+        "on"
+      ]
+    }
+  },
+  "kind": "binary_sensor",
+  "mqtt": {
+    "fields": [
+      {
+        "group": "availability",
+        "name": "availability",
+        "type": "list[availability]"
+      },
+      {
+        "default": "latest",
+        "name": "availability_mode",
+        "type": "string",
+        "values": [
+          "all",
+          "any",
+          "latest"
+        ]
+      },
+      {
+        "name": "availability_template",
+        "type": "template"
+      },
+      {
+        "description": "Topic to receive the availability payload on",
+        "group": "availability",
+        "name": "availability_topic",
+        "type": "subscribe-topic"
+      },
+      {
+        "name": "default_entity_id",
+        "type": "string"
+      },
+      {
+        "name": "device",
+        "type": "device"
+      },
+      {
+        "name": "device_class",
+        "nullable": true,
+        "type": "string",
+        "values": [
+          "battery",
+          "battery_charging",
+          "carbon_monoxide",
+          "cold",
+          "connectivity",
+          "door",
+          "garage_door",
+          "gas",
+          "glass_break",
+          "heat",
+          "light",
+          "lock",
+          "moisture",
+          "motion",
+          "moving",
+          "occupancy",
+          "opening",
+          "plug",
+          "power",
+          "presence",
+          "problem",
+          "running",
+          "safety",
+          "smoke",
+          "sound",
+          "tamper",
+          "update",
+          "vibration",
+          "window"
+        ]
+      },
+      {
+        "default": true,
+        "name": "enabled_by_default",
+        "type": "bool"
+      },
+      {
+        "default": "utf-8",
+        "name": "encoding",
+        "type": "string"
+      },
+      {
+        "name": "entity_category",
+        "type": "string"
+      },
+      {
+        "description": "An URL to a picture to be assigned.",
+        "name": "entity_picture",
+        "type": "string"
+      },
+      {
+        "name": "expire_after",
+        "type": "int"
+      },
+      {
+        "default": false,
+        "name": "force_update",
+        "type": "bool"
+      },
+      {
+        "name": "group",
+        "type": "list[string]"
+      },
+      {
+        "name": "icon",
+        "type": "icon"
+      },
+      {
+        "name": "json_attributes_template",
+        "type": "template"
+      },
+      {
+        "name": "json_attributes_topic",
+        "type": "subscribe-topic"
+      },
+      {
+        "description": "Retention time interval for published message.",
+        "name": "message_expiry_interval",
+        "type": "map[any]"
+      },
+      {
+        "name": "name",
+        "nullable": true,
+        "type": "string"
+      },
+      {
+        "description": "For sensors that only send \"on\" state updates (like PIRs), this variable sets a delay in seconds after which the sensor’s state will be updated back to \"off\".",
+        "name": "off_delay",
+        "type": "int"
+      },
+      {
+        "name": "origin",
+        "type": "origin"
+      },
+      {
+        "default": "online",
+        "description": "The payload that indicates the device is available (defaults to 'online')",
+        "name": "payload_available",
+        "type": "string"
+      },
+      {
+        "default": "offline",
+        "description": "The payload that indicates the device is not available (defaults to 'offline')",
+        "name": "payload_not_available",
+        "type": "string"
+      },
+      {
+        "default": "OFF",
+        "description": "The payload that represents the \"off\" state.",
+        "name": "payload_off",
+        "type": "string"
+      },
+      {
+        "default": "ON",
+        "description": "The payload that represents the \"on\" state.",
+        "name": "payload_on",
+        "type": "string"
+      },
+      {
+        "default": 0,
+        "name": "qos",
+        "type": "int"
+      },
+      {
+        "name": "state_topic",
+        "required": true,
+        "type": "subscribe-topic"
+      },
+      {
+        "name": "unique_id",
+        "type": "string"
+      },
+      {
+        "name": "value_template",
+        "type": "template"
+      },
+      {
+        "default": true,
+        "name": "visible_by_default",
+        "type": "bool"
+      }
+    ],
+    "wiring": {
+      "commands": {},
+      "fallbacks": {},
+      "seeds": {
+        "device_class": "device_class",
+        "force_update": "force_update"
+      },
+      "subscriptions": {
+        "state_topic": [
+          "_expired",
+          "is_on"
+        ]
+      }
+    }
+  }
+}

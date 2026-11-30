@@ -1,0 +1,590 @@
+{
+  "entity": {
+    "attributes": [
+      {
+        "name": "device_class",
+        "nullable": true,
+        "property": "device_class",
+        "type": "enum:SensorDeviceClass"
+      },
+      {
+        "description": "Last reset",
+        "name": "last_reset",
+        "nullable": true,
+        "property": "last_reset",
+        "type": "string"
+      },
+      {
+        "description": "Possible states",
+        "name": "options",
+        "nullable": true,
+        "property": "options",
+        "type": "list[string]"
+      },
+      {
+        "description": "State class",
+        "name": "state_class",
+        "nullable": true,
+        "property": "state_class",
+        "type": "enum:SensorStateClass",
+        "values": [
+          "measurement",
+          "measurement_angle",
+          "total",
+          "total_increasing"
+        ]
+      },
+      {
+        "name": "unit_of_measurement",
+        "nullable": true,
+        "property": "unit_of_measurement",
+        "type": "string"
+      }
+    ],
+    "enums": [
+      {
+        "members": [
+          {
+            "name": "DATE",
+            "value": "date"
+          },
+          {
+            "name": "ENUM",
+            "value": "enum"
+          },
+          {
+            "name": "TIMESTAMP",
+            "value": "timestamp"
+          },
+          {
+            "name": "UPTIME",
+            "value": "uptime"
+          },
+          {
+            "name": "ABSOLUTE_HUMIDITY",
+            "value": "absolute_humidity"
+          },
+          {
+            "name": "APPARENT_POWER",
+            "value": "apparent_power"
+          },
+          {
+            "name": "AQI",
+            "value": "aqi"
+          },
+          {
+            "name": "AREA",
+            "value": "area"
+          },
+          {
+            "name": "ATMOSPHERIC_PRESSURE",
+            "value": "atmospheric_pressure"
+          },
+          {
+            "name": "BATTERY",
+            "value": "battery"
+          },
+          {
+            "name": "BLOOD_GLUCOSE_CONCENTRATION",
+            "value": "blood_glucose_concentration"
+          },
+          {
+            "name": "CO",
+            "value": "carbon_monoxide"
+          },
+          {
+            "name": "CO2",
+            "value": "carbon_dioxide"
+          },
+          {
+            "name": "CONDUCTIVITY",
+            "value": "conductivity"
+          },
+          {
+            "name": "CURRENT",
+            "value": "current"
+          },
+          {
+            "name": "DATA_RATE",
+            "value": "data_rate"
+          },
+          {
+            "name": "DATA_SIZE",
+            "value": "data_size"
+          },
+          {
+            "name": "DISTANCE",
+            "value": "distance"
+          },
+          {
+            "name": "DURATION",
+            "value": "duration"
+          },
+          {
+            "name": "ENERGY",
+            "value": "energy"
+          },
+          {
+            "name": "ENERGY_DISTANCE",
+            "value": "energy_distance"
+          },
+          {
+            "name": "ENERGY_STORAGE",
+            "value": "energy_storage"
+          },
+          {
+            "name": "FREQUENCY",
+            "value": "frequency"
+          },
+          {
+            "name": "GAS",
+            "value": "gas"
+          },
+          {
+            "name": "HUMIDITY",
+            "value": "humidity"
+          },
+          {
+            "name": "ILLUMINANCE",
+            "value": "illuminance"
+          },
+          {
+            "name": "IRRADIANCE",
+            "value": "irradiance"
+          },
+          {
+            "name": "MOISTURE",
+            "value": "moisture"
+          },
+          {
+            "name": "MONETARY",
+            "value": "monetary"
+          },
+          {
+            "name": "NITROGEN_DIOXIDE",
+            "value": "nitrogen_dioxide"
+          },
+          {
+            "name": "NITROGEN_MONOXIDE",
+            "value": "nitrogen_monoxide"
+          },
+          {
+            "name": "NITROUS_OXIDE",
+            "value": "nitrous_oxide"
+          },
+          {
+            "name": "OZONE",
+            "value": "ozone"
+          },
+          {
+            "name": "PH",
+            "value": "ph"
+          },
+          {
+            "name": "PM1",
+            "value": "pm1"
+          },
+          {
+            "name": "PM10",
+            "value": "pm10"
+          },
+          {
+            "name": "PM25",
+            "value": "pm25"
+          },
+          {
+            "name": "PM4",
+            "value": "pm4"
+          },
+          {
+            "name": "POWER_FACTOR",
+            "value": "power_factor"
+          },
+          {
+            "name": "POWER",
+            "value": "power"
+          },
+          {
+            "name": "PRECIPITATION",
+            "value": "precipitation"
+          },
+          {
+            "name": "PRECIPITATION_INTENSITY",
+            "value": "precipitation_intensity"
+          },
+          {
+            "name": "PRESSURE",
+            "value": "pressure"
+          },
+          {
+            "name": "RADON",
+            "value": "radon"
+          },
+          {
+            "name": "REACTIVE_ENERGY",
+            "value": "reactive_energy"
+          },
+          {
+            "name": "REACTIVE_POWER",
+            "value": "reactive_power"
+          },
+          {
+            "name": "SIGNAL_STRENGTH",
+            "value": "signal_strength"
+          },
+          {
+            "name": "SOUND_PRESSURE",
+            "value": "sound_pressure"
+          },
+          {
+            "name": "SPEED",
+            "value": "speed"
+          },
+          {
+            "name": "SULPHUR_DIOXIDE",
+            "value": "sulphur_dioxide"
+          },
+          {
+            "name": "TEMPERATURE",
+            "value": "temperature"
+          },
+          {
+            "name": "TEMPERATURE_DELTA",
+            "value": "temperature_delta"
+          },
+          {
+            "name": "VOLATILE_ORGANIC_COMPOUNDS",
+            "value": "volatile_organic_compounds"
+          },
+          {
+            "name": "VOLATILE_ORGANIC_COMPOUNDS_PARTS",
+            "value": "volatile_organic_compounds_parts"
+          },
+          {
+            "name": "VOLTAGE",
+            "value": "voltage"
+          },
+          {
+            "name": "VOLUME",
+            "value": "volume"
+          },
+          {
+            "name": "VOLUME_STORAGE",
+            "value": "volume_storage"
+          },
+          {
+            "name": "VOLUME_FLOW_RATE",
+            "value": "volume_flow_rate"
+          },
+          {
+            "name": "WATER",
+            "value": "water"
+          },
+          {
+            "name": "WEIGHT",
+            "value": "weight"
+          },
+          {
+            "name": "WIND_DIRECTION",
+            "value": "wind_direction"
+          },
+          {
+            "name": "WIND_SPEED",
+            "value": "wind_speed"
+          }
+        ],
+        "name": "SensorDeviceClass"
+      },
+      {
+        "members": [
+          {
+            "name": "MEASUREMENT",
+            "value": "measurement"
+          },
+          {
+            "name": "MEASUREMENT_ANGLE",
+            "value": "measurement_angle"
+          },
+          {
+            "name": "TOTAL",
+            "value": "total"
+          },
+          {
+            "name": "TOTAL_INCREASING",
+            "value": "total_increasing"
+          }
+        ],
+        "name": "SensorStateClass"
+      }
+    ],
+    "state": {
+      "reads": [
+        "__native_unit_of_measurement_compat",
+        "unit_of_measurement",
+        "native_value",
+        "device_class",
+        "state_class",
+        "entity_id",
+        "_invalid_state_class_reported",
+        "_suggest_report_issue",
+        "_get_uptime",
+        "_normalize_uptime",
+        "options",
+        "suggested_display_precision",
+        "_invalid_unit_of_measurement_reported"
+      ],
+      "values": [
+        "off",
+        "on"
+      ]
+    }
+  },
+  "kind": "sensor",
+  "mqtt": {
+    "fields": [
+      {
+        "group": "availability",
+        "name": "availability",
+        "type": "list[availability]"
+      },
+      {
+        "default": "latest",
+        "name": "availability_mode",
+        "type": "string",
+        "values": [
+          "all",
+          "any",
+          "latest"
+        ]
+      },
+      {
+        "name": "availability_template",
+        "type": "template"
+      },
+      {
+        "description": "Topic to receive the availability payload on",
+        "group": "availability",
+        "name": "availability_topic",
+        "type": "subscribe-topic"
+      },
+      {
+        "name": "default_entity_id",
+        "type": "string"
+      },
+      {
+        "name": "device",
+        "type": "device"
+      },
+      {
+        "name": "device_class",
+        "nullable": true,
+        "type": "string",
+        "values": [
+          "date",
+          "enum",
+          "timestamp",
+          "uptime",
+          "absolute_humidity",
+          "apparent_power",
+          "aqi",
+          "area",
+          "atmospheric_pressure",
+          "battery",
+          "blood_glucose_concentration",
+          "carbon_monoxide",
+          "carbon_dioxide",
+          "conductivity",
+          "current",
+          "data_rate",
+          "data_size",
+          "distance",
+          "duration",
+          "energy",
+          "energy_distance",
+          "energy_storage",
+          "frequency",
+          "gas",
+          "humidity",
+          "illuminance",
+          "irradiance",
+          "moisture",
+          "monetary",
+          "nitrogen_dioxide",
+          "nitrogen_monoxide",
+          "nitrous_oxide",
+          "ozone",
+          "ph",
+          "pm1",
+          "pm10",
+          "pm25",
+          "pm4",
+          "power_factor",
+          "power",
+          "precipitation",
+          "precipitation_intensity",
+          "pressure",
+          "radon",
+          "reactive_energy",
+          "reactive_power",
+          "signal_strength",
+          "sound_pressure",
+          "speed",
+          "sulphur_dioxide",
+          "temperature",
+          "temperature_delta",
+          "volatile_organic_compounds",
+          "volatile_organic_compounds_parts",
+          "voltage",
+          "volume",
+          "volume_storage",
+          "volume_flow_rate",
+          "water",
+          "weight",
+          "wind_direction",
+          "wind_speed"
+        ]
+      },
+      {
+        "default": true,
+        "name": "enabled_by_default",
+        "type": "bool"
+      },
+      {
+        "default": "utf-8",
+        "name": "encoding",
+        "type": "string"
+      },
+      {
+        "name": "entity_category",
+        "type": "string"
+      },
+      {
+        "description": "An URL to a picture to be assigned.",
+        "name": "entity_picture",
+        "type": "string"
+      },
+      {
+        "name": "expire_after",
+        "type": "int"
+      },
+      {
+        "default": false,
+        "name": "force_update",
+        "type": "bool"
+      },
+      {
+        "name": "group",
+        "type": "list[string]"
+      },
+      {
+        "name": "icon",
+        "type": "icon"
+      },
+      {
+        "name": "json_attributes_template",
+        "type": "template"
+      },
+      {
+        "name": "json_attributes_topic",
+        "type": "subscribe-topic"
+      },
+      {
+        "name": "last_reset_value_template",
+        "type": "template"
+      },
+      {
+        "description": "Retention time interval for published message.",
+        "name": "message_expiry_interval",
+        "type": "map[any]"
+      },
+      {
+        "name": "name",
+        "nullable": true,
+        "type": "string"
+      },
+      {
+        "name": "options",
+        "type": "list[string]"
+      },
+      {
+        "name": "origin",
+        "type": "origin"
+      },
+      {
+        "default": "online",
+        "description": "The payload that indicates the device is available (defaults to 'online')",
+        "name": "payload_available",
+        "type": "string"
+      },
+      {
+        "default": "offline",
+        "description": "The payload that indicates the device is not available (defaults to 'offline')",
+        "name": "payload_not_available",
+        "type": "string"
+      },
+      {
+        "default": 0,
+        "name": "qos",
+        "type": "int"
+      },
+      {
+        "name": "state_class",
+        "nullable": true,
+        "type": "string",
+        "values": [
+          "measurement",
+          "measurement_angle",
+          "total",
+          "total_increasing"
+        ]
+      },
+      {
+        "name": "state_topic",
+        "required": true,
+        "type": "subscribe-topic"
+      },
+      {
+        "name": "suggested_display_precision",
+        "type": "int"
+      },
+      {
+        "name": "unique_id",
+        "type": "string"
+      },
+      {
+        "description": "Defines the unit of measurement, if any.",
+        "name": "unit_of_measurement",
+        "nullable": true,
+        "type": "string"
+      },
+      {
+        "name": "value_template",
+        "type": "template"
+      },
+      {
+        "default": true,
+        "name": "visible_by_default",
+        "type": "bool"
+      }
+    ],
+    "wiring": {
+      "commands": {},
+      "fallbacks": {},
+      "seeds": {
+        "device_class": "device_class",
+        "force_update": "force_update",
+        "options": "options",
+        "state_class": "state_class",
+        "suggested_display_precision": "suggested_display_precision",
+        "unit_of_measurement": "native_unit_of_measurement"
+      },
+      "subscriptions": {
+        "state_topic": [
+          "_expired",
+          "last_reset",
+          "native_value"
+        ]
+      }
+    }
+  }
+}

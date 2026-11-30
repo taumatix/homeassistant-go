@@ -1,0 +1,88 @@
+{
+  "discovery": {
+    "availability_topic": "homeassistant-go/update/obj/availability",
+    "command_topic": "homeassistant-go/update/obj/install/set",
+    "name": "obj",
+    "state_topic": "homeassistant-go/update/obj/state",
+    "unique_id": "obj"
+  },
+  "discoveryAllOptionsSet": {
+    "availability_mode": "cfg-availability_mode",
+    "availability_topic": "homeassistant-go/update/full/availability",
+    "command_topic": "homeassistant-go/update/full/install/set",
+    "default_entity_id": "cfg-default_entity_id",
+    "display_precision": 5,
+    "encoding": "cfg-encoding",
+    "entity_category": "cfg-entity_category",
+    "entity_picture": "cfg-entity_picture",
+    "group": [
+      "sample"
+    ],
+    "icon": "cfg-icon",
+    "name": "full",
+    "qos": 5,
+    "release_summary": "cfg-release_summary",
+    "release_url": "cfg-release_url",
+    "state_topic": "homeassistant-go/update/full/state",
+    "title": "cfg-title",
+    "unique_id": "full"
+  },
+  "deviceStartup": [
+    "homeassistant-go/update/obj/availability online",
+    "homeassistant/update/obj/config {\"availability_topic\":\"homeassistant-go/update/obj/availability\",\"command_topic\":\"homeassistant-go/update/obj/install/set\",\"name\":\"obj\",\"state_topic\":\"homeassistant-go/update/obj/state\",\"unique_id\":\"obj\"}"
+  ],
+  "deviceCommands": [
+    "homeassistant-go/update/obj/install/set install -\u003e OnInstallCommand()"
+  ],
+  "deviceReports": {
+    "ReportAvailability": [
+      "homeassistant-go/update/obj/availability online"
+    ],
+    "ReportState": [
+      "homeassistant-go/update/obj/state sample"
+    ]
+  },
+  "deviceDelete": [
+    "homeassistant-go/update/obj/availability ",
+    "homeassistant-go/update/obj/state ",
+    "homeassistant/update/obj/config "
+  ],
+  "controllerCalls": {
+    "ClearSkipped": [
+      "error: not supported over MQTT"
+    ],
+    "Install": [
+      "ctl/command_topic install"
+    ],
+    "Skip": [
+      "error: not supported over MQTT"
+    ]
+  },
+  "controllerStates": [
+    "initial {\"EntityID\":\"ctl\",\"State\":\"unknown\",\"Attributes\":{\"display_precision\":5,\"release_summary\":\"cfg-release_summary\",\"release_url\":\"cfg-release_url\",\"title\":\"cfg-title\"}}",
+    "latest_version_topic=21 {\"EntityID\":\"ctl\",\"State\":\"unknown\",\"Attributes\":{\"display_precision\":5,\"release_summary\":\"cfg-release_summary\",\"release_url\":\"cfg-release_url\",\"title\":\"cfg-title\"}}",
+    "latest_version_topic=heat {\"EntityID\":\"ctl\",\"State\":\"unknown\",\"Attributes\":{\"display_precision\":5,\"release_summary\":\"cfg-release_summary\",\"release_url\":\"cfg-release_url\",\"title\":\"cfg-title\"}}",
+    "latest_version_topic=ON {\"EntityID\":\"ctl\",\"State\":\"unknown\",\"Attributes\":{\"display_precision\":5,\"release_summary\":\"cfg-release_summary\",\"release_url\":\"cfg-release_url\",\"title\":\"cfg-title\"}}",
+    "latest_version_topic=None {\"EntityID\":\"ctl\",\"State\":\"unknown\",\"Attributes\":{\"display_precision\":5,\"release_summary\":\"cfg-release_summary\",\"release_url\":\"cfg-release_url\",\"title\":\"cfg-title\"}}",
+    "state_topic=21 {\"EntityID\":\"ctl\",\"State\":\"21\",\"Attributes\":{\"display_precision\":5,\"release_summary\":\"cfg-release_summary\",\"release_url\":\"cfg-release_url\",\"title\":\"cfg-title\"}}",
+    "state_topic=heat {\"EntityID\":\"ctl\",\"State\":\"heat\",\"Attributes\":{\"display_precision\":5,\"release_summary\":\"cfg-release_summary\",\"release_url\":\"cfg-release_url\",\"title\":\"cfg-title\"}}",
+    "state_topic=ON {\"EntityID\":\"ctl\",\"State\":\"ON\",\"Attributes\":{\"display_precision\":5,\"release_summary\":\"cfg-release_summary\",\"release_url\":\"cfg-release_url\",\"title\":\"cfg-title\"}}",
+    "state_topic=None {\"EntityID\":\"ctl\",\"State\":\"None\",\"Attributes\":{\"display_precision\":5,\"release_summary\":\"cfg-release_summary\",\"release_url\":\"cfg-release_url\",\"title\":\"cfg-title\"}}"
+  ],
+  "httpCalls": {
+    "ClearSkipped": [
+      "POST /api/services/update/clear_skipped {\"entity_id\":\"update.obj\"}"
+    ],
+    "Install": [
+      "POST /api/services/update/install {\"entity_id\":\"update.obj\"}"
+    ],
+    "Skip": [
+      "POST /api/services/update/skip {\"entity_id\":\"update.obj\"}"
+    ]
+  },
+  "httpState": {
+    "EntityID": "update.obj",
+    "State": "heat",
+    "Attributes": {}
+  }
+}

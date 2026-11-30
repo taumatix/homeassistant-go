@@ -1,0 +1,85 @@
+{
+  "kind": "device_trigger",
+  "mqtt": {
+    "fields": [
+      {
+        "name": "automation_type",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "name": "device",
+        "required": true,
+        "type": "device"
+      },
+      {
+        "default": "utf-8",
+        "name": "encoding",
+        "type": "string"
+      },
+      {
+        "name": "group",
+        "type": "list[string]"
+      },
+      {
+        "default": null,
+        "name": "payload",
+        "nullable": true,
+        "type": "string"
+      },
+      {
+        "default": 0,
+        "name": "qos",
+        "type": "int"
+      },
+      {
+        "name": "subtype",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "name": "topic",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "name": "type",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "default": null,
+        "name": "value_template",
+        "nullable": true,
+        "type": "string"
+      }
+    ],
+    "wiring": {
+      "commands": {
+        "attach_trigger": [
+          "platform",
+          "topic",
+          "encoding",
+          "qos",
+          "payload",
+          "value_template"
+        ],
+        "setup": [
+          "type",
+          "subtype",
+          "topic",
+          "payload",
+          "qos",
+          "value_template"
+        ],
+        "update": [
+          "type",
+          "subtype"
+        ]
+      },
+      "fallbacks": {},
+      "seeds": {},
+      "subscriptions": {}
+    }
+  }
+}

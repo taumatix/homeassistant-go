@@ -1,0 +1,20 @@
+{
+  "discovery": null,
+  "discoveryAllOptionsSet": null,
+  "deviceStartup": null,
+  "deviceCommands": null,
+  "deviceReports": null,
+  "deviceDelete": null,
+  "controllerCalls": null,
+  "controllerStates": null,
+  "httpCalls": {
+    "Speak": [
+      "POST /api/services/tts/speak {\"entity_id\":\"tts.obj\"}"
+    ]
+  },
+  "httpState": {
+    "EntityID": "tts.obj",
+    "State": "heat",
+    "Attributes": {}
+  }
+}

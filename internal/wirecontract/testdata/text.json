@@ -1,0 +1,98 @@
+{
+  "discovery": {
+    "availability_topic": "homeassistant-go/text/obj/availability",
+    "command_topic": "homeassistant-go/text/obj/set",
+    "name": "obj",
+    "state_topic": "homeassistant-go/text/obj/state",
+    "unique_id": "obj"
+  },
+  "discoveryAllOptionsSet": {
+    "availability_mode": "cfg-availability_mode",
+    "availability_topic": "homeassistant-go/text/full/availability",
+    "command_topic": "homeassistant-go/text/full/set",
+    "default_entity_id": "cfg-default_entity_id",
+    "encoding": "cfg-encoding",
+    "entity_category": "cfg-entity_category",
+    "entity_picture": "cfg-entity_picture",
+    "group": [
+      "sample"
+    ],
+    "icon": "cfg-icon",
+    "max": 5,
+    "min": 5,
+    "mode": "cfg-mode",
+    "name": "full",
+    "pattern": "cfg-pattern",
+    "qos": 5,
+    "state_topic": "homeassistant-go/text/full/state",
+    "unique_id": "full"
+  },
+  "deviceStartup": [
+    "homeassistant-go/text/obj/availability online",
+    "homeassistant/text/obj/config {\"availability_topic\":\"homeassistant-go/text/obj/availability\",\"command_topic\":\"homeassistant-go/text/obj/set\",\"name\":\"obj\",\"state_topic\":\"homeassistant-go/text/obj/state\",\"unique_id\":\"obj\"}"
+  ],
+  "deviceCommands": [
+    "homeassistant-go/text/obj/set ON -\u003e OnValueCommand(ON)",
+    "homeassistant-go/text/obj/set OFF -\u003e OnValueCommand(OFF)",
+    "homeassistant-go/text/obj/set 21.5 -\u003e OnValueCommand(21.5)",
+    "homeassistant-go/text/obj/set sample -\u003e OnValueCommand(sample)",
+    "homeassistant-go/text/obj/set heat -\u003e OnValueCommand(heat)",
+    "homeassistant-go/text/obj/set PRESS -\u003e OnValueCommand(PRESS)",
+    "homeassistant-go/text/obj/set OPEN -\u003e OnValueCommand(OPEN)",
+    "homeassistant-go/text/obj/set CLOSE -\u003e OnValueCommand(CLOSE)",
+    "homeassistant-go/text/obj/set STOP -\u003e OnValueCommand(STOP)",
+    "homeassistant-go/text/obj/set LOCK -\u003e OnValueCommand(LOCK)",
+    "homeassistant-go/text/obj/set UNLOCK -\u003e OnValueCommand(UNLOCK)",
+    "homeassistant-go/text/obj/set ARM_AWAY -\u003e OnValueCommand(ARM_AWAY)",
+    "homeassistant-go/text/obj/set ARM_HOME -\u003e OnValueCommand(ARM_HOME)",
+    "homeassistant-go/text/obj/set ARM_NIGHT -\u003e OnValueCommand(ARM_NIGHT)",
+    "homeassistant-go/text/obj/set ARM_VACATION -\u003e OnValueCommand(ARM_VACATION)",
+    "homeassistant-go/text/obj/set ARM_CUSTOM_BYPASS -\u003e OnValueCommand(ARM_CUSTOM_BYPASS)",
+    "homeassistant-go/text/obj/set DISARM -\u003e OnValueCommand(DISARM)",
+    "homeassistant-go/text/obj/set TRIGGER -\u003e OnValueCommand(TRIGGER)",
+    "homeassistant-go/text/obj/set start -\u003e OnValueCommand(start)",
+    "homeassistant-go/text/obj/set stop -\u003e OnValueCommand(stop)",
+    "homeassistant-go/text/obj/set pause -\u003e OnValueCommand(pause)",
+    "homeassistant-go/text/obj/set return_to_base -\u003e OnValueCommand(return_to_base)",
+    "homeassistant-go/text/obj/set clean_spot -\u003e OnValueCommand(clean_spot)",
+    "homeassistant-go/text/obj/set locate -\u003e OnValueCommand(locate)",
+    "homeassistant-go/text/obj/set install -\u003e OnValueCommand(install)",
+    "homeassistant-go/text/obj/set start_mowing -\u003e OnValueCommand(start_mowing)",
+    "homeassistant-go/text/obj/set dock -\u003e OnValueCommand(dock)"
+  ],
+  "deviceReports": {
+    "ReportAvailability": [
+      "homeassistant-go/text/obj/availability online"
+    ],
+    "ReportValue": [
+      "homeassistant-go/text/obj/state sample"
+    ]
+  },
+  "deviceDelete": [
+    "homeassistant-go/text/obj/availability ",
+    "homeassistant-go/text/obj/state ",
+    "homeassistant/text/obj/config "
+  ],
+  "controllerCalls": {
+    "SetValue": [
+      "ctl/command_topic sample"
+    ]
+  },
+  "controllerStates": [
+    "initial {\"EntityID\":\"ctl\",\"State\":\"unknown\",\"Attributes\":{\"max\":5,\"min\":5,\"mode\":\"Unknown\",\"pattern\":\"cfg-pattern\"}}",
+    "state_topic=21 {\"EntityID\":\"ctl\",\"State\":\"21\",\"Attributes\":{\"max\":5,\"min\":5,\"mode\":\"Unknown\",\"pattern\":\"cfg-pattern\"}}",
+    "state_topic=heat {\"EntityID\":\"ctl\",\"State\":\"heat\",\"Attributes\":{\"max\":5,\"min\":5,\"mode\":\"Unknown\",\"pattern\":\"cfg-pattern\"}}",
+    "state_topic=ON {\"EntityID\":\"ctl\",\"State\":\"ON\",\"Attributes\":{\"max\":5,\"min\":5,\"mode\":\"Unknown\",\"pattern\":\"cfg-pattern\"}}",
+    "state_topic=None {\"EntityID\":\"ctl\",\"State\":\"None\",\"Attributes\":{\"max\":5,\"min\":5,\"mode\":\"Unknown\",\"pattern\":\"cfg-pattern\"}}"
+  ],
+  "httpCalls": {
+    "SetValue": [
+      "POST /api/services/text/set_value {\"entity_id\":\"text.obj\",\"value\":\"sample\"}"
+    ]
+  },
+  "httpState": {
+    "EntityID": "text.obj",
+    "State": "heat",
+    "Attributes": {}
+  }
+}

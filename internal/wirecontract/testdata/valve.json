@@ -1,0 +1,98 @@
+{
+  "discovery": {
+    "availability_topic": "homeassistant-go/valve/obj/availability",
+    "command_topic": "homeassistant-go/valve/obj/close_valve/set",
+    "name": "obj",
+    "state_topic": "homeassistant-go/valve/obj/state",
+    "unique_id": "obj"
+  },
+  "discoveryAllOptionsSet": {
+    "availability_mode": "cfg-availability_mode",
+    "availability_topic": "homeassistant-go/valve/full/availability",
+    "command_topic": "homeassistant-go/valve/full/close_valve/set",
+    "default_entity_id": "cfg-default_entity_id",
+    "encoding": "cfg-encoding",
+    "entity_category": "cfg-entity_category",
+    "entity_picture": "cfg-entity_picture",
+    "group": [
+      "sample"
+    ],
+    "icon": "cfg-icon",
+    "name": "full",
+    "position_closed": 5,
+    "position_open": 5,
+    "qos": 5,
+    "state_closed": "cfg-state_closed",
+    "state_closing": "cfg-state_closing",
+    "state_topic": "homeassistant-go/valve/full/state",
+    "unique_id": "full"
+  },
+  "deviceStartup": [
+    "homeassistant-go/valve/obj/availability online",
+    "homeassistant/valve/obj/config {\"availability_topic\":\"homeassistant-go/valve/obj/availability\",\"command_topic\":\"homeassistant-go/valve/obj/close_valve/set\",\"name\":\"obj\",\"state_topic\":\"homeassistant-go/valve/obj/state\",\"unique_id\":\"obj\"}"
+  ],
+  "deviceCommands": [
+    "homeassistant-go/valve/obj/close_valve/set OPEN -\u003e OnOpenValveCommand()",
+    "homeassistant-go/valve/obj/close_valve/set CLOSE -\u003e OnCloseValveCommand()",
+    "homeassistant-go/valve/obj/close_valve/set STOP -\u003e OnStopValveCommand()"
+  ],
+  "deviceReports": {
+    "ReportAvailability": [
+      "homeassistant-go/valve/obj/availability online"
+    ],
+    "ReportState": [
+      "homeassistant-go/valve/obj/state sample"
+    ]
+  },
+  "deviceDelete": [
+    "homeassistant-go/valve/obj/availability ",
+    "homeassistant-go/valve/obj/state ",
+    "homeassistant/valve/obj/config "
+  ],
+  "controllerCalls": {
+    "CloseValve": [
+      "ctl/command_topic CLOSE"
+    ],
+    "OpenValve": [
+      "ctl/command_topic OPEN"
+    ],
+    "SetPosition": [
+      "ctl/command_topic 21.5"
+    ],
+    "StopValve": [
+      "ctl/command_topic STOP"
+    ],
+    "Toggle": [
+      "error: not supported over MQTT"
+    ]
+  },
+  "controllerStates": [
+    "initial {\"EntityID\":\"ctl\",\"State\":\"unknown\",\"Attributes\":{}}",
+    "state_topic=21 {\"EntityID\":\"ctl\",\"State\":\"21\",\"Attributes\":{}}",
+    "state_topic=heat {\"EntityID\":\"ctl\",\"State\":\"heat\",\"Attributes\":{}}",
+    "state_topic=ON {\"EntityID\":\"ctl\",\"State\":\"on\",\"Attributes\":{}}",
+    "state_topic=None {\"EntityID\":\"ctl\",\"State\":\"none\",\"Attributes\":{}}"
+  ],
+  "httpCalls": {
+    "CloseValve": [
+      "POST /api/services/valve/close_valve {\"entity_id\":\"valve.obj\"}"
+    ],
+    "OpenValve": [
+      "POST /api/services/valve/open_valve {\"entity_id\":\"valve.obj\"}"
+    ],
+    "SetPosition": [
+      "POST /api/services/valve/set_valve_position {\"entity_id\":\"valve.obj\",\"position\":21.5}"
+    ],
+    "StopValve": [
+      "POST /api/services/valve/stop_valve {\"entity_id\":\"valve.obj\"}"
+    ],
+    "Toggle": [
+      "POST /api/services/valve/toggle {\"entity_id\":\"valve.obj\"}"
+    ]
+  },
+  "httpState": {
+    "EntityID": "valve.obj",
+    "State": "heat",
+    "Attributes": {}
+  }
+}

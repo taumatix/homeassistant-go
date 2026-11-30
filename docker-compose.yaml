@@ -1,0 +1,43 @@
+version: "3.9"
+
+services:
+  homeassistant:
+    image: ghcr.io/home-assistant/home-assistant:stable
+    container_name: homeassistant
+    restart: unless-stopped
+    depends_on:
+      mqtt:
+        condition: service_healthy
+    environment:
+      - Europe/Madrid=TZ=UTC=Europe/Madrid
+      # Optional: if you want to use these in HA's MQTT integration setup
+      - MQTT_HOST=mqtt
+      - MQTT_USER=ha_user
+      - MQTT_PASSWORD=ha_pass
+    ports:
+      - "8123:8123"         # Home Assistant UI
+    volumes:
+      - ./homeassistant:/config
+      - /etc/localtime:/etc/localtime:ro
+    networks:
+      - ha
+
+  mqtt:
+    image: eclipse-mosquitto:2
+    container_name: mqtt
+    restart: unless-stopped
+    ports:
+      - "1883:1883"         # MQTT
+    volumes:
+      - ./mosquitto/config:/mosquitto/config
+    healthcheck:
+      test: ["CMD", "mosquitto_sub", "-h", "localhost", "-t", "$$SYS/#", "-C", "1", "-W", "3"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    networks:
+      - ha
+
+networks:
+  ha:
+    driver: bridge

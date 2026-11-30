@@ -1,0 +1,15 @@
+version: "2"
+
+linters:
+  exclusions:
+    rules:
+      # testApiCallAnswerIsComplete is only called from
+      # api/integration_http_test.go, which is gated behind the "integration"
+      # build tag (it drives a real Home Assistant instance). The default
+      # lint run does not build with that tag, so the `unused` linter cannot
+      # see the call site and reports a false positive. Do not delete the
+      # helper: it is exercised by `make integration`.
+      - path: api/helpers_test.go
+        linters:
+          - unused
+        text: "testApiCallAnswerIsComplete is unused"

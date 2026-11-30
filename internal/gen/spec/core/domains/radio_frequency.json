@@ -1,0 +1,34 @@
+{
+  "entity": {
+    "attributes": [
+      {
+        "name": "device_class",
+        "nullable": true,
+        "property": "device_class",
+        "type": "enum:RadioFrequencyDeviceClass"
+      }
+    ],
+    "enums": [
+      {
+        "members": [
+          {
+            "name": "TRANSMITTER",
+            "value": "transmitter"
+          },
+          {
+            "name": "RECEIVER",
+            "value": "receiver"
+          }
+        ],
+        "name": "RadioFrequencyDeviceClass"
+      }
+    ],
+    "state": {
+      "reads": [
+        "__last_signal_received",
+        "__last_command_sent"
+      ]
+    }
+  },
+  "kind": "radio_frequency"
+}

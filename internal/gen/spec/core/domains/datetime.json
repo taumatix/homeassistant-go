@@ -1,0 +1,177 @@
+{
+  "entity": {
+    "attributes": [],
+    "enums": [],
+    "state": {
+      "reads": [
+        "native_value",
+        "entity_id"
+      ]
+    }
+  },
+  "kind": "datetime",
+  "mqtt": {
+    "fields": [
+      {
+        "group": "availability",
+        "name": "availability",
+        "type": "list[availability]"
+      },
+      {
+        "default": "latest",
+        "name": "availability_mode",
+        "type": "string",
+        "values": [
+          "all",
+          "any",
+          "latest"
+        ]
+      },
+      {
+        "name": "availability_template",
+        "type": "template"
+      },
+      {
+        "description": "Topic to receive the availability payload on",
+        "group": "availability",
+        "name": "availability_topic",
+        "type": "subscribe-topic"
+      },
+      {
+        "name": "command_template",
+        "type": "template"
+      },
+      {
+        "name": "command_topic",
+        "required": true,
+        "type": "publish-topic"
+      },
+      {
+        "name": "default_entity_id",
+        "type": "string"
+      },
+      {
+        "name": "device",
+        "type": "device"
+      },
+      {
+        "default": true,
+        "name": "enabled_by_default",
+        "type": "bool"
+      },
+      {
+        "default": "utf-8",
+        "name": "encoding",
+        "type": "string"
+      },
+      {
+        "name": "entity_category",
+        "type": "string",
+        "values": [
+          "config",
+          "diagnostic"
+        ]
+      },
+      {
+        "description": "An URL to a picture to be assigned.",
+        "name": "entity_picture",
+        "type": "string"
+      },
+      {
+        "name": "group",
+        "type": "list[string]"
+      },
+      {
+        "name": "icon",
+        "type": "icon"
+      },
+      {
+        "name": "json_attributes_template",
+        "type": "template"
+      },
+      {
+        "name": "json_attributes_topic",
+        "type": "subscribe-topic"
+      },
+      {
+        "description": "Retention time interval for published message.",
+        "name": "message_expiry_interval",
+        "type": "map[any]"
+      },
+      {
+        "name": "name",
+        "nullable": true,
+        "type": "string"
+      },
+      {
+        "default": false,
+        "name": "optimistic",
+        "type": "bool"
+      },
+      {
+        "name": "origin",
+        "type": "origin"
+      },
+      {
+        "default": "online",
+        "description": "The payload that indicates the device is available (defaults to 'online')",
+        "name": "payload_available",
+        "type": "string"
+      },
+      {
+        "default": "offline",
+        "description": "The payload that indicates the device is not available (defaults to 'offline')",
+        "name": "payload_not_available",
+        "type": "string"
+      },
+      {
+        "default": 0,
+        "name": "qos",
+        "type": "int"
+      },
+      {
+        "default": false,
+        "name": "retain",
+        "type": "bool"
+      },
+      {
+        "name": "state_topic",
+        "type": "subscribe-topic"
+      },
+      {
+        "name": "timezone",
+        "type": "string"
+      },
+      {
+        "name": "unique_id",
+        "type": "string"
+      },
+      {
+        "name": "value_template",
+        "type": "template"
+      },
+      {
+        "default": true,
+        "name": "visible_by_default",
+        "type": "bool"
+      }
+    ],
+    "wiring": {
+      "commands": {
+        "set_value": [
+          "command_topic"
+        ]
+      },
+      "fallbacks": {},
+      "seeds": {},
+      "subscriptions": {
+        "state_topic": [
+          "native_value"
+        ]
+      }
+    }
+  },
+  "serviceDescriptions": {
+    "set_value": "Sets the value of a date/time."
+  }
+}

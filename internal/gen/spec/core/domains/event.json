@@ -1,0 +1,238 @@
+{
+  "entity": {
+    "attributes": [
+      {
+        "name": "device_class",
+        "nullable": true,
+        "property": "device_class",
+        "type": "enum:EventDeviceClass"
+      },
+      {
+        "description": "Event type",
+        "name": "event_type",
+        "nullable": true,
+        "property": "event_type",
+        "type": "string"
+      },
+      {
+        "description": "Event types",
+        "name": "event_types",
+        "property": "event_types",
+        "type": "list[string]"
+      }
+    ],
+    "enums": [
+      {
+        "members": [
+          {
+            "name": "PRESS_START",
+            "value": "press_start"
+          },
+          {
+            "name": "PRESS_END",
+            "value": "press_end"
+          },
+          {
+            "name": "LONG_PRESS_START",
+            "value": "long_press_start"
+          },
+          {
+            "name": "LONG_PRESS_END",
+            "value": "long_press_end"
+          },
+          {
+            "name": "MULTI_PRESS_ONGOING",
+            "value": "multi_press_ongoing"
+          },
+          {
+            "name": "MULTI_PRESS_END",
+            "value": "multi_press_end"
+          }
+        ],
+        "name": "ButtonEventType"
+      },
+      {
+        "members": [
+          {
+            "name": "RING",
+            "value": "ring"
+          }
+        ],
+        "name": "DoorbellEventType"
+      },
+      {
+        "members": [
+          {
+            "name": "DOORBELL",
+            "value": "doorbell"
+          },
+          {
+            "name": "BUTTON",
+            "value": "button"
+          },
+          {
+            "name": "MOTION",
+            "value": "motion"
+          }
+        ],
+        "name": "EventDeviceClass"
+      }
+    ],
+    "state": {
+      "reads": [
+        "__last_event_triggered"
+      ]
+    }
+  },
+  "kind": "event",
+  "mqtt": {
+    "fields": [
+      {
+        "group": "availability",
+        "name": "availability",
+        "type": "list[availability]"
+      },
+      {
+        "default": "latest",
+        "name": "availability_mode",
+        "type": "string",
+        "values": [
+          "all",
+          "any",
+          "latest"
+        ]
+      },
+      {
+        "name": "availability_template",
+        "type": "template"
+      },
+      {
+        "description": "Topic to receive the availability payload on",
+        "group": "availability",
+        "name": "availability_topic",
+        "type": "subscribe-topic"
+      },
+      {
+        "name": "default_entity_id",
+        "type": "string"
+      },
+      {
+        "name": "device",
+        "type": "device"
+      },
+      {
+        "name": "device_class",
+        "type": "string",
+        "values": [
+          "doorbell",
+          "button",
+          "motion"
+        ]
+      },
+      {
+        "default": true,
+        "name": "enabled_by_default",
+        "type": "bool"
+      },
+      {
+        "default": "utf-8",
+        "name": "encoding",
+        "type": "string"
+      },
+      {
+        "name": "entity_category",
+        "type": "string",
+        "values": [
+          "config",
+          "diagnostic"
+        ]
+      },
+      {
+        "description": "An URL to a picture to be assigned.",
+        "name": "entity_picture",
+        "type": "string"
+      },
+      {
+        "name": "event_types",
+        "required": true,
+        "type": "list[string]"
+      },
+      {
+        "name": "group",
+        "type": "list[string]"
+      },
+      {
+        "name": "icon",
+        "type": "icon"
+      },
+      {
+        "name": "json_attributes_template",
+        "type": "template"
+      },
+      {
+        "name": "json_attributes_topic",
+        "type": "subscribe-topic"
+      },
+      {
+        "description": "Retention time interval for published message.",
+        "name": "message_expiry_interval",
+        "type": "map[any]"
+      },
+      {
+        "name": "name",
+        "nullable": true,
+        "type": "string"
+      },
+      {
+        "name": "origin",
+        "type": "origin"
+      },
+      {
+        "default": "online",
+        "description": "The payload that indicates the device is available (defaults to 'online')",
+        "name": "payload_available",
+        "type": "string"
+      },
+      {
+        "default": "offline",
+        "description": "The payload that indicates the device is not available (defaults to 'offline')",
+        "name": "payload_not_available",
+        "type": "string"
+      },
+      {
+        "default": 0,
+        "name": "qos",
+        "type": "int"
+      },
+      {
+        "name": "state_topic",
+        "required": true,
+        "type": "subscribe-topic"
+      },
+      {
+        "name": "unique_id",
+        "type": "string"
+      },
+      {
+        "name": "value_template",
+        "type": "template"
+      },
+      {
+        "default": true,
+        "name": "visible_by_default",
+        "type": "bool"
+      }
+    ],
+    "wiring": {
+      "commands": {},
+      "fallbacks": {},
+      "seeds": {
+        "device_class": "device_class",
+        "event_types": "event_types"
+      },
+      "subscriptions": {
+        "state_topic": []
+      }
+    }
+  }
+}

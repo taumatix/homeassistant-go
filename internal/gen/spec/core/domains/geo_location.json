@@ -1,0 +1,33 @@
+{
+  "entity": {
+    "attributes": [
+      {
+        "description": "Latitude",
+        "name": "latitude",
+        "nullable": true,
+        "property": "latitude",
+        "type": "float"
+      },
+      {
+        "description": "Longitude",
+        "name": "longitude",
+        "nullable": true,
+        "property": "longitude",
+        "type": "float"
+      },
+      {
+        "description": "Source",
+        "name": "source",
+        "property": "source",
+        "type": "string"
+      }
+    ],
+    "enums": [],
+    "state": {
+      "reads": [
+        "distance"
+      ]
+    }
+  },
+  "kind": "geo_location"
+}

@@ -1,0 +1,168 @@
+name: CI
+
+# push runs on the default branch only; review branches are covered by the
+# pull_request run on the same head.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    # Nightly: the pinned integration run, and one against Home Assistant's
+    # moving "stable" tag (job integration-stable) to notice a new release.
+    - cron: "17 3 * * *"
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
+          cache: true
+
+      - name: Check formatting
+        run: |
+          unformatted=$(gofmt -l .)
+          if [ -n "$unformatted" ]; then
+            echo "these files are not gofmt'd:"
+            echo "$unformatted"
+            exit 1
+          fi
+
+      - name: Vet
+        run: go vet ./...
+
+      - name: Build
+        run: go build ./...
+
+      - name: Test
+        run: go test -race ./...
+
+      - name: Test the spec extractor's rules
+        run: make extract-test
+
+  generate-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
+          cache: true
+
+      - name: Generated code matches the spec, the service catalog and the curation
+        run: make generate-check
+
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
+          cache: true
+
+      - uses: golangci/golangci-lint-action@v9
+        with:
+          version: v2.15.0
+
+  # Drives a real Home Assistant and Mosquitto over their real interfaces. Required on every PR.
+  integration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      COMPOSE: docker compose --project-name ha-test --file internal/test/testdata/docker-compose.yaml
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
+          cache: true
+
+      - name: Integration suite
+        # HA_GO_TEST_KEEP leaves the stack up across the root and api test binaries (-p 1 runs
+        # them one after the other against it); the harness waits for onboarding and entities.
+        shell: bash # pipefail, so tee does not hide a failing test run
+        run: HA_GO_TEST_KEEP=1 go test -tags integration -p 1 -timeout 30m -count=1 -v ./... 2>&1 | tee integration.log
+
+      - name: Container logs
+        if: failure()
+        run: |
+          $COMPOSE ps --all || true
+          $COMPOSE logs --no-color --timestamps > compose.log 2>&1 || true
+
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: integration-logs
+          path: |
+            integration.log
+            compose.log
+
+      - name: Tear down
+        if: always()
+        run: $COMPOSE down --volumes --remove-orphans
+
+  # Upstream drift: what the newest stable Home Assistant declares must equal
+  # the committed spec, and the diff in the log says what changed. It also fails
+  # when core now declares something the extractor cannot read, naming it.
+  spec-drift-stable:
+    if: github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      CONTAINER_RUNTIME: docker
+      HA_GO_TEST_HA_TAG: stable
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Extract from the stable image and compare
+        run: make spec-drift
+
+  # The same suite against Home Assistant's newest stable release. Nightly only,
+  # so a new release is noticed without gating pull requests on it: a failure
+  # here means the pin, the service catalog or the curation needs attention.
+  integration-stable:
+    if: github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      COMPOSE: docker compose --project-name ha-test --file internal/test/testdata/docker-compose.yaml
+      HA_GO_TEST_HA_TAG: stable
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
+          cache: true
+
+      - name: Integration suite against stable
+        shell: bash
+        run: HA_GO_TEST_KEEP=1 go test -tags integration -p 1 -timeout 30m -count=1 -v ./... 2>&1 | tee integration.log
+
+      - name: Container logs
+        if: failure()
+        run: |
+          $COMPOSE ps --all || true
+          $COMPOSE logs --no-color --timestamps > compose.log 2>&1 || true
+
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: integration-stable-logs
+          path: |
+            integration.log
+            compose.log
+
+      - name: Tear down
+        if: always()
+        run: $COMPOSE down --volumes --remove-orphans

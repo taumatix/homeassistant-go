@@ -1,0 +1,16 @@
+{
+  "discovery": null,
+  "discoveryAllOptionsSet": null,
+  "deviceStartup": null,
+  "deviceCommands": null,
+  "deviceReports": null,
+  "deviceDelete": null,
+  "controllerCalls": null,
+  "controllerStates": null,
+  "httpCalls": {},
+  "httpState": {
+    "EntityID": "conversation.obj",
+    "State": "heat",
+    "Attributes": {}
+  }
+}

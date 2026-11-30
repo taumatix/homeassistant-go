@@ -1,0 +1,380 @@
+{
+  "entity": {
+    "attributes": [
+      {
+        "name": "fan_speed",
+        "nullable": true,
+        "property": "fan_speed",
+        "type": "string"
+      },
+      {
+        "name": "fan_speed_list",
+        "property": "fan_speed_list",
+        "type": "list[string]"
+      },
+      {
+        "name": "supported_features",
+        "property": "supported_features",
+        "type": "flags"
+      }
+    ],
+    "enums": [
+      {
+        "members": [
+          {
+            "name": "CLEANING",
+            "value": "cleaning"
+          },
+          {
+            "name": "DOCKED",
+            "value": "docked"
+          },
+          {
+            "name": "IDLE",
+            "value": "idle"
+          },
+          {
+            "name": "PAUSED",
+            "value": "paused"
+          },
+          {
+            "name": "RETURNING",
+            "value": "returning"
+          },
+          {
+            "name": "ERROR",
+            "value": "error"
+          }
+        ],
+        "name": "VacuumActivity"
+      },
+      {
+        "flags": true,
+        "members": [
+          {
+            "name": "TURN_ON",
+            "value": 1
+          },
+          {
+            "name": "TURN_OFF",
+            "value": 2
+          },
+          {
+            "name": "PAUSE",
+            "value": 4
+          },
+          {
+            "name": "STOP",
+            "value": 8
+          },
+          {
+            "name": "RETURN_HOME",
+            "value": 16
+          },
+          {
+            "name": "FAN_SPEED",
+            "value": 32
+          },
+          {
+            "name": "STATUS",
+            "value": 128
+          },
+          {
+            "name": "SEND_COMMAND",
+            "value": 256
+          },
+          {
+            "name": "LOCATE",
+            "value": 512
+          },
+          {
+            "name": "CLEAN_SPOT",
+            "value": 1024
+          },
+          {
+            "name": "MAP",
+            "value": 2048
+          },
+          {
+            "name": "STATE",
+            "value": 4096
+          },
+          {
+            "name": "START",
+            "value": 8192
+          },
+          {
+            "name": "CLEAN_AREA",
+            "value": 16384
+          }
+        ],
+        "name": "VacuumEntityFeature"
+      }
+    ],
+    "state": {
+      "enum": "VacuumActivity",
+      "property": "activity",
+      "reads": [
+        "activity"
+      ],
+      "type": "enum:VacuumActivity",
+      "values": [
+        "cleaning",
+        "docked",
+        "error",
+        "idle",
+        "off",
+        "on",
+        "paused",
+        "returning"
+      ]
+    },
+    "structs": [
+      {
+        "fields": [
+          {
+            "name": "id",
+            "type": "string"
+          },
+          {
+            "name": "name",
+            "type": "string"
+          },
+          {
+            "name": "group",
+            "nullable": true,
+            "type": "string"
+          }
+        ],
+        "name": "Segment"
+      }
+    ]
+  },
+  "kind": "vacuum",
+  "mqtt": {
+    "fields": [
+      {
+        "group": "availability",
+        "name": "availability",
+        "type": "list[availability]"
+      },
+      {
+        "default": "latest",
+        "name": "availability_mode",
+        "type": "string",
+        "values": [
+          "all",
+          "any",
+          "latest"
+        ]
+      },
+      {
+        "name": "availability_template",
+        "type": "template"
+      },
+      {
+        "description": "Topic to receive the availability payload on",
+        "group": "availability",
+        "name": "availability_topic",
+        "type": "subscribe-topic"
+      },
+      {
+        "name": "clean_segments_command_template",
+        "type": "template"
+      },
+      {
+        "name": "clean_segments_command_topic",
+        "type": "publish-topic"
+      },
+      {
+        "name": "command_topic",
+        "type": "publish-topic"
+      },
+      {
+        "name": "default_entity_id",
+        "type": "string"
+      },
+      {
+        "name": "device",
+        "type": "device"
+      },
+      {
+        "default": true,
+        "name": "enabled_by_default",
+        "type": "bool"
+      },
+      {
+        "default": "utf-8",
+        "name": "encoding",
+        "type": "string"
+      },
+      {
+        "name": "entity_category",
+        "type": "string",
+        "values": [
+          "config",
+          "diagnostic"
+        ]
+      },
+      {
+        "description": "An URL to a picture to be assigned.",
+        "name": "entity_picture",
+        "type": "string"
+      },
+      {
+        "default": [],
+        "name": "fan_speed_list",
+        "type": "list[string]"
+      },
+      {
+        "name": "group",
+        "type": "list[string]"
+      },
+      {
+        "name": "icon",
+        "type": "icon"
+      },
+      {
+        "name": "json_attributes_template",
+        "type": "template"
+      },
+      {
+        "name": "json_attributes_topic",
+        "type": "subscribe-topic"
+      },
+      {
+        "description": "Retention time interval for published message.",
+        "name": "message_expiry_interval",
+        "type": "map[any]"
+      },
+      {
+        "name": "name",
+        "nullable": true,
+        "type": "string"
+      },
+      {
+        "name": "origin",
+        "type": "origin"
+      },
+      {
+        "default": "online",
+        "description": "The payload that indicates the device is available (defaults to 'online')",
+        "name": "payload_available",
+        "type": "string"
+      },
+      {
+        "default": "clean_spot",
+        "name": "payload_clean_spot",
+        "type": "string"
+      },
+      {
+        "default": "locate",
+        "name": "payload_locate",
+        "type": "string"
+      },
+      {
+        "default": "offline",
+        "description": "The payload that indicates the device is not available (defaults to 'offline')",
+        "name": "payload_not_available",
+        "type": "string"
+      },
+      {
+        "default": "pause",
+        "name": "payload_pause",
+        "type": "string"
+      },
+      {
+        "default": "return_to_base",
+        "name": "payload_return_to_base",
+        "type": "string"
+      },
+      {
+        "default": "start",
+        "name": "payload_start",
+        "type": "string"
+      },
+      {
+        "default": "stop",
+        "name": "payload_stop",
+        "type": "string"
+      },
+      {
+        "default": 0,
+        "name": "qos",
+        "type": "int"
+      },
+      {
+        "default": false,
+        "name": "retain",
+        "type": "bool"
+      },
+      {
+        "name": "send_command_topic",
+        "type": "publish-topic"
+      },
+      {
+        "name": "set_fan_speed_topic",
+        "type": "publish-topic"
+      },
+      {
+        "name": "state_topic",
+        "type": "publish-topic"
+      },
+      {
+        "default": [
+          "start",
+          "stop",
+          "return_home",
+          "clean_spot"
+        ],
+        "description": "The features that the entity supports.",
+        "name": "supported_features",
+        "type": "list[string]",
+        "values": [
+          "start",
+          "pause",
+          "stop",
+          "return_home",
+          "fan_speed",
+          "status",
+          "send_command",
+          "locate",
+          "clean_spot"
+        ]
+      },
+      {
+        "name": "unique_id",
+        "type": "string"
+      },
+      {
+        "default": true,
+        "name": "visible_by_default",
+        "type": "bool"
+      }
+    ],
+    "wiring": {
+      "commands": {},
+      "fallbacks": {},
+      "seeds": {
+        "fan_speed_list": "fan_speed_list"
+      },
+      "subscriptions": {
+        "state_topic": [
+          "activity",
+          "fan_speed"
+        ]
+      }
+    }
+  },
+  "serviceDescriptions": {
+    "clean_area": "Tells a vacuum cleaner to clean one or more areas.",
+    "clean_spot": "Tells a vacuum cleaner to do a spot clean-up.",
+    "locate": "Locates a vacuum cleaner.",
+    "pause": "Pauses a vacuum cleaner's current task.",
+    "return_to_base": "Sends a vacuum cleaner back to its dock.",
+    "send_command": "Sends a command to a vacuum cleaner.",
+    "set_fan_speed": "Sets the fan speed of a vacuum cleaner.",
+    "start": "Starts or resumes a vacuum cleaner's cleaning task.",
+    "stop": "Stops a vacuum cleaner's current task."
+  }
+}

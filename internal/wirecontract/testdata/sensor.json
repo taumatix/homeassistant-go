@@ -1,0 +1,63 @@
+{
+  "discovery": {
+    "availability_topic": "homeassistant-go/sensor/obj/availability",
+    "name": "obj",
+    "state_topic": "homeassistant-go/sensor/obj/state",
+    "unique_id": "obj"
+  },
+  "discoveryAllOptionsSet": {
+    "availability_mode": "cfg-availability_mode",
+    "availability_topic": "homeassistant-go/sensor/full/availability",
+    "default_entity_id": "cfg-default_entity_id",
+    "encoding": "cfg-encoding",
+    "entity_category": "cfg-entity_category",
+    "entity_picture": "cfg-entity_picture",
+    "expire_after": 5,
+    "group": [
+      "sample"
+    ],
+    "icon": "cfg-icon",
+    "name": "full",
+    "options": [
+      "sample"
+    ],
+    "qos": 5,
+    "state_class": "cfg-state_class",
+    "state_topic": "homeassistant-go/sensor/full/state",
+    "suggested_display_precision": 5,
+    "unique_id": "full",
+    "unit_of_measurement": "cfg-unit_of_measurement"
+  },
+  "deviceStartup": [
+    "homeassistant-go/sensor/obj/availability online",
+    "homeassistant/sensor/obj/config {\"availability_topic\":\"homeassistant-go/sensor/obj/availability\",\"name\":\"obj\",\"state_topic\":\"homeassistant-go/sensor/obj/state\",\"unique_id\":\"obj\"}"
+  ],
+  "deviceCommands": null,
+  "deviceReports": {
+    "ReportAvailability": [
+      "homeassistant-go/sensor/obj/availability online"
+    ],
+    "ReportState": [
+      "homeassistant-go/sensor/obj/state sample"
+    ]
+  },
+  "deviceDelete": [
+    "homeassistant-go/sensor/obj/availability ",
+    "homeassistant-go/sensor/obj/state ",
+    "homeassistant/sensor/obj/config "
+  ],
+  "controllerCalls": {},
+  "controllerStates": [
+    "initial {\"EntityID\":\"ctl\",\"State\":\"unknown\",\"Attributes\":{\"options\":[\"sample\"],\"state_class\":\"Unknown\",\"unit_of_measurement\":\"cfg-unit_of_measurement\"}}",
+    "state_topic=21 {\"EntityID\":\"ctl\",\"State\":\"21\",\"Attributes\":{\"options\":[\"sample\"],\"state_class\":\"Unknown\",\"unit_of_measurement\":\"cfg-unit_of_measurement\"}}",
+    "state_topic=heat {\"EntityID\":\"ctl\",\"State\":\"heat\",\"Attributes\":{\"options\":[\"sample\"],\"state_class\":\"Unknown\",\"unit_of_measurement\":\"cfg-unit_of_measurement\"}}",
+    "state_topic=ON {\"EntityID\":\"ctl\",\"State\":\"ON\",\"Attributes\":{\"options\":[\"sample\"],\"state_class\":\"Unknown\",\"unit_of_measurement\":\"cfg-unit_of_measurement\"}}",
+    "state_topic=None {\"EntityID\":\"ctl\",\"State\":\"None\",\"Attributes\":{\"options\":[\"sample\"],\"state_class\":\"Unknown\",\"unit_of_measurement\":\"cfg-unit_of_measurement\"}}"
+  ],
+  "httpCalls": {},
+  "httpState": {
+    "EntityID": "sensor.obj",
+    "State": "heat",
+    "Attributes": {}
+  }
+}

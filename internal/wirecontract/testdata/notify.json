@@ -1,0 +1,56 @@
+{
+  "discovery": {
+    "availability_topic": "homeassistant-go/notify/obj/availability",
+    "command_topic": "homeassistant-go/notify/obj/set",
+    "name": "obj",
+    "unique_id": "obj"
+  },
+  "discoveryAllOptionsSet": {
+    "availability_mode": "cfg-availability_mode",
+    "availability_topic": "homeassistant-go/notify/full/availability",
+    "command_topic": "homeassistant-go/notify/full/set",
+    "default_entity_id": "cfg-default_entity_id",
+    "encoding": "cfg-encoding",
+    "entity_category": "cfg-entity_category",
+    "entity_picture": "cfg-entity_picture",
+    "group": [
+      "sample"
+    ],
+    "icon": "cfg-icon",
+    "name": "full",
+    "qos": 5,
+    "unique_id": "full"
+  },
+  "deviceStartup": [
+    "homeassistant-go/notify/obj/availability online",
+    "homeassistant/notify/obj/config {\"availability_topic\":\"homeassistant-go/notify/obj/availability\",\"command_topic\":\"homeassistant-go/notify/obj/set\",\"name\":\"obj\",\"unique_id\":\"obj\"}"
+  ],
+  "deviceCommands": null,
+  "deviceReports": {
+    "ReportAvailability": [
+      "homeassistant-go/notify/obj/availability online"
+    ]
+  },
+  "deviceDelete": [
+    "homeassistant-go/notify/obj/availability ",
+    "homeassistant/notify/obj/config "
+  ],
+  "controllerCalls": {
+    "SendMessage": [
+      "error: not supported over MQTT"
+    ]
+  },
+  "controllerStates": [
+    "initial {\"EntityID\":\"ctl\",\"State\":\"unknown\",\"Attributes\":{}}"
+  ],
+  "httpCalls": {
+    "SendMessage": [
+      "POST /api/services/notify/send_message {\"entity_id\":\"notify.obj\"}"
+    ]
+  },
+  "httpState": {
+    "EntityID": "notify.obj",
+    "State": "heat",
+    "Attributes": {}
+  }
+}

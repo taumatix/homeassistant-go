@@ -1,0 +1,125 @@
+# Home Assistant configuration for homeassistant-go integration tests.
+# Provides representative device types backed by input_* helpers so tests can
+# both observe state and trigger commands through Home Assistant services.
+default_config:
+
+logger:
+  default: warning
+
+homeassistant:
+  name: homeassistant-go test
+  unit_system: metric
+  time_zone: UTC
+
+# Demo integration provides extra representative entities (camera, media
+# player, calendars, ...) used by the HTTP API tests.
+demo:
+
+# Expose the intent handling API (POST /api/intent/handle).
+intent:
+
+# Entity integrations nothing above sets up. Loading them registers their
+# services, which api/testdata/services.json (the generator's service catalog)
+# is dumped from.
+# (Home Assistant logs that ai_task has no YAML setup, and sets it up anyway.)
+ai_task:
+assist_satellite:
+remote:
+todo:
+
+input_boolean:
+  light_state:
+  switch_state:
+  heater:
+
+input_number:
+  brightness:
+    min: 0
+    max: 255
+    step: 1
+  cover_position:
+    min: 0
+    max: 100
+    step: 1
+  temperature:
+    min: 5
+    max: 35
+    step: 0.5
+    initial: 21
+
+template:
+  - sensor:
+      - name: "Test Temperature"
+        unique_id: test_temperature
+        unit_of_measurement: "°C"
+        device_class: temperature
+        state_class: measurement
+        state: "{{ states('input_number.temperature') | float(21) }}"
+  - binary_sensor:
+      - name: "Test Motion"
+        unique_id: test_motion
+        device_class: motion
+        state: "{{ is_state('input_boolean.switch_state', 'on') }}"
+  - light:
+      - name: "Test Light"
+        unique_id: test_light
+        state: "{{ states('input_boolean.light_state') }}"
+        level: "{{ states('input_number.brightness') | int(0) }}"
+        turn_on:
+          action: input_boolean.turn_on
+          target:
+            entity_id: input_boolean.light_state
+        turn_off:
+          action: input_boolean.turn_off
+          target:
+            entity_id: input_boolean.light_state
+        set_level:
+          - action: input_number.set_value
+            target:
+              entity_id: input_number.brightness
+            data:
+              value: "{{ brightness }}"
+          - action: input_boolean.turn_on
+            target:
+              entity_id: input_boolean.light_state
+  - switch:
+      - name: "Test Switch"
+        unique_id: test_switch
+        state: "{{ is_state('input_boolean.switch_state', 'on') }}"
+        turn_on:
+          action: input_boolean.turn_on
+          target:
+            entity_id: input_boolean.switch_state
+        turn_off:
+          action: input_boolean.turn_off
+          target:
+            entity_id: input_boolean.switch_state
+  - cover:
+      - name: "Test Cover"
+        unique_id: test_cover
+        position: "{{ states('input_number.cover_position') | int(0) }}"
+        open_cover:
+          action: input_number.set_value
+          target:
+            entity_id: input_number.cover_position
+          data:
+            value: 100
+        close_cover:
+          action: input_number.set_value
+          target:
+            entity_id: input_number.cover_position
+          data:
+            value: 0
+        set_cover_position:
+          action: input_number.set_value
+          target:
+            entity_id: input_number.cover_position
+          data:
+            value: "{{ position }}"
+
+climate:
+  - platform: generic_thermostat
+    name: Test Thermostat
+    unique_id: test_thermostat
+    heater: input_boolean.heater
+    target_sensor: sensor.test_temperature

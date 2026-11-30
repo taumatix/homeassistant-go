@@ -1,0 +1,99 @@
+{
+  "entity": {
+    "attributes": [],
+    "enums": [
+      {
+        "members": [
+          {
+            "name": "PCM",
+            "value": "pcm"
+          },
+          {
+            "name": "OPUS",
+            "value": "opus"
+          }
+        ],
+        "name": "AudioCodecs"
+      },
+      {
+        "members": [
+          {
+            "name": "WAV",
+            "value": "wav"
+          },
+          {
+            "name": "OGG",
+            "value": "ogg"
+          }
+        ],
+        "name": "AudioFormats"
+      },
+      {
+        "members": [
+          {
+            "name": "SUCCESS",
+            "value": "success"
+          },
+          {
+            "name": "ERROR",
+            "value": "error"
+          }
+        ],
+        "name": "SpeechResultState"
+      }
+    ],
+    "state": {
+      "reads": [
+        "__last_processed"
+      ]
+    },
+    "structs": [
+      {
+        "fields": [
+          {
+            "name": "text",
+            "type": "string"
+          },
+          {
+            "name": "speaker_id",
+            "nullable": true,
+            "type": "string"
+          }
+        ],
+        "name": "PartialSpeechResult"
+      },
+      {
+        "fields": [
+          {
+            "name": "requires_external_vad",
+            "type": "bool"
+          },
+          {
+            "name": "prefers_auto_gain_enabled",
+            "type": "bool"
+          },
+          {
+            "name": "prefers_noise_reduction_enabled",
+            "type": "bool"
+          }
+        ],
+        "name": "SpeechAudioProcessing"
+      },
+      {
+        "fields": [
+          {
+            "name": "text",
+            "nullable": true,
+            "type": "string"
+          },
+          {
+            "name": "result",
+            "type": "enum:SpeechResultState"
+          }
+        ],
+        "name": "SpeechResult"
+      }
+    ]
+  },
+  "kind": "stt"
+}

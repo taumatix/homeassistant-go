@@ -1,0 +1,264 @@
+{
+  "entity": {
+    "attributes": [
+      {
+        "description": "Apparent temperature",
+        "name": "apparent_temperature",
+        "nullable": true,
+        "property": "native_apparent_temperature",
+        "type": "float"
+      },
+      {
+        "description": "Cloud coverage",
+        "name": "cloud_coverage",
+        "nullable": true,
+        "property": "cloud_coverage",
+        "type": "float"
+      },
+      {
+        "description": "Dew point temperature",
+        "name": "dew_point",
+        "nullable": true,
+        "property": "native_dew_point",
+        "type": "float"
+      },
+      {
+        "description": "Humidity",
+        "name": "humidity",
+        "nullable": true,
+        "property": "humidity",
+        "type": "float"
+      },
+      {
+        "description": "Ozone",
+        "name": "ozone",
+        "nullable": true,
+        "property": "ozone",
+        "type": "float"
+      },
+      {
+        "description": "Precipitation unit",
+        "name": "precipitation_unit",
+        "nullable": true,
+        "property": "native_precipitation_unit",
+        "type": "string"
+      },
+      {
+        "description": "Pressure",
+        "name": "pressure",
+        "nullable": true,
+        "property": "native_pressure",
+        "type": "float"
+      },
+      {
+        "description": "Pressure unit",
+        "name": "pressure_unit",
+        "nullable": true,
+        "property": "native_pressure_unit",
+        "type": "string"
+      },
+      {
+        "name": "supported_features",
+        "property": "supported_features",
+        "type": "flags"
+      },
+      {
+        "description": "Temperature",
+        "name": "temperature",
+        "nullable": true,
+        "property": "native_temperature",
+        "type": "float"
+      },
+      {
+        "description": "Temperature unit",
+        "name": "temperature_unit",
+        "nullable": true,
+        "property": "native_temperature_unit",
+        "type": "string"
+      },
+      {
+        "description": "UV index",
+        "name": "uv_index",
+        "nullable": true,
+        "property": "uv_index",
+        "type": "float"
+      },
+      {
+        "description": "Visibility",
+        "name": "visibility",
+        "nullable": true,
+        "property": "native_visibility",
+        "type": "float"
+      },
+      {
+        "description": "Visibility unit",
+        "name": "visibility_unit",
+        "nullable": true,
+        "property": "native_visibility_unit",
+        "type": "string"
+      },
+      {
+        "description": "Wind bearing",
+        "name": "wind_bearing",
+        "nullable": true,
+        "property": "wind_bearing",
+        "type": "any"
+      },
+      {
+        "description": "Wind gust speed",
+        "name": "wind_gust_speed",
+        "nullable": true,
+        "property": "native_wind_gust_speed",
+        "type": "float"
+      },
+      {
+        "description": "Wind speed",
+        "name": "wind_speed",
+        "nullable": true,
+        "property": "native_wind_speed",
+        "type": "float"
+      },
+      {
+        "description": "Wind speed unit",
+        "name": "wind_speed_unit",
+        "nullable": true,
+        "property": "native_wind_speed_unit",
+        "type": "string"
+      }
+    ],
+    "enums": [
+      {
+        "flags": true,
+        "members": [
+          {
+            "name": "FORECAST_DAILY",
+            "value": 1
+          },
+          {
+            "name": "FORECAST_HOURLY",
+            "value": 2
+          },
+          {
+            "name": "FORECAST_TWICE_DAILY",
+            "value": 4
+          }
+        ],
+        "name": "WeatherEntityFeature"
+      }
+    ],
+    "state": {
+      "property": "condition",
+      "reads": [
+        "condition"
+      ],
+      "type": "string",
+      "values": [
+        "clear-night",
+        "cloudy",
+        "exceptional",
+        "fog",
+        "hail",
+        "lightning",
+        "lightning-rainy",
+        "partlycloudy",
+        "pouring",
+        "rainy",
+        "snowy",
+        "snowy-rainy",
+        "sunny",
+        "windy",
+        "windy-variant"
+      ]
+    },
+    "structs": [
+      {
+        "fields": [
+          {
+            "name": "condition",
+            "nullable": true,
+            "type": "string"
+          },
+          {
+            "name": "datetime",
+            "type": "string"
+          },
+          {
+            "name": "humidity",
+            "nullable": true,
+            "type": "float"
+          },
+          {
+            "name": "precipitation_probability",
+            "nullable": true,
+            "type": "int"
+          },
+          {
+            "name": "cloud_coverage",
+            "nullable": true,
+            "type": "int"
+          },
+          {
+            "name": "precipitation",
+            "nullable": true,
+            "type": "float"
+          },
+          {
+            "name": "pressure",
+            "nullable": true,
+            "type": "float"
+          },
+          {
+            "name": "temperature",
+            "nullable": true,
+            "type": "float"
+          },
+          {
+            "name": "templow",
+            "nullable": true,
+            "type": "float"
+          },
+          {
+            "name": "apparent_temperature",
+            "nullable": true,
+            "type": "float"
+          },
+          {
+            "name": "wind_bearing",
+            "nullable": true,
+            "type": "any"
+          },
+          {
+            "name": "wind_gust_speed",
+            "nullable": true,
+            "type": "float"
+          },
+          {
+            "name": "wind_speed",
+            "nullable": true,
+            "type": "float"
+          },
+          {
+            "name": "dew_point",
+            "nullable": true,
+            "type": "float"
+          },
+          {
+            "name": "uv_index",
+            "nullable": true,
+            "type": "float"
+          },
+          {
+            "name": "is_daytime",
+            "nullable": true,
+            "type": "bool"
+          }
+        ],
+        "name": "Forecast"
+      }
+    ]
+  },
+  "kind": "weather",
+  "serviceDescriptions": {
+    "get_forecasts": "Retrieves the forecasts from one or more weather services."
+  }
+}

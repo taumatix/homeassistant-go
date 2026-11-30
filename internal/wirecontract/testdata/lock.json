@@ -1,0 +1,88 @@
+{
+  "discovery": {
+    "availability_topic": "homeassistant-go/lock/obj/availability",
+    "command_topic": "homeassistant-go/lock/obj/lock/set",
+    "name": "obj",
+    "state_topic": "homeassistant-go/lock/obj/state",
+    "unique_id": "obj"
+  },
+  "discoveryAllOptionsSet": {
+    "availability_mode": "cfg-availability_mode",
+    "availability_topic": "homeassistant-go/lock/full/availability",
+    "code_format": "cfg-code_format",
+    "command_topic": "homeassistant-go/lock/full/lock/set",
+    "default_entity_id": "cfg-default_entity_id",
+    "encoding": "cfg-encoding",
+    "entity_category": "cfg-entity_category",
+    "entity_picture": "cfg-entity_picture",
+    "group": [
+      "sample"
+    ],
+    "icon": "cfg-icon",
+    "name": "full",
+    "qos": 5,
+    "state_jammed": "cfg-state_jammed",
+    "state_locked": "cfg-state_locked",
+    "state_locking": "cfg-state_locking",
+    "state_topic": "homeassistant-go/lock/full/state",
+    "state_unlocked": "cfg-state_unlocked",
+    "state_unlocking": "cfg-state_unlocking",
+    "unique_id": "full"
+  },
+  "deviceStartup": [
+    "homeassistant-go/lock/obj/availability online",
+    "homeassistant/lock/obj/config {\"availability_topic\":\"homeassistant-go/lock/obj/availability\",\"command_topic\":\"homeassistant-go/lock/obj/lock/set\",\"name\":\"obj\",\"state_topic\":\"homeassistant-go/lock/obj/state\",\"unique_id\":\"obj\"}"
+  ],
+  "deviceCommands": [
+    "homeassistant-go/lock/obj/lock/set OPEN -\u003e OnOpenCommand()",
+    "homeassistant-go/lock/obj/lock/set LOCK -\u003e OnLockCommand()",
+    "homeassistant-go/lock/obj/lock/set UNLOCK -\u003e OnUnlockCommand()"
+  ],
+  "deviceReports": {
+    "ReportAvailability": [
+      "homeassistant-go/lock/obj/availability online"
+    ],
+    "ReportState": [
+      "homeassistant-go/lock/obj/state sample"
+    ]
+  },
+  "deviceDelete": [
+    "homeassistant-go/lock/obj/availability ",
+    "homeassistant-go/lock/obj/state ",
+    "homeassistant/lock/obj/config "
+  ],
+  "controllerCalls": {
+    "Lock": [
+      "ctl/command_topic LOCK"
+    ],
+    "Open": [
+      "ctl/command_topic OPEN"
+    ],
+    "Unlock": [
+      "ctl/command_topic UNLOCK"
+    ]
+  },
+  "controllerStates": [
+    "initial {\"EntityID\":\"ctl\",\"State\":\"unknown\",\"Attributes\":{\"code_format\":\"cfg-code_format\"}}",
+    "state_topic=21 {\"EntityID\":\"ctl\",\"State\":\"21\",\"Attributes\":{\"code_format\":\"cfg-code_format\"}}",
+    "state_topic=heat {\"EntityID\":\"ctl\",\"State\":\"heat\",\"Attributes\":{\"code_format\":\"cfg-code_format\"}}",
+    "state_topic=ON {\"EntityID\":\"ctl\",\"State\":\"on\",\"Attributes\":{\"code_format\":\"cfg-code_format\"}}",
+    "state_topic=None {\"EntityID\":\"ctl\",\"State\":\"none\",\"Attributes\":{\"code_format\":\"cfg-code_format\"}}"
+  ],
+  "httpCalls": {
+    "Lock": [
+      "POST /api/services/lock/lock {\"entity_id\":\"lock.obj\"}"
+    ],
+    "Open": [
+      "POST /api/services/lock/open {\"entity_id\":\"lock.obj\"}"
+    ],
+    "Unlock": [
+      "POST /api/services/lock/unlock {\"entity_id\":\"lock.obj\"}"
+    ]
+  },
+  "httpState": {
+    "EntityID": "lock.obj",
+    "State": "heat",
+    "Attributes": {}
+  }
+}

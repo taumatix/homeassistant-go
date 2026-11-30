@@ -1,0 +1,155 @@
+{
+  "entity": {
+    "attributes": [
+      {
+        "name": "supported_features",
+        "property": "supported_features",
+        "type": "flags"
+      }
+    ],
+    "enums": [
+      {
+        "flags": true,
+        "members": [
+          {
+            "name": "GENERATE_DATA",
+            "value": 1
+          },
+          {
+            "name": "SUPPORT_ATTACHMENTS",
+            "value": 2
+          },
+          {
+            "name": "GENERATE_IMAGE",
+            "value": 4
+          },
+          {
+            "name": "EVALUATE",
+            "value": 8
+          }
+        ],
+        "name": "AITaskEntityFeature"
+      }
+    ],
+    "state": {
+      "reads": [
+        "__last_activity"
+      ]
+    },
+    "structs": [
+      {
+        "fields": [
+          {
+            "name": "choice",
+            "type": "string"
+          },
+          {
+            "name": "probabilities",
+            "type": "map[float]"
+          },
+          {
+            "name": "type",
+            "type": "string"
+          }
+        ],
+        "name": "ChoiceAnswer"
+      },
+      {
+        "fields": [
+          {
+            "name": "answers",
+            "type": "map[any]"
+          }
+        ],
+        "name": "EvaluationTaskResult"
+      },
+      {
+        "fields": [
+          {
+            "name": "conversation_id",
+            "type": "string"
+          },
+          {
+            "name": "data",
+            "type": "any"
+          }
+        ],
+        "name": "GenDataTaskResult"
+      },
+      {
+        "fields": [
+          {
+            "name": "image_data"
+          },
+          {
+            "name": "conversation_id",
+            "type": "string"
+          },
+          {
+            "name": "mime_type",
+            "type": "string"
+          },
+          {
+            "name": "width",
+            "nullable": true,
+            "type": "int"
+          },
+          {
+            "name": "height",
+            "nullable": true,
+            "type": "int"
+          },
+          {
+            "name": "model",
+            "nullable": true,
+            "type": "string"
+          },
+          {
+            "name": "revised_prompt",
+            "nullable": true,
+            "type": "string"
+          }
+        ],
+        "name": "GenImageTaskResult",
+        "notOnTheWire": "image_data: <class 'bytes'>"
+      },
+      {
+        "fields": [
+          {
+            "name": "noul",
+            "type": "float"
+          },
+          {
+            "name": "type",
+            "type": "string"
+          }
+        ],
+        "name": "NoulAnswer"
+      },
+      {
+        "fields": [
+          {
+            "name": "score",
+            "type": "float"
+          },
+          {
+            "name": "probabilities",
+            "type": "list[float]"
+          },
+          {
+            "name": "type",
+            "type": "string"
+          }
+        ],
+        "name": "ScoreAnswer"
+      }
+    ]
+  },
+  "kind": "ai_task",
+  "serviceDescriptions": {
+    "clear_images": "Deletes AI generated images.",
+    "evaluate": "Evaluates questions against supplied state and attachments.",
+    "generate_data": "Uses AI to run a task that generates data.",
+    "generate_image": "Uses AI to generate image."
+  }
+}

@@ -1,0 +1,334 @@
+{
+  "entity": {
+    "attributes": [
+      {
+        "description": "Changed by",
+        "name": "changed_by",
+        "nullable": true,
+        "property": "changed_by",
+        "type": "string"
+      },
+      {
+        "description": "Code format",
+        "name": "code_format",
+        "nullable": true,
+        "property": "code_format",
+        "type": "string"
+      },
+      {
+        "name": "supported_features",
+        "property": "supported_features",
+        "type": "flags"
+      }
+    ],
+    "enums": [
+      {
+        "flags": true,
+        "members": [
+          {
+            "name": "OPEN",
+            "value": 1
+          }
+        ],
+        "name": "LockEntityFeature"
+      },
+      {
+        "members": [
+          {
+            "name": "JAMMED",
+            "value": "jammed"
+          },
+          {
+            "name": "OPENING",
+            "value": "opening"
+          },
+          {
+            "name": "LOCKING",
+            "value": "locking"
+          },
+          {
+            "name": "OPEN",
+            "value": "open"
+          },
+          {
+            "name": "UNLOCKING",
+            "value": "unlocking"
+          },
+          {
+            "name": "LOCKED",
+            "value": "locked"
+          },
+          {
+            "name": "UNLOCKED",
+            "value": "unlocked"
+          }
+        ],
+        "name": "LockState"
+      }
+    ],
+    "state": {
+      "enum": "LockState",
+      "reads": [
+        "is_jammed",
+        "is_opening",
+        "is_locking",
+        "is_open",
+        "is_unlocking",
+        "is_locked"
+      ],
+      "values": [
+        "jammed",
+        "locked",
+        "locking",
+        "open",
+        "opening",
+        "unlocked",
+        "unlocking"
+      ]
+    }
+  },
+  "kind": "lock",
+  "mqtt": {
+    "fields": [
+      {
+        "group": "availability",
+        "name": "availability",
+        "type": "list[availability]"
+      },
+      {
+        "default": "latest",
+        "name": "availability_mode",
+        "type": "string",
+        "values": [
+          "all",
+          "any",
+          "latest"
+        ]
+      },
+      {
+        "name": "availability_template",
+        "type": "template"
+      },
+      {
+        "description": "Topic to receive the availability payload on",
+        "group": "availability",
+        "name": "availability_topic",
+        "type": "subscribe-topic"
+      },
+      {
+        "name": "code_format",
+        "type": "string"
+      },
+      {
+        "name": "command_template",
+        "type": "template"
+      },
+      {
+        "name": "command_topic",
+        "required": true,
+        "type": "publish-topic"
+      },
+      {
+        "name": "default_entity_id",
+        "type": "string"
+      },
+      {
+        "name": "device",
+        "type": "device"
+      },
+      {
+        "default": true,
+        "name": "enabled_by_default",
+        "type": "bool"
+      },
+      {
+        "default": "utf-8",
+        "name": "encoding",
+        "type": "string"
+      },
+      {
+        "name": "entity_category",
+        "type": "string",
+        "values": [
+          "config",
+          "diagnostic"
+        ]
+      },
+      {
+        "description": "An URL to a picture to be assigned.",
+        "name": "entity_picture",
+        "type": "string"
+      },
+      {
+        "name": "group",
+        "type": "list[string]"
+      },
+      {
+        "name": "icon",
+        "type": "icon"
+      },
+      {
+        "name": "json_attributes_template",
+        "type": "template"
+      },
+      {
+        "name": "json_attributes_topic",
+        "type": "subscribe-topic"
+      },
+      {
+        "description": "Retention time interval for published message.",
+        "name": "message_expiry_interval",
+        "type": "map[any]"
+      },
+      {
+        "name": "name",
+        "nullable": true,
+        "type": "string"
+      },
+      {
+        "default": false,
+        "name": "optimistic",
+        "type": "bool"
+      },
+      {
+        "name": "origin",
+        "type": "origin"
+      },
+      {
+        "default": "online",
+        "description": "The payload that indicates the device is available (defaults to 'online')",
+        "name": "payload_available",
+        "type": "string"
+      },
+      {
+        "default": "LOCK",
+        "description": "The payload sent when a \"lock\" command is issued.",
+        "name": "payload_lock",
+        "type": "string"
+      },
+      {
+        "default": "offline",
+        "description": "The payload that indicates the device is not available (defaults to 'offline')",
+        "name": "payload_not_available",
+        "type": "string"
+      },
+      {
+        "name": "payload_open",
+        "type": "string"
+      },
+      {
+        "default": "None",
+        "name": "payload_reset",
+        "type": "string"
+      },
+      {
+        "default": "UNLOCK",
+        "description": "The payload sent when an \"unlock\" command is issued.",
+        "name": "payload_unlock",
+        "type": "string"
+      },
+      {
+        "default": 0,
+        "name": "qos",
+        "type": "int"
+      },
+      {
+        "default": false,
+        "name": "retain",
+        "type": "bool"
+      },
+      {
+        "default": "JAMMED",
+        "description": "The payload received at the state topic that represents the \"jammed\" state.",
+        "name": "state_jammed",
+        "type": "string"
+      },
+      {
+        "default": "LOCKED",
+        "description": "The payload received at the state topic that represents the \"locked\" state.",
+        "name": "state_locked",
+        "type": "string"
+      },
+      {
+        "default": "LOCKING",
+        "description": "The payload received at the state topic that represents the \"locking\" state.",
+        "name": "state_locking",
+        "type": "string"
+      },
+      {
+        "default": "OPEN",
+        "description": "The payload received at the state topic that represents the \"open\" state.",
+        "name": "state_open",
+        "type": "string"
+      },
+      {
+        "default": "OPENING",
+        "description": "The payload received at the state topic that represents the \"opening\" state.",
+        "name": "state_opening",
+        "type": "string"
+      },
+      {
+        "name": "state_topic",
+        "type": "subscribe-topic"
+      },
+      {
+        "default": "UNLOCKED",
+        "description": "The payload received at the state topic that represents the \"unlocked\" state.",
+        "name": "state_unlocked",
+        "type": "string"
+      },
+      {
+        "default": "UNLOCKING",
+        "description": "The payload received at the state topic that represents the \"unlocking\" state.",
+        "name": "state_unlocking",
+        "type": "string"
+      },
+      {
+        "name": "unique_id",
+        "type": "string"
+      },
+      {
+        "name": "value_template",
+        "type": "template"
+      },
+      {
+        "default": true,
+        "name": "visible_by_default",
+        "type": "bool"
+      }
+    ],
+    "wiring": {
+      "commands": {
+        "lock": [
+          "payload_lock",
+          "command_topic"
+        ],
+        "open": [
+          "payload_open",
+          "command_topic"
+        ],
+        "unlock": [
+          "payload_unlock",
+          "command_topic"
+        ]
+      },
+      "fallbacks": {},
+      "seeds": {},
+      "subscriptions": {
+        "state_topic": [
+          "is_jammed",
+          "is_locked",
+          "is_locking",
+          "is_open",
+          "is_opening",
+          "is_unlocking"
+        ]
+      }
+    }
+  },
+  "serviceDescriptions": {
+    "lock": "Locks a lock.",
+    "open": "Opens a lock.",
+    "unlock": "Unlocks a lock."
+  }
+}

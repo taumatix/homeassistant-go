@@ -1,0 +1,44 @@
+{
+  "kind": "tag",
+  "mqtt": {
+    "fields": [
+      {
+        "name": "device",
+        "type": "device"
+      },
+      {
+        "default": "utf-8",
+        "name": "encoding",
+        "type": "string"
+      },
+      {
+        "name": "group",
+        "type": "list[string]"
+      },
+      {
+        "default": 0,
+        "name": "qos",
+        "type": "int"
+      },
+      {
+        "name": "topic",
+        "required": true,
+        "type": "subscribe-topic"
+      },
+      {
+        "name": "value_template",
+        "type": "template"
+      }
+    ],
+    "wiring": {
+      "commands": {
+        "update": [
+          "value_template"
+        ]
+      },
+      "fallbacks": {},
+      "seeds": {},
+      "subscriptions": {}
+    }
+  }
+}

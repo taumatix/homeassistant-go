@@ -1,0 +1,114 @@
+{
+  "discovery": {
+    "availability_topic": "homeassistant-go/alarm_control_panel/obj/availability",
+    "command_topic": "homeassistant-go/alarm_control_panel/obj/alarm_arm_away/set",
+    "name": "obj",
+    "state_topic": "homeassistant-go/alarm_control_panel/obj/state",
+    "unique_id": "obj"
+  },
+  "discoveryAllOptionsSet": {
+    "availability_mode": "cfg-availability_mode",
+    "availability_topic": "homeassistant-go/alarm_control_panel/full/availability",
+    "code": "cfg-code",
+    "command_topic": "homeassistant-go/alarm_control_panel/full/alarm_arm_away/set",
+    "default_entity_id": "cfg-default_entity_id",
+    "encoding": "cfg-encoding",
+    "entity_category": "cfg-entity_category",
+    "entity_picture": "cfg-entity_picture",
+    "group": [
+      "sample"
+    ],
+    "icon": "cfg-icon",
+    "name": "full",
+    "qos": 5,
+    "state_topic": "homeassistant-go/alarm_control_panel/full/state",
+    "supported_features": [
+      "sample"
+    ],
+    "unique_id": "full"
+  },
+  "deviceStartup": [
+    "homeassistant-go/alarm_control_panel/obj/availability online",
+    "homeassistant/alarm_control_panel/obj/config {\"availability_topic\":\"homeassistant-go/alarm_control_panel/obj/availability\",\"command_topic\":\"homeassistant-go/alarm_control_panel/obj/alarm_arm_away/set\",\"name\":\"obj\",\"state_topic\":\"homeassistant-go/alarm_control_panel/obj/state\",\"unique_id\":\"obj\"}"
+  ],
+  "deviceCommands": [
+    "homeassistant-go/alarm_control_panel/obj/alarm_arm_away/set ARM_AWAY -\u003e OnAlarmArmAwayCommand()",
+    "homeassistant-go/alarm_control_panel/obj/alarm_arm_away/set ARM_HOME -\u003e OnAlarmArmHomeCommand()",
+    "homeassistant-go/alarm_control_panel/obj/alarm_arm_away/set ARM_NIGHT -\u003e OnAlarmArmNightCommand()",
+    "homeassistant-go/alarm_control_panel/obj/alarm_arm_away/set ARM_VACATION -\u003e OnAlarmArmVacationCommand()",
+    "homeassistant-go/alarm_control_panel/obj/alarm_arm_away/set ARM_CUSTOM_BYPASS -\u003e OnAlarmArmCustomBypassCommand()",
+    "homeassistant-go/alarm_control_panel/obj/alarm_arm_away/set DISARM -\u003e OnAlarmDisarmCommand()",
+    "homeassistant-go/alarm_control_panel/obj/alarm_arm_away/set TRIGGER -\u003e OnAlarmTriggerCommand()"
+  ],
+  "deviceReports": {
+    "ReportAvailability": [
+      "homeassistant-go/alarm_control_panel/obj/availability online"
+    ],
+    "ReportState": [
+      "homeassistant-go/alarm_control_panel/obj/state sample"
+    ]
+  },
+  "deviceDelete": [
+    "homeassistant-go/alarm_control_panel/obj/availability ",
+    "homeassistant-go/alarm_control_panel/obj/state ",
+    "homeassistant/alarm_control_panel/obj/config "
+  ],
+  "controllerCalls": {
+    "AlarmArmAway": [
+      "ctl/command_topic ARM_AWAY"
+    ],
+    "AlarmArmCustomBypass": [
+      "ctl/command_topic ARM_CUSTOM_BYPASS"
+    ],
+    "AlarmArmHome": [
+      "ctl/command_topic ARM_HOME"
+    ],
+    "AlarmArmNight": [
+      "ctl/command_topic ARM_NIGHT"
+    ],
+    "AlarmArmVacation": [
+      "ctl/command_topic ARM_VACATION"
+    ],
+    "AlarmDisarm": [
+      "ctl/command_topic DISARM"
+    ],
+    "AlarmTrigger": [
+      "ctl/command_topic TRIGGER"
+    ]
+  },
+  "controllerStates": [
+    "initial {\"EntityID\":\"ctl\",\"State\":\"unknown\",\"Attributes\":{}}",
+    "state_topic=21 {\"EntityID\":\"ctl\",\"State\":\"21\",\"Attributes\":{}}",
+    "state_topic=heat {\"EntityID\":\"ctl\",\"State\":\"heat\",\"Attributes\":{}}",
+    "state_topic=ON {\"EntityID\":\"ctl\",\"State\":\"ON\",\"Attributes\":{}}",
+    "state_topic=None {\"EntityID\":\"ctl\",\"State\":\"None\",\"Attributes\":{}}"
+  ],
+  "httpCalls": {
+    "AlarmArmAway": [
+      "POST /api/services/alarm_control_panel/alarm_arm_away {\"entity_id\":\"alarm_control_panel.obj\"}"
+    ],
+    "AlarmArmCustomBypass": [
+      "POST /api/services/alarm_control_panel/alarm_arm_custom_bypass {\"entity_id\":\"alarm_control_panel.obj\"}"
+    ],
+    "AlarmArmHome": [
+      "POST /api/services/alarm_control_panel/alarm_arm_home {\"entity_id\":\"alarm_control_panel.obj\"}"
+    ],
+    "AlarmArmNight": [
+      "POST /api/services/alarm_control_panel/alarm_arm_night {\"entity_id\":\"alarm_control_panel.obj\"}"
+    ],
+    "AlarmArmVacation": [
+      "POST /api/services/alarm_control_panel/alarm_arm_vacation {\"entity_id\":\"alarm_control_panel.obj\"}"
+    ],
+    "AlarmDisarm": [
+      "POST /api/services/alarm_control_panel/alarm_disarm {\"entity_id\":\"alarm_control_panel.obj\"}"
+    ],
+    "AlarmTrigger": [
+      "POST /api/services/alarm_control_panel/alarm_trigger {\"entity_id\":\"alarm_control_panel.obj\"}"
+    ]
+  },
+  "httpState": {
+    "EntityID": "alarm_control_panel.obj",
+    "State": "heat",
+    "Attributes": {}
+  }
+}

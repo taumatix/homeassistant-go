@@ -1,0 +1,146 @@
+{
+  "entity": {
+    "attributes": [
+      {
+        "description": "All day",
+        "name": "all_day",
+        "property": "all_day",
+        "type": "bool"
+      },
+      {
+        "description": "Description",
+        "name": "description",
+        "nullable": true,
+        "property": "description",
+        "type": "string"
+      },
+      {
+        "description": "End time",
+        "name": "end_time",
+        "property": "end_time",
+        "type": "string"
+      },
+      {
+        "description": "Location",
+        "name": "location",
+        "nullable": true,
+        "property": "location",
+        "type": "string"
+      },
+      {
+        "description": "Message",
+        "name": "message",
+        "property": "message",
+        "type": "string"
+      },
+      {
+        "description": "Start time",
+        "name": "start_time",
+        "property": "start_time",
+        "type": "string"
+      },
+      {
+        "name": "supported_features",
+        "property": "supported_features",
+        "type": "flags"
+      }
+    ],
+    "enums": [
+      {
+        "flags": true,
+        "members": [
+          {
+            "name": "CREATE_EVENT",
+            "value": 1
+          },
+          {
+            "name": "DELETE_EVENT",
+            "value": 2
+          },
+          {
+            "name": "UPDATE_EVENT",
+            "value": 4
+          }
+        ],
+        "name": "CalendarEntityFeature"
+      },
+      {
+        "members": [
+          {
+            "name": "CONFIRMED",
+            "value": "confirmed"
+          },
+          {
+            "name": "TENTATIVE",
+            "value": "tentative"
+          }
+        ],
+        "name": "CalendarEventStatus"
+      }
+    ],
+    "state": {
+      "onOff": true,
+      "reads": [
+        "event"
+      ],
+      "values": [
+        "off",
+        "on"
+      ]
+    },
+    "structs": [
+      {
+        "fields": [
+          {
+            "name": "start",
+            "type": "string"
+          },
+          {
+            "name": "end",
+            "type": "string"
+          },
+          {
+            "name": "summary",
+            "type": "string"
+          },
+          {
+            "name": "description",
+            "nullable": true,
+            "type": "string"
+          },
+          {
+            "name": "location",
+            "nullable": true,
+            "type": "string"
+          },
+          {
+            "name": "uid",
+            "nullable": true,
+            "type": "string"
+          },
+          {
+            "name": "recurrence_id",
+            "nullable": true,
+            "type": "string"
+          },
+          {
+            "name": "rrule",
+            "nullable": true,
+            "type": "string"
+          },
+          {
+            "name": "status",
+            "nullable": true,
+            "type": "enum:CalendarEventStatus"
+          }
+        ],
+        "name": "CalendarEvent"
+      }
+    ]
+  },
+  "kind": "calendar",
+  "serviceDescriptions": {
+    "create_event": "Adds a new calendar event.",
+    "get_events": "Retrieves events on a calendar within a time range."
+  }
+}

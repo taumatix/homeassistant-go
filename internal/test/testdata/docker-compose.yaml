@@ -1,0 +1,23 @@
+services:
+  homeassistant:
+    build:
+      context: ./homeassistant
+      args:
+        HA_VERSION: "${HA_GO_TEST_HA_TAG:-2026.11.3}"
+    environment:
+      - TZ=UTC
+    ports:
+      - "${HA_GO_TEST_HA_PORT:-18123}:8123"
+    depends_on:
+      mqtt:
+        condition: service_healthy
+
+  mqtt:
+    build: ./mosquitto
+    ports:
+      - "${HA_GO_TEST_MQTT_PORT:-11883}:1883"
+    healthcheck:
+      test: ["CMD", "mosquitto_sub", "-h", "localhost", "-t", "$$SYS/#", "-C", "1", "-W", "3"]
+      interval: 3s
+      timeout: 5s
+      retries: 20

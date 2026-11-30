@@ -1,0 +1,5 @@
+{{if .Declares}}{{template "domain" .}}{{end -}}
+{{template "struct" .Config}}
+// IsMQTTDiscoverySchema marks Config as a discovery payload
+// (ha.MQTTDiscoverySchema).
+func (*Config) IsMQTTDiscoverySchema() {}

@@ -1,0 +1,876 @@
+{
+  "entity": {
+    "attributes": [
+      {
+        "description": "Current humidity",
+        "name": "current_humidity",
+        "nullable": true,
+        "property": "current_humidity",
+        "type": "float"
+      },
+      {
+        "description": "Current temperature",
+        "name": "current_temperature",
+        "nullable": true,
+        "property": "native_current_temperature",
+        "type": "float"
+      },
+      {
+        "description": "Fan mode",
+        "name": "fan_mode",
+        "nullable": true,
+        "property": "fan_mode",
+        "type": "string",
+        "values": [
+          "auto",
+          "diffuse",
+          "focus",
+          "high",
+          "low",
+          "medium",
+          "middle",
+          "off",
+          "on",
+          "top"
+        ]
+      },
+      {
+        "description": "Fan modes",
+        "name": "fan_modes",
+        "nullable": true,
+        "property": "fan_modes",
+        "type": "list[string]"
+      },
+      {
+        "description": "Target humidity",
+        "name": "humidity",
+        "nullable": true,
+        "property": "target_humidity",
+        "type": "float"
+      },
+      {
+        "description": "Current action",
+        "name": "hvac_action",
+        "nullable": true,
+        "property": "hvac_action",
+        "type": "enum:HVACAction",
+        "values": [
+          "cooling",
+          "defrosting",
+          "drying",
+          "fan",
+          "heating",
+          "idle",
+          "off",
+          "preheating"
+        ]
+      },
+      {
+        "description": "HVAC modes",
+        "name": "hvac_modes",
+        "property": "hvac_modes",
+        "type": "list[enum:HVACMode]"
+      },
+      {
+        "description": "Max target humidity",
+        "name": "max_humidity",
+        "property": "max_humidity",
+        "type": "float"
+      },
+      {
+        "description": "Max target temperature",
+        "name": "max_temp",
+        "property": "max_temp",
+        "type": "float"
+      },
+      {
+        "description": "Min target humidity",
+        "name": "min_humidity",
+        "property": "min_humidity",
+        "type": "float"
+      },
+      {
+        "description": "Min target temperature",
+        "name": "min_temp",
+        "property": "min_temp",
+        "type": "float"
+      },
+      {
+        "description": "Preset",
+        "name": "preset_mode",
+        "nullable": true,
+        "property": "preset_mode",
+        "type": "string",
+        "values": [
+          "activity",
+          "away",
+          "boost",
+          "comfort",
+          "eco",
+          "home",
+          "none",
+          "sleep"
+        ]
+      },
+      {
+        "description": "Presets",
+        "name": "preset_modes",
+        "nullable": true,
+        "property": "preset_modes",
+        "type": "list[string]"
+      },
+      {
+        "name": "supported_features",
+        "property": "supported_features",
+        "type": "flags"
+      },
+      {
+        "description": "Horizontal swing mode",
+        "name": "swing_horizontal_mode",
+        "nullable": true,
+        "property": "swing_horizontal_mode",
+        "type": "string",
+        "values": [
+          "off",
+          "on"
+        ]
+      },
+      {
+        "description": "Horizontal swing modes",
+        "name": "swing_horizontal_modes",
+        "nullable": true,
+        "property": "swing_horizontal_modes",
+        "type": "list[string]"
+      },
+      {
+        "description": "Swing mode",
+        "name": "swing_mode",
+        "nullable": true,
+        "property": "swing_mode",
+        "type": "string",
+        "values": [
+          "both",
+          "horizontal",
+          "off",
+          "on",
+          "vertical"
+        ]
+      },
+      {
+        "description": "Swing modes",
+        "name": "swing_modes",
+        "nullable": true,
+        "property": "swing_modes",
+        "type": "list[string]"
+      },
+      {
+        "name": "target_humidity_step",
+        "nullable": true,
+        "property": "target_humidity_step",
+        "type": "int"
+      },
+      {
+        "description": "Upper target temperature",
+        "name": "target_temp_high",
+        "nullable": true,
+        "property": "native_target_temperature_high",
+        "type": "float"
+      },
+      {
+        "description": "Lower target temperature",
+        "name": "target_temp_low",
+        "nullable": true,
+        "property": "native_target_temperature_low",
+        "type": "float"
+      },
+      {
+        "description": "Target temperature step",
+        "name": "target_temp_step",
+        "nullable": true,
+        "property": "target_temperature_step",
+        "type": "float"
+      },
+      {
+        "description": "Target temperature",
+        "name": "temperature",
+        "nullable": true,
+        "property": "native_target_temperature",
+        "type": "float"
+      },
+      {
+        "name": "temperature_unit",
+        "property": "native_temperature_unit",
+        "type": "string"
+      }
+    ],
+    "enums": [
+      {
+        "flags": true,
+        "members": [
+          {
+            "name": "TARGET_TEMPERATURE",
+            "value": 1
+          },
+          {
+            "name": "TARGET_TEMPERATURE_RANGE",
+            "value": 2
+          },
+          {
+            "name": "TARGET_HUMIDITY",
+            "value": 4
+          },
+          {
+            "name": "FAN_MODE",
+            "value": 8
+          },
+          {
+            "name": "PRESET_MODE",
+            "value": 16
+          },
+          {
+            "name": "SWING_MODE",
+            "value": 32
+          },
+          {
+            "name": "TURN_OFF",
+            "value": 128
+          },
+          {
+            "name": "TURN_ON",
+            "value": 256
+          },
+          {
+            "name": "SWING_HORIZONTAL_MODE",
+            "value": 512
+          }
+        ],
+        "name": "ClimateEntityFeature"
+      },
+      {
+        "members": [
+          {
+            "name": "COOLING",
+            "value": "cooling"
+          },
+          {
+            "name": "DEFROSTING",
+            "value": "defrosting"
+          },
+          {
+            "name": "DRYING",
+            "value": "drying"
+          },
+          {
+            "name": "FAN",
+            "value": "fan"
+          },
+          {
+            "name": "HEATING",
+            "value": "heating"
+          },
+          {
+            "name": "IDLE",
+            "value": "idle"
+          },
+          {
+            "name": "OFF",
+            "value": "off"
+          },
+          {
+            "name": "PREHEATING",
+            "value": "preheating"
+          }
+        ],
+        "name": "HVACAction"
+      },
+      {
+        "members": [
+          {
+            "name": "OFF",
+            "value": "off"
+          },
+          {
+            "name": "HEAT",
+            "value": "heat"
+          },
+          {
+            "name": "COOL",
+            "value": "cool"
+          },
+          {
+            "name": "HEAT_COOL",
+            "value": "heat_cool"
+          },
+          {
+            "name": "AUTO",
+            "value": "auto"
+          },
+          {
+            "name": "DRY",
+            "value": "dry"
+          },
+          {
+            "name": "FAN_ONLY",
+            "value": "fan_only"
+          }
+        ],
+        "name": "HVACMode"
+      }
+    ],
+    "state": {
+      "enum": "HVACMode",
+      "property": "hvac_mode",
+      "reads": [
+        "hvac_mode"
+      ],
+      "type": "enum:HVACMode",
+      "values": [
+        "auto",
+        "cool",
+        "dry",
+        "fan_only",
+        "heat",
+        "heat_cool",
+        "off"
+      ]
+    }
+  },
+  "kind": "climate",
+  "mqtt": {
+    "fields": [
+      {
+        "name": "action_template",
+        "type": "template"
+      },
+      {
+        "name": "action_topic",
+        "type": "subscribe-topic"
+      },
+      {
+        "group": "availability",
+        "name": "availability",
+        "type": "list[availability]"
+      },
+      {
+        "default": "latest",
+        "name": "availability_mode",
+        "type": "string",
+        "values": [
+          "all",
+          "any",
+          "latest"
+        ]
+      },
+      {
+        "name": "availability_template",
+        "type": "template"
+      },
+      {
+        "description": "Topic to receive the availability payload on",
+        "group": "availability",
+        "name": "availability_topic",
+        "type": "subscribe-topic"
+      },
+      {
+        "name": "current_humidity_template",
+        "type": "template"
+      },
+      {
+        "name": "current_humidity_topic",
+        "type": "subscribe-topic"
+      },
+      {
+        "name": "current_temperature_template",
+        "type": "template"
+      },
+      {
+        "name": "current_temperature_topic",
+        "type": "subscribe-topic"
+      },
+      {
+        "name": "default_entity_id",
+        "type": "string"
+      },
+      {
+        "name": "device",
+        "type": "device"
+      },
+      {
+        "default": true,
+        "name": "enabled_by_default",
+        "type": "bool"
+      },
+      {
+        "default": "utf-8",
+        "name": "encoding",
+        "type": "string"
+      },
+      {
+        "name": "entity_category",
+        "type": "string",
+        "values": [
+          "config",
+          "diagnostic"
+        ]
+      },
+      {
+        "description": "An URL to a picture to be assigned.",
+        "name": "entity_picture",
+        "type": "string"
+      },
+      {
+        "name": "fan_mode_command_template",
+        "type": "template"
+      },
+      {
+        "name": "fan_mode_command_topic",
+        "type": "publish-topic"
+      },
+      {
+        "name": "fan_mode_state_template",
+        "type": "template"
+      },
+      {
+        "name": "fan_mode_state_topic",
+        "type": "subscribe-topic"
+      },
+      {
+        "default": [
+          "auto",
+          "low",
+          "medium",
+          "high"
+        ],
+        "description": "List of fan modes this climate is capable of running at. Common fan modes that offer translations are `off`, `on`, `auto`, `low`, `medium`, `high`, `middle`, `focus` and `diffuse`.",
+        "name": "fan_modes",
+        "type": "list[string]"
+      },
+      {
+        "name": "group",
+        "type": "list[string]"
+      },
+      {
+        "name": "icon",
+        "type": "icon"
+      },
+      {
+        "description": "The device initializes with this target temperature.",
+        "name": "initial",
+        "type": "float"
+      },
+      {
+        "name": "json_attributes_template",
+        "type": "template"
+      },
+      {
+        "name": "json_attributes_topic",
+        "type": "subscribe-topic"
+      },
+      {
+        "default": 99,
+        "description": "The maximum target humidity that can be set.",
+        "name": "max_humidity",
+        "type": "float"
+      },
+      {
+        "description": "The maximum target temperature that can be set.",
+        "name": "max_temp",
+        "type": "float"
+      },
+      {
+        "description": "Retention time interval for published message.",
+        "name": "message_expiry_interval",
+        "type": "map[any]"
+      },
+      {
+        "default": 30,
+        "description": "The minimum target humidity that can be set.",
+        "name": "min_humidity",
+        "type": "float"
+      },
+      {
+        "description": "The minimum target temperature that can be set.",
+        "name": "min_temp",
+        "type": "float"
+      },
+      {
+        "name": "mode_command_template",
+        "type": "template"
+      },
+      {
+        "name": "mode_command_topic",
+        "type": "publish-topic"
+      },
+      {
+        "name": "mode_state_template",
+        "type": "template"
+      },
+      {
+        "name": "mode_state_topic",
+        "type": "subscribe-topic"
+      },
+      {
+        "default": [
+          "auto",
+          "off",
+          "cool",
+          "heat",
+          "dry",
+          "fan_only"
+        ],
+        "name": "modes",
+        "type": "list[string]"
+      },
+      {
+        "name": "name",
+        "nullable": true,
+        "type": "string"
+      },
+      {
+        "default": false,
+        "name": "optimistic",
+        "type": "bool"
+      },
+      {
+        "name": "origin",
+        "type": "origin"
+      },
+      {
+        "default": "online",
+        "description": "The payload that indicates the device is available (defaults to 'online')",
+        "name": "payload_available",
+        "type": "string"
+      },
+      {
+        "default": "offline",
+        "description": "The payload that indicates the device is not available (defaults to 'offline')",
+        "name": "payload_not_available",
+        "type": "string"
+      },
+      {
+        "default": "OFF",
+        "description": "The payload that represents the \"off\" state.",
+        "name": "payload_off",
+        "type": "string"
+      },
+      {
+        "default": "ON",
+        "description": "The payload that represents the \"on\" state.",
+        "name": "payload_on",
+        "type": "string"
+      },
+      {
+        "name": "power_command_template",
+        "type": "template"
+      },
+      {
+        "name": "power_command_topic",
+        "type": "publish-topic"
+      },
+      {
+        "description": "The precision in degrees the thermostat is working at.",
+        "name": "precision",
+        "type": "float",
+        "values": [
+          0.1,
+          0.5,
+          1
+        ]
+      },
+      {
+        "name": "preset_mode_command_template",
+        "type": "template"
+      },
+      {
+        "group": "preset_modes",
+        "name": "preset_mode_command_topic",
+        "type": "publish-topic"
+      },
+      {
+        "name": "preset_mode_state_topic",
+        "type": "subscribe-topic"
+      },
+      {
+        "name": "preset_mode_value_template",
+        "type": "template"
+      },
+      {
+        "default": [],
+        "group": "preset_modes",
+        "name": "preset_modes",
+        "type": "list[string]"
+      },
+      {
+        "default": 0,
+        "name": "qos",
+        "type": "int"
+      },
+      {
+        "default": false,
+        "name": "retain",
+        "type": "bool"
+      },
+      {
+        "name": "swing_horizontal_mode_command_template",
+        "type": "template"
+      },
+      {
+        "name": "swing_horizontal_mode_command_topic",
+        "type": "publish-topic"
+      },
+      {
+        "name": "swing_horizontal_mode_state_template",
+        "type": "template"
+      },
+      {
+        "name": "swing_horizontal_mode_state_topic",
+        "type": "subscribe-topic"
+      },
+      {
+        "default": [
+          "on",
+          "off"
+        ],
+        "description": "List of horizontal swing modes this climate is capable of running at. Common horizontal swing modes that offer translations are `off` and `on`.",
+        "name": "swing_horizontal_modes",
+        "type": "list[string]"
+      },
+      {
+        "name": "swing_mode_command_template",
+        "type": "template"
+      },
+      {
+        "name": "swing_mode_command_topic",
+        "type": "publish-topic"
+      },
+      {
+        "name": "swing_mode_state_template",
+        "type": "template"
+      },
+      {
+        "name": "swing_mode_state_topic",
+        "type": "subscribe-topic"
+      },
+      {
+        "default": [
+          "on",
+          "off"
+        ],
+        "description": "List of swing modes this climate is capable of running at. Common swing modes that offer translations are `off`, `on`, `vertical`, `horizontal` and `both`.",
+        "name": "swing_modes",
+        "type": "list[string]"
+      },
+      {
+        "name": "target_humidity_command_template",
+        "type": "template"
+      },
+      {
+        "name": "target_humidity_command_topic",
+        "type": "publish-topic"
+      },
+      {
+        "name": "target_humidity_state_template",
+        "type": "template"
+      },
+      {
+        "name": "target_humidity_state_topic",
+        "type": "subscribe-topic"
+      },
+      {
+        "default": 1.0,
+        "description": "The target temperature step in degrees Celsius or Fahrenheit.",
+        "name": "temp_step",
+        "type": "float"
+      },
+      {
+        "name": "temperature_command_template",
+        "type": "template"
+      },
+      {
+        "name": "temperature_command_topic",
+        "type": "publish-topic"
+      },
+      {
+        "name": "temperature_high_command_template",
+        "type": "template"
+      },
+      {
+        "name": "temperature_high_command_topic",
+        "type": "publish-topic"
+      },
+      {
+        "name": "temperature_high_state_template",
+        "type": "template"
+      },
+      {
+        "name": "temperature_high_state_topic",
+        "type": "subscribe-topic"
+      },
+      {
+        "name": "temperature_low_command_template",
+        "type": "template"
+      },
+      {
+        "name": "temperature_low_command_topic",
+        "type": "publish-topic"
+      },
+      {
+        "name": "temperature_low_state_template",
+        "type": "template"
+      },
+      {
+        "name": "temperature_low_state_topic",
+        "type": "subscribe-topic"
+      },
+      {
+        "name": "temperature_state_template",
+        "type": "template"
+      },
+      {
+        "name": "temperature_state_topic",
+        "type": "subscribe-topic"
+      },
+      {
+        "description": "This determines the native unit of measurement the MQTT device works with.",
+        "name": "temperature_unit",
+        "type": "string"
+      },
+      {
+        "name": "unique_id",
+        "type": "string"
+      },
+      {
+        "name": "value_template",
+        "type": "template"
+      },
+      {
+        "default": true,
+        "name": "visible_by_default",
+        "type": "bool"
+      }
+    ],
+    "wiring": {
+      "commands": {
+        "set_fan_mode": [
+          "fan_mode_command_template",
+          "fan_mode_command_topic",
+          "fan_mode_state_topic"
+        ],
+        "set_humidity": [
+          "target_humidity_command_template",
+          "target_humidity_command_topic",
+          "target_humidity_state_topic"
+        ],
+        "set_hvac_mode": [
+          "mode_command_template",
+          "mode_command_topic",
+          "mode_state_topic",
+          "temperature_state_topic",
+          "temperature_low_state_topic",
+          "temperature_high_state_topic"
+        ],
+        "set_preset_mode": [
+          "preset_mode_command_template",
+          "preset_mode_command_topic"
+        ],
+        "set_swing_horizontal_mode": [
+          "swing_horizontal_mode_command_template",
+          "swing_horizontal_mode_command_topic",
+          "swing_horizontal_mode_state_topic"
+        ],
+        "set_swing_mode": [
+          "swing_mode_command_template",
+          "swing_mode_command_topic",
+          "swing_mode_state_topic"
+        ],
+        "set_temperature": [
+          "temperature_state_topic",
+          "temperature_command_template",
+          "temperature_command_topic",
+          "temperature_low_state_topic",
+          "temperature_low_command_template",
+          "temperature_low_command_topic",
+          "temperature_high_state_topic",
+          "temperature_high_command_template",
+          "temperature_high_command_topic"
+        ],
+        "turn_off": [
+          "power_command_topic",
+          "power_command_template",
+          "payload_off"
+        ],
+        "turn_on": [
+          "power_command_topic",
+          "power_command_template",
+          "payload_on"
+        ]
+      },
+      "fallbacks": {},
+      "seeds": {
+        "fan_modes": "fan_modes",
+        "max_humidity": "max_humidity",
+        "min_humidity": "min_humidity",
+        "modes": "hvac_modes",
+        "swing_horizontal_modes": "swing_horizontal_modes",
+        "swing_modes": "swing_modes",
+        "temp_step": "target_temperature_step"
+      },
+      "subscriptions": {
+        "action_topic": [
+          "hvac_action"
+        ],
+        "current_humidity_topic": [
+          "current_humidity"
+        ],
+        "current_temperature_topic": [
+          "native_current_temperature"
+        ],
+        "fan_mode_state_topic": [
+          "fan_mode"
+        ],
+        "mode_state_topic": [
+          "hvac_mode"
+        ],
+        "preset_mode_state_topic": [
+          "preset_mode"
+        ],
+        "swing_horizontal_mode_state_topic": [
+          "swing_horizontal_mode"
+        ],
+        "swing_mode_state_topic": [
+          "swing_mode"
+        ],
+        "target_humidity_state_topic": [
+          "target_humidity"
+        ],
+        "temperature_high_state_topic": [
+          "native_target_temperature",
+          "native_target_temperature_high",
+          "native_target_temperature_low"
+        ],
+        "temperature_low_state_topic": [
+          "native_target_temperature",
+          "native_target_temperature_high",
+          "native_target_temperature_low"
+        ],
+        "temperature_state_topic": [
+          "native_target_temperature",
+          "native_target_temperature_high",
+          "native_target_temperature_low"
+        ]
+      }
+    }
+  },
+  "serviceDescriptions": {
+    "set_fan_mode": "Sets the fan mode of a thermostat.",
+    "set_humidity": "Sets the target humidity of a thermostat.",
+    "set_hvac_mode": "Sets the HVAC mode of a thermostat.",
+    "set_preset_mode": "Sets the preset mode of a thermostat.",
+    "set_swing_horizontal_mode": "Sets the horizontal swing mode of a thermostat.",
+    "set_swing_mode": "Sets the swing mode of a thermostat.",
+    "set_temperature": "Sets the target temperature of a thermostat.",
+    "toggle": "Toggles a thermostat on/off.",
+    "turn_off": "Turns off a thermostat.",
+    "turn_on": "Turns on a thermostat."
+  }
+}

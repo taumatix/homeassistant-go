@@ -1,0 +1,19 @@
+{
+  "discovery": null,
+  "discoveryAllOptionsSet": null,
+  "deviceStartup": null,
+  "deviceCommands": null,
+  "deviceReports": null,
+  "deviceDelete": null,
+  "controllerCalls": null,
+  "controllerStates": null,
+  "httpCalls": {},
+  "httpState": {
+    "EntityID": "weather.obj",
+    "State": "heat",
+    "Attributes": {
+      "humidity": 5,
+      "temperature": 1
+    }
+  }
+}

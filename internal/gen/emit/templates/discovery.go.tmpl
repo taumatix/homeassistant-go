@@ -1,0 +1,42 @@
+// Options maps the abbreviated option names of a discovery payload to the full
+// ones.
+var Options = map[string]string{
+{{- template "table" .Abbreviations}}
+}
+
+// Device does the same for the options of a device block.
+var Device = map[string]string{
+{{- template "table" .DeviceAbbreviations}}
+}
+
+// Origin does the same for the options of an origin block.
+var Origin = map[string]string{
+{{- template "table" .OriginAbbreviations}}
+}
+
+// SharedOptions are the options a device-based payload sets for all of its
+// components.
+var SharedOptions = []string{
+{{- range .SharedOptions}}
+{{quote .}},
+{{- end}}
+}
+
+// SupportedComponents are the platforms a component may name.
+var SupportedComponents = map[string]bool{
+{{- range .SupportedComponents}}
+{{quote .}}: true,
+{{- end}}
+}
+
+// EntityPlatforms are the supported components that are entities.
+var EntityPlatforms = map[string]bool{
+{{- range .EntityPlatforms}}
+{{quote .}}: true,
+{{- end}}
+}
+{{define "table"}}
+{{- range $short, $full := .}}
+{{quote $short}}: {{quote $full}},
+{{- end}}
+{{- end}}

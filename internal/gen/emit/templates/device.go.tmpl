@@ -1,0 +1,131 @@
+// DeviceOption customizes the discovery config of a device before it is
+// announced. Options run before the default topics are derived, so a topic
+// they set is kept.
+type DeviceOption func(config *Config)
+
+// WithName sets the friendly name announced to Home Assistant.
+func WithName(name string) DeviceOption {
+return func(config *Config) { config.Name = ha.P(name) }
+}
+{{if .Device.DeviceDetails}}
+// WithDeviceDetails ties the entity to a device in the Home Assistant device
+// registry.
+func WithDeviceDetails(details ha.MQTTDeviceDetails) DeviceOption {
+return func(config *Config) { config.Device = &details }
+}
+{{end}}
+// WithConfig applies fn to the discovery config for adjustments not covered by
+// the other options.
+func WithConfig(fn func(config *Config)) DeviceOption { return fn }
+{{range $option := .Device.Options}}
+{{comment $option.Doc}}
+func {{$option.Name}}({{if $option.Strings}}{{(index $option.Params 0).Name}} ...{{(index $option.Params 0).Type}}{{else}}{{signatureOf $option.Params}}{{end}}) DeviceOption {
+return func(config *Config) {
+{{- range $i, $field := $option.Fields}}
+config.{{$field.Field}} = {{optionArgument $option $i}}
+{{- end}}
+}
+}
+{{end}}
+{{comment (print "Device is one " .Domain " entity served by this process over MQTT. Close, Delete and ReportAvailability come from the embedded mqtt.Device.")}}
+{{- if .Device.Callbacks}}
+//
+// Commands from Home Assistant arrive through the On*Command callbacks. A
+// callback's ctx is cancelled when the client closes; an error it returns goes
+// to the client's error path (mqtt.WithLogger, mqtt.WithOnError).
+{{- end}}
+type Device struct {
+*mqtt.Device
+config Config
+{{- if .Device.Callbacks}}
+{{range .Device.Callbacks}}
+{{.Member}} {{if .Value}}mqtt.Callback[{{.Value.Type}}]{{else}}mqtt.Trigger{{end}}
+{{- end}}
+{{- end}}
+}
+
+// NewDevice announces a {{.Domain}} entity through MQTT discovery and returns
+// the device serving it. objectID may carry one "node_id/" prefix. Command,
+// state and availability topics default to
+// <topic root>/{{.Domain}}/<objectID>/... and the options can override them.
+// The client must be connected.
+func NewDevice(ctx context.Context, client *mqtt.Client, objectID string, options ...DeviceOption) (*Device, error) {
+ref, err := client.DeviceRef(Domain, objectID)
+if err != nil {
+return nil, err
+}
+d := &Device{config: Config{
+Name: ha.P(ref.ObjectID),
+UniqueId: ha.P(strings.ReplaceAll(objectID, "/", "_")),
+}}
+for _, option := range options {
+option(&d.config)
+}
+setDefaultTopics(&d.config, client.BaseTopic(ref))
+d.Device, err = client.Announce(ctx, ref, &d.config, d.spec())
+if err != nil {
+return nil, err
+}
+return d, nil
+}
+
+// setDefaultTopics gives every enabled feature a topic under base.
+func setDefaultTopics(config *Config, base string) {
+{{- range .Device.Defaults}}
+{{- if .Gates}}
+if {{range $i, $g := .Gates}}{{if $i}} || {{end}}{{isSet $g}}{{end}} {
+{{- else if .Unless}}
+if {{range $i, $u := .Unless}}{{if $i}} && {{end}}{{isUnset $u}}{{end}} {
+{{- end}}
+{{- range .Topics}}
+{{defaultTopic .}}
+{{- end}}
+{{- if or .Gates .Unless}}
+}
+{{- end}}
+{{- end}}
+}
+
+// spec declares what the device serves, from the final config. Commands run on
+// the client's goroutines, after Device is set.
+func (d *Device) spec() mqtt.DeviceSpec {
+c := &d.config
+return mqtt.DeviceSpec{
+AvailabilityTopic: {{value "c" .Device.Availability}},
+{{- with .Device.PayloadAvailable}}
+PayloadAvailable: {{value "c" .}},
+{{- end}}
+{{- with .Device.PayloadNotAvailable}}
+PayloadNotAvailable: {{value "c" .}},
+{{- end}}
+{{- if .Device.Callbacks}}
+Commands: []mqtt.CommandRoute{
+{{- range .Device.Callbacks}}
+{Topic: {{value "c" .Topic}}, Handle: d.{{.Member}}.{{if .Value}}Handle({{parser .}}){{else}}When({{setting "c" .On}}){{end}}},
+{{- end}}
+},
+{{- end}}
+{{- if .Device.StateTopics}}
+StateTopics: []string{
+{{- range .Device.StateTopics}}
+{{value "c" .}},
+{{- end}}
+},
+{{- end}}
+}
+}
+
+// Config returns the discovery config announced to Home Assistant.
+func (d *Device) Config() Config { return d.config }
+{{range .Device.Callbacks}}
+{{comment .Doc}}
+func (d *Device) {{.Method}}(fn func(ctx context.Context{{with .Value}}, {{.Name}} {{.Type}}{{end}}) error) {
+d.{{.Member}}.Set(fn)
+}
+{{end -}}
+{{range .Device.Reports}}
+{{commentLines .Doc}}
+func (d *Device) {{.Method}}(ctx context.Context, {{.Param.Name}} {{.Param.Type}}, opts ...mqtt.StateOption) error {
+return d.Report(ctx, {{quote .Name}}, {{value "d.config" .Topic}}, {{reportPayload .}}, opts...)
+}
+{{end -}}

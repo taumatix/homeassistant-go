@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "minor_version": 5,
+  "key": "core.config_entries",
+  "data": {
+    "entries": [
+      {
+        "created_at": "2025-11-10T11:14:47.058412+00:00",
+        "data": {
+          "broker": "mqtt",
+          "password": "ha_pass",
+          "port": 1883,
+          "username": "ha_user"
+        },
+        "disabled_by": null,
+        "discovery_keys": {},
+        "domain": "mqtt",
+        "entry_id": "01K9PQKG4JVQ306NTSG5Q2V85X",
+        "minor_version": 2,
+        "modified_at": "2025-11-10T11:14:47.058414+00:00",
+        "options": {},
+        "pref_disable_new_entities": false,
+        "pref_disable_polling": false,
+        "source": "user",
+        "subentries": [],
+        "title": "mqtt",
+        "unique_id": null,
+        "version": 1
+      }
+    ]
+  }
+}

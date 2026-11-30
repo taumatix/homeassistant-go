@@ -1,0 +1,414 @@
+{
+  "entity": {
+    "attributes": [
+      {
+        "description": "Away mode",
+        "name": "away_mode",
+        "nullable": true,
+        "property": "is_away_mode_on",
+        "type": "string",
+        "values": [
+          "off",
+          "on"
+        ]
+      },
+      {
+        "description": "Current temperature",
+        "name": "current_temperature",
+        "nullable": true,
+        "property": "native_current_temperature",
+        "type": "float"
+      },
+      {
+        "description": "Max target temperature",
+        "name": "max_temp",
+        "property": "max_temp",
+        "type": "float"
+      },
+      {
+        "description": "Min target temperature",
+        "name": "min_temp",
+        "property": "min_temp",
+        "type": "float"
+      },
+      {
+        "name": "operation_list",
+        "nullable": true,
+        "property": "operation_list",
+        "type": "list[string]"
+      },
+      {
+        "description": "Operation mode",
+        "name": "operation_mode",
+        "nullable": true,
+        "property": "current_operation",
+        "type": "string",
+        "values": [
+          "eco",
+          "electric",
+          "gas",
+          "heat_pump",
+          "high_demand",
+          "off",
+          "performance"
+        ]
+      },
+      {
+        "name": "supported_features",
+        "property": "supported_features",
+        "type": "flags"
+      },
+      {
+        "description": "Upper target temperature",
+        "name": "target_temp_high",
+        "nullable": true,
+        "property": "native_target_temperature_high",
+        "type": "float"
+      },
+      {
+        "description": "Lower target temperature",
+        "name": "target_temp_low",
+        "nullable": true,
+        "property": "native_target_temperature_low",
+        "type": "float"
+      },
+      {
+        "name": "target_temp_step",
+        "nullable": true,
+        "property": "target_temperature_step",
+        "type": "float"
+      },
+      {
+        "name": "temperature",
+        "nullable": true,
+        "property": "native_target_temperature",
+        "type": "float"
+      },
+      {
+        "name": "temperature_unit",
+        "property": "native_temperature_unit",
+        "type": "string"
+      }
+    ],
+    "enums": [
+      {
+        "flags": true,
+        "members": [
+          {
+            "name": "TARGET_TEMPERATURE",
+            "value": 1
+          },
+          {
+            "name": "OPERATION_MODE",
+            "value": 2
+          },
+          {
+            "name": "AWAY_MODE",
+            "value": 4
+          },
+          {
+            "name": "ON_OFF",
+            "value": 8
+          }
+        ],
+        "name": "WaterHeaterEntityFeature"
+      }
+    ],
+    "state": {
+      "property": "current_operation",
+      "reads": [
+        "current_operation"
+      ],
+      "type": "string",
+      "values": [
+        "eco",
+        "electric",
+        "gas",
+        "heat_pump",
+        "high_demand",
+        "off",
+        "performance"
+      ]
+    }
+  },
+  "kind": "water_heater",
+  "mqtt": {
+    "fields": [
+      {
+        "group": "availability",
+        "name": "availability",
+        "type": "list[availability]"
+      },
+      {
+        "default": "latest",
+        "name": "availability_mode",
+        "type": "string",
+        "values": [
+          "all",
+          "any",
+          "latest"
+        ]
+      },
+      {
+        "name": "availability_template",
+        "type": "template"
+      },
+      {
+        "description": "Topic to receive the availability payload on",
+        "group": "availability",
+        "name": "availability_topic",
+        "type": "subscribe-topic"
+      },
+      {
+        "name": "current_temperature_template",
+        "type": "template"
+      },
+      {
+        "name": "current_temperature_topic",
+        "type": "subscribe-topic"
+      },
+      {
+        "name": "default_entity_id",
+        "type": "string"
+      },
+      {
+        "name": "device",
+        "type": "device"
+      },
+      {
+        "default": true,
+        "name": "enabled_by_default",
+        "type": "bool"
+      },
+      {
+        "default": "utf-8",
+        "name": "encoding",
+        "type": "string"
+      },
+      {
+        "name": "entity_category",
+        "type": "string",
+        "values": [
+          "config",
+          "diagnostic"
+        ]
+      },
+      {
+        "description": "An URL to a picture to be assigned.",
+        "name": "entity_picture",
+        "type": "string"
+      },
+      {
+        "name": "group",
+        "type": "list[string]"
+      },
+      {
+        "name": "icon",
+        "type": "icon"
+      },
+      {
+        "description": "The device initializes with this target temperature.",
+        "name": "initial",
+        "type": "float"
+      },
+      {
+        "name": "json_attributes_template",
+        "type": "template"
+      },
+      {
+        "name": "json_attributes_topic",
+        "type": "subscribe-topic"
+      },
+      {
+        "description": "The maximum target temperature that can be set.",
+        "name": "max_temp",
+        "type": "float"
+      },
+      {
+        "description": "Retention time interval for published message.",
+        "name": "message_expiry_interval",
+        "type": "map[any]"
+      },
+      {
+        "description": "The minimum target temperature that can be set.",
+        "name": "min_temp",
+        "type": "float"
+      },
+      {
+        "name": "mode_command_template",
+        "type": "template"
+      },
+      {
+        "name": "mode_command_topic",
+        "type": "publish-topic"
+      },
+      {
+        "name": "mode_state_template",
+        "type": "template"
+      },
+      {
+        "name": "mode_state_topic",
+        "type": "subscribe-topic"
+      },
+      {
+        "default": [
+          "eco",
+          "electric",
+          "gas",
+          "heat_pump",
+          "high_demand",
+          "performance",
+          "off"
+        ],
+        "name": "modes",
+        "type": "list[string]"
+      },
+      {
+        "name": "name",
+        "nullable": true,
+        "type": "string"
+      },
+      {
+        "default": false,
+        "name": "optimistic",
+        "type": "bool"
+      },
+      {
+        "name": "origin",
+        "type": "origin"
+      },
+      {
+        "default": "online",
+        "description": "The payload that indicates the device is available (defaults to 'online')",
+        "name": "payload_available",
+        "type": "string"
+      },
+      {
+        "default": "offline",
+        "description": "The payload that indicates the device is not available (defaults to 'offline')",
+        "name": "payload_not_available",
+        "type": "string"
+      },
+      {
+        "default": "OFF",
+        "description": "The payload that represents the \"off\" state.",
+        "name": "payload_off",
+        "type": "string"
+      },
+      {
+        "default": "ON",
+        "description": "The payload that represents the \"on\" state.",
+        "name": "payload_on",
+        "type": "string"
+      },
+      {
+        "name": "power_command_template",
+        "type": "template"
+      },
+      {
+        "name": "power_command_topic",
+        "type": "publish-topic"
+      },
+      {
+        "description": "The precision in degrees the thermostat is working at.",
+        "name": "precision",
+        "type": "float",
+        "values": [
+          0.1,
+          0.5,
+          1
+        ]
+      },
+      {
+        "default": 0,
+        "name": "qos",
+        "type": "int"
+      },
+      {
+        "default": false,
+        "name": "retain",
+        "type": "bool"
+      },
+      {
+        "name": "temperature_command_template",
+        "type": "template"
+      },
+      {
+        "name": "temperature_command_topic",
+        "type": "publish-topic"
+      },
+      {
+        "name": "temperature_state_template",
+        "type": "template"
+      },
+      {
+        "name": "temperature_state_topic",
+        "type": "subscribe-topic"
+      },
+      {
+        "description": "This determines the native unit of measurement the MQTT device works with.",
+        "name": "temperature_unit",
+        "type": "string"
+      },
+      {
+        "name": "unique_id",
+        "type": "string"
+      },
+      {
+        "name": "value_template",
+        "type": "template"
+      },
+      {
+        "default": true,
+        "name": "visible_by_default",
+        "type": "bool"
+      }
+    ],
+    "wiring": {
+      "commands": {
+        "set_operation_mode": [
+          "mode_command_template",
+          "mode_command_topic",
+          "mode_state_topic"
+        ],
+        "set_temperature": [
+          "temperature_command_template",
+          "temperature_command_topic",
+          "temperature_state_topic"
+        ],
+        "turn_off": [
+          "power_command_topic",
+          "power_command_template",
+          "payload_off"
+        ],
+        "turn_on": [
+          "power_command_topic",
+          "power_command_template",
+          "payload_on"
+        ]
+      },
+      "fallbacks": {},
+      "seeds": {
+        "modes": "operation_list"
+      },
+      "subscriptions": {
+        "current_temperature_topic": [
+          "native_current_temperature"
+        ],
+        "mode_state_topic": [
+          "current_operation"
+        ],
+        "temperature_state_topic": [
+          "native_target_temperature"
+        ]
+      }
+    }
+  },
+  "serviceDescriptions": {
+    "set_away_mode": "Sets the away mode of a water heater.",
+    "set_operation_mode": "Sets the operation mode of a water heater.",
+    "set_temperature": "Sets the target temperature of a water heater.",
+    "turn_off": "Turns off a water heater.",
+    "turn_on": "Turns on a water heater."
+  }
+}

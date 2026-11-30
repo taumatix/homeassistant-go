@@ -1,0 +1,55 @@
+{
+  "entity": {
+    "attributes": [
+      {
+        "name": "device_class",
+        "nullable": true,
+        "property": "device_class",
+        "type": "enum:ImageProcessingDeviceClass"
+      },
+      {
+        "description": "Faces",
+        "name": "faces",
+        "property": "faces",
+        "unresolved": "no annotated property found"
+      },
+      {
+        "description": "Total faces",
+        "name": "total_faces",
+        "property": "total_faces",
+        "unresolved": "no annotated property found"
+      }
+    ],
+    "enums": [
+      {
+        "members": [
+          {
+            "name": "ALPR",
+            "value": "alpr"
+          },
+          {
+            "name": "FACE",
+            "value": "face"
+          },
+          {
+            "name": "OCR",
+            "value": "ocr"
+          }
+        ],
+        "name": "ImageProcessingDeviceClass"
+      }
+    ],
+    "state": {
+      "property": "total_faces",
+      "reads": [
+        "confidence",
+        "total_faces",
+        "faces"
+      ]
+    }
+  },
+  "kind": "image_processing",
+  "serviceDescriptions": {
+    "scan": "Processes an image immediately."
+  }
+}

@@ -1,0 +1,276 @@
+{
+  "discovery": {
+    "availability_topic": "homeassistant-go/climate/obj/availability",
+    "current_temperature_topic": "homeassistant-go/climate/obj/current_temperature/state",
+    "mode_command_topic": "homeassistant-go/climate/obj/mode/set",
+    "mode_state_topic": "homeassistant-go/climate/obj/mode/state",
+    "name": "obj",
+    "power_command_topic": "homeassistant-go/climate/obj/power/set",
+    "temperature_command_topic": "homeassistant-go/climate/obj/temperature/set",
+    "temperature_state_topic": "homeassistant-go/climate/obj/temperature/state",
+    "unique_id": "obj"
+  },
+  "discoveryAllOptionsSet": {
+    "availability_mode": "cfg-availability_mode",
+    "availability_topic": "homeassistant-go/climate/full/availability",
+    "current_humidity_topic": "homeassistant-go/climate/full/current_humidity/state",
+    "current_temperature_topic": "homeassistant-go/climate/full/current_temperature/state",
+    "default_entity_id": "cfg-default_entity_id",
+    "encoding": "cfg-encoding",
+    "entity_category": "cfg-entity_category",
+    "entity_picture": "cfg-entity_picture",
+    "fan_mode_command_topic": "homeassistant-go/climate/full/fan_mode/set",
+    "fan_mode_state_topic": "homeassistant-go/climate/full/fan_mode/state",
+    "fan_modes": [
+      "sample"
+    ],
+    "group": [
+      "sample"
+    ],
+    "icon": "cfg-icon",
+    "initial": 5,
+    "max_humidity": 5,
+    "max_temp": 5,
+    "min_humidity": 5,
+    "min_temp": 5,
+    "mode_command_topic": "homeassistant-go/climate/full/mode/set",
+    "mode_state_topic": "homeassistant-go/climate/full/mode/state",
+    "modes": [
+      "sample"
+    ],
+    "name": "full",
+    "power_command_topic": "homeassistant-go/climate/full/power/set",
+    "precision": 5,
+    "preset_mode_command_topic": "homeassistant-go/climate/full/preset_mode/set",
+    "preset_mode_state_topic": "homeassistant-go/climate/full/preset_mode/state",
+    "preset_modes": [
+      "sample"
+    ],
+    "qos": 5,
+    "swing_horizontal_mode_command_topic": "homeassistant-go/climate/full/swing_horizontal_mode/set",
+    "swing_horizontal_mode_state_topic": "homeassistant-go/climate/full/swing_horizontal_mode/state",
+    "swing_horizontal_modes": [
+      "sample"
+    ],
+    "swing_mode_command_topic": "homeassistant-go/climate/full/swing_mode/set",
+    "swing_mode_state_topic": "homeassistant-go/climate/full/swing_mode/state",
+    "swing_modes": [
+      "sample"
+    ],
+    "target_humidity_command_topic": "homeassistant-go/climate/full/target_humidity/set",
+    "target_humidity_state_topic": "homeassistant-go/climate/full/target_humidity/state",
+    "temp_step": 5,
+    "temperature_command_topic": "homeassistant-go/climate/full/temperature/set",
+    "temperature_state_topic": "homeassistant-go/climate/full/temperature/state",
+    "temperature_unit": "cfg-temperature_unit",
+    "unique_id": "full"
+  },
+  "deviceStartup": [
+    "homeassistant-go/climate/obj/availability online",
+    "homeassistant/climate/obj/config {\"availability_topic\":\"homeassistant-go/climate/obj/availability\",\"current_temperature_topic\":\"homeassistant-go/climate/obj/current_temperature/state\",\"mode_command_topic\":\"homeassistant-go/climate/obj/mode/set\",\"mode_state_topic\":\"homeassistant-go/climate/obj/mode/state\",\"name\":\"obj\",\"power_command_topic\":\"homeassistant-go/climate/obj/power/set\",\"temperature_command_topic\":\"homeassistant-go/climate/obj/temperature/set\",\"temperature_state_topic\":\"homeassistant-go/climate/obj/temperature/state\",\"unique_id\":\"obj\"}"
+  ],
+  "deviceCommands": [
+    "homeassistant-go/climate/obj/mode/set ON -\u003e OnHVACModeCommand(Unknown)",
+    "homeassistant-go/climate/obj/mode/set OFF -\u003e OnHVACModeCommand(off)",
+    "homeassistant-go/climate/obj/mode/set 21.5 -\u003e OnHVACModeCommand(Unknown)",
+    "homeassistant-go/climate/obj/mode/set sample -\u003e OnHVACModeCommand(Unknown)",
+    "homeassistant-go/climate/obj/mode/set heat -\u003e OnHVACModeCommand(heat)",
+    "homeassistant-go/climate/obj/mode/set PRESS -\u003e OnHVACModeCommand(Unknown)",
+    "homeassistant-go/climate/obj/mode/set OPEN -\u003e OnHVACModeCommand(Unknown)",
+    "homeassistant-go/climate/obj/mode/set CLOSE -\u003e OnHVACModeCommand(Unknown)",
+    "homeassistant-go/climate/obj/mode/set STOP -\u003e OnHVACModeCommand(Unknown)",
+    "homeassistant-go/climate/obj/mode/set LOCK -\u003e OnHVACModeCommand(Unknown)",
+    "homeassistant-go/climate/obj/mode/set UNLOCK -\u003e OnHVACModeCommand(Unknown)",
+    "homeassistant-go/climate/obj/mode/set ARM_AWAY -\u003e OnHVACModeCommand(Unknown)",
+    "homeassistant-go/climate/obj/mode/set ARM_HOME -\u003e OnHVACModeCommand(Unknown)",
+    "homeassistant-go/climate/obj/mode/set ARM_NIGHT -\u003e OnHVACModeCommand(Unknown)",
+    "homeassistant-go/climate/obj/mode/set ARM_VACATION -\u003e OnHVACModeCommand(Unknown)",
+    "homeassistant-go/climate/obj/mode/set ARM_CUSTOM_BYPASS -\u003e OnHVACModeCommand(Unknown)",
+    "homeassistant-go/climate/obj/mode/set DISARM -\u003e OnHVACModeCommand(Unknown)",
+    "homeassistant-go/climate/obj/mode/set TRIGGER -\u003e OnHVACModeCommand(Unknown)",
+    "homeassistant-go/climate/obj/mode/set start -\u003e OnHVACModeCommand(Unknown)",
+    "homeassistant-go/climate/obj/mode/set stop -\u003e OnHVACModeCommand(Unknown)",
+    "homeassistant-go/climate/obj/mode/set pause -\u003e OnHVACModeCommand(Unknown)",
+    "homeassistant-go/climate/obj/mode/set return_to_base -\u003e OnHVACModeCommand(Unknown)",
+    "homeassistant-go/climate/obj/mode/set clean_spot -\u003e OnHVACModeCommand(Unknown)",
+    "homeassistant-go/climate/obj/mode/set locate -\u003e OnHVACModeCommand(Unknown)",
+    "homeassistant-go/climate/obj/mode/set install -\u003e OnHVACModeCommand(Unknown)",
+    "homeassistant-go/climate/obj/mode/set start_mowing -\u003e OnHVACModeCommand(Unknown)",
+    "homeassistant-go/climate/obj/mode/set dock -\u003e OnHVACModeCommand(Unknown)",
+    "homeassistant-go/climate/obj/power/set ON -\u003e OnPowerCommand(true)",
+    "homeassistant-go/climate/obj/power/set OFF -\u003e OnPowerCommand(false)",
+    "homeassistant-go/climate/obj/temperature/set 21.5 -\u003e OnTemperatureCommand(21.5)"
+  ],
+  "deviceReports": {
+    "ReportAvailability": [
+      "homeassistant-go/climate/obj/availability online"
+    ],
+    "ReportCurrentHumidity": [
+      "error: climate \"obj\": no current_humidity state topic configured"
+    ],
+    "ReportCurrentTemperature": [
+      "homeassistant-go/climate/obj/current_temperature/state 21.5"
+    ],
+    "ReportFanMode": [
+      "error: climate \"obj\": no fan_mode state topic configured"
+    ],
+    "ReportHVACMode": [
+      "homeassistant-go/climate/obj/mode/state sample"
+    ],
+    "ReportPresetMode": [
+      "error: climate \"obj\": no preset_mode state topic configured"
+    ],
+    "ReportSwingHorizontalMode": [
+      "error: climate \"obj\": no swing_horizontal_mode state topic configured"
+    ],
+    "ReportSwingMode": [
+      "error: climate \"obj\": no swing_mode state topic configured"
+    ],
+    "ReportTargetHumidity": [
+      "error: climate \"obj\": no target_humidity state topic configured"
+    ],
+    "ReportTargetTemperature": [
+      "homeassistant-go/climate/obj/temperature/state 21.5"
+    ]
+  },
+  "deviceDelete": [
+    "homeassistant-go/climate/obj/availability ",
+    "homeassistant-go/climate/obj/current_temperature/state ",
+    "homeassistant-go/climate/obj/mode/state ",
+    "homeassistant-go/climate/obj/temperature/state ",
+    "homeassistant/climate/obj/config "
+  ],
+  "controllerCalls": {
+    "SetFanMode": [
+      "ctl/fan_mode_command_topic sample"
+    ],
+    "SetHVACMode": [
+      "ctl/mode_command_topic sample"
+    ],
+    "SetHumidity": [
+      "ctl/target_humidity_command_topic 21.5"
+    ],
+    "SetPresetMode": [
+      "ctl/preset_mode_command_topic sample"
+    ],
+    "SetSwingHorizontalMode": [
+      "ctl/swing_horizontal_mode_command_topic sample"
+    ],
+    "SetSwingMode": [
+      "ctl/swing_mode_command_topic sample"
+    ],
+    "SetTemperature": [
+      "ctl/temperature_command_topic 21.5"
+    ],
+    "SetTemperatureRange": [
+      "ctl/temperature_high_command_topic 21.5",
+      "ctl/temperature_low_command_topic 21.5"
+    ],
+    "Toggle": [
+      "error: not supported over MQTT"
+    ],
+    "TurnOff": [
+      "ctl/power_command_topic OFF"
+    ],
+    "TurnOn": [
+      "ctl/power_command_topic ON"
+    ]
+  },
+  "controllerStates": [
+    "initial {\"EntityID\":\"ctl\",\"State\":\"unknown\",\"Attributes\":{\"fan_modes\":[\"sample\"],\"hvac_modes\":[\"Unknown\"],\"max_humidity\":5,\"max_temp\":5,\"min_humidity\":5,\"min_temp\":5,\"preset_modes\":[\"sample\"],\"swing_horizontal_modes\":[\"sample\"],\"swing_modes\":[\"sample\"],\"target_temp_step\":5,\"temperature_unit\":\"cfg-temperature_unit\"}}",
+    "action_topic=21 {\"EntityID\":\"ctl\",\"State\":\"unknown\",\"Attributes\":{\"fan_modes\":[\"sample\"],\"hvac_action\":\"Unknown\",\"hvac_modes\":[\"Unknown\"],\"max_humidity\":5,\"max_temp\":5,\"min_humidity\":5,\"min_temp\":5,\"preset_modes\":[\"sample\"],\"swing_horizontal_modes\":[\"sample\"],\"swing_modes\":[\"sample\"],\"target_temp_step\":5,\"temperature_unit\":\"cfg-temperature_unit\"}}",
+    "action_topic=heat {\"EntityID\":\"ctl\",\"State\":\"unknown\",\"Attributes\":{\"fan_modes\":[\"sample\"],\"hvac_action\":\"Unknown\",\"hvac_modes\":[\"Unknown\"],\"max_humidity\":5,\"max_temp\":5,\"min_humidity\":5,\"min_temp\":5,\"preset_modes\":[\"sample\"],\"swing_horizontal_modes\":[\"sample\"],\"swing_modes\":[\"sample\"],\"target_temp_step\":5,\"temperature_unit\":\"cfg-temperature_unit\"}}",
+    "action_topic=ON {\"EntityID\":\"ctl\",\"State\":\"unknown\",\"Attributes\":{\"fan_modes\":[\"sample\"],\"hvac_action\":\"Unknown\",\"hvac_modes\":[\"Unknown\"],\"max_humidity\":5,\"max_temp\":5,\"min_humidity\":5,\"min_temp\":5,\"preset_modes\":[\"sample\"],\"swing_horizontal_modes\":[\"sample\"],\"swing_modes\":[\"sample\"],\"target_temp_step\":5,\"temperature_unit\":\"cfg-temperature_unit\"}}",
+    "action_topic=None {\"EntityID\":\"ctl\",\"State\":\"unknown\",\"Attributes\":{\"fan_modes\":[\"sample\"],\"hvac_modes\":[\"Unknown\"],\"max_humidity\":5,\"max_temp\":5,\"min_humidity\":5,\"min_temp\":5,\"preset_modes\":[\"sample\"],\"swing_horizontal_modes\":[\"sample\"],\"swing_modes\":[\"sample\"],\"target_temp_step\":5,\"temperature_unit\":\"cfg-temperature_unit\"}}",
+    "current_humidity_topic=21 {\"EntityID\":\"ctl\",\"State\":\"unknown\",\"Attributes\":{\"current_humidity\":21,\"fan_modes\":[\"sample\"],\"hvac_modes\":[\"Unknown\"],\"max_humidity\":5,\"max_temp\":5,\"min_humidity\":5,\"min_temp\":5,\"preset_modes\":[\"sample\"],\"swing_horizontal_modes\":[\"sample\"],\"swing_modes\":[\"sample\"],\"target_temp_step\":5,\"temperature_unit\":\"cfg-temperature_unit\"}}",
+    "current_humidity_topic=heat {\"EntityID\":\"ctl\",\"State\":\"unknown\",\"Attributes\":{\"fan_modes\":[\"sample\"],\"hvac_modes\":[\"Unknown\"],\"max_humidity\":5,\"max_temp\":5,\"min_humidity\":5,\"min_temp\":5,\"preset_modes\":[\"sample\"],\"swing_horizontal_modes\":[\"sample\"],\"swing_modes\":[\"sample\"],\"target_temp_step\":5,\"temperature_unit\":\"cfg-temperature_unit\"}}",
+    "current_humidity_topic=ON {\"EntityID\":\"ctl\",\"State\":\"unknown\",\"Attributes\":{\"fan_modes\":[\"sample\"],\"hvac_modes\":[\"Unknown\"],\"max_humidity\":5,\"max_temp\":5,\"min_humidity\":5,\"min_temp\":5,\"preset_modes\":[\"sample\"],\"swing_horizontal_modes\":[\"sample\"],\"swing_modes\":[\"sample\"],\"target_temp_step\":5,\"temperature_unit\":\"cfg-temperature_unit\"}}",
+    "current_humidity_topic=None {\"EntityID\":\"ctl\",\"State\":\"unknown\",\"Attributes\":{\"fan_modes\":[\"sample\"],\"hvac_modes\":[\"Unknown\"],\"max_humidity\":5,\"max_temp\":5,\"min_humidity\":5,\"min_temp\":5,\"preset_modes\":[\"sample\"],\"swing_horizontal_modes\":[\"sample\"],\"swing_modes\":[\"sample\"],\"target_temp_step\":5,\"temperature_unit\":\"cfg-temperature_unit\"}}",
+    "current_temperature_topic=21 {\"EntityID\":\"ctl\",\"State\":\"unknown\",\"Attributes\":{\"current_temperature\":21,\"fan_modes\":[\"sample\"],\"hvac_modes\":[\"Unknown\"],\"max_humidity\":5,\"max_temp\":5,\"min_humidity\":5,\"min_temp\":5,\"preset_modes\":[\"sample\"],\"swing_horizontal_modes\":[\"sample\"],\"swing_modes\":[\"sample\"],\"target_temp_step\":5,\"temperature_unit\":\"cfg-temperature_unit\"}}",
+    "current_temperature_topic=heat {\"EntityID\":\"ctl\",\"State\":\"unknown\",\"Attributes\":{\"fan_modes\":[\"sample\"],\"hvac_modes\":[\"Unknown\"],\"max_humidity\":5,\"max_temp\":5,\"min_humidity\":5,\"min_temp\":5,\"preset_modes\":[\"sample\"],\"swing_horizontal_modes\":[\"sample\"],\"swing_modes\":[\"sample\"],\"target_temp_step\":5,\"temperature_unit\":\"cfg-temperature_unit\"}}",
+    "current_temperature_topic=ON {\"EntityID\":\"ctl\",\"State\":\"unknown\",\"Attributes\":{\"fan_modes\":[\"sample\"],\"hvac_modes\":[\"Unknown\"],\"max_humidity\":5,\"max_temp\":5,\"min_humidity\":5,\"min_temp\":5,\"preset_modes\":[\"sample\"],\"swing_horizontal_modes\":[\"sample\"],\"swing_modes\":[\"sample\"],\"target_temp_step\":5,\"temperature_unit\":\"cfg-temperature_unit\"}}",
+    "current_temperature_topic=None {\"EntityID\":\"ctl\",\"State\":\"unknown\",\"Attributes\":{\"fan_modes\":[\"sample\"],\"hvac_modes\":[\"Unknown\"],\"max_humidity\":5,\"max_temp\":5,\"min_humidity\":5,\"min_temp\":5,\"preset_modes\":[\"sample\"],\"swing_horizontal_modes\":[\"sample\"],\"swing_modes\":[\"sample\"],\"target_temp_step\":5,\"temperature_unit\":\"cfg-temperature_unit\"}}",
+    "fan_mode_state_topic=21 {\"EntityID\":\"ctl\",\"State\":\"unknown\",\"Attributes\":{\"fan_mode\":\"21\",\"fan_modes\":[\"sample\"],\"hvac_modes\":[\"Unknown\"],\"max_humidity\":5,\"max_temp\":5,\"min_humidity\":5,\"min_temp\":5,\"preset_modes\":[\"sample\"],\"swing_horizontal_modes\":[\"sample\"],\"swing_modes\":[\"sample\"],\"target_temp_step\":5,\"temperature_unit\":\"cfg-temperature_unit\"}}",
+    "fan_mode_state_topic=heat {\"EntityID\":\"ctl\",\"State\":\"unknown\",\"Attributes\":{\"fan_mode\":\"heat\",\"fan_modes\":[\"sample\"],\"hvac_modes\":[\"Unknown\"],\"max_humidity\":5,\"max_temp\":5,\"min_humidity\":5,\"min_temp\":5,\"preset_modes\":[\"sample\"],\"swing_horizontal_modes\":[\"sample\"],\"swing_modes\":[\"sample\"],\"target_temp_step\":5,\"temperature_unit\":\"cfg-temperature_unit\"}}",
+    "fan_mode_state_topic=ON {\"EntityID\":\"ctl\",\"State\":\"unknown\",\"Attributes\":{\"fan_mode\":\"ON\",\"fan_modes\":[\"sample\"],\"hvac_modes\":[\"Unknown\"],\"max_humidity\":5,\"max_temp\":5,\"min_humidity\":5,\"min_temp\":5,\"preset_modes\":[\"sample\"],\"swing_horizontal_modes\":[\"sample\"],\"swing_modes\":[\"sample\"],\"target_temp_step\":5,\"temperature_unit\":\"cfg-temperature_unit\"}}",
+    "fan_mode_state_topic=None {\"EntityID\":\"ctl\",\"State\":\"unknown\",\"Attributes\":{\"fan_modes\":[\"sample\"],\"hvac_modes\":[\"Unknown\"],\"max_humidity\":5,\"max_temp\":5,\"min_humidity\":5,\"min_temp\":5,\"preset_modes\":[\"sample\"],\"swing_horizontal_modes\":[\"sample\"],\"swing_modes\":[\"sample\"],\"target_temp_step\":5,\"temperature_unit\":\"cfg-temperature_unit\"}}",
+    "mode_state_topic=21 {\"EntityID\":\"ctl\",\"State\":\"21\",\"Attributes\":{\"fan_modes\":[\"sample\"],\"hvac_modes\":[\"Unknown\"],\"max_humidity\":5,\"max_temp\":5,\"min_humidity\":5,\"min_temp\":5,\"preset_modes\":[\"sample\"],\"swing_horizontal_modes\":[\"sample\"],\"swing_modes\":[\"sample\"],\"target_temp_step\":5,\"temperature_unit\":\"cfg-temperature_unit\"}}",
+    "mode_state_topic=heat {\"EntityID\":\"ctl\",\"State\":\"heat\",\"Attributes\":{\"fan_modes\":[\"sample\"],\"hvac_modes\":[\"Unknown\"],\"max_humidity\":5,\"max_temp\":5,\"min_humidity\":5,\"min_temp\":5,\"preset_modes\":[\"sample\"],\"swing_horizontal_modes\":[\"sample\"],\"swing_modes\":[\"sample\"],\"target_temp_step\":5,\"temperature_unit\":\"cfg-temperature_unit\"}}",
+    "mode_state_topic=ON {\"EntityID\":\"ctl\",\"State\":\"ON\",\"Attributes\":{\"fan_modes\":[\"sample\"],\"hvac_modes\":[\"Unknown\"],\"max_humidity\":5,\"max_temp\":5,\"min_humidity\":5,\"min_temp\":5,\"preset_modes\":[\"sample\"],\"swing_horizontal_modes\":[\"sample\"],\"swing_modes\":[\"sample\"],\"target_temp_step\":5,\"temperature_unit\":\"cfg-temperature_unit\"}}",
+    "mode_state_topic=None {\"EntityID\":\"ctl\",\"State\":\"unknown\",\"Attributes\":{\"fan_modes\":[\"sample\"],\"hvac_modes\":[\"Unknown\"],\"max_humidity\":5,\"max_temp\":5,\"min_humidity\":5,\"min_temp\":5,\"preset_modes\":[\"sample\"],\"swing_horizontal_modes\":[\"sample\"],\"swing_modes\":[\"sample\"],\"target_temp_step\":5,\"temperature_unit\":\"cfg-temperature_unit\"}}",
+    "preset_mode_state_topic=21 {\"EntityID\":\"ctl\",\"State\":\"unknown\",\"Attributes\":{\"fan_modes\":[\"sample\"],\"hvac_modes\":[\"Unknown\"],\"max_humidity\":5,\"max_temp\":5,\"min_humidity\":5,\"min_temp\":5,\"preset_mode\":\"21\",\"preset_modes\":[\"sample\"],\"swing_horizontal_modes\":[\"sample\"],\"swing_modes\":[\"sample\"],\"target_temp_step\":5,\"temperature_unit\":\"cfg-temperature_unit\"}}",
+    "preset_mode_state_topic=heat {\"EntityID\":\"ctl\",\"State\":\"unknown\",\"Attributes\":{\"fan_modes\":[\"sample\"],\"hvac_modes\":[\"Unknown\"],\"max_humidity\":5,\"max_temp\":5,\"min_humidity\":5,\"min_temp\":5,\"preset_mode\":\"heat\",\"preset_modes\":[\"sample\"],\"swing_horizontal_modes\":[\"sample\"],\"swing_modes\":[\"sample\"],\"target_temp_step\":5,\"temperature_unit\":\"cfg-temperature_unit\"}}",
+    "preset_mode_state_topic=ON {\"EntityID\":\"ctl\",\"State\":\"unknown\",\"Attributes\":{\"fan_modes\":[\"sample\"],\"hvac_modes\":[\"Unknown\"],\"max_humidity\":5,\"max_temp\":5,\"min_humidity\":5,\"min_temp\":5,\"preset_mode\":\"ON\",\"preset_modes\":[\"sample\"],\"swing_horizontal_modes\":[\"sample\"],\"swing_modes\":[\"sample\"],\"target_temp_step\":5,\"temperature_unit\":\"cfg-temperature_unit\"}}",
+    "preset_mode_state_topic=None {\"EntityID\":\"ctl\",\"State\":\"unknown\",\"Attributes\":{\"fan_modes\":[\"sample\"],\"hvac_modes\":[\"Unknown\"],\"max_humidity\":5,\"max_temp\":5,\"min_humidity\":5,\"min_temp\":5,\"preset_modes\":[\"sample\"],\"swing_horizontal_modes\":[\"sample\"],\"swing_modes\":[\"sample\"],\"target_temp_step\":5,\"temperature_unit\":\"cfg-temperature_unit\"}}",
+    "swing_horizontal_mode_state_topic=21 {\"EntityID\":\"ctl\",\"State\":\"unknown\",\"Attributes\":{\"fan_modes\":[\"sample\"],\"hvac_modes\":[\"Unknown\"],\"max_humidity\":5,\"max_temp\":5,\"min_humidity\":5,\"min_temp\":5,\"preset_modes\":[\"sample\"],\"swing_horizontal_mode\":\"21\",\"swing_horizontal_modes\":[\"sample\"],\"swing_modes\":[\"sample\"],\"target_temp_step\":5,\"temperature_unit\":\"cfg-temperature_unit\"}}",
+    "swing_horizontal_mode_state_topic=heat {\"EntityID\":\"ctl\",\"State\":\"unknown\",\"Attributes\":{\"fan_modes\":[\"sample\"],\"hvac_modes\":[\"Unknown\"],\"max_humidity\":5,\"max_temp\":5,\"min_humidity\":5,\"min_temp\":5,\"preset_modes\":[\"sample\"],\"swing_horizontal_mode\":\"heat\",\"swing_horizontal_modes\":[\"sample\"],\"swing_modes\":[\"sample\"],\"target_temp_step\":5,\"temperature_unit\":\"cfg-temperature_unit\"}}",
+    "swing_horizontal_mode_state_topic=ON {\"EntityID\":\"ctl\",\"State\":\"unknown\",\"Attributes\":{\"fan_modes\":[\"sample\"],\"hvac_modes\":[\"Unknown\"],\"max_humidity\":5,\"max_temp\":5,\"min_humidity\":5,\"min_temp\":5,\"preset_modes\":[\"sample\"],\"swing_horizontal_mode\":\"ON\",\"swing_horizontal_modes\":[\"sample\"],\"swing_modes\":[\"sample\"],\"target_temp_step\":5,\"temperature_unit\":\"cfg-temperature_unit\"}}",
+    "swing_horizontal_mode_state_topic=None {\"EntityID\":\"ctl\",\"State\":\"unknown\",\"Attributes\":{\"fan_modes\":[\"sample\"],\"hvac_modes\":[\"Unknown\"],\"max_humidity\":5,\"max_temp\":5,\"min_humidity\":5,\"min_temp\":5,\"preset_modes\":[\"sample\"],\"swing_horizontal_modes\":[\"sample\"],\"swing_modes\":[\"sample\"],\"target_temp_step\":5,\"temperature_unit\":\"cfg-temperature_unit\"}}",
+    "swing_mode_state_topic=21 {\"EntityID\":\"ctl\",\"State\":\"unknown\",\"Attributes\":{\"fan_modes\":[\"sample\"],\"hvac_modes\":[\"Unknown\"],\"max_humidity\":5,\"max_temp\":5,\"min_humidity\":5,\"min_temp\":5,\"preset_modes\":[\"sample\"],\"swing_horizontal_modes\":[\"sample\"],\"swing_mode\":\"21\",\"swing_modes\":[\"sample\"],\"target_temp_step\":5,\"temperature_unit\":\"cfg-temperature_unit\"}}",
+    "swing_mode_state_topic=heat {\"EntityID\":\"ctl\",\"State\":\"unknown\",\"Attributes\":{\"fan_modes\":[\"sample\"],\"hvac_modes\":[\"Unknown\"],\"max_humidity\":5,\"max_temp\":5,\"min_humidity\":5,\"min_temp\":5,\"preset_modes\":[\"sample\"],\"swing_horizontal_modes\":[\"sample\"],\"swing_mode\":\"heat\",\"swing_modes\":[\"sample\"],\"target_temp_step\":5,\"temperature_unit\":\"cfg-temperature_unit\"}}",
+    "swing_mode_state_topic=ON {\"EntityID\":\"ctl\",\"State\":\"unknown\",\"Attributes\":{\"fan_modes\":[\"sample\"],\"hvac_modes\":[\"Unknown\"],\"max_humidity\":5,\"max_temp\":5,\"min_humidity\":5,\"min_temp\":5,\"preset_modes\":[\"sample\"],\"swing_horizontal_modes\":[\"sample\"],\"swing_mode\":\"ON\",\"swing_modes\":[\"sample\"],\"target_temp_step\":5,\"temperature_unit\":\"cfg-temperature_unit\"}}",
+    "swing_mode_state_topic=None {\"EntityID\":\"ctl\",\"State\":\"unknown\",\"Attributes\":{\"fan_modes\":[\"sample\"],\"hvac_modes\":[\"Unknown\"],\"max_humidity\":5,\"max_temp\":5,\"min_humidity\":5,\"min_temp\":5,\"preset_modes\":[\"sample\"],\"swing_horizontal_modes\":[\"sample\"],\"swing_modes\":[\"sample\"],\"target_temp_step\":5,\"temperature_unit\":\"cfg-temperature_unit\"}}",
+    "target_humidity_state_topic=21 {\"EntityID\":\"ctl\",\"State\":\"unknown\",\"Attributes\":{\"fan_modes\":[\"sample\"],\"humidity\":21,\"hvac_modes\":[\"Unknown\"],\"max_humidity\":5,\"max_temp\":5,\"min_humidity\":5,\"min_temp\":5,\"preset_modes\":[\"sample\"],\"swing_horizontal_modes\":[\"sample\"],\"swing_modes\":[\"sample\"],\"target_temp_step\":5,\"temperature_unit\":\"cfg-temperature_unit\"}}",
+    "target_humidity_state_topic=heat {\"EntityID\":\"ctl\",\"State\":\"unknown\",\"Attributes\":{\"fan_modes\":[\"sample\"],\"hvac_modes\":[\"Unknown\"],\"max_humidity\":5,\"max_temp\":5,\"min_humidity\":5,\"min_temp\":5,\"preset_modes\":[\"sample\"],\"swing_horizontal_modes\":[\"sample\"],\"swing_modes\":[\"sample\"],\"target_temp_step\":5,\"temperature_unit\":\"cfg-temperature_unit\"}}",
+    "target_humidity_state_topic=ON {\"EntityID\":\"ctl\",\"State\":\"unknown\",\"Attributes\":{\"fan_modes\":[\"sample\"],\"hvac_modes\":[\"Unknown\"],\"max_humidity\":5,\"max_temp\":5,\"min_humidity\":5,\"min_temp\":5,\"preset_modes\":[\"sample\"],\"swing_horizontal_modes\":[\"sample\"],\"swing_modes\":[\"sample\"],\"target_temp_step\":5,\"temperature_unit\":\"cfg-temperature_unit\"}}",
+    "target_humidity_state_topic=None {\"EntityID\":\"ctl\",\"State\":\"unknown\",\"Attributes\":{\"fan_modes\":[\"sample\"],\"hvac_modes\":[\"Unknown\"],\"max_humidity\":5,\"max_temp\":5,\"min_humidity\":5,\"min_temp\":5,\"preset_modes\":[\"sample\"],\"swing_horizontal_modes\":[\"sample\"],\"swing_modes\":[\"sample\"],\"target_temp_step\":5,\"temperature_unit\":\"cfg-temperature_unit\"}}",
+    "temperature_high_state_topic=21 {\"EntityID\":\"ctl\",\"State\":\"unknown\",\"Attributes\":{\"fan_modes\":[\"sample\"],\"hvac_modes\":[\"Unknown\"],\"max_humidity\":5,\"max_temp\":5,\"min_humidity\":5,\"min_temp\":5,\"preset_modes\":[\"sample\"],\"swing_horizontal_modes\":[\"sample\"],\"swing_modes\":[\"sample\"],\"target_temp_step\":5,\"temperature_unit\":\"cfg-temperature_unit\"}}",
+    "temperature_high_state_topic=heat {\"EntityID\":\"ctl\",\"State\":\"unknown\",\"Attributes\":{\"fan_modes\":[\"sample\"],\"hvac_modes\":[\"Unknown\"],\"max_humidity\":5,\"max_temp\":5,\"min_humidity\":5,\"min_temp\":5,\"preset_modes\":[\"sample\"],\"swing_horizontal_modes\":[\"sample\"],\"swing_modes\":[\"sample\"],\"target_temp_step\":5,\"temperature_unit\":\"cfg-temperature_unit\"}}",
+    "temperature_high_state_topic=ON {\"EntityID\":\"ctl\",\"State\":\"unknown\",\"Attributes\":{\"fan_modes\":[\"sample\"],\"hvac_modes\":[\"Unknown\"],\"max_humidity\":5,\"max_temp\":5,\"min_humidity\":5,\"min_temp\":5,\"preset_modes\":[\"sample\"],\"swing_horizontal_modes\":[\"sample\"],\"swing_modes\":[\"sample\"],\"target_temp_step\":5,\"temperature_unit\":\"cfg-temperature_unit\"}}",
+    "temperature_high_state_topic=None {\"EntityID\":\"ctl\",\"State\":\"unknown\",\"Attributes\":{\"fan_modes\":[\"sample\"],\"hvac_modes\":[\"Unknown\"],\"max_humidity\":5,\"max_temp\":5,\"min_humidity\":5,\"min_temp\":5,\"preset_modes\":[\"sample\"],\"swing_horizontal_modes\":[\"sample\"],\"swing_modes\":[\"sample\"],\"target_temp_step\":5,\"temperature_unit\":\"cfg-temperature_unit\"}}",
+    "temperature_low_state_topic=21 {\"EntityID\":\"ctl\",\"State\":\"unknown\",\"Attributes\":{\"fan_modes\":[\"sample\"],\"hvac_modes\":[\"Unknown\"],\"max_humidity\":5,\"max_temp\":5,\"min_humidity\":5,\"min_temp\":5,\"preset_modes\":[\"sample\"],\"swing_horizontal_modes\":[\"sample\"],\"swing_modes\":[\"sample\"],\"target_temp_step\":5,\"temperature_unit\":\"cfg-temperature_unit\"}}",
+    "temperature_low_state_topic=heat {\"EntityID\":\"ctl\",\"State\":\"unknown\",\"Attributes\":{\"fan_modes\":[\"sample\"],\"hvac_modes\":[\"Unknown\"],\"max_humidity\":5,\"max_temp\":5,\"min_humidity\":5,\"min_temp\":5,\"preset_modes\":[\"sample\"],\"swing_horizontal_modes\":[\"sample\"],\"swing_modes\":[\"sample\"],\"target_temp_step\":5,\"temperature_unit\":\"cfg-temperature_unit\"}}",
+    "temperature_low_state_topic=ON {\"EntityID\":\"ctl\",\"State\":\"unknown\",\"Attributes\":{\"fan_modes\":[\"sample\"],\"hvac_modes\":[\"Unknown\"],\"max_humidity\":5,\"max_temp\":5,\"min_humidity\":5,\"min_temp\":5,\"preset_modes\":[\"sample\"],\"swing_horizontal_modes\":[\"sample\"],\"swing_modes\":[\"sample\"],\"target_temp_step\":5,\"temperature_unit\":\"cfg-temperature_unit\"}}",
+    "temperature_low_state_topic=None {\"EntityID\":\"ctl\",\"State\":\"unknown\",\"Attributes\":{\"fan_modes\":[\"sample\"],\"hvac_modes\":[\"Unknown\"],\"max_humidity\":5,\"max_temp\":5,\"min_humidity\":5,\"min_temp\":5,\"preset_modes\":[\"sample\"],\"swing_horizontal_modes\":[\"sample\"],\"swing_modes\":[\"sample\"],\"target_temp_step\":5,\"temperature_unit\":\"cfg-temperature_unit\"}}",
+    "temperature_state_topic=21 {\"EntityID\":\"ctl\",\"State\":\"unknown\",\"Attributes\":{\"fan_modes\":[\"sample\"],\"hvac_modes\":[\"Unknown\"],\"max_humidity\":5,\"max_temp\":5,\"min_humidity\":5,\"min_temp\":5,\"preset_modes\":[\"sample\"],\"swing_horizontal_modes\":[\"sample\"],\"swing_modes\":[\"sample\"],\"target_temp_step\":5,\"temperature\":21,\"temperature_unit\":\"cfg-temperature_unit\"}}",
+    "temperature_state_topic=heat {\"EntityID\":\"ctl\",\"State\":\"unknown\",\"Attributes\":{\"fan_modes\":[\"sample\"],\"hvac_modes\":[\"Unknown\"],\"max_humidity\":5,\"max_temp\":5,\"min_humidity\":5,\"min_temp\":5,\"preset_modes\":[\"sample\"],\"swing_horizontal_modes\":[\"sample\"],\"swing_modes\":[\"sample\"],\"target_temp_step\":5,\"temperature_unit\":\"cfg-temperature_unit\"}}",
+    "temperature_state_topic=ON {\"EntityID\":\"ctl\",\"State\":\"unknown\",\"Attributes\":{\"fan_modes\":[\"sample\"],\"hvac_modes\":[\"Unknown\"],\"max_humidity\":5,\"max_temp\":5,\"min_humidity\":5,\"min_temp\":5,\"preset_modes\":[\"sample\"],\"swing_horizontal_modes\":[\"sample\"],\"swing_modes\":[\"sample\"],\"target_temp_step\":5,\"temperature_unit\":\"cfg-temperature_unit\"}}",
+    "temperature_state_topic=None {\"EntityID\":\"ctl\",\"State\":\"unknown\",\"Attributes\":{\"fan_modes\":[\"sample\"],\"hvac_modes\":[\"Unknown\"],\"max_humidity\":5,\"max_temp\":5,\"min_humidity\":5,\"min_temp\":5,\"preset_modes\":[\"sample\"],\"swing_horizontal_modes\":[\"sample\"],\"swing_modes\":[\"sample\"],\"target_temp_step\":5,\"temperature_unit\":\"cfg-temperature_unit\"}}"
+  ],
+  "httpCalls": {
+    "SetFanMode": [
+      "POST /api/services/climate/set_fan_mode {\"entity_id\":\"climate.obj\",\"fan_mode\":\"sample\"}"
+    ],
+    "SetHVACMode": [
+      "POST /api/services/climate/set_hvac_mode {\"entity_id\":\"climate.obj\",\"hvac_mode\":\"sample\"}"
+    ],
+    "SetHumidity": [
+      "POST /api/services/climate/set_humidity {\"entity_id\":\"climate.obj\",\"humidity\":21.5}"
+    ],
+    "SetPresetMode": [
+      "POST /api/services/climate/set_preset_mode {\"entity_id\":\"climate.obj\",\"preset_mode\":\"sample\"}"
+    ],
+    "SetSwingHorizontalMode": [
+      "POST /api/services/climate/set_swing_horizontal_mode {\"entity_id\":\"climate.obj\",\"swing_horizontal_mode\":\"sample\"}"
+    ],
+    "SetSwingMode": [
+      "POST /api/services/climate/set_swing_mode {\"entity_id\":\"climate.obj\",\"swing_mode\":\"sample\"}"
+    ],
+    "SetTemperature": [
+      "POST /api/services/climate/set_temperature {\"entity_id\":\"climate.obj\",\"temperature\":21.5}"
+    ],
+    "SetTemperatureRange": [
+      "POST /api/services/climate/set_temperature {\"entity_id\":\"climate.obj\",\"target_temp_high\":21.5,\"target_temp_low\":21.5}"
+    ],
+    "Toggle": [
+      "POST /api/services/climate/toggle {\"entity_id\":\"climate.obj\"}"
+    ],
+    "TurnOff": [
+      "POST /api/services/climate/turn_off {\"entity_id\":\"climate.obj\"}"
+    ],
+    "TurnOn": [
+      "POST /api/services/climate/turn_on {\"entity_id\":\"climate.obj\"}"
+    ]
+  },
+  "httpState": {
+    "EntityID": "climate.obj",
+    "State": "heat",
+    "Attributes": {
+      "humidity": 5,
+      "target_temp_high": 3,
+      "target_temp_low": 2,
+      "target_temp_step": 4,
+      "temperature": 1
+    }
+  }
+}

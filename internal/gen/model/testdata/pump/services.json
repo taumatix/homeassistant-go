@@ -1,0 +1,24 @@
+[
+  {
+    "domain": "pump",
+    "services": {
+      "turn_on": {"fields": {}, "target": {"entity": [{"domain": ["pump"]}]}},
+      "turn_off": {"fields": {}, "target": {"entity": [{"domain": ["pump"]}]}},
+      "toggle": {"fields": {}, "target": {"entity": [{"domain": ["pump"]}]}},
+      "set_mode": {
+        "fields": {"mode": {"required": true, "selector": {"text": null}}},
+        "target": {"entity": [{"domain": ["pump"]}]}
+      },
+      "set_speed": {
+        "fields": {"speed": {"required": true, "selector": {"number": {"min": 0, "max": 100}}}},
+        "target": {"entity": [{"domain": ["pump"]}]}
+      },
+      "prime": {
+        "fields": {"seconds": {"selector": {"number": {}}}},
+        "target": {"entity": [{"domain": ["pump"]}]}
+      },
+      "get_history": {"fields": {}, "target": {"entity": [{"domain": ["pump"]}]}, "response": {"optional": false}},
+      "reload": {"fields": {}}
+    }
+  }
+]

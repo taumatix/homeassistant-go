@@ -1,0 +1,6 @@
+/cmd/test
+/homeassistant
+/mosquitto
+/demo
+/test-mqtt
+__pycache__/

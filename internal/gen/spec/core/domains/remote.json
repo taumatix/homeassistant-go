@@ -1,0 +1,62 @@
+{
+  "entity": {
+    "attributes": [
+      {
+        "name": "activity_list",
+        "nullable": true,
+        "property": "activity_list",
+        "type": "list[string]"
+      },
+      {
+        "name": "current_activity",
+        "nullable": true,
+        "property": "current_activity",
+        "type": "string"
+      },
+      {
+        "name": "supported_features",
+        "property": "supported_features",
+        "type": "flags"
+      }
+    ],
+    "enums": [
+      {
+        "flags": true,
+        "members": [
+          {
+            "name": "LEARN_COMMAND",
+            "value": 1
+          },
+          {
+            "name": "DELETE_COMMAND",
+            "value": 2
+          },
+          {
+            "name": "ACTIVITY",
+            "value": 4
+          }
+        ],
+        "name": "RemoteEntityFeature"
+      }
+    ],
+    "state": {
+      "onOff": true,
+      "reads": [
+        "is_on"
+      ],
+      "values": [
+        "off",
+        "on"
+      ]
+    }
+  },
+  "kind": "remote",
+  "serviceDescriptions": {
+    "delete_command": "Deletes a command or a list of commands from a remote's database.",
+    "learn_command": "Teaches a remote a command or list of commands from a device.",
+    "send_command": "Sends a command or a list of commands to a device.",
+    "toggle": "Sends the toggle command.",
+    "turn_off": "Sends the turn off command.",
+    "turn_on": "Sends the turn on command."
+  }
+}

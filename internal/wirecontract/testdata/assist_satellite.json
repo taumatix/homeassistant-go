@@ -1,0 +1,23 @@
+{
+  "discovery": null,
+  "discoveryAllOptionsSet": null,
+  "deviceStartup": null,
+  "deviceCommands": null,
+  "deviceReports": null,
+  "deviceDelete": null,
+  "controllerCalls": null,
+  "controllerStates": null,
+  "httpCalls": {
+    "Announce": [
+      "POST /api/services/assist_satellite/announce {\"entity_id\":\"assist_satellite.obj\"}"
+    ],
+    "StartConversation": [
+      "POST /api/services/assist_satellite/start_conversation {\"entity_id\":\"assist_satellite.obj\"}"
+    ]
+  },
+  "httpState": {
+    "EntityID": "assist_satellite.obj",
+    "State": "heat",
+    "Attributes": {}
+  }
+}
