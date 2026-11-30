@@ -5,6 +5,14 @@ first, then things a deployment cannot do, then ergonomics.
 
 ## 1. Commands and state that can act wrongly
 
+- **`Subscribe` cannot be lossless:** each subscription queues 256 messages and drops the oldest
+  when full. A broker sends a retained message once, so a burst of them on a wildcard loses state
+  until it next changes. The only sign is a `Warn` log, discarded without `WithLogger`;
+  `WithOnError` is not told. One consumer reports losses even with a callback that only writes to
+  a map, with `GOMAXPROCS` at 2 or less, and opened a second connection with its own client to
+  avoid it (their report; not reproduced here, so start there). Offer delivery that drops nothing,
+  additively (discovery already has it internally, `subscribeInline`, where a slow callback holds
+  back receiving and must not wait on the same connection), and report drops to `WithOnError`.
 - **HTTP `Subscribe` goes silent when the WebSocket drops:** the shared connection is replaced only
   by the next `Watch`; existing subscriptions are not restored and nothing reports it. Re-subscribe
   on reconnect and report the gap to `WithOnError`. Found by reading the code; reproduce first.
@@ -44,7 +52,24 @@ first, then things a deployment cannot do, then ergonomics.
 - The root package's hand-written device, availability and origin structs are not compared with
   core's nested schemas, and some of its enums may now be unused.
 
-## 5. Housekeeping
+## 5. Documentation
+
+- **Fields listed without a description** (counted on the site, 2026-11-30): 327 of 1133 discovery
+  options, 40 of 224 attributes and all 75 fields of the other structures. Mostly options common to
+  every platform (`name`, `unique_id`, `device`, `origin`, `icon`, `group`, `availability`,
+  `default_entity_id`, the JSON attribute pair), so a few facts about what the runtime and a served
+  device do with them close most of it. Write them from this library's behaviour or core's
+  Apache-2.0 strings, never from home-assistant.io. The completeness test checks that a name is on
+  its page, not that it is described: make it hold the descriptions too.
+- **The hand-written packages are thinly documented:** `ha.Template`, `ha.ObjectRef`,
+  `ha.DeviceDetails`, `ha.DeviceOrigin` and `ha.MQTTDiscoverySchema` have no doc comment, nor do
+  many types and methods of `api`. The site has no reference pages for these packages and links to
+  pkg.go.dev.
+- **The site describes `main`, not the latest release:** it is published on every merge, while
+  `go get` installs the newest tag. Once `main` adds API, mark what is not released yet, or publish
+  from tags.
+
+## 6. Housekeeping
 
 - `golangci-lint` with the `integration` tag reports unchecked errors in test files; CI does not
   lint with it.
