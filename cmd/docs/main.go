@@ -1,10 +1,10 @@
-// Command docs builds the documentation site. Run it from the repository root.
-// With -check-links it also fetches every page the site links to elsewhere.
+// Command docs fetches every page the committed documentation site (docs/, which
+// `go generate ./...` writes) links to elsewhere. It needs the network, which is
+// why generating does not do it. Run it from the repository root.
 package main
 
 import (
 	"context"
-	"flag"
 	"log"
 	"net/http"
 	"time"
@@ -13,18 +13,12 @@ import (
 )
 
 func main() {
-	out := flag.String("out", "_site", "directory to build the site into; it is emptied first")
-	check := flag.Bool("check-links", false, "fetch every external link of the built site")
-	flag.Parse()
-	if err := docsite.Build(".", *out); err != nil {
-		log.Fatalf("Failed to build the site: %v", err)
-	}
-	if !*check {
-		return
-	}
-	links, err := docsite.ExternalLinks(*out)
+	links, err := docsite.ExternalLinks(docsite.Directory)
 	if err != nil {
-		log.Fatalf("Failed to read the built site: %v", err)
+		log.Fatalf("Failed to read the site: %v", err)
+	}
+	if len(links) == 0 {
+		log.Fatalf("No links under %s: run from the repository root, after go generate", docsite.Directory)
 	}
 	ctx, cancel := context.WithTimeout(context.Background(), 5*time.Minute)
 	defer cancel()

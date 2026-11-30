@@ -1,15 +1,11 @@
-.PHONY: test integration services-catalog compose-down generate generate-check fetch-spec spec-drift extract-test docs docs-links docs-serve
+.PHONY: test integration services-catalog compose-down generate generate-check fetch-spec spec-drift extract-test docs-links docs-serve
 
-# docs builds the site served at homeassistant-go.taumatix.dev into _site/.
-docs:
-	go run ./cmd/docs -out _site
-
-# docs-links also fetches every page the site links to elsewhere (network).
+# docs-links fetches every page the committed site links to elsewhere (network).
 docs-links:
-	go run ./cmd/docs -out _site -check-links
+	go run ./cmd/docs
 
-docs-serve: docs
-	python3 -m http.server --directory _site --bind 127.0.0.1 8000
+docs-serve: generate
+	python3 -m http.server --directory docs --bind 127.0.0.1 8000
 
 test:
 	go test ./...
@@ -30,16 +26,17 @@ services-catalog:
 compose-down:
 	docker compose --project-name ha-test --file internal/test/testdata/docker-compose.yaml down --volumes --remove-orphans
 
-# generate rebuilds domains/ and icons/ from the committed spec
-# (internal/gen/spec/core), the service catalog and the curation. It is offline.
+# generate rebuilds domains/, icons/ and the documentation site under docs/ from
+# the committed spec (internal/gen/spec/core), the service catalog and the
+# curation. It is offline.
 generate:
 	go generate ./...
 
 # generate-check fails when the checked-in generated files differ from what the
 # committed inputs produce (changed, missing or stray files alike).
 generate-check: generate
-	@if [ -n "$$(git status --porcelain -- domains icons mqtt/internal)" ]; then \
-		git status --short -- domains icons mqtt/internal; \
+	@if [ -n "$$(git status --porcelain -- domains icons mqtt/internal docs)" ]; then \
+		git status --short -- domains icons mqtt/internal docs; \
 		echo "generated files drifted from their inputs: run 'make generate' and commit the result"; \
 		exit 1; \
 	fi

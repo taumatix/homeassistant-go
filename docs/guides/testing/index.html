@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Testing your code · homeassistant-go</title>
+  <meta name="description" content="Fake Home Assistant above the wire or at it.">
+  <link rel="canonical" href="https://homeassistant-go.taumatix.dev/guides/testing/">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <meta property="og:title" content="Testing your code">
+  <meta property="og:image" content="https://taumatix.dev/assets/og.png">
+  <meta property="og:url" content="https://homeassistant-go.taumatix.dev/guides/testing/">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="/assets/style.css">
+  <link rel="stylesheet" href="/assets/docs.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/">
+      <img src="/assets/logo.png" width="32" height="32" alt="">
+      homeassistant-go <small>by Taumatix</small>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <a href="/guides/" aria-current="true">Guides</a>
+      <a href="/entities/">Entities</a>
+      <a href="https://pkg.go.dev/github.com/taumatix/homeassistant-go">Go reference</a>
+      <a href="https://taumatix.dev/">taumatix.dev</a>
+    </nav>
+    <div class="header-actions">
+      <a class="btn" href="https://github.com/taumatix/homeassistant-go">
+        <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+        GitHub
+      </a>
+      <button class="btn icon-btn" id="theme" type="button" aria-label="Toggle colour theme">
+        <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 1a7 7 0 1 0 0 14V1z"/><circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<main>
+<div class="hero compact"><div class="wrap">
+  <div class="crumbs"><a href="/guides/">Guides</a></div>
+  <h1>Testing your code</h1>
+  <p class="lede">Fake Home Assistant above the wire or at it.</p>
+</div></div>
+<div class="wrap docs">
+<aside class="side" aria-label="Documentation">
+  <details open>
+    <summary>Guides</summary>
+    <ul>
+      <li><a href="/guides/getting-started/">Getting started</a></li>
+      <li><a href="/guides/control/">Control entities</a></li>
+      <li><a href="/guides/devices/">Serve your own devices</a></li>
+      <li><a href="/guides/discovery/">MQTT discovery</a></li>
+      <li><a href="/guides/rest-websocket/">REST and WebSocket</a></li>
+      <li><a href="/guides/operating/">Running in production</a></li>
+      <li><a href="/guides/testing/" aria-current="page">Testing your code</a></li>
+    </ul>
+  </details>
+  <details open>
+    <summary>Entities</summary>
+    <ul>
+      <li><a href="/entities/ai_task/">ai_task</a></li>
+      <li><a href="/entities/air_quality/">air_quality</a></li>
+      <li><a href="/entities/alarm_control_panel/">alarm_control_panel</a></li>
+      <li><a href="/entities/assist_satellite/">assist_satellite</a></li>
+      <li><a href="/entities/binary_sensor/">binary_sensor</a></li>
+      <li><a href="/entities/button/">button</a></li>
+      <li><a href="/entities/calendar/">calendar</a></li>
+      <li><a href="/entities/camera/">camera</a></li>
+      <li><a href="/entities/climate/">climate</a></li>
+      <li><a href="/entities/conversation/">conversation</a></li>
+      <li><a href="/entities/cover/">cover</a></li>
+      <li><a href="/entities/date/">date</a></li>
+      <li><a href="/entities/datetime/">datetime</a></li>
+      <li><a href="/entities/device_tracker/">device_tracker</a></li>
+      <li><a href="/entities/device_trigger/">device_trigger</a></li>
+      <li><a href="/entities/event/">event</a></li>
+      <li><a href="/entities/fan/">fan</a></li>
+      <li><a href="/entities/geo_location/">geo_location</a></li>
+      <li><a href="/entities/humidifier/">humidifier</a></li>
+      <li><a href="/entities/image/">image</a></li>
+      <li><a href="/entities/image_processing/">image_processing</a></li>
+      <li><a href="/entities/infrared/">infrared</a></li>
+      <li><a href="/entities/lawn_mower/">lawn_mower</a></li>
+      <li><a href="/entities/light/">light</a></li>
+      <li><a href="/entities/lock/">lock</a></li>
+      <li><a href="/entities/media_player/">media_player</a></li>
+      <li><a href="/entities/notify/">notify</a></li>
+      <li><a href="/entities/number/">number</a></li>
+      <li><a href="/entities/radio_frequency/">radio_frequency</a></li>
+      <li><a href="/entities/remote/">remote</a></li>
+      <li><a href="/entities/scene/">scene</a></li>
+      <li><a href="/entities/select/">select</a></li>
+      <li><a href="/entities/sensor/">sensor</a></li>
+      <li><a href="/entities/siren/">siren</a></li>
+      <li><a href="/entities/stt/">stt</a></li>
+      <li><a href="/entities/switch/">switch</a></li>
+      <li><a href="/entities/tag/">tag</a></li>
+      <li><a href="/entities/text/">text</a></li>
+      <li><a href="/entities/time/">time</a></li>
+      <li><a href="/entities/todo/">todo</a></li>
+      <li><a href="/entities/tts/">tts</a></li>
+      <li><a href="/entities/update/">update</a></li>
+      <li><a href="/entities/vacuum/">vacuum</a></li>
+      <li><a href="/entities/valve/">valve</a></li>
+      <li><a href="/entities/wake_word/">wake_word</a></li>
+      <li><a href="/entities/water_heater/">water_heater</a></li>
+      <li><a href="/entities/weather/">weather</a></li>
+    </ul>
+  </details>
+</aside>
+  <div class="content">
+    <p>You can test code that uses the library without a Home Assistant, at two levels.</p>
+<h2 id="above-the-wire">Above the wire: fake the transport</h2>
+<p>Implement <code>entity.Transport</code> and <code>entity.Link</code> and pass your fake to any domain package. These two interfaces do not gain methods within a major version.</p>
+<h2 id="rest">At the wire: a fake REST API</h2>
+<p><code>api/apitest</code> is an HTTP server that answers as you script it and records each request. A real <code>api.Client</code> talks to it.</p>
+<pre><code>package apitest_test
+
+import (
+	&#34;context&#34;
+	&#34;fmt&#34;
+	&#34;testing&#34;
+
+	&#34;github.com/taumatix/homeassistant-go/api/apitest&#34;
+)
+
+func Example() {
+	t := &amp;testing.T{} // in a real test, use the *testing.T you are given
+	server := apitest.New(t)
+	server.HandleJSON(t, &#34;GET&#34;, &#34;/api/states&#34;, []map[string]any{{&#34;entity_id&#34;: &#34;switch.lamp&#34;, &#34;state&#34;: &#34;off&#34;}})
+
+	states, err := server.Client().GetStates(context.Background())
+	if err != nil {
+		panic(err)
+	}
+	fmt.Println(states[0].EntityID, states[0].State)
+	// Output: switch.lamp off
+}</code></pre>
+<h2 id="mqtt">At the wire: a real MQTT broker</h2>
+<p><code>mqtt/mqtttest</code> starts a broker inside the test process. A real <code>mqtt.Client</code> connects to it, and the broker can publish commands, refuse or stall subscriptions, and drop a connection.</p>
+<pre><code>package mqtttest_test
+
+import (
+	&#34;context&#34;
+	&#34;fmt&#34;
+	&#34;testing&#34;
+	&#34;time&#34;
+
+	&#34;github.com/taumatix/homeassistant-go/domains/switches&#34;
+	&#34;github.com/taumatix/homeassistant-go/mqtt&#34;
+	&#34;github.com/taumatix/homeassistant-go/mqtt/mqtttest&#34;
+)
+
+// Example fakes Home Assistant at the broker: a real mqtt.Client serves a switch,
+// and the test reads what reached the broker and sends a command back.
+func Example() {
+	t := &amp;testing.T{} // in a real test, use the *testing.T you are given
+	broker := mqtttest.New(t)
+	defer broker.Stop() // a real *testing.T would do this for you
+
+	ctx := context.Background()
+	client := mqtt.NewClient(mqtt.WithBroker(broker.URL()), mqtt.WithClientID(&#34;lamp-service&#34;))
+	if err := client.Connect(ctx, nil); err != nil {
+		panic(err)
+	}
+	defer func() { _ = client.Close(ctx) }()
+
+	lamp, err := switches.NewDevice(ctx, client, &#34;lamp&#34;)
+	if err != nil {
+		panic(err)
+	}
+	if err := lamp.ReportState(ctx, true); err != nil {
+		panic(err)
+	}
+
+	// The broker records a publish just after acknowledging it, so wait for it
+	// (in a real test, broker.AwaitPayload does this).
+	var state string
+	for deadline := time.Now().Add(5 * time.Second); state == &#34;&#34; &amp;&amp; time.Now().Before(deadline); {
+		state, _ = broker.Published(*lamp.Config().StateTopic)
+		time.Sleep(5 * time.Millisecond)
+	}
+	fmt.Println(state)
+	// Output: ON
+}</code></pre>
+<p>Neither fake behaves like Home Assistant. For that, run your code against a real one, for example from its <a href="https://www.home-assistant.io/installation/">container image</a>.</p>
+    <nav class="pager" aria-label="Guides">
+      <span><a class="btn" href="/guides/operating/">&larr; Running in production</a></span>
+      <span></span>
+    </nav>
+  </div>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div>&copy; 2026 Taumatix. Apache-2.0. Built against Home Assistant 2026.11.3. Not affiliated with Home Assistant or the Open Home Foundation; entity descriptions come from Home Assistant core (Apache-2.0).</div>
+    <nav aria-label="Footer">
+      <a href="https://github.com/taumatix/homeassistant-go">Source</a>
+      <a href="https://github.com/taumatix/homeassistant-go/blob/main/UPSTREAM.md">Upstream pins</a>
+      <a href="https://github.com/taumatix/homeassistant-go/blob/main/ROADMAP.md">Roadmap</a>
+      <a href="https://taumatix.dev/">taumatix.dev</a>
+    </nav>
+  </div>
+</footer>
+<script src="/assets/site.js"></script>
+<script src="/assets/docs.js"></script>
+</body>
+</html>

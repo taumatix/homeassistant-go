@@ -1,0 +1,821 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>light entities · homeassistant-go</title>
+  <meta name="description" content="Go types for Home Assistant&#39;s light domain: control over HTTP and MQTT, serve over MQTT discovery.">
+  <link rel="canonical" href="https://homeassistant-go.taumatix.dev/entities/light/">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <meta property="og:title" content="light entities">
+  <meta property="og:image" content="https://taumatix.dev/assets/og.png">
+  <meta property="og:url" content="https://homeassistant-go.taumatix.dev/entities/light/">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="/assets/style.css">
+  <link rel="stylesheet" href="/assets/docs.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/">
+      <img src="/assets/logo.png" width="32" height="32" alt="">
+      homeassistant-go <small>by Taumatix</small>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <a href="/guides/">Guides</a>
+      <a href="/entities/" aria-current="true">Entities</a>
+      <a href="https://pkg.go.dev/github.com/taumatix/homeassistant-go">Go reference</a>
+      <a href="https://taumatix.dev/">taumatix.dev</a>
+    </nav>
+    <div class="header-actions">
+      <a class="btn" href="https://github.com/taumatix/homeassistant-go">
+        <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+        GitHub
+      </a>
+      <button class="btn icon-btn" id="theme" type="button" aria-label="Toggle colour theme">
+        <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 1a7 7 0 1 0 0 14V1z"/><circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<main>
+<div class="hero compact"><div class="wrap">
+  <div class="crumbs"><a href="/entities/">Entities</a></div>
+  <h1>light</h1>
+  <p class="lede">Go types for Home Assistant&#39;s light domain: control over HTTP and MQTT, serve over MQTT discovery.</p>
+  <div class="tags">
+    <span class="tag">Control: HTTP</span>
+    <span class="tag">Control: MQTT</span>
+    <span class="tag">Serve a device</span>
+    <span class="tag">Discovery config</span>
+  </div>
+  <div class="install-chip mono">import "github.com/taumatix/homeassistant-go/domains/light"</div>
+  <div class="pill-links">
+    <a class="btn" href="https://www.home-assistant.io/integrations/light/">Home Assistant: Integration &#8599;</a><a class="btn" href="https://www.home-assistant.io/integrations/light.mqtt/">Home Assistant: MQTT discovery &#8599;</a><a class="btn" href="https://contributors.home-assistant.io/core/entities/light/">Home Assistant: Entity model (developers) &#8599;</a>
+    <a class="btn" href="https://pkg.go.dev/github.com/taumatix/homeassistant-go/domains/light">pkg.go.dev &#8599;</a>
+  </div>
+</div></div>
+<div class="wrap docs">
+<aside class="side" aria-label="Documentation">
+  <details open>
+    <summary>Guides</summary>
+    <ul>
+      <li><a href="/guides/getting-started/">Getting started</a></li>
+      <li><a href="/guides/control/">Control entities</a></li>
+      <li><a href="/guides/devices/">Serve your own devices</a></li>
+      <li><a href="/guides/discovery/">MQTT discovery</a></li>
+      <li><a href="/guides/rest-websocket/">REST and WebSocket</a></li>
+      <li><a href="/guides/operating/">Running in production</a></li>
+      <li><a href="/guides/testing/">Testing your code</a></li>
+    </ul>
+  </details>
+  <details open>
+    <summary>Entities</summary>
+    <ul>
+      <li><a href="/entities/ai_task/">ai_task</a></li>
+      <li><a href="/entities/air_quality/">air_quality</a></li>
+      <li><a href="/entities/alarm_control_panel/">alarm_control_panel</a></li>
+      <li><a href="/entities/assist_satellite/">assist_satellite</a></li>
+      <li><a href="/entities/binary_sensor/">binary_sensor</a></li>
+      <li><a href="/entities/button/">button</a></li>
+      <li><a href="/entities/calendar/">calendar</a></li>
+      <li><a href="/entities/camera/">camera</a></li>
+      <li><a href="/entities/climate/">climate</a></li>
+      <li><a href="/entities/conversation/">conversation</a></li>
+      <li><a href="/entities/cover/">cover</a></li>
+      <li><a href="/entities/date/">date</a></li>
+      <li><a href="/entities/datetime/">datetime</a></li>
+      <li><a href="/entities/device_tracker/">device_tracker</a></li>
+      <li><a href="/entities/device_trigger/">device_trigger</a></li>
+      <li><a href="/entities/event/">event</a></li>
+      <li><a href="/entities/fan/">fan</a></li>
+      <li><a href="/entities/geo_location/">geo_location</a></li>
+      <li><a href="/entities/humidifier/">humidifier</a></li>
+      <li><a href="/entities/image/">image</a></li>
+      <li><a href="/entities/image_processing/">image_processing</a></li>
+      <li><a href="/entities/infrared/">infrared</a></li>
+      <li><a href="/entities/lawn_mower/">lawn_mower</a></li>
+      <li><a href="/entities/light/" aria-current="page">light</a></li>
+      <li><a href="/entities/lock/">lock</a></li>
+      <li><a href="/entities/media_player/">media_player</a></li>
+      <li><a href="/entities/notify/">notify</a></li>
+      <li><a href="/entities/number/">number</a></li>
+      <li><a href="/entities/radio_frequency/">radio_frequency</a></li>
+      <li><a href="/entities/remote/">remote</a></li>
+      <li><a href="/entities/scene/">scene</a></li>
+      <li><a href="/entities/select/">select</a></li>
+      <li><a href="/entities/sensor/">sensor</a></li>
+      <li><a href="/entities/siren/">siren</a></li>
+      <li><a href="/entities/stt/">stt</a></li>
+      <li><a href="/entities/switch/">switch</a></li>
+      <li><a href="/entities/tag/">tag</a></li>
+      <li><a href="/entities/text/">text</a></li>
+      <li><a href="/entities/time/">time</a></li>
+      <li><a href="/entities/todo/">todo</a></li>
+      <li><a href="/entities/tts/">tts</a></li>
+      <li><a href="/entities/update/">update</a></li>
+      <li><a href="/entities/vacuum/">vacuum</a></li>
+      <li><a href="/entities/valve/">valve</a></li>
+      <li><a href="/entities/wake_word/">wake_word</a></li>
+      <li><a href="/entities/water_heater/">water_heater</a></li>
+      <li><a href="/entities/weather/">weather</a></li>
+    </ul>
+  </details>
+</aside>
+  <div class="content">
+    <nav class="toc" aria-label="On this page">
+      <a href="#overview">Overview</a>
+      <a href="#commands">Commands</a>
+      <a href="#control">Control</a><a href="#serve">Serve over MQTT</a><a href="#state">State and values</a><a href="#config">MQTT discovery config</a>
+    </nav>
+    <section id="overview">
+      <h2>Overview</h2>
+      <p>Package light is Home Assistant&apos;s light domain: its types and its MQTT
+discovery config.
+<p>Entity controls one light entity over HTTP or MQTT.
+Device serves one over MQTT.
+<p>MQTT support covers the basic (default) schema only; the json and template
+schemas and the color subsystems are reachable through WithConfig on the
+device side.
+<p>Home Assistant documents the domain here:
+<p>Integration: <a href="https://www.home-assistant.io/integrations/light/">https://www.home-assistant.io/integrations/light/</a>
+<p>MQTT discovery: <a href="https://www.home-assistant.io/integrations/light.mqtt/">https://www.home-assistant.io/integrations/light.mqtt/</a>
+<p>Entity model (developers):
+<a href="https://contributors.home-assistant.io/core/entities/light/">https://contributors.home-assistant.io/core/entities/light/</a>
+      <h4>Control</h4><pre><code>// client is an *api.Client or a connected *mqtt.Client
+target := light.Get(client, &#34;my_light&#34;)
+state, err := target.State(ctx)
+err = target.Toggle(ctx)</code></pre><h4>Serve</h4><pre><code>// mqttClient is a connected *mqtt.Client
+device, err := light.NewDevice(ctx, mqttClient, &#34;my-light&#34;,
+	light.WithName(&#34;My light&#34;),
+)</code></pre>
+    </section>
+    <section id="commands">
+      <h2>Commands</h2>
+      <p>What each <code>Entity</code> method does on each transport. MQTT publishes to the topic the entity's discovery config names in that option.</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Method</th><th>Over HTTP, calls</th><th>Over MQTT, publishes to</th></tr></thead>
+        <tbody>
+        <tr>
+          <td><a href="#Entity.SetBrightness"><code>SetBrightness</code></a></td>
+          <td><span class="no">not available</span></td>
+          <td><a href="#config"><code>brightness_command_topic</code></a></td>
+        </tr><tr>
+          <td><a href="#Entity.SetColorTemp"><code>SetColorTemp</code></a></td>
+          <td><span class="no">not available</span></td>
+          <td><a href="#config"><code>color_temp_command_topic</code></a></td>
+        </tr><tr>
+          <td><a href="#Entity.SetEffect"><code>SetEffect</code></a></td>
+          <td><span class="no">not available</span></td>
+          <td><a href="#config"><code>effect_command_topic</code></a></td>
+        </tr><tr>
+          <td><a href="#Entity.Toggle"><code>Toggle</code></a></td>
+          <td><code>light.toggle</code></td>
+          <td><span class="no">not available</span></td>
+        </tr><tr>
+          <td><a href="#Entity.TurnOff"><code>TurnOff</code></a></td>
+          <td><code>light.turn_off</code></td>
+          <td><a href="#config"><code>command_topic</code></a></td>
+        </tr><tr>
+          <td><a href="#Entity.TurnOn"><code>TurnOn</code></a></td>
+          <td><code>light.turn_on</code></td>
+          <td><a href="#config"><code>command_topic</code></a></td>
+        </tr>
+        </tbody>
+      </table></div>
+    </section>
+    <section id="control">
+      <h2>Control</h2>
+<div class="symbol" id="Entity">
+  <pre><code>type Entity struct</code></pre>
+  <p>Entity controls one light entity over HTTP (api.Client) or MQTT
+(mqtt.Client). State and Subscribe come from the embedded Handle.
+  <p>Embeds <a href="https://pkg.go.dev/github.com/taumatix/homeassistant-go/entity#Handle"><code>entity.Handle[Attributes]</code></a>, whose methods it has too.</p>
+  <div class="nested">
+<div class="symbol" id="Get">
+  <pre><code>func Get(transport entity.Transport, id string) *Entity</code></pre>
+  <p>Get returns the light entity with the given id: an entity id over HTTP
+(the &quot;light.&quot; prefix may be omitted), a discovery object path or
+unique id over MQTT. It does no I/O.
+</div>
+<div class="symbol" id="List">
+  <pre><code>func List(ctx context.Context, transport entity.Transport) ([]*Entity, error)</code></pre>
+  <p>List returns every light entity the transport can see: all of Home
+Assistant&apos;s over HTTP, the discovered ones over MQTT.
+</div>
+<div class="symbol" id="Entity.SetBrightness">
+  <pre><code>func (e *Entity) SetBrightness(ctx context.Context, brightness float64) error</code></pre>
+  <p>SetBrightness publishes to brightness_command_topic. Home Assistant has no
+service for it.
+</div>
+<div class="symbol" id="Entity.SetColorTemp">
+  <pre><code>func (e *Entity) SetColorTemp(ctx context.Context, colorTemp float64) error</code></pre>
+  <p>SetColorTemp publishes to color_temp_command_topic. Home Assistant has no
+service for it.
+</div>
+<div class="symbol" id="Entity.SetEffect">
+  <pre><code>func (e *Entity) SetEffect(ctx context.Context, effect string) error</code></pre>
+  <p>SetEffect publishes to effect_command_topic. Home Assistant has no service
+for it.
+</div>
+<div class="symbol" id="Entity.Toggle">
+  <pre><code>func (e *Entity) Toggle(ctx context.Context, options ...entity.ServiceOption) error</code></pre>
+  <p>Toggle calls light.toggle. It has no MQTT equivalent. Core describes the
+service: Toggles one or more lights, from on to off, or off to on, based on
+their current state.
+</div>
+<div class="symbol" id="Entity.TurnOff">
+  <pre><code>func (e *Entity) TurnOff(ctx context.Context, options ...entity.ServiceOption) error</code></pre>
+  <p>TurnOff calls light.turn_off, or publishes payload_off to command_topic.
+Core describes the service: Turns off one or more lights.
+</div>
+<div class="symbol" id="Entity.TurnOn">
+  <pre><code>func (e *Entity) TurnOn(ctx context.Context, options ...entity.ServiceOption) error</code></pre>
+  <p>TurnOn calls light.turn_on, or publishes payload_on to command_topic. Core
+describes the service: Turns on one or more lights and adjusts their
+properties, even when they are turned on already.
+</div>
+  </div>
+</div>
+<div class="symbol" id="State">
+  <pre><code>type State = entity.State[Attributes]</code></pre>
+  <p>State is a snapshot of one light entity.
+</div>
+<div class="symbol" id="Brightness">
+  <pre><code>func Brightness(value float64) entity.ServiceOption</code></pre>
+  <p>Brightness sets the &quot;brightness&quot; service data field.
+</div>
+<div class="symbol" id="BrightnessPct">
+  <pre><code>func BrightnessPct(value float64) entity.ServiceOption</code></pre>
+  <p>BrightnessPct sets the &quot;brightness_pct&quot; service data field.
+</div>
+<div class="symbol" id="BrightnessStep">
+  <pre><code>func BrightnessStep(value float64) entity.ServiceOption</code></pre>
+  <p>BrightnessStep sets the &quot;brightness_step&quot; service data field.
+</div>
+<div class="symbol" id="BrightnessStepPct">
+  <pre><code>func BrightnessStepPct(value float64) entity.ServiceOption</code></pre>
+  <p>BrightnessStepPct sets the &quot;brightness_step_pct&quot; service data field.
+</div>
+<div class="symbol" id="ColorName">
+  <pre><code>func ColorName(value string) entity.ServiceOption</code></pre>
+  <p>ColorName sets the &quot;color_name&quot; service data field.
+</div>
+<div class="symbol" id="ColorTempKelvin">
+  <pre><code>func ColorTempKelvin(value float64) entity.ServiceOption</code></pre>
+  <p>ColorTempKelvin sets the &quot;color_temp_kelvin&quot; service data field.
+</div>
+<div class="symbol" id="Effect">
+  <pre><code>func Effect(value string) entity.ServiceOption</code></pre>
+  <p>Effect sets the &quot;effect&quot; service data field.
+</div>
+<div class="symbol" id="Flash">
+  <pre><code>func Flash(value string) entity.ServiceOption</code></pre>
+  <p>Flash sets the &quot;flash&quot; service data field.
+</div>
+<div class="symbol" id="Profile">
+  <pre><code>func Profile(value string) entity.ServiceOption</code></pre>
+  <p>Profile sets the &quot;profile&quot; service data field.
+</div>
+<div class="symbol" id="RgbColor">
+  <pre><code>func RgbColor(value []int) entity.ServiceOption</code></pre>
+  <p>RgbColor sets the &quot;rgb_color&quot; service data field.
+</div>
+<div class="symbol" id="Transition">
+  <pre><code>func Transition(value float64) entity.ServiceOption</code></pre>
+  <p>Transition sets the &quot;transition&quot; service data field.
+</div>
+    </section>
+    <section id="serve">
+      <h2>Serve over MQTT</h2>
+<div class="symbol" id="Device">
+  <pre><code>type Device struct</code></pre>
+  <p>Device is one light entity served by this process over MQTT. Close, Delete
+and ReportAvailability come from the embedded mqtt.Device.
+<p>Commands from Home Assistant arrive through the On*Command callbacks. A
+callback&apos;s ctx is cancelled when the client closes; an error it returns goes
+to the client&apos;s error path (mqtt.WithLogger, mqtt.WithOnError).
+  <p>Embeds <a href="https://pkg.go.dev/github.com/taumatix/homeassistant-go/mqtt#Device"><code>*mqtt.Device</code></a>, whose methods it has too.</p>
+  <div class="nested">
+<div class="symbol" id="NewDevice">
+  <pre><code>func NewDevice(ctx context.Context, client *mqtt.Client, objectID string, options ...DeviceOption) (*Device, error)</code></pre>
+  <p>NewDevice announces a light entity through MQTT discovery and returns
+the device serving it. objectID may carry one &quot;node_id/&quot; prefix. Command,
+state and availability topics default to
+&lt;topic root&gt;/light/&lt;objectID&gt;/... and the options can override them.
+The client must be connected.
+</div>
+<div class="symbol" id="Device.Config">
+  <pre><code>func (d *Device) Config() Config</code></pre>
+  <p>Config returns the discovery config announced to Home Assistant.
+</div>
+<div class="symbol" id="Device.OnBrightnessCommand">
+  <pre><code>func (d *Device) OnBrightnessCommand(fn func(ctx context.Context, brightness float64) error)</code></pre>
+  <p>OnBrightnessCommand registers the callback for Home Assistant requesting a
+change of brightness.
+</div>
+<div class="symbol" id="Device.OnColorTempCommand">
+  <pre><code>func (d *Device) OnColorTempCommand(fn func(ctx context.Context, colorTemp float64) error)</code></pre>
+  <p>OnColorTempCommand registers the callback for Home Assistant requesting a
+change of color_temp.
+</div>
+<div class="symbol" id="Device.OnEffectCommand">
+  <pre><code>func (d *Device) OnEffectCommand(fn func(ctx context.Context, effect string) error)</code></pre>
+  <p>OnEffectCommand registers the callback for Home Assistant requesting a
+change of effect.
+</div>
+<div class="symbol" id="Device.OnPowerCommand">
+  <pre><code>func (d *Device) OnPowerCommand(fn func(ctx context.Context, on bool) error)</code></pre>
+  <p>OnPowerCommand registers the callback for Home Assistant turning the device
+on or off.
+</div>
+<div class="symbol" id="Device.ReportBrightness">
+  <pre><code>func (d *Device) ReportBrightness(ctx context.Context, brightness float64, opts ...mqtt.StateOption) error</code></pre>
+  <p>ReportBrightness reports the brightness on brightness_state_topic. opts
+override the client&apos;s state QoS and retain defaults for this publish.
+</div>
+<div class="symbol" id="Device.ReportColorMode">
+  <pre><code>func (d *Device) ReportColorMode(ctx context.Context, mode ColorMode, opts ...mqtt.StateOption) error</code></pre>
+  <p>ReportColorMode reports the color_mode on color_mode_state_topic. opts
+override the client&apos;s state QoS and retain defaults for this publish.
+</div>
+<div class="symbol" id="Device.ReportColorTempKelvin">
+  <pre><code>func (d *Device) ReportColorTempKelvin(ctx context.Context, colorTemp float64, opts ...mqtt.StateOption) error</code></pre>
+  <p>ReportColorTempKelvin reports the color_temp_kelvin on
+color_temp_state_topic. opts override the client&apos;s state QoS and retain
+defaults for this publish.
+</div>
+<div class="symbol" id="Device.ReportEffect">
+  <pre><code>func (d *Device) ReportEffect(ctx context.Context, effect string, opts ...mqtt.StateOption) error</code></pre>
+  <p>ReportEffect reports the effect on effect_state_topic. opts override the
+client&apos;s state QoS and retain defaults for this publish.
+</div>
+<div class="symbol" id="Device.ReportState">
+  <pre><code>func (d *Device) ReportState(ctx context.Context, on bool, opts ...mqtt.StateOption) error</code></pre>
+  <p>ReportState reports the entity as on or off on state_topic. opts override
+the client&apos;s state QoS and retain defaults for this publish.
+</div>
+  </div>
+</div>
+<div class="symbol" id="DeviceOption">
+  <pre><code>type DeviceOption func(config *Config)</code></pre>
+  <p>DeviceOption customizes the discovery config of a device before it is
+announced. Options run before the default topics are derived, so a topic
+they set is kept.
+  <div class="nested">
+<div class="symbol" id="WithConfig">
+  <pre><code>func WithConfig(fn func(config *Config)) DeviceOption</code></pre>
+  <p>WithConfig applies fn to the discovery config for adjustments not covered by
+the other options.
+</div>
+<div class="symbol" id="WithDeviceDetails">
+  <pre><code>func WithDeviceDetails(details ha.MQTTDeviceDetails) DeviceOption</code></pre>
+  <p>WithDeviceDetails ties the entity to a device in the Home Assistant device
+registry.
+</div>
+<div class="symbol" id="WithName">
+  <pre><code>func WithName(name string) DeviceOption</code></pre>
+  <p>WithName sets the friendly name announced to Home Assistant.
+</div>
+  </div>
+</div>
+    </section>
+    <section id="state">
+      <h2>State and values</h2>
+<div class="symbol" id="Attributes">
+  <pre><code>type Attributes struct</code></pre>
+  <p>Attributes are the state attributes of a light entity, under the names Home
+Assistant publishes them with.
+<p>See: <a href="https://www.home-assistant.io/integrations/light/">https://www.home-assistant.io/integrations/light/</a>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Field</th><th>Type</th><th>Wire key</th><th>Description</th></tr></thead>
+    <tbody>
+    <tr id="Attributes.Brightness"><td class="key"><code>Brightness</code></td><td><code>*int</code></td><td><code>brightness</code></td><td class="desc"><p>Brightness. Over MQTT it comes
+from brightness_state_topic.
+</td></tr>
+    <tr id="Attributes.ColorMode"><td class="key"><code>ColorMode</code></td><td><code>*ColorMode</code></td><td><code>color_mode</code></td><td class="desc"><p>Color mode. Over MQTT it comes
+from color_mode_state_topic.
+</td></tr>
+    <tr id="Attributes.ColorTempKelvin"><td class="key"><code>ColorTempKelvin</code></td><td><code>*int</code></td><td><code>color_temp_kelvin</code></td><td class="desc"><p>Color temperature
+(Kelvin). Over MQTT it comes from color_temp_state_topic.
+</td></tr>
+    <tr id="Attributes.Effect"><td class="key"><code>Effect</code></td><td><code>*string</code></td><td><code>effect</code></td><td class="desc"><p>Effect. Over MQTT it comes from
+effect_state_topic.
+</td></tr>
+    <tr id="Attributes.EffectList"><td class="key"><code>EffectList</code></td><td><code>*[]string</code></td><td><code>effect_list</code></td><td class="desc"><p>Available effects. Over MQTT it
+comes from the effect_list option.
+</td></tr>
+    <tr id="Attributes.HsColor"><td class="key"><code>HsColor</code></td><td><code>*[]float64</code></td><td><code>hs_color</code></td><td class="desc"></td></tr>
+    <tr id="Attributes.MaxColorTempKelvin"><td class="key"><code>MaxColorTempKelvin</code></td><td><code>int</code></td><td><code>max_color_temp_kelvin</code></td><td class="desc"><p>Maximum color
+temperature (Kelvin).
+</td></tr>
+    <tr id="Attributes.MinColorTempKelvin"><td class="key"><code>MinColorTempKelvin</code></td><td><code>int</code></td><td><code>min_color_temp_kelvin</code></td><td class="desc"><p>Minimum color
+temperature (Kelvin).
+</td></tr>
+    <tr id="Attributes.RgbColor"><td class="key"><code>RgbColor</code></td><td><code>*[]int</code></td><td><code>rgb_color</code></td><td class="desc"></td></tr>
+    <tr id="Attributes.RgbwColor"><td class="key"><code>RgbwColor</code></td><td><code>*[]int</code></td><td><code>rgbw_color</code></td><td class="desc"></td></tr>
+    <tr id="Attributes.RgbwwColor"><td class="key"><code>RgbwwColor</code></td><td><code>*[]int</code></td><td><code>rgbww_color</code></td><td class="desc"></td></tr>
+    <tr id="Attributes.SupportedColorModes"><td class="key"><code>SupportedColorModes</code></td><td><code>*[]ColorMode</code></td><td><code>supported_color_modes</code></td><td class="desc"><p>Available
+color modes.
+</td></tr>
+    <tr id="Attributes.SupportedFeatures"><td class="key"><code>SupportedFeatures</code></td><td><code>Feature</code></td><td><code>supported_features</code></td><td class="desc"><p>A set of Feature
+flags.
+</td></tr>
+    <tr id="Attributes.XyColor"><td class="key"><code>XyColor</code></td><td><code>*[]float64</code></td><td><code>xy_color</code></td><td class="desc"></td></tr>
+    </tbody>
+  </table></div>
+</div>
+<div class="symbol" id="ColorMode">
+  <h3><code>ColorMode</code></h3>
+  <pre><code>type ColorMode string</code></pre>
+  <p>ColorMode is core&apos;s ColorMode.
+  <div class="table-wrap"><table>
+    <thead><tr><th>Constant</th><th>Value</th></tr></thead>
+    <tbody>
+    <tr id="ColorModeUnknown"><td><code>ColorModeUnknown</code></td><td><code>&#34;unknown&#34;</code></td></tr>
+    <tr id="ColorModeOnoff"><td><code>ColorModeOnoff</code></td><td><code>&#34;onoff&#34;</code></td></tr>
+    <tr id="ColorModeBrightness"><td><code>ColorModeBrightness</code></td><td><code>&#34;brightness&#34;</code></td></tr>
+    <tr id="ColorModeColorTemp"><td><code>ColorModeColorTemp</code></td><td><code>&#34;color_temp&#34;</code></td></tr>
+    <tr id="ColorModeHs"><td><code>ColorModeHs</code></td><td><code>&#34;hs&#34;</code></td></tr>
+    <tr id="ColorModeXy"><td><code>ColorModeXy</code></td><td><code>&#34;xy&#34;</code></td></tr>
+    <tr id="ColorModeRgb"><td><code>ColorModeRgb</code></td><td><code>&#34;rgb&#34;</code></td></tr>
+    <tr id="ColorModeRgbw"><td><code>ColorModeRgbw</code></td><td><code>&#34;rgbw&#34;</code></td></tr>
+    <tr id="ColorModeRgbww"><td><code>ColorModeRgbww</code></td><td><code>&#34;rgbww&#34;</code></td></tr>
+    <tr id="ColorModeWhite"><td><code>ColorModeWhite</code></td><td><code>&#34;white&#34;</code></td></tr>
+    </tbody>
+  </table></div>
+  <div class="nested">
+<div class="symbol" id="ColorModeFromString">
+  <pre><code>func ColorModeFromString(s string) ColorMode</code></pre>
+  <p>ColorModeFromString returns the ColorMode spelled s, by its value or by the
+name of core&apos;s member, and ColorModeUnknown for anything else.
+</div>
+<div class="symbol" id="ColorMode.UnmarshalJSON">
+  <pre><code>func (v *ColorMode) UnmarshalJSON(data []byte) error</code></pre>
+  <p>UnmarshalJSON reads any spelling ColorModeFromString accepts.
+</div>
+  </div>
+</div>
+<div class="symbol" id="Feature">
+  <h3><code>Feature</code></h3>
+  <pre><code>type Feature uint64</code></pre>
+  <p>Feature is a set of light supported features, with the values of core&apos;s
+LightEntityFeature:
+the supported_features attribute decodes into it.
+  <div class="table-wrap"><table>
+    <thead><tr><th>Constant</th><th>Value</th></tr></thead>
+    <tbody>
+    <tr id="FeatureUnknown"><td><code>FeatureUnknown</code></td><td><code>0</code></td></tr>
+    <tr id="FeatureEffect"><td><code>FeatureEffect</code></td><td><code>1 &lt;&lt; 2</code></td></tr>
+    <tr id="FeatureFlash"><td><code>FeatureFlash</code></td><td><code>1 &lt;&lt; 3</code></td></tr>
+    <tr id="FeatureTransition"><td><code>FeatureTransition</code></td><td><code>1 &lt;&lt; 5</code></td></tr>
+    </tbody>
+  </table></div>
+  <div class="nested">
+<div class="symbol" id="FeatureFromString">
+  <pre><code>func FeatureFromString(s string) Feature</code></pre>
+  <p>FeatureFromString returns the Feature spelled s, by its value or by the
+name of core&apos;s member, and FeatureUnknown for anything else.
+</div>
+  </div>
+</div>
+    </section>
+    <section id="config">
+      <h2>MQTT discovery config</h2>
+<div class="symbol" id="Config">
+  <pre><code>type Config struct</code></pre>
+  <p>Config is the MQTT discovery config of light.
+<p>It has the options of every variant of the &quot;schema&quot; option: basic, json,
+template.
+<p>See: <a href="https://www.home-assistant.io/integrations/light.mqtt/">https://www.home-assistant.io/integrations/light.mqtt/</a>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Field</th><th>Type</th><th>Wire key</th><th>Description</th></tr></thead>
+    <tbody>
+    <tr id="Config.Availability"><td class="key"><code>Availability</code></td><td><code>[]ha.MQTTAvailability</code></td><td><code>availability</code></td><td class="desc"></td></tr>
+    <tr id="Config.AvailabilityMode"><td class="key"><code>AvailabilityMode</code></td><td><code>*string</code></td><td><code>availability_mode</code></td><td class="desc"><p>Allowed: &quot;all&quot;, &quot;any&quot;,
+&quot;latest&quot;.
+<p>Default: &quot;latest&quot;
+</td></tr>
+    <tr id="Config.AvailabilityTemplate"><td class="key"><code>AvailabilityTemplate</code></td><td><code>*ha.Template</code></td><td><code>availability_template</code></td><td class="desc"></td></tr>
+    <tr id="Config.AvailabilityTopic"><td class="key"><code>AvailabilityTopic</code></td><td><code>*string</code></td><td><code>availability_topic</code></td><td class="desc"><p>Topic to receive the
+availability payload on. NewDevice defaults it to &lt;base&gt;/availability.
+</td></tr>
+    <tr id="Config.BlueTemplate"><td class="key"><code>BlueTemplate</code></td><td><code>*ha.Template</code></td><td><code>blue_template</code></td><td class="desc"><p>Only in the template variant.
+</td></tr>
+    <tr id="Config.Brightness"><td class="key"><code>Brightness</code></td><td><code>*bool</code></td><td><code>brightness</code></td><td class="desc"><p>Flag that defines if light supports
+brightness when the RGB, RGBW, or RGBWW color mode is supported. Only in
+the json variant.
+<p>Default: false
+</td></tr>
+    <tr id="Config.BrightnessCommandTemplate"><td class="key"><code>BrightnessCommandTemplate</code></td><td><code>*ha.Template</code></td><td><code>brightness_command_template</code></td><td class="desc"><p>Only
+in the basic variant. Only Home Assistant renders templates: with it set,
+Entity refuses to publish to brightness_command_topic.
+</td></tr>
+    <tr id="Config.BrightnessCommandTopic"><td class="key"><code>BrightnessCommandTopic</code></td><td><code>*string</code></td><td><code>brightness_command_topic</code></td><td class="desc"><p>Only in
+the basic variant. Entity.SetBrightness publishes to it.
+Device.OnBrightnessCommand receives what is published to it. NewDevice
+defaults it to &lt;base&gt;/brightness/set.
+</td></tr>
+    <tr id="Config.BrightnessScale"><td class="key"><code>BrightnessScale</code></td><td><code>*int</code></td><td><code>brightness_scale</code></td><td class="desc"><p>Defines the maximum
+brightness value (i.e., 100%) of the maximum brightness. Only in the basic
+and json variant.
+<p>Default: 255
+</td></tr>
+    <tr id="Config.BrightnessStateTopic"><td class="key"><code>BrightnessStateTopic</code></td><td><code>*string</code></td><td><code>brightness_state_topic</code></td><td class="desc"><p>Only in the
+basic variant. Over MQTT, Entity reads the &quot;brightness&quot; attribute from it.
+Device.ReportBrightness publishes to it. NewDevice defaults it to
+&lt;base&gt;/brightness/state.
+</td></tr>
+    <tr id="Config.BrightnessTemplate"><td class="key"><code>BrightnessTemplate</code></td><td><code>*ha.Template</code></td><td><code>brightness_template</code></td><td class="desc"><p>Only in the
+template variant.
+</td></tr>
+    <tr id="Config.BrightnessValueTemplate"><td class="key"><code>BrightnessValueTemplate</code></td><td><code>*ha.Template</code></td><td><code>brightness_value_template</code></td><td class="desc"><p>Only in
+the basic variant. Only Home Assistant renders templates: with it set,
+Entity skips brightness_state_topic when reading state.
+</td></tr>
+    <tr id="Config.ColorModeStateTopic"><td class="key"><code>ColorModeStateTopic</code></td><td><code>*string</code></td><td><code>color_mode_state_topic</code></td><td class="desc"><p>The MQTT topic
+subscribed to receive color mode updates. If this is not configured, the
+color mode will be automatically set according to the last received valid
+color or color temperature. Only in the basic variant. Over MQTT, Entity
+reads the &quot;color_mode&quot; attribute from it. Device.ReportColorMode publishes
+to it. NewDevice defaults it to &lt;base&gt;/color_mode/state.
+</td></tr>
+    <tr id="Config.ColorModeValueTemplate"><td class="key"><code>ColorModeValueTemplate</code></td><td><code>*ha.Template</code></td><td><code>color_mode_value_template</code></td><td class="desc"><p>Only in
+the basic variant. Only Home Assistant renders templates: with it set,
+Entity skips color_mode_state_topic when reading state.
+</td></tr>
+    <tr id="Config.ColorTempCommandTemplate"><td class="key"><code>ColorTempCommandTemplate</code></td><td><code>*ha.Template</code></td><td><code>color_temp_command_template</code></td><td class="desc"><p>Only
+in the basic variant. Only Home Assistant renders templates: with it set,
+Entity refuses to publish to color_temp_command_topic.
+</td></tr>
+    <tr id="Config.ColorTempCommandTopic"><td class="key"><code>ColorTempCommandTopic</code></td><td><code>*string</code></td><td><code>color_temp_command_topic</code></td><td class="desc"><p>Only in the
+basic variant. Entity.SetColorTemp publishes to it.
+Device.OnColorTempCommand receives what is published to it. NewDevice
+defaults it to &lt;base&gt;/color_temp/set.
+</td></tr>
+    <tr id="Config.ColorTempKelvin"><td class="key"><code>ColorTempKelvin</code></td><td><code>*bool</code></td><td><code>color_temp_kelvin</code></td><td class="desc"><p>Default: false
+</td></tr>
+    <tr id="Config.ColorTempStateTopic"><td class="key"><code>ColorTempStateTopic</code></td><td><code>*string</code></td><td><code>color_temp_state_topic</code></td><td class="desc"><p>Only in the
+basic variant. Over MQTT, Entity reads the &quot;color_temp_kelvin&quot; attribute
+from it. Device.ReportColorTempKelvin publishes to it. NewDevice defaults
+it to &lt;base&gt;/color_temp/state.
+</td></tr>
+    <tr id="Config.ColorTempTemplate"><td class="key"><code>ColorTempTemplate</code></td><td><code>*ha.Template</code></td><td><code>color_temp_template</code></td><td class="desc"><p>Only in the template
+variant.
+</td></tr>
+    <tr id="Config.ColorTempValueTemplate"><td class="key"><code>ColorTempValueTemplate</code></td><td><code>*ha.Template</code></td><td><code>color_temp_value_template</code></td><td class="desc"><p>Only in
+the basic variant. Only Home Assistant renders templates: with it set,
+Entity skips color_temp_state_topic when reading state.
+</td></tr>
+    <tr id="Config.CommandOffTemplate"><td class="key"><code>CommandOffTemplate</code></td><td><code>*ha.Template</code></td><td><code>command_off_template</code></td><td class="desc"><p>Only in the
+template variant.
+</td></tr>
+    <tr id="Config.CommandOnTemplate"><td class="key"><code>CommandOnTemplate</code></td><td><code>*ha.Template</code></td><td><code>command_on_template</code></td><td class="desc"><p>Only in the template
+variant.
+</td></tr>
+    <tr id="Config.CommandTopic"><td class="key"><code>CommandTopic</code></td><td><code>string</code></td><td><code>command_topic</code></td><td class="desc"><p>Required. Entity.TurnOff
+publishes to it. Entity.TurnOn publishes to it. Device.OnPowerCommand
+receives what is published to it. NewDevice defaults it to &lt;base&gt;/set.
+</td></tr>
+    <tr id="Config.DefaultEntityId"><td class="key"><code>DefaultEntityId</code></td><td><code>*string</code></td><td><code>default_entity_id</code></td><td class="desc"></td></tr>
+    <tr id="Config.Device"><td class="key"><code>Device</code></td><td><code>*ha.MQTTDeviceDetails</code></td><td><code>device</code></td><td class="desc"></td></tr>
+    <tr id="Config.Effect"><td class="key"><code>Effect</code></td><td><code>*bool</code></td><td><code>effect</code></td><td class="desc"><p>Flag that defines if the light supports
+effects. Only in the json variant.
+<p>Default: false
+</td></tr>
+    <tr id="Config.EffectCommandTemplate"><td class="key"><code>EffectCommandTemplate</code></td><td><code>*ha.Template</code></td><td><code>effect_command_template</code></td><td class="desc"><p>Only in the
+basic variant. Only Home Assistant renders templates: with it set, Entity
+refuses to publish to effect_command_topic.
+</td></tr>
+    <tr id="Config.EffectCommandTopic"><td class="key"><code>EffectCommandTopic</code></td><td><code>*string</code></td><td><code>effect_command_topic</code></td><td class="desc"><p>Only in the basic
+variant. Entity.SetEffect publishes to it. Device.OnEffectCommand receives
+what is published to it. NewDevice defaults it to &lt;base&gt;/effect/set.
+</td></tr>
+    <tr id="Config.EffectList"><td class="key"><code>EffectList</code></td><td><code>[]string</code></td><td><code>effect_list</code></td><td class="desc"><p>The list of effects the light
+supports. Over MQTT, Entity reports it as the &quot;effect_list&quot; attribute.
+</td></tr>
+    <tr id="Config.EffectStateTopic"><td class="key"><code>EffectStateTopic</code></td><td><code>*string</code></td><td><code>effect_state_topic</code></td><td class="desc"><p>Only in the basic
+variant. Over MQTT, Entity reads the &quot;effect&quot; attribute from it.
+Device.ReportEffect publishes to it. NewDevice defaults it to
+&lt;base&gt;/effect/state.
+</td></tr>
+    <tr id="Config.EffectTemplate"><td class="key"><code>EffectTemplate</code></td><td><code>*ha.Template</code></td><td><code>effect_template</code></td><td class="desc"><p>Only in the template
+variant.
+</td></tr>
+    <tr id="Config.EffectValueTemplate"><td class="key"><code>EffectValueTemplate</code></td><td><code>*ha.Template</code></td><td><code>effect_value_template</code></td><td class="desc"><p>Only in the
+basic variant. Only Home Assistant renders templates: with it set, Entity
+skips effect_state_topic when reading state.
+</td></tr>
+    <tr id="Config.EnabledByDefault"><td class="key"><code>EnabledByDefault</code></td><td><code>*bool</code></td><td><code>enabled_by_default</code></td><td class="desc"><p>Default: true
+</td></tr>
+    <tr id="Config.Encoding"><td class="key"><code>Encoding</code></td><td><code>*string</code></td><td><code>encoding</code></td><td class="desc"><p>Default: &quot;utf-8&quot;
+</td></tr>
+    <tr id="Config.EntityCategory"><td class="key"><code>EntityCategory</code></td><td><code>*string</code></td><td><code>entity_category</code></td><td class="desc"><p>Allowed: &quot;config&quot;,
+&quot;diagnostic&quot;.
+</td></tr>
+    <tr id="Config.EntityPicture"><td class="key"><code>EntityPicture</code></td><td><code>*string</code></td><td><code>entity_picture</code></td><td class="desc"><p>An URL to a picture to be
+assigned.
+</td></tr>
+    <tr id="Config.Flash"><td class="key"><code>Flash</code></td><td><code>*bool</code></td><td><code>flash</code></td><td class="desc"><p>Enable the flash feature for this light. Only
+in the json variant.
+<p>Default: true
+</td></tr>
+    <tr id="Config.FlashTimeLong"><td class="key"><code>FlashTimeLong</code></td><td><code>*int</code></td><td><code>flash_time_long</code></td><td class="desc"><p>The duration, in seconds, of
+a &quot;long&quot; flash. Only in the json variant.
+<p>Default: 10
+</td></tr>
+    <tr id="Config.FlashTimeShort"><td class="key"><code>FlashTimeShort</code></td><td><code>*int</code></td><td><code>flash_time_short</code></td><td class="desc"><p>The duration, in seconds,
+of a &quot;short&quot; flash. Only in the json variant.
+<p>Default: 2
+</td></tr>
+    <tr id="Config.GreenTemplate"><td class="key"><code>GreenTemplate</code></td><td><code>*ha.Template</code></td><td><code>green_template</code></td><td class="desc"><p>Only in the template variant.
+</td></tr>
+    <tr id="Config.Group"><td class="key"><code>Group</code></td><td><code>[]string</code></td><td><code>group</code></td><td class="desc"></td></tr>
+    <tr id="Config.HsCommandTemplate"><td class="key"><code>HsCommandTemplate</code></td><td><code>*ha.Template</code></td><td><code>hs_command_template</code></td><td class="desc"><p>Only in the basic
+variant.
+</td></tr>
+    <tr id="Config.HsCommandTopic"><td class="key"><code>HsCommandTopic</code></td><td><code>*string</code></td><td><code>hs_command_topic</code></td><td class="desc"><p>Only in the basic variant.
+The library does not use it: the color subsystems publish compound
+payloads, not offered yet.
+</td></tr>
+    <tr id="Config.HsStateTopic"><td class="key"><code>HsStateTopic</code></td><td><code>*string</code></td><td><code>hs_state_topic</code></td><td class="desc"><p>Only in the basic variant. The
+library does not use it: the color subsystems publish compound payloads,
+not offered yet.
+</td></tr>
+    <tr id="Config.HsValueTemplate"><td class="key"><code>HsValueTemplate</code></td><td><code>*ha.Template</code></td><td><code>hs_value_template</code></td><td class="desc"><p>Only in the basic
+variant.
+</td></tr>
+    <tr id="Config.Icon"><td class="key"><code>Icon</code></td><td><code>*ha.Icon</code></td><td><code>icon</code></td><td class="desc"></td></tr>
+    <tr id="Config.JsonAttributesTemplate"><td class="key"><code>JsonAttributesTemplate</code></td><td><code>*ha.Template</code></td><td><code>json_attributes_template</code></td><td class="desc"></td></tr>
+    <tr id="Config.JsonAttributesTopic"><td class="key"><code>JsonAttributesTopic</code></td><td><code>*string</code></td><td><code>json_attributes_topic</code></td><td class="desc"><p>The library does
+not use it: extra attributes in a JSON document, which is not offered yet.
+</td></tr>
+    <tr id="Config.MaxKelvin"><td class="key"><code>MaxKelvin</code></td><td><code>*int</code></td><td><code>max_kelvin</code></td><td class="desc"><p>The maximum color temperature in
+Kelvin.
+</td></tr>
+    <tr id="Config.MaxMireds"><td class="key"><code>MaxMireds</code></td><td><code>*int</code></td><td><code>max_mireds</code></td><td class="desc"></td></tr>
+    <tr id="Config.MessageExpiryInterval"><td class="key"><code>MessageExpiryInterval</code></td><td><code>*map[string]any</code></td><td><code>message_expiry_interval</code></td><td class="desc"><p>Retention
+time interval for published message.
+</td></tr>
+    <tr id="Config.MinKelvin"><td class="key"><code>MinKelvin</code></td><td><code>*int</code></td><td><code>min_kelvin</code></td><td class="desc"><p>The minimum color temperature in
+Kelvin.
+</td></tr>
+    <tr id="Config.MinMireds"><td class="key"><code>MinMireds</code></td><td><code>*int</code></td><td><code>min_mireds</code></td><td class="desc"></td></tr>
+    <tr id="Config.Name"><td class="key"><code>Name</code></td><td><code>*string</code></td><td><code>name</code></td><td class="desc"></td></tr>
+    <tr id="Config.OnCommandType"><td class="key"><code>OnCommandType</code></td><td><code>*string</code></td><td><code>on_command_type</code></td><td class="desc"><p>Defines when the payload
+&quot;on&quot; is sent. Using &quot;Last&quot; (the default) will send any style (brightness,
+color, etc) topics first and then a payload &quot;on&quot; to the command topic.
+Using &quot;First&quot; will send the payload &quot;on&quot; and then any style topics. Using
+&quot;Brightness&quot; will only send brightness commands instead of the payload &quot;on&quot;
+to turn the light on. Only in the basic variant. Allowed: &quot;first&quot;, &quot;last&quot;,
+&quot;brightness&quot;.
+<p>Default: &quot;last&quot;
+</td></tr>
+    <tr id="Config.Optimistic"><td class="key"><code>Optimistic</code></td><td><code>*bool</code></td><td><code>optimistic</code></td><td class="desc"><p>Default: false
+</td></tr>
+    <tr id="Config.Origin"><td class="key"><code>Origin</code></td><td><code>*ha.DeviceOrigin</code></td><td><code>origin</code></td><td class="desc"></td></tr>
+    <tr id="Config.PayloadAvailable"><td class="key"><code>PayloadAvailable</code></td><td><code>*string</code></td><td><code>payload_available</code></td><td class="desc"><p>The payload that
+indicates the device is available (defaults to &apos;online&apos;).
+<p>Default: &quot;online&quot;
+</td></tr>
+    <tr id="Config.PayloadNotAvailable"><td class="key"><code>PayloadNotAvailable</code></td><td><code>*string</code></td><td><code>payload_not_available</code></td><td class="desc"><p>The payload that
+indicates the device is not available (defaults to &apos;offline&apos;).
+<p>Default: &quot;offline&quot;
+</td></tr>
+    <tr id="Config.PayloadOff"><td class="key"><code>PayloadOff</code></td><td><code>*string</code></td><td><code>payload_off</code></td><td class="desc"><p>The payload that represents the
+&quot;off&quot; state. Only in the basic variant. Entity.TurnOff publishes it. Entity
+compares what state_topic says with it. Device.OnPowerCommand matches the
+received payload against it. Device.ReportState publishes it.
+<p>Default: &quot;OFF&quot;
+</td></tr>
+    <tr id="Config.PayloadOn"><td class="key"><code>PayloadOn</code></td><td><code>*string</code></td><td><code>payload_on</code></td><td class="desc"><p>The payload that represents the &quot;on&quot;
+state. Only in the basic variant. Entity.TurnOn publishes it. Entity
+compares what state_topic says with it. Device.OnPowerCommand matches the
+received payload against it. Device.ReportState publishes it.
+<p>Default: &quot;ON&quot;
+</td></tr>
+    <tr id="Config.Qos"><td class="key"><code>Qos</code></td><td><code>*int</code></td><td><code>qos</code></td><td class="desc"><p>Allowed: 0, 1, 2.
+<p>Default: 0
+</td></tr>
+    <tr id="Config.RedTemplate"><td class="key"><code>RedTemplate</code></td><td><code>*ha.Template</code></td><td><code>red_template</code></td><td class="desc"><p>Only in the template variant.
+</td></tr>
+    <tr id="Config.Retain"><td class="key"><code>Retain</code></td><td><code>*bool</code></td><td><code>retain</code></td><td class="desc"><p>Default: false
+</td></tr>
+    <tr id="Config.RgbCommandTemplate"><td class="key"><code>RgbCommandTemplate</code></td><td><code>*ha.Template</code></td><td><code>rgb_command_template</code></td><td class="desc"><p>Only in the basic
+variant.
+</td></tr>
+    <tr id="Config.RgbCommandTopic"><td class="key"><code>RgbCommandTopic</code></td><td><code>*string</code></td><td><code>rgb_command_topic</code></td><td class="desc"><p>Only in the basic
+variant. The library does not use it: the color subsystems publish compound
+payloads, not offered yet.
+</td></tr>
+    <tr id="Config.RgbStateTopic"><td class="key"><code>RgbStateTopic</code></td><td><code>*string</code></td><td><code>rgb_state_topic</code></td><td class="desc"><p>Only in the basic variant.
+The library does not use it: the color subsystems publish compound
+payloads, not offered yet.
+</td></tr>
+    <tr id="Config.RgbValueTemplate"><td class="key"><code>RgbValueTemplate</code></td><td><code>*ha.Template</code></td><td><code>rgb_value_template</code></td><td class="desc"><p>Only in the basic
+variant.
+</td></tr>
+    <tr id="Config.RgbwCommandTemplate"><td class="key"><code>RgbwCommandTemplate</code></td><td><code>*ha.Template</code></td><td><code>rgbw_command_template</code></td><td class="desc"><p>Only in the
+basic variant.
+</td></tr>
+    <tr id="Config.RgbwCommandTopic"><td class="key"><code>RgbwCommandTopic</code></td><td><code>*string</code></td><td><code>rgbw_command_topic</code></td><td class="desc"><p>Only in the basic
+variant. The library does not use it: the color subsystems publish compound
+payloads, not offered yet.
+</td></tr>
+    <tr id="Config.RgbwStateTopic"><td class="key"><code>RgbwStateTopic</code></td><td><code>*string</code></td><td><code>rgbw_state_topic</code></td><td class="desc"><p>Only in the basic variant.
+The library does not use it: the color subsystems publish compound
+payloads, not offered yet.
+</td></tr>
+    <tr id="Config.RgbwValueTemplate"><td class="key"><code>RgbwValueTemplate</code></td><td><code>*ha.Template</code></td><td><code>rgbw_value_template</code></td><td class="desc"><p>Only in the basic
+variant.
+</td></tr>
+    <tr id="Config.RgbwwCommandTemplate"><td class="key"><code>RgbwwCommandTemplate</code></td><td><code>*ha.Template</code></td><td><code>rgbww_command_template</code></td><td class="desc"><p>Only in the
+basic variant.
+</td></tr>
+    <tr id="Config.RgbwwCommandTopic"><td class="key"><code>RgbwwCommandTopic</code></td><td><code>*string</code></td><td><code>rgbww_command_topic</code></td><td class="desc"><p>Only in the basic
+variant. The library does not use it: the color subsystems publish compound
+payloads, not offered yet.
+</td></tr>
+    <tr id="Config.RgbwwStateTopic"><td class="key"><code>RgbwwStateTopic</code></td><td><code>*string</code></td><td><code>rgbww_state_topic</code></td><td class="desc"><p>Only in the basic
+variant. The library does not use it: the color subsystems publish compound
+payloads, not offered yet.
+</td></tr>
+    <tr id="Config.RgbwwValueTemplate"><td class="key"><code>RgbwwValueTemplate</code></td><td><code>*ha.Template</code></td><td><code>rgbww_value_template</code></td><td class="desc"><p>Only in the basic
+variant.
+</td></tr>
+    <tr id="Config.Schema"><td class="key"><code>Schema</code></td><td><code>*string</code></td><td><code>schema</code></td><td class="desc"><p>Allowed: &quot;basic&quot;, &quot;json&quot;, &quot;template&quot;.
+<p>Default: &quot;basic&quot;
+</td></tr>
+    <tr id="Config.StateTemplate"><td class="key"><code>StateTemplate</code></td><td><code>*ha.Template</code></td><td><code>state_template</code></td><td class="desc"><p>Only in the template variant.
+</td></tr>
+    <tr id="Config.StateTopic"><td class="key"><code>StateTopic</code></td><td><code>*string</code></td><td><code>state_topic</code></td><td class="desc"><p>Over MQTT, Entity reads the entity
+state from it. Device.ReportState publishes to it. NewDevice defaults it to
+&lt;base&gt;/state.
+</td></tr>
+    <tr id="Config.StateValueTemplate"><td class="key"><code>StateValueTemplate</code></td><td><code>*ha.Template</code></td><td><code>state_value_template</code></td><td class="desc"><p>Only in the basic
+variant. Only Home Assistant renders templates: with it set, Entity skips
+state_topic when reading state.
+</td></tr>
+    <tr id="Config.SupportedColorModes"><td class="key"><code>SupportedColorModes</code></td><td><code>[]string</code></td><td><code>supported_color_modes</code></td><td class="desc"><p>Only in the json
+variant. Allowed: &quot;brightness&quot;, &quot;color_temp&quot;, &quot;hs&quot;, &quot;onoff&quot;, &quot;rgb&quot;, &quot;rgbw&quot;,
+&quot;rgbww&quot;, &quot;white&quot;, &quot;xy&quot;.
+</td></tr>
+    <tr id="Config.Transition"><td class="key"><code>Transition</code></td><td><code>*bool</code></td><td><code>transition</code></td><td class="desc"><p>Enable the transition feature for
+this light. Only in the json variant.
+<p>Default: true
+</td></tr>
+    <tr id="Config.UniqueId"><td class="key"><code>UniqueId</code></td><td><code>*string</code></td><td><code>unique_id</code></td><td class="desc"></td></tr>
+    <tr id="Config.VisibleByDefault"><td class="key"><code>VisibleByDefault</code></td><td><code>*bool</code></td><td><code>visible_by_default</code></td><td class="desc"><p>Default: true
+</td></tr>
+    <tr id="Config.WhiteCommandTopic"><td class="key"><code>WhiteCommandTopic</code></td><td><code>*string</code></td><td><code>white_command_topic</code></td><td class="desc"><p>Only in the basic
+variant. The library does not use it: the color subsystems publish compound
+payloads, not offered yet.
+</td></tr>
+    <tr id="Config.WhiteScale"><td class="key"><code>WhiteScale</code></td><td><code>*int</code></td><td><code>white_scale</code></td><td class="desc"><p>Defines the maximum white level
+(i.e., 100%) of the maximum. Only in the basic and json variant.
+<p>Default: 255
+</td></tr>
+    <tr id="Config.XyCommandTemplate"><td class="key"><code>XyCommandTemplate</code></td><td><code>*ha.Template</code></td><td><code>xy_command_template</code></td><td class="desc"><p>Only in the basic
+variant.
+</td></tr>
+    <tr id="Config.XyCommandTopic"><td class="key"><code>XyCommandTopic</code></td><td><code>*string</code></td><td><code>xy_command_topic</code></td><td class="desc"><p>Only in the basic variant.
+The library does not use it: the color subsystems publish compound
+payloads, not offered yet.
+</td></tr>
+    <tr id="Config.XyStateTopic"><td class="key"><code>XyStateTopic</code></td><td><code>*string</code></td><td><code>xy_state_topic</code></td><td class="desc"><p>Only in the basic variant. The
+library does not use it: the color subsystems publish compound payloads,
+not offered yet.
+</td></tr>
+    <tr id="Config.XyValueTemplate"><td class="key"><code>XyValueTemplate</code></td><td><code>*ha.Template</code></td><td><code>xy_value_template</code></td><td class="desc"><p>Only in the basic
+variant.
+</td></tr>
+    </tbody>
+  </table></div>
+  <div class="nested">
+<div class="symbol" id="Config.IsMQTTDiscoverySchema">
+  <pre><code>func (*Config) IsMQTTDiscoverySchema()</code></pre>
+  <p>IsMQTTDiscoverySchema marks Config as a discovery payload
+(ha.MQTTDiscoverySchema).
+</div>
+  </div>
+</div>
+    </section>
+  </div>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div>&copy; 2026 Taumatix. Apache-2.0. Built against Home Assistant 2026.11.3. Not affiliated with Home Assistant or the Open Home Foundation; entity descriptions come from Home Assistant core (Apache-2.0).</div>
+    <nav aria-label="Footer">
+      <a href="https://github.com/taumatix/homeassistant-go">Source</a>
+      <a href="https://github.com/taumatix/homeassistant-go/blob/main/UPSTREAM.md">Upstream pins</a>
+      <a href="https://github.com/taumatix/homeassistant-go/blob/main/ROADMAP.md">Roadmap</a>
+      <a href="https://taumatix.dev/">taumatix.dev</a>
+    </nav>
+  </div>
+</footer>
+<script src="/assets/site.js"></script>
+<script src="/assets/docs.js"></script>
+</body>
+</html>

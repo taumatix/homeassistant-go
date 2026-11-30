@@ -1,0 +1,6 @@
+# Pages written by `go generate ./...`: collapsed in reviews, left out of the
+# repository's language statistics.
+docs/entities/** linguist-generated
+docs/guides/** linguist-generated
+docs/index.html linguist-generated
+docs/404.html linguist-generated

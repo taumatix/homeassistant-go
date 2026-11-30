@@ -1,0 +1,807 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>media_player entities · homeassistant-go</title>
+  <meta name="description" content="Go types for Home Assistant&#39;s media_player domain: control over HTTP.">
+  <link rel="canonical" href="https://homeassistant-go.taumatix.dev/entities/media_player/">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <meta property="og:title" content="media_player entities">
+  <meta property="og:image" content="https://taumatix.dev/assets/og.png">
+  <meta property="og:url" content="https://homeassistant-go.taumatix.dev/entities/media_player/">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="/assets/style.css">
+  <link rel="stylesheet" href="/assets/docs.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/">
+      <img src="/assets/logo.png" width="32" height="32" alt="">
+      homeassistant-go <small>by Taumatix</small>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <a href="/guides/">Guides</a>
+      <a href="/entities/" aria-current="true">Entities</a>
+      <a href="https://pkg.go.dev/github.com/taumatix/homeassistant-go">Go reference</a>
+      <a href="https://taumatix.dev/">taumatix.dev</a>
+    </nav>
+    <div class="header-actions">
+      <a class="btn" href="https://github.com/taumatix/homeassistant-go">
+        <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+        GitHub
+      </a>
+      <button class="btn icon-btn" id="theme" type="button" aria-label="Toggle colour theme">
+        <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 1a7 7 0 1 0 0 14V1z"/><circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<main>
+<div class="hero compact"><div class="wrap">
+  <div class="crumbs"><a href="/entities/">Entities</a></div>
+  <h1>media_player</h1>
+  <p class="lede">Go types for Home Assistant&#39;s media_player domain: control over HTTP.</p>
+  <div class="tags">
+    <span class="tag">Control: HTTP</span>
+  </div>
+  <div class="install-chip mono">import "github.com/taumatix/homeassistant-go/domains/mediaplayer"</div>
+  <div class="pill-links">
+    <a class="btn" href="https://www.home-assistant.io/integrations/media_player/">Home Assistant: Integration &#8599;</a><a class="btn" href="https://contributors.home-assistant.io/core/entities/media-player/">Home Assistant: Entity model (developers) &#8599;</a>
+    <a class="btn" href="https://pkg.go.dev/github.com/taumatix/homeassistant-go/domains/mediaplayer">pkg.go.dev &#8599;</a>
+  </div>
+</div></div>
+<div class="wrap docs">
+<aside class="side" aria-label="Documentation">
+  <details open>
+    <summary>Guides</summary>
+    <ul>
+      <li><a href="/guides/getting-started/">Getting started</a></li>
+      <li><a href="/guides/control/">Control entities</a></li>
+      <li><a href="/guides/devices/">Serve your own devices</a></li>
+      <li><a href="/guides/discovery/">MQTT discovery</a></li>
+      <li><a href="/guides/rest-websocket/">REST and WebSocket</a></li>
+      <li><a href="/guides/operating/">Running in production</a></li>
+      <li><a href="/guides/testing/">Testing your code</a></li>
+    </ul>
+  </details>
+  <details open>
+    <summary>Entities</summary>
+    <ul>
+      <li><a href="/entities/ai_task/">ai_task</a></li>
+      <li><a href="/entities/air_quality/">air_quality</a></li>
+      <li><a href="/entities/alarm_control_panel/">alarm_control_panel</a></li>
+      <li><a href="/entities/assist_satellite/">assist_satellite</a></li>
+      <li><a href="/entities/binary_sensor/">binary_sensor</a></li>
+      <li><a href="/entities/button/">button</a></li>
+      <li><a href="/entities/calendar/">calendar</a></li>
+      <li><a href="/entities/camera/">camera</a></li>
+      <li><a href="/entities/climate/">climate</a></li>
+      <li><a href="/entities/conversation/">conversation</a></li>
+      <li><a href="/entities/cover/">cover</a></li>
+      <li><a href="/entities/date/">date</a></li>
+      <li><a href="/entities/datetime/">datetime</a></li>
+      <li><a href="/entities/device_tracker/">device_tracker</a></li>
+      <li><a href="/entities/device_trigger/">device_trigger</a></li>
+      <li><a href="/entities/event/">event</a></li>
+      <li><a href="/entities/fan/">fan</a></li>
+      <li><a href="/entities/geo_location/">geo_location</a></li>
+      <li><a href="/entities/humidifier/">humidifier</a></li>
+      <li><a href="/entities/image/">image</a></li>
+      <li><a href="/entities/image_processing/">image_processing</a></li>
+      <li><a href="/entities/infrared/">infrared</a></li>
+      <li><a href="/entities/lawn_mower/">lawn_mower</a></li>
+      <li><a href="/entities/light/">light</a></li>
+      <li><a href="/entities/lock/">lock</a></li>
+      <li><a href="/entities/media_player/" aria-current="page">media_player</a></li>
+      <li><a href="/entities/notify/">notify</a></li>
+      <li><a href="/entities/number/">number</a></li>
+      <li><a href="/entities/radio_frequency/">radio_frequency</a></li>
+      <li><a href="/entities/remote/">remote</a></li>
+      <li><a href="/entities/scene/">scene</a></li>
+      <li><a href="/entities/select/">select</a></li>
+      <li><a href="/entities/sensor/">sensor</a></li>
+      <li><a href="/entities/siren/">siren</a></li>
+      <li><a href="/entities/stt/">stt</a></li>
+      <li><a href="/entities/switch/">switch</a></li>
+      <li><a href="/entities/tag/">tag</a></li>
+      <li><a href="/entities/text/">text</a></li>
+      <li><a href="/entities/time/">time</a></li>
+      <li><a href="/entities/todo/">todo</a></li>
+      <li><a href="/entities/tts/">tts</a></li>
+      <li><a href="/entities/update/">update</a></li>
+      <li><a href="/entities/vacuum/">vacuum</a></li>
+      <li><a href="/entities/valve/">valve</a></li>
+      <li><a href="/entities/wake_word/">wake_word</a></li>
+      <li><a href="/entities/water_heater/">water_heater</a></li>
+      <li><a href="/entities/weather/">weather</a></li>
+    </ul>
+  </details>
+</aside>
+  <div class="content">
+    <nav class="toc" aria-label="On this page">
+      <a href="#overview">Overview</a>
+      <a href="#commands">Commands</a>
+      <a href="#control">Control</a><a href="#state">State and values</a>
+    </nav>
+    <section id="overview">
+      <h2>Overview</h2>
+      <p>Package mediaplayer is Home Assistant&apos;s media_player domain: its types.
+<p>Entity controls one media_player entity over HTTP.
+<p>No method for media_player.browse_media and media_player.search_media,
+which only answer with data: call api.Client.CallServiceForResponse.
+<p>Home Assistant documents the domain here:
+<p>Integration: <a href="https://www.home-assistant.io/integrations/media_player/">https://www.home-assistant.io/integrations/media_player/</a>
+<p>Entity model (developers):
+<a href="https://contributors.home-assistant.io/core/entities/media-player/">https://contributors.home-assistant.io/core/entities/media-player/</a>
+      <h4>Control</h4><pre><code>// client is an *api.Client
+target := mediaplayer.Get(client, &#34;my_media_player&#34;)
+state, err := target.State(ctx)
+err = target.ClearPlaylist(ctx)</code></pre>
+    </section>
+    <section id="commands">
+      <h2>Commands</h2>
+      <p>What each <code>Entity</code> method does on each transport. Home Assistant has no MQTT discovery for this domain.</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Method</th><th>Over HTTP, calls</th></tr></thead>
+        <tbody>
+        <tr>
+          <td><a href="#Entity.ClearPlaylist"><code>ClearPlaylist</code></a></td>
+          <td><code>media_player.clear_playlist</code></td>
+        </tr><tr>
+          <td><a href="#Entity.Join"><code>Join</code></a></td>
+          <td><code>media_player.join</code></td>
+        </tr><tr>
+          <td><a href="#Entity.MediaNextTrack"><code>MediaNextTrack</code></a></td>
+          <td><code>media_player.media_next_track</code></td>
+        </tr><tr>
+          <td><a href="#Entity.MediaPause"><code>MediaPause</code></a></td>
+          <td><code>media_player.media_pause</code></td>
+        </tr><tr>
+          <td><a href="#Entity.MediaPlay"><code>MediaPlay</code></a></td>
+          <td><code>media_player.media_play</code></td>
+        </tr><tr>
+          <td><a href="#Entity.MediaPlayPause"><code>MediaPlayPause</code></a></td>
+          <td><code>media_player.media_play_pause</code></td>
+        </tr><tr>
+          <td><a href="#Entity.MediaPreviousTrack"><code>MediaPreviousTrack</code></a></td>
+          <td><code>media_player.media_previous_track</code></td>
+        </tr><tr>
+          <td><a href="#Entity.MediaSeek"><code>MediaSeek</code></a></td>
+          <td><code>media_player.media_seek</code></td>
+        </tr><tr>
+          <td><a href="#Entity.MediaStop"><code>MediaStop</code></a></td>
+          <td><code>media_player.media_stop</code></td>
+        </tr><tr>
+          <td><a href="#Entity.PlayMedia"><code>PlayMedia</code></a></td>
+          <td><code>media_player.play_media</code></td>
+        </tr><tr>
+          <td><a href="#Entity.RepeatSet"><code>RepeatSet</code></a></td>
+          <td><code>media_player.repeat_set</code></td>
+        </tr><tr>
+          <td><a href="#Entity.SelectSoundMode"><code>SelectSoundMode</code></a></td>
+          <td><code>media_player.select_sound_mode</code></td>
+        </tr><tr>
+          <td><a href="#Entity.SelectSource"><code>SelectSource</code></a></td>
+          <td><code>media_player.select_source</code></td>
+        </tr><tr>
+          <td><a href="#Entity.ShuffleSet"><code>ShuffleSet</code></a></td>
+          <td><code>media_player.shuffle_set</code></td>
+        </tr><tr>
+          <td><a href="#Entity.Toggle"><code>Toggle</code></a></td>
+          <td><code>media_player.toggle</code></td>
+        </tr><tr>
+          <td><a href="#Entity.TurnOff"><code>TurnOff</code></a></td>
+          <td><code>media_player.turn_off</code></td>
+        </tr><tr>
+          <td><a href="#Entity.TurnOn"><code>TurnOn</code></a></td>
+          <td><code>media_player.turn_on</code></td>
+        </tr><tr>
+          <td><a href="#Entity.Unjoin"><code>Unjoin</code></a></td>
+          <td><code>media_player.unjoin</code></td>
+        </tr><tr>
+          <td><a href="#Entity.VolumeDown"><code>VolumeDown</code></a></td>
+          <td><code>media_player.volume_down</code></td>
+        </tr><tr>
+          <td><a href="#Entity.VolumeMute"><code>VolumeMute</code></a></td>
+          <td><code>media_player.volume_mute</code></td>
+        </tr><tr>
+          <td><a href="#Entity.VolumeSet"><code>VolumeSet</code></a></td>
+          <td><code>media_player.volume_set</code></td>
+        </tr><tr>
+          <td><a href="#Entity.VolumeUp"><code>VolumeUp</code></a></td>
+          <td><code>media_player.volume_up</code></td>
+        </tr>
+        </tbody>
+      </table></div>
+      <h3>Services without a method</h3>
+      <p>Call these with <a href="/guides/rest-websocket/">the REST or WebSocket client</a>.</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Service</th><th>Why</th></tr></thead>
+        <tbody>
+        <tr><td><code>media_player.browse_media</code></td><td class="desc">it only answers with data</td></tr><tr><td><code>media_player.search_media</code></td><td class="desc">it only answers with data</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+    <section id="control">
+      <h2>Control</h2>
+<div class="symbol" id="Entity">
+  <pre><code>type Entity struct</code></pre>
+  <p>Entity controls one media_player entity over HTTP (api.Client). State and
+Subscribe come from the embedded Handle.
+  <p>Embeds <a href="https://pkg.go.dev/github.com/taumatix/homeassistant-go/entity#Handle"><code>entity.Handle[Attributes]</code></a>, whose methods it has too.</p>
+  <div class="nested">
+<div class="symbol" id="Get">
+  <pre><code>func Get(transport entity.Transport, id string) *Entity</code></pre>
+  <p>Get returns the media_player entity with the given id: an entity id over HTTP
+(the &quot;media_player.&quot; prefix may be omitted). It does no I/O.
+</div>
+<div class="symbol" id="List">
+  <pre><code>func List(ctx context.Context, transport entity.Transport) ([]*Entity, error)</code></pre>
+  <p>List returns every media_player entity the transport can see.
+</div>
+<div class="symbol" id="Entity.ClearPlaylist">
+  <pre><code>func (e *Entity) ClearPlaylist(ctx context.Context) error</code></pre>
+  <p>ClearPlaylist calls media_player.clear_playlist. It has no MQTT equivalent.
+Core describes the service: Removes all items from a media player&apos;s
+playlist.
+</div>
+<div class="symbol" id="Entity.Join">
+  <pre><code>func (e *Entity) Join(ctx context.Context, options ...entity.ServiceOption) error</code></pre>
+  <p>Join calls media_player.join. It has no MQTT equivalent. Core describes the
+service: Groups media players together for synchronous playback. Only works
+on supported multiroom audio systems.
+</div>
+<div class="symbol" id="Entity.MediaNextTrack">
+  <pre><code>func (e *Entity) MediaNextTrack(ctx context.Context) error</code></pre>
+  <p>MediaNextTrack calls media_player.media_next_track. It has no MQTT
+equivalent. Core describes the service: Selects the next track on a media
+player.
+</div>
+<div class="symbol" id="Entity.MediaPause">
+  <pre><code>func (e *Entity) MediaPause(ctx context.Context) error</code></pre>
+  <p>MediaPause calls media_player.media_pause. It has no MQTT equivalent. Core
+describes the service: Pauses playback on a media player.
+</div>
+<div class="symbol" id="Entity.MediaPlay">
+  <pre><code>func (e *Entity) MediaPlay(ctx context.Context) error</code></pre>
+  <p>MediaPlay calls media_player.media_play. It has no MQTT equivalent. Core
+describes the service: Starts playback on a media player.
+</div>
+<div class="symbol" id="Entity.MediaPlayPause">
+  <pre><code>func (e *Entity) MediaPlayPause(ctx context.Context) error</code></pre>
+  <p>MediaPlayPause calls media_player.media_play_pause. It has no MQTT
+equivalent. Core describes the service: Toggles play/pause on a media
+player.
+</div>
+<div class="symbol" id="Entity.MediaPreviousTrack">
+  <pre><code>func (e *Entity) MediaPreviousTrack(ctx context.Context) error</code></pre>
+  <p>MediaPreviousTrack calls media_player.media_previous_track. It has no MQTT
+equivalent. Core describes the service: Selects the previous track on a
+media player.
+</div>
+<div class="symbol" id="Entity.MediaSeek">
+  <pre><code>func (e *Entity) MediaSeek(ctx context.Context, options ...entity.ServiceOption) error</code></pre>
+  <p>MediaSeek calls media_player.media_seek. It has no MQTT equivalent. Core
+describes the service: Allows you to go to a different part of the media
+that is currently playing on a media player.
+</div>
+<div class="symbol" id="Entity.MediaStop">
+  <pre><code>func (e *Entity) MediaStop(ctx context.Context) error</code></pre>
+  <p>MediaStop calls media_player.media_stop. It has no MQTT equivalent. Core
+describes the service: Stops playback on a media player.
+</div>
+<div class="symbol" id="Entity.PlayMedia">
+  <pre><code>func (e *Entity) PlayMedia(ctx context.Context, options ...entity.ServiceOption) error</code></pre>
+  <p>PlayMedia calls media_player.play_media. It has no MQTT equivalent. Core
+describes the service: Starts playing specified media on a media player.
+</div>
+<div class="symbol" id="Entity.RepeatSet">
+  <pre><code>func (e *Entity) RepeatSet(ctx context.Context, options ...entity.ServiceOption) error</code></pre>
+  <p>RepeatSet calls media_player.repeat_set. It has no MQTT equivalent. Core
+describes the service: Sets the repeat mode of a media player.
+</div>
+<div class="symbol" id="Entity.SelectSoundMode">
+  <pre><code>func (e *Entity) SelectSoundMode(ctx context.Context, options ...entity.ServiceOption) error</code></pre>
+  <p>SelectSoundMode calls media_player.select_sound_mode. It has no MQTT
+equivalent. Core describes the service: Selects a specific sound mode of a
+media player.
+</div>
+<div class="symbol" id="Entity.SelectSource">
+  <pre><code>func (e *Entity) SelectSource(ctx context.Context, options ...entity.ServiceOption) error</code></pre>
+  <p>SelectSource calls media_player.select_source. It has no MQTT equivalent.
+Core describes the service: Sends a media player the command to change the
+input source.
+</div>
+<div class="symbol" id="Entity.ShuffleSet">
+  <pre><code>func (e *Entity) ShuffleSet(ctx context.Context, options ...entity.ServiceOption) error</code></pre>
+  <p>ShuffleSet calls media_player.shuffle_set. It has no MQTT equivalent. Core
+describes the service: Enables or disables the shuffle mode of a media
+player.
+</div>
+<div class="symbol" id="Entity.Toggle">
+  <pre><code>func (e *Entity) Toggle(ctx context.Context) error</code></pre>
+  <p>Toggle calls media_player.toggle. It has no MQTT equivalent. Core describes
+the service: Toggles a media player on/off.
+</div>
+<div class="symbol" id="Entity.TurnOff">
+  <pre><code>func (e *Entity) TurnOff(ctx context.Context) error</code></pre>
+  <p>TurnOff calls media_player.turn_off. It has no MQTT equivalent. Core
+describes the service: Turns off the power of a media player.
+</div>
+<div class="symbol" id="Entity.TurnOn">
+  <pre><code>func (e *Entity) TurnOn(ctx context.Context) error</code></pre>
+  <p>TurnOn calls media_player.turn_on. It has no MQTT equivalent. Core
+describes the service: Turns on the power of a media player.
+</div>
+<div class="symbol" id="Entity.Unjoin">
+  <pre><code>func (e *Entity) Unjoin(ctx context.Context) error</code></pre>
+  <p>Unjoin calls media_player.unjoin. It has no MQTT equivalent. Core describes
+the service: Removes a media player from a group. Only works on platforms
+which support player groups.
+</div>
+<div class="symbol" id="Entity.VolumeDown">
+  <pre><code>func (e *Entity) VolumeDown(ctx context.Context) error</code></pre>
+  <p>VolumeDown calls media_player.volume_down. It has no MQTT equivalent. Core
+describes the service: Turns down the volume of a media player.
+</div>
+<div class="symbol" id="Entity.VolumeMute">
+  <pre><code>func (e *Entity) VolumeMute(ctx context.Context, options ...entity.ServiceOption) error</code></pre>
+  <p>VolumeMute calls media_player.volume_mute. It has no MQTT equivalent. Core
+describes the service: Mutes or unmutes a media player.
+</div>
+<div class="symbol" id="Entity.VolumeSet">
+  <pre><code>func (e *Entity) VolumeSet(ctx context.Context, options ...entity.ServiceOption) error</code></pre>
+  <p>VolumeSet calls media_player.volume_set. It has no MQTT equivalent. Core
+describes the service: Sets the volume level of a media player.
+</div>
+<div class="symbol" id="Entity.VolumeUp">
+  <pre><code>func (e *Entity) VolumeUp(ctx context.Context) error</code></pre>
+  <p>VolumeUp calls media_player.volume_up. It has no MQTT equivalent. Core
+describes the service: Turns up the volume of a media player.
+</div>
+  </div>
+</div>
+<div class="symbol" id="State">
+  <pre><code>type State = entity.State[Attributes]</code></pre>
+  <p>State is a snapshot of one media_player entity.
+</div>
+<div class="symbol" id="Announce">
+  <pre><code>func Announce(value bool) entity.ServiceOption</code></pre>
+  <p>Announce sets the &quot;announce&quot; service data field.
+</div>
+<div class="symbol" id="Enqueue">
+  <pre><code>func Enqueue(value string) entity.ServiceOption</code></pre>
+  <p>Enqueue sets the &quot;enqueue&quot; service data field.
+</div>
+<div class="symbol" id="GroupMembers">
+  <pre><code>func GroupMembers(value []string) entity.ServiceOption</code></pre>
+  <p>GroupMembers sets the &quot;group_members&quot; service data field.
+</div>
+<div class="symbol" id="IsVolumeMuted">
+  <pre><code>func IsVolumeMuted(value bool) entity.ServiceOption</code></pre>
+  <p>IsVolumeMuted sets the &quot;is_volume_muted&quot; service data field.
+</div>
+<div class="symbol" id="Media">
+  <pre><code>func Media(value map[string]any) entity.ServiceOption</code></pre>
+  <p>Media sets the &quot;media&quot; service data field.
+</div>
+<div class="symbol" id="Repeat">
+  <pre><code>func Repeat(value string) entity.ServiceOption</code></pre>
+  <p>Repeat sets the &quot;repeat&quot; service data field.
+</div>
+<div class="symbol" id="SeekPosition">
+  <pre><code>func SeekPosition(value float64) entity.ServiceOption</code></pre>
+  <p>SeekPosition sets the &quot;seek_position&quot; service data field.
+</div>
+<div class="symbol" id="Shuffle">
+  <pre><code>func Shuffle(value bool) entity.ServiceOption</code></pre>
+  <p>Shuffle sets the &quot;shuffle&quot; service data field.
+</div>
+<div class="symbol" id="SoundMode">
+  <pre><code>func SoundMode(value string) entity.ServiceOption</code></pre>
+  <p>SoundMode sets the &quot;sound_mode&quot; service data field.
+</div>
+<div class="symbol" id="Source">
+  <pre><code>func Source(value string) entity.ServiceOption</code></pre>
+  <p>Source sets the &quot;source&quot; service data field.
+</div>
+<div class="symbol" id="VolumeLevel">
+  <pre><code>func VolumeLevel(value float64) entity.ServiceOption</code></pre>
+  <p>VolumeLevel sets the &quot;volume_level&quot; service data field.
+</div>
+    </section>
+    <section id="state">
+      <h2>State and values</h2>
+<div class="symbol" id="Attributes">
+  <pre><code>type Attributes struct</code></pre>
+  <p>Attributes are the state attributes of a media_player entity, under the
+names Home Assistant publishes them with.
+<p>See: <a href="https://www.home-assistant.io/integrations/media_player/">https://www.home-assistant.io/integrations/media_player/</a>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Field</th><th>Type</th><th>Wire key</th><th>Description</th></tr></thead>
+    <tbody>
+    <tr id="Attributes.AppId"><td class="key"><code>AppId</code></td><td><code>*string</code></td><td><code>app_id</code></td><td class="desc"><p>App ID.
+</td></tr>
+    <tr id="Attributes.AppName"><td class="key"><code>AppName</code></td><td><code>*string</code></td><td><code>app_name</code></td><td class="desc"><p>App.
+</td></tr>
+    <tr id="Attributes.DeviceClass"><td class="key"><code>DeviceClass</code></td><td><code>*DeviceClass</code></td><td><code>device_class</code></td><td class="desc"></td></tr>
+    <tr id="Attributes.MediaImageLocal"><td class="key"><code>MediaImageLocal</code></td><td><code>*string</code></td><td><code>entity_picture_local</code></td><td class="desc"><p>Local accessible
+entity picture.
+</td></tr>
+    <tr id="Attributes.GroupMembers"><td class="key"><code>GroupMembers</code></td><td><code>*[]string</code></td><td><code>group_members</code></td><td class="desc"></td></tr>
+    <tr id="Attributes.IsVolumeMuted"><td class="key"><code>IsVolumeMuted</code></td><td><code>*bool</code></td><td><code>is_volume_muted</code></td><td class="desc"><p>Muted.
+</td></tr>
+    <tr id="Attributes.MediaAlbumArtist"><td class="key"><code>MediaAlbumArtist</code></td><td><code>*string</code></td><td><code>media_album_artist</code></td><td class="desc"><p>Album artist.
+</td></tr>
+    <tr id="Attributes.MediaAlbumName"><td class="key"><code>MediaAlbumName</code></td><td><code>*string</code></td><td><code>media_album_name</code></td><td class="desc"><p>Album.
+</td></tr>
+    <tr id="Attributes.MediaArtist"><td class="key"><code>MediaArtist</code></td><td><code>*string</code></td><td><code>media_artist</code></td><td class="desc"><p>Artist.
+</td></tr>
+    <tr id="Attributes.MediaChannel"><td class="key"><code>MediaChannel</code></td><td><code>*string</code></td><td><code>media_channel</code></td><td class="desc"><p>Channel.
+</td></tr>
+    <tr id="Attributes.MediaContentId"><td class="key"><code>MediaContentId</code></td><td><code>*string</code></td><td><code>media_content_id</code></td><td class="desc"><p>Content ID.
+</td></tr>
+    <tr id="Attributes.MediaContentType"><td class="key"><code>MediaContentType</code></td><td><code>*string</code></td><td><code>media_content_type</code></td><td class="desc"><p>Content type.
+</td></tr>
+    <tr id="Attributes.MediaDuration"><td class="key"><code>MediaDuration</code></td><td><code>*int</code></td><td><code>media_duration</code></td><td class="desc"><p>Duration.
+</td></tr>
+    <tr id="Attributes.MediaEpisode"><td class="key"><code>MediaEpisode</code></td><td><code>*string</code></td><td><code>media_episode</code></td><td class="desc"><p>Episode.
+</td></tr>
+    <tr id="Attributes.MediaPlaylist"><td class="key"><code>MediaPlaylist</code></td><td><code>*string</code></td><td><code>media_playlist</code></td><td class="desc"><p>Playlist.
+</td></tr>
+    <tr id="Attributes.MediaPosition"><td class="key"><code>MediaPosition</code></td><td><code>*int</code></td><td><code>media_position</code></td><td class="desc"><p>Position.
+</td></tr>
+    <tr id="Attributes.MediaPositionUpdatedAt"><td class="key"><code>MediaPositionUpdatedAt</code></td><td><code>*ha.DateTime</code></td><td><code>media_position_updated_at</code></td><td class="desc"><p>Position updated.
+</td></tr>
+    <tr id="Attributes.MediaSeason"><td class="key"><code>MediaSeason</code></td><td><code>*string</code></td><td><code>media_season</code></td><td class="desc"><p>Season.
+</td></tr>
+    <tr id="Attributes.MediaSeriesTitle"><td class="key"><code>MediaSeriesTitle</code></td><td><code>*string</code></td><td><code>media_series_title</code></td><td class="desc"><p>Series.
+</td></tr>
+    <tr id="Attributes.MediaTitle"><td class="key"><code>MediaTitle</code></td><td><code>*string</code></td><td><code>media_title</code></td><td class="desc"><p>Title.
+</td></tr>
+    <tr id="Attributes.MediaTrack"><td class="key"><code>MediaTrack</code></td><td><code>*int</code></td><td><code>media_track</code></td><td class="desc"><p>Track.
+</td></tr>
+    <tr id="Attributes.Repeat"><td class="key"><code>Repeat</code></td><td><code>*string</code></td><td><code>repeat</code></td><td class="desc"><p>Repeat.
+</td></tr>
+    <tr id="Attributes.Shuffle"><td class="key"><code>Shuffle</code></td><td><code>*bool</code></td><td><code>shuffle</code></td><td class="desc"><p>Shuffle.
+</td></tr>
+    <tr id="Attributes.SoundMode"><td class="key"><code>SoundMode</code></td><td><code>*string</code></td><td><code>sound_mode</code></td><td class="desc"><p>Sound mode.
+</td></tr>
+    <tr id="Attributes.SoundModeList"><td class="key"><code>SoundModeList</code></td><td><code>*[]string</code></td><td><code>sound_mode_list</code></td><td class="desc"><p>Available sound modes.
+</td></tr>
+    <tr id="Attributes.Source"><td class="key"><code>Source</code></td><td><code>*string</code></td><td><code>source</code></td><td class="desc"><p>Source.
+</td></tr>
+    <tr id="Attributes.SourceList"><td class="key"><code>SourceList</code></td><td><code>*[]string</code></td><td><code>source_list</code></td><td class="desc"><p>Available sources.
+</td></tr>
+    <tr id="Attributes.SupportedFeatures"><td class="key"><code>SupportedFeatures</code></td><td><code>Feature</code></td><td><code>supported_features</code></td><td class="desc"><p>A set of Feature
+flags.
+</td></tr>
+    <tr id="Attributes.VolumeLevel"><td class="key"><code>VolumeLevel</code></td><td><code>*float64</code></td><td><code>volume_level</code></td><td class="desc"><p>Volume.
+</td></tr>
+    </tbody>
+  </table></div>
+</div>
+<div class="symbol" id="DeviceClass">
+  <h3><code>DeviceClass</code></h3>
+  <pre><code>type DeviceClass string</code></pre>
+  <p>DeviceClass is core&apos;s MediaPlayerDeviceClass.
+  <div class="table-wrap"><table>
+    <thead><tr><th>Constant</th><th>Value</th></tr></thead>
+    <tbody>
+    <tr id="DeviceClassUnknown"><td><code>DeviceClassUnknown</code></td><td><code>&#34;Unknown&#34;</code></td></tr>
+    <tr id="DeviceClassTv"><td><code>DeviceClassTv</code></td><td><code>&#34;tv&#34;</code></td></tr>
+    <tr id="DeviceClassSpeaker"><td><code>DeviceClassSpeaker</code></td><td><code>&#34;speaker&#34;</code></td></tr>
+    <tr id="DeviceClassReceiver"><td><code>DeviceClassReceiver</code></td><td><code>&#34;receiver&#34;</code></td></tr>
+    <tr id="DeviceClassProjector"><td><code>DeviceClassProjector</code></td><td><code>&#34;projector&#34;</code></td></tr>
+    </tbody>
+  </table></div>
+  <div class="nested">
+<div class="symbol" id="DeviceClassFromString">
+  <pre><code>func DeviceClassFromString(s string) DeviceClass</code></pre>
+  <p>DeviceClassFromString returns the DeviceClass spelled s, by its value or by the
+name of core&apos;s member, and DeviceClassUnknown for anything else.
+</div>
+<div class="symbol" id="DeviceClass.UnmarshalJSON">
+  <pre><code>func (v *DeviceClass) UnmarshalJSON(data []byte) error</code></pre>
+  <p>UnmarshalJSON reads any spelling DeviceClassFromString accepts.
+</div>
+  </div>
+</div>
+<div class="symbol" id="Feature">
+  <h3><code>Feature</code></h3>
+  <pre><code>type Feature uint64</code></pre>
+  <p>Feature is a set of media_player supported features, with the values of
+core&apos;s MediaPlayerEntityFeature:
+the supported_features attribute decodes into it.
+  <div class="table-wrap"><table>
+    <thead><tr><th>Constant</th><th>Value</th></tr></thead>
+    <tbody>
+    <tr id="FeatureUnknown"><td><code>FeatureUnknown</code></td><td><code>0</code></td></tr>
+    <tr id="FeaturePause"><td><code>FeaturePause</code></td><td><code>1 &lt;&lt; 0</code></td></tr>
+    <tr id="FeatureSeek"><td><code>FeatureSeek</code></td><td><code>1 &lt;&lt; 1</code></td></tr>
+    <tr id="FeatureVolumeSet"><td><code>FeatureVolumeSet</code></td><td><code>1 &lt;&lt; 2</code></td></tr>
+    <tr id="FeatureVolumeMute"><td><code>FeatureVolumeMute</code></td><td><code>1 &lt;&lt; 3</code></td></tr>
+    <tr id="FeaturePreviousTrack"><td><code>FeaturePreviousTrack</code></td><td><code>1 &lt;&lt; 4</code></td></tr>
+    <tr id="FeatureNextTrack"><td><code>FeatureNextTrack</code></td><td><code>1 &lt;&lt; 5</code></td></tr>
+    <tr id="FeatureTurnOn"><td><code>FeatureTurnOn</code></td><td><code>1 &lt;&lt; 7</code></td></tr>
+    <tr id="FeatureTurnOff"><td><code>FeatureTurnOff</code></td><td><code>1 &lt;&lt; 8</code></td></tr>
+    <tr id="FeaturePlayMedia"><td><code>FeaturePlayMedia</code></td><td><code>1 &lt;&lt; 9</code></td></tr>
+    <tr id="FeatureVolumeStep"><td><code>FeatureVolumeStep</code></td><td><code>1 &lt;&lt; 10</code></td></tr>
+    <tr id="FeatureSelectSource"><td><code>FeatureSelectSource</code></td><td><code>1 &lt;&lt; 11</code></td></tr>
+    <tr id="FeatureStop"><td><code>FeatureStop</code></td><td><code>1 &lt;&lt; 12</code></td></tr>
+    <tr id="FeatureClearPlaylist"><td><code>FeatureClearPlaylist</code></td><td><code>1 &lt;&lt; 13</code></td></tr>
+    <tr id="FeaturePlay"><td><code>FeaturePlay</code></td><td><code>1 &lt;&lt; 14</code></td></tr>
+    <tr id="FeatureShuffleSet"><td><code>FeatureShuffleSet</code></td><td><code>1 &lt;&lt; 15</code></td></tr>
+    <tr id="FeatureSelectSoundMode"><td><code>FeatureSelectSoundMode</code></td><td><code>1 &lt;&lt; 16</code></td></tr>
+    <tr id="FeatureBrowseMedia"><td><code>FeatureBrowseMedia</code></td><td><code>1 &lt;&lt; 17</code></td></tr>
+    <tr id="FeatureRepeatSet"><td><code>FeatureRepeatSet</code></td><td><code>1 &lt;&lt; 18</code></td></tr>
+    <tr id="FeatureGrouping"><td><code>FeatureGrouping</code></td><td><code>1 &lt;&lt; 19</code></td></tr>
+    <tr id="FeatureMediaAnnounce"><td><code>FeatureMediaAnnounce</code></td><td><code>1 &lt;&lt; 20</code></td></tr>
+    <tr id="FeatureMediaEnqueue"><td><code>FeatureMediaEnqueue</code></td><td><code>1 &lt;&lt; 21</code></td></tr>
+    <tr id="FeatureSearchMedia"><td><code>FeatureSearchMedia</code></td><td><code>1 &lt;&lt; 22</code></td></tr>
+    </tbody>
+  </table></div>
+  <div class="nested">
+<div class="symbol" id="FeatureFromString">
+  <pre><code>func FeatureFromString(s string) Feature</code></pre>
+  <p>FeatureFromString returns the Feature spelled s, by its value or by the
+name of core&apos;s member, and FeatureUnknown for anything else.
+</div>
+  </div>
+</div>
+<div class="symbol" id="MediaClass">
+  <h3><code>MediaClass</code></h3>
+  <pre><code>type MediaClass string</code></pre>
+  <p>MediaClass is core&apos;s MediaClass.
+  <div class="table-wrap"><table>
+    <thead><tr><th>Constant</th><th>Value</th></tr></thead>
+    <tbody>
+    <tr id="MediaClassUnknown"><td><code>MediaClassUnknown</code></td><td><code>&#34;Unknown&#34;</code></td></tr>
+    <tr id="MediaClassAlbum"><td><code>MediaClassAlbum</code></td><td><code>&#34;album&#34;</code></td></tr>
+    <tr id="MediaClassApp"><td><code>MediaClassApp</code></td><td><code>&#34;app&#34;</code></td></tr>
+    <tr id="MediaClassArtist"><td><code>MediaClassArtist</code></td><td><code>&#34;artist&#34;</code></td></tr>
+    <tr id="MediaClassChannel"><td><code>MediaClassChannel</code></td><td><code>&#34;channel&#34;</code></td></tr>
+    <tr id="MediaClassComposer"><td><code>MediaClassComposer</code></td><td><code>&#34;composer&#34;</code></td></tr>
+    <tr id="MediaClassContributingArtist"><td><code>MediaClassContributingArtist</code></td><td><code>&#34;contributing_artist&#34;</code></td></tr>
+    <tr id="MediaClassDirectory"><td><code>MediaClassDirectory</code></td><td><code>&#34;directory&#34;</code></td></tr>
+    <tr id="MediaClassEpisode"><td><code>MediaClassEpisode</code></td><td><code>&#34;episode&#34;</code></td></tr>
+    <tr id="MediaClassGame"><td><code>MediaClassGame</code></td><td><code>&#34;game&#34;</code></td></tr>
+    <tr id="MediaClassGenre"><td><code>MediaClassGenre</code></td><td><code>&#34;genre&#34;</code></td></tr>
+    <tr id="MediaClassImage"><td><code>MediaClassImage</code></td><td><code>&#34;image&#34;</code></td></tr>
+    <tr id="MediaClassMovie"><td><code>MediaClassMovie</code></td><td><code>&#34;movie&#34;</code></td></tr>
+    <tr id="MediaClassMusic"><td><code>MediaClassMusic</code></td><td><code>&#34;music&#34;</code></td></tr>
+    <tr id="MediaClassPlaylist"><td><code>MediaClassPlaylist</code></td><td><code>&#34;playlist&#34;</code></td></tr>
+    <tr id="MediaClassPodcast"><td><code>MediaClassPodcast</code></td><td><code>&#34;podcast&#34;</code></td></tr>
+    <tr id="MediaClassSeason"><td><code>MediaClassSeason</code></td><td><code>&#34;season&#34;</code></td></tr>
+    <tr id="MediaClassTrack"><td><code>MediaClassTrack</code></td><td><code>&#34;track&#34;</code></td></tr>
+    <tr id="MediaClassTvShow"><td><code>MediaClassTvShow</code></td><td><code>&#34;tv_show&#34;</code></td></tr>
+    <tr id="MediaClassUrl"><td><code>MediaClassUrl</code></td><td><code>&#34;url&#34;</code></td></tr>
+    <tr id="MediaClassVideo"><td><code>MediaClassVideo</code></td><td><code>&#34;video&#34;</code></td></tr>
+    </tbody>
+  </table></div>
+  <div class="nested">
+<div class="symbol" id="MediaClassFromString">
+  <pre><code>func MediaClassFromString(s string) MediaClass</code></pre>
+  <p>MediaClassFromString returns the MediaClass spelled s, by its value or by the
+name of core&apos;s member, and MediaClassUnknown for anything else.
+</div>
+<div class="symbol" id="MediaClass.UnmarshalJSON">
+  <pre><code>func (v *MediaClass) UnmarshalJSON(data []byte) error</code></pre>
+  <p>UnmarshalJSON reads any spelling MediaClassFromString accepts.
+</div>
+  </div>
+</div>
+<div class="symbol" id="MediaContentType">
+  <h3><code>MediaContentType</code></h3>
+  <pre><code>type MediaContentType string</code></pre>
+  <p>MediaContentType lists the built-in values of the media_content_type
+attribute, as Home Assistant translates them.
+Integrations may use others, which are kept as they are.
+  <div class="table-wrap"><table>
+    <thead><tr><th>Constant</th><th>Value</th></tr></thead>
+    <tbody>
+    <tr id="MediaContentTypeUnknown"><td><code>MediaContentTypeUnknown</code></td><td><code>&#34;Unknown&#34;</code></td></tr>
+    <tr id="MediaContentTypeAlbum"><td><code>MediaContentTypeAlbum</code></td><td><code>&#34;album&#34;</code></td></tr>
+    <tr id="MediaContentTypeApp"><td><code>MediaContentTypeApp</code></td><td><code>&#34;app&#34;</code></td></tr>
+    <tr id="MediaContentTypeArtist"><td><code>MediaContentTypeArtist</code></td><td><code>&#34;artist&#34;</code></td></tr>
+    <tr id="MediaContentTypeChannel"><td><code>MediaContentTypeChannel</code></td><td><code>&#34;channel&#34;</code></td></tr>
+    <tr id="MediaContentTypeChannels"><td><code>MediaContentTypeChannels</code></td><td><code>&#34;channels&#34;</code></td></tr>
+    <tr id="MediaContentTypeComposer"><td><code>MediaContentTypeComposer</code></td><td><code>&#34;composer&#34;</code></td></tr>
+    <tr id="MediaContentTypeContributingArtist"><td><code>MediaContentTypeContributingArtist</code></td><td><code>&#34;contributing_artist&#34;</code></td></tr>
+    <tr id="MediaContentTypeEpisode"><td><code>MediaContentTypeEpisode</code></td><td><code>&#34;episode&#34;</code></td></tr>
+    <tr id="MediaContentTypeGame"><td><code>MediaContentTypeGame</code></td><td><code>&#34;game&#34;</code></td></tr>
+    <tr id="MediaContentTypeGenre"><td><code>MediaContentTypeGenre</code></td><td><code>&#34;genre&#34;</code></td></tr>
+    <tr id="MediaContentTypeImage"><td><code>MediaContentTypeImage</code></td><td><code>&#34;image&#34;</code></td></tr>
+    <tr id="MediaContentTypeMovie"><td><code>MediaContentTypeMovie</code></td><td><code>&#34;movie&#34;</code></td></tr>
+    <tr id="MediaContentTypeMusic"><td><code>MediaContentTypeMusic</code></td><td><code>&#34;music&#34;</code></td></tr>
+    <tr id="MediaContentTypePlaylist"><td><code>MediaContentTypePlaylist</code></td><td><code>&#34;playlist&#34;</code></td></tr>
+    <tr id="MediaContentTypePodcast"><td><code>MediaContentTypePodcast</code></td><td><code>&#34;podcast&#34;</code></td></tr>
+    <tr id="MediaContentTypeSeason"><td><code>MediaContentTypeSeason</code></td><td><code>&#34;season&#34;</code></td></tr>
+    <tr id="MediaContentTypeTrack"><td><code>MediaContentTypeTrack</code></td><td><code>&#34;track&#34;</code></td></tr>
+    <tr id="MediaContentTypeTvshow"><td><code>MediaContentTypeTvshow</code></td><td><code>&#34;tvshow&#34;</code></td></tr>
+    <tr id="MediaContentTypeUrl"><td><code>MediaContentTypeUrl</code></td><td><code>&#34;url&#34;</code></td></tr>
+    <tr id="MediaContentTypeVideo"><td><code>MediaContentTypeVideo</code></td><td><code>&#34;video&#34;</code></td></tr>
+    </tbody>
+  </table></div>
+  <div class="nested">
+<div class="symbol" id="MediaContentTypeFromString">
+  <pre><code>func MediaContentTypeFromString(s string) MediaContentType</code></pre>
+  <p>MediaContentTypeFromString returns s as a MediaContentType.
+</div>
+<div class="symbol" id="MediaContentType.UnmarshalJSON">
+  <pre><code>func (v *MediaContentType) UnmarshalJSON(data []byte) error</code></pre>
+  <p>UnmarshalJSON reads any spelling MediaContentTypeFromString accepts.
+</div>
+  </div>
+</div>
+<div class="symbol" id="MediaPlayerEnqueue">
+  <h3><code>MediaPlayerEnqueue</code></h3>
+  <pre><code>type MediaPlayerEnqueue string</code></pre>
+  <p>MediaPlayerEnqueue is core&apos;s MediaPlayerEnqueue.
+  <div class="table-wrap"><table>
+    <thead><tr><th>Constant</th><th>Value</th></tr></thead>
+    <tbody>
+    <tr id="MediaPlayerEnqueueUnknown"><td><code>MediaPlayerEnqueueUnknown</code></td><td><code>&#34;Unknown&#34;</code></td></tr>
+    <tr id="MediaPlayerEnqueueAdd"><td><code>MediaPlayerEnqueueAdd</code></td><td><code>&#34;add&#34;</code></td></tr>
+    <tr id="MediaPlayerEnqueueNext"><td><code>MediaPlayerEnqueueNext</code></td><td><code>&#34;next&#34;</code></td></tr>
+    <tr id="MediaPlayerEnqueuePlay"><td><code>MediaPlayerEnqueuePlay</code></td><td><code>&#34;play&#34;</code></td></tr>
+    <tr id="MediaPlayerEnqueueReplace"><td><code>MediaPlayerEnqueueReplace</code></td><td><code>&#34;replace&#34;</code></td></tr>
+    </tbody>
+  </table></div>
+  <div class="nested">
+<div class="symbol" id="MediaPlayerEnqueueFromString">
+  <pre><code>func MediaPlayerEnqueueFromString(s string) MediaPlayerEnqueue</code></pre>
+  <p>MediaPlayerEnqueueFromString returns the MediaPlayerEnqueue spelled s, by its value or by the
+name of core&apos;s member, and MediaPlayerEnqueueUnknown for anything else.
+</div>
+<div class="symbol" id="MediaPlayerEnqueue.UnmarshalJSON">
+  <pre><code>func (v *MediaPlayerEnqueue) UnmarshalJSON(data []byte) error</code></pre>
+  <p>UnmarshalJSON reads any spelling MediaPlayerEnqueueFromString accepts.
+</div>
+  </div>
+</div>
+<div class="symbol" id="MediaType">
+  <h3><code>MediaType</code></h3>
+  <pre><code>type MediaType string</code></pre>
+  <p>MediaType is core&apos;s MediaType.
+  <div class="table-wrap"><table>
+    <thead><tr><th>Constant</th><th>Value</th></tr></thead>
+    <tbody>
+    <tr id="MediaTypeUnknown"><td><code>MediaTypeUnknown</code></td><td><code>&#34;Unknown&#34;</code></td></tr>
+    <tr id="MediaTypeAlbum"><td><code>MediaTypeAlbum</code></td><td><code>&#34;album&#34;</code></td></tr>
+    <tr id="MediaTypeApp"><td><code>MediaTypeApp</code></td><td><code>&#34;app&#34;</code></td></tr>
+    <tr id="MediaTypeApps"><td><code>MediaTypeApps</code></td><td><code>&#34;apps&#34;</code></td></tr>
+    <tr id="MediaTypeArtist"><td><code>MediaTypeArtist</code></td><td><code>&#34;artist&#34;</code></td></tr>
+    <tr id="MediaTypeChannel"><td><code>MediaTypeChannel</code></td><td><code>&#34;channel&#34;</code></td></tr>
+    <tr id="MediaTypeChannels"><td><code>MediaTypeChannels</code></td><td><code>&#34;channels&#34;</code></td></tr>
+    <tr id="MediaTypeComposer"><td><code>MediaTypeComposer</code></td><td><code>&#34;composer&#34;</code></td></tr>
+    <tr id="MediaTypeContributingArtist"><td><code>MediaTypeContributingArtist</code></td><td><code>&#34;contributing_artist&#34;</code></td></tr>
+    <tr id="MediaTypeEpisode"><td><code>MediaTypeEpisode</code></td><td><code>&#34;episode&#34;</code></td></tr>
+    <tr id="MediaTypeGame"><td><code>MediaTypeGame</code></td><td><code>&#34;game&#34;</code></td></tr>
+    <tr id="MediaTypeGenre"><td><code>MediaTypeGenre</code></td><td><code>&#34;genre&#34;</code></td></tr>
+    <tr id="MediaTypeImage"><td><code>MediaTypeImage</code></td><td><code>&#34;image&#34;</code></td></tr>
+    <tr id="MediaTypeMovie"><td><code>MediaTypeMovie</code></td><td><code>&#34;movie&#34;</code></td></tr>
+    <tr id="MediaTypeMusic"><td><code>MediaTypeMusic</code></td><td><code>&#34;music&#34;</code></td></tr>
+    <tr id="MediaTypePlaylist"><td><code>MediaTypePlaylist</code></td><td><code>&#34;playlist&#34;</code></td></tr>
+    <tr id="MediaTypePodcast"><td><code>MediaTypePodcast</code></td><td><code>&#34;podcast&#34;</code></td></tr>
+    <tr id="MediaTypeSeason"><td><code>MediaTypeSeason</code></td><td><code>&#34;season&#34;</code></td></tr>
+    <tr id="MediaTypeTrack"><td><code>MediaTypeTrack</code></td><td><code>&#34;track&#34;</code></td></tr>
+    <tr id="MediaTypeTvshow"><td><code>MediaTypeTvshow</code></td><td><code>&#34;tvshow&#34;</code></td></tr>
+    <tr id="MediaTypeUrl"><td><code>MediaTypeUrl</code></td><td><code>&#34;url&#34;</code></td></tr>
+    <tr id="MediaTypeVideo"><td><code>MediaTypeVideo</code></td><td><code>&#34;video&#34;</code></td></tr>
+    </tbody>
+  </table></div>
+  <div class="nested">
+<div class="symbol" id="MediaTypeFromString">
+  <pre><code>func MediaTypeFromString(s string) MediaType</code></pre>
+  <p>MediaTypeFromString returns the MediaType spelled s, by its value or by the
+name of core&apos;s member, and MediaTypeUnknown for anything else.
+</div>
+<div class="symbol" id="MediaType.UnmarshalJSON">
+  <pre><code>func (v *MediaType) UnmarshalJSON(data []byte) error</code></pre>
+  <p>UnmarshalJSON reads any spelling MediaTypeFromString accepts.
+</div>
+  </div>
+</div>
+<div class="symbol" id="RepeatMode">
+  <h3><code>RepeatMode</code></h3>
+  <pre><code>type RepeatMode string</code></pre>
+  <p>RepeatMode is core&apos;s RepeatMode.
+  <div class="table-wrap"><table>
+    <thead><tr><th>Constant</th><th>Value</th></tr></thead>
+    <tbody>
+    <tr id="RepeatModeUnknown"><td><code>RepeatModeUnknown</code></td><td><code>&#34;Unknown&#34;</code></td></tr>
+    <tr id="RepeatModeAll"><td><code>RepeatModeAll</code></td><td><code>&#34;all&#34;</code></td></tr>
+    <tr id="RepeatModeOff"><td><code>RepeatModeOff</code></td><td><code>&#34;off&#34;</code></td></tr>
+    <tr id="RepeatModeOne"><td><code>RepeatModeOne</code></td><td><code>&#34;one&#34;</code></td></tr>
+    </tbody>
+  </table></div>
+  <div class="nested">
+<div class="symbol" id="RepeatModeFromString">
+  <pre><code>func RepeatModeFromString(s string) RepeatMode</code></pre>
+  <p>RepeatModeFromString returns the RepeatMode spelled s, by its value or by the
+name of core&apos;s member, and RepeatModeUnknown for anything else.
+</div>
+<div class="symbol" id="RepeatMode.UnmarshalJSON">
+  <pre><code>func (v *RepeatMode) UnmarshalJSON(data []byte) error</code></pre>
+  <p>UnmarshalJSON reads any spelling RepeatModeFromString accepts.
+</div>
+  </div>
+</div>
+<div class="symbol" id="RepeatValue">
+  <h3><code>RepeatValue</code></h3>
+  <pre><code>type RepeatValue string</code></pre>
+  <p>RepeatValue lists the built-in values of the repeat attribute, as Home
+Assistant translates them.
+Integrations may use others, which are kept as they are.
+  <div class="table-wrap"><table>
+    <thead><tr><th>Constant</th><th>Value</th></tr></thead>
+    <tbody>
+    <tr id="RepeatValueUnknown"><td><code>RepeatValueUnknown</code></td><td><code>&#34;Unknown&#34;</code></td></tr>
+    <tr id="RepeatValueAll"><td><code>RepeatValueAll</code></td><td><code>&#34;all&#34;</code></td></tr>
+    <tr id="RepeatValueOff"><td><code>RepeatValueOff</code></td><td><code>&#34;off&#34;</code></td></tr>
+    <tr id="RepeatValueOne"><td><code>RepeatValueOne</code></td><td><code>&#34;one&#34;</code></td></tr>
+    </tbody>
+  </table></div>
+  <div class="nested">
+<div class="symbol" id="RepeatValueFromString">
+  <pre><code>func RepeatValueFromString(s string) RepeatValue</code></pre>
+  <p>RepeatValueFromString returns s as a RepeatValue.
+</div>
+<div class="symbol" id="RepeatValue.UnmarshalJSON">
+  <pre><code>func (v *RepeatValue) UnmarshalJSON(data []byte) error</code></pre>
+  <p>UnmarshalJSON reads any spelling RepeatValueFromString accepts.
+</div>
+  </div>
+</div>
+<div class="symbol" id="StateValue">
+  <h3><code>StateValue</code></h3>
+  <pre><code>type StateValue string</code></pre>
+  <p>StateValue is core&apos;s MediaPlayerState.
+  <div class="table-wrap"><table>
+    <thead><tr><th>Constant</th><th>Value</th></tr></thead>
+    <tbody>
+    <tr id="StateValueUnknown"><td><code>StateValueUnknown</code></td><td><code>&#34;Unknown&#34;</code></td></tr>
+    <tr id="StateValueOff"><td><code>StateValueOff</code></td><td><code>&#34;off&#34;</code></td></tr>
+    <tr id="StateValueOn"><td><code>StateValueOn</code></td><td><code>&#34;on&#34;</code></td></tr>
+    <tr id="StateValueIdle"><td><code>StateValueIdle</code></td><td><code>&#34;idle&#34;</code></td></tr>
+    <tr id="StateValuePlaying"><td><code>StateValuePlaying</code></td><td><code>&#34;playing&#34;</code></td></tr>
+    <tr id="StateValuePaused"><td><code>StateValuePaused</code></td><td><code>&#34;paused&#34;</code></td></tr>
+    <tr id="StateValueStandby"><td><code>StateValueStandby</code></td><td><code>&#34;standby&#34;</code></td></tr>
+    <tr id="StateValueBuffering"><td><code>StateValueBuffering</code></td><td><code>&#34;buffering&#34;</code></td></tr>
+    </tbody>
+  </table></div>
+  <div class="nested">
+<div class="symbol" id="StateValueFromString">
+  <pre><code>func StateValueFromString(s string) StateValue</code></pre>
+  <p>StateValueFromString returns the StateValue spelled s, by its value or by the
+name of core&apos;s member, and StateValueUnknown for anything else.
+</div>
+<div class="symbol" id="StateValue.UnmarshalJSON">
+  <pre><code>func (v *StateValue) UnmarshalJSON(data []byte) error</code></pre>
+  <p>UnmarshalJSON reads any spelling StateValueFromString accepts.
+</div>
+  </div>
+</div>
+    </section>
+  </div>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div>&copy; 2026 Taumatix. Apache-2.0. Built against Home Assistant 2026.11.3. Not affiliated with Home Assistant or the Open Home Foundation; entity descriptions come from Home Assistant core (Apache-2.0).</div>
+    <nav aria-label="Footer">
+      <a href="https://github.com/taumatix/homeassistant-go">Source</a>
+      <a href="https://github.com/taumatix/homeassistant-go/blob/main/UPSTREAM.md">Upstream pins</a>
+      <a href="https://github.com/taumatix/homeassistant-go/blob/main/ROADMAP.md">Roadmap</a>
+      <a href="https://taumatix.dev/">taumatix.dev</a>
+    </nav>
+  </div>
+</footer>
+<script src="/assets/site.js"></script>
+<script src="/assets/docs.js"></script>
+</body>
+</html>

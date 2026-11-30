@@ -144,13 +144,13 @@ defer conn.UnsubscribeEvents(ctx, subscription)
 ```bash
 make test            # unit tests, no containers
 make integration     # a real Home Assistant and Mosquitto
-make generate        # rebuild domains/ and icons/ from the committed spec (offline)
+make generate        # go generate ./...: domains/, icons/ and the docs/ site (offline)
 make generate-check  # fail if the committed output differs
 make fetch-spec      # re-read the spec from Home Assistant's container image
 make spec-drift      # fail if that image declares something else than the committed spec
 make extract-test    # the extractor's own tests
-make docs-serve      # build the documentation site and serve it on :8000
-make docs-links      # also fetch every page the site links to
+make docs-serve      # generate, then serve the documentation site on :8000
+make docs-links      # fetch every page the site links to (network)
 ```
 
 [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) explains the design and the generator. The one rule:

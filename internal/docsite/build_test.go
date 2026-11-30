@@ -24,10 +24,34 @@ import (
 
 const root = "../.."
 
+// generatedCode is the committed domain packages, as the generator hands them to
+// Render.
+func generatedCode(t *testing.T) map[string][]byte {
+	t.Helper()
+	files, err := filepath.Glob(filepath.Join(root, "domains", "*", "*.go"))
+	require.NoError(t, err)
+	code := map[string][]byte{}
+	for _, file := range files {
+		if strings.HasSuffix(file, "_test.go") {
+			continue
+		}
+		relative, err := filepath.Rel(root, file)
+		require.NoError(t, err)
+		code[filepath.ToSlash(relative)] = []byte(read(t, file))
+	}
+	return code
+}
+
+// built renders the site and lays it out as Pages serves it: the pages beside
+// the hand-written assets.
 func built(t *testing.T) string {
 	t.Helper()
-	out := filepath.Join(t.TempDir(), "site")
-	require.NoError(t, docsite.Build(root, out))
+	pages, err := docsite.Render(root, generatedCode(t))
+	require.NoError(t, err)
+	directory := t.TempDir()
+	require.NoError(t, docsite.Write(directory, pages))
+	out := filepath.Join(directory, "docs")
+	require.NoError(t, os.CopyFS(filepath.Join(out, "assets"), os.DirFS(filepath.Join(root, "docs", "assets"))))
 	return out
 }
 
@@ -204,27 +228,49 @@ func TestEveryLinkWithinTheSiteResolves(t *testing.T) {
 	assert.Greater(t, checked, 1000)
 }
 
-// Build empties its output directory, so it must only ever empty one it made.
-// "go run ./cmd/docs -out ." would otherwise delete the repository.
-func TestBuildRefusesToEmptyADirectoryItDidNotMake(t *testing.T) {
-	precious := t.TempDir()
-	file := filepath.Join(precious, "thesis.txt")
-	require.NoError(t, os.WriteFile(file, []byte("x"), 0o600))
+// The site shares docs/ with hand-written files, so writing it may only remove
+// what it generates.
+func TestWritingTheSiteRemovesStalePagesAndNothingElse(t *testing.T) {
+	directory := t.TempDir()
+	keep := []string{"docs/ARCHITECTURE.md", "docs/bugs/0001.md", "docs/assets/style.css"}
+	stale := []string{"docs/entities/gone/index.html", "docs/guides/gone/index.html"}
+	for _, name := range append(append([]string{}, keep...), stale...) {
+		file := filepath.Join(directory, name)
+		require.NoError(t, os.MkdirAll(filepath.Dir(file), 0o755))
+		require.NoError(t, os.WriteFile(file, []byte("x"), 0o600))
+	}
+	pages := map[string][]byte{"docs/index.html": []byte("y"), "docs/entities/light/index.html": []byte("y")}
 
-	err := docsite.Build(root, precious)
+	require.NoError(t, docsite.Write(directory, pages))
 
-	assert.ErrorContains(t, err, "not a site this command built")
-	assert.FileExists(t, file)
+	for _, name := range keep {
+		assert.FileExists(t, filepath.Join(directory, name))
+	}
+	for _, name := range stale {
+		assert.NoFileExists(t, filepath.Join(directory, name))
+	}
+	written, err := docsite.Committed(directory)
+	require.NoError(t, err)
+	assert.ElementsMatch(t, []string{"docs/index.html", "docs/entities/light/index.html"}, written)
 }
 
-func TestBuildReplacesAnEarlierSite(t *testing.T) {
-	out := built(t)
-	stale := filepath.Join(out, "stale.html")
-	require.NoError(t, os.WriteFile(stale, []byte("x"), 0o600))
-
-	require.NoError(t, docsite.Build(root, out))
-
-	assert.NoFileExists(t, stale)
+// Blank lines the templates leave behind would be noise in every review; those
+// inside code are part of the code.
+func TestPagesHaveNoBlankLinesOutsideCode(t *testing.T) {
+	page := read(t, filepath.Join(built(t), "guides/devices/index.html"))
+	inCode := false
+	for number, line := range strings.Split(strings.TrimSuffix(page, "\n"), "\n") {
+		if strings.Contains(line, "<pre>") {
+			inCode = true
+		}
+		if !inCode {
+			assert.NotEmpty(t, strings.TrimSpace(line), "line %d is blank", number+1)
+		}
+		if strings.Contains(line, "</pre>") {
+			inCode = false
+		}
+	}
+	assert.Contains(t, page, "\n\n", "the snippets keep their blank lines")
 }
 
 func TestTheSiteIsServedFromItsOwnDomain(t *testing.T) {

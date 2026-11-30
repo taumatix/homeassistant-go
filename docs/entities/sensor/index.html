@@ -1,0 +1,511 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>sensor entities · homeassistant-go</title>
+  <meta name="description" content="Go types for Home Assistant&#39;s sensor domain: control over HTTP and MQTT, serve over MQTT discovery.">
+  <link rel="canonical" href="https://homeassistant-go.taumatix.dev/entities/sensor/">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <meta property="og:title" content="sensor entities">
+  <meta property="og:image" content="https://taumatix.dev/assets/og.png">
+  <meta property="og:url" content="https://homeassistant-go.taumatix.dev/entities/sensor/">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="/assets/style.css">
+  <link rel="stylesheet" href="/assets/docs.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/">
+      <img src="/assets/logo.png" width="32" height="32" alt="">
+      homeassistant-go <small>by Taumatix</small>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <a href="/guides/">Guides</a>
+      <a href="/entities/" aria-current="true">Entities</a>
+      <a href="https://pkg.go.dev/github.com/taumatix/homeassistant-go">Go reference</a>
+      <a href="https://taumatix.dev/">taumatix.dev</a>
+    </nav>
+    <div class="header-actions">
+      <a class="btn" href="https://github.com/taumatix/homeassistant-go">
+        <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+        GitHub
+      </a>
+      <button class="btn icon-btn" id="theme" type="button" aria-label="Toggle colour theme">
+        <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 1a7 7 0 1 0 0 14V1z"/><circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<main>
+<div class="hero compact"><div class="wrap">
+  <div class="crumbs"><a href="/entities/">Entities</a></div>
+  <h1>sensor</h1>
+  <p class="lede">Go types for Home Assistant&#39;s sensor domain: control over HTTP and MQTT, serve over MQTT discovery.</p>
+  <div class="tags">
+    <span class="tag">Control: HTTP</span>
+    <span class="tag">Control: MQTT</span>
+    <span class="tag">Serve a device</span>
+    <span class="tag">Discovery config</span>
+  </div>
+  <div class="install-chip mono">import "github.com/taumatix/homeassistant-go/domains/sensor"</div>
+  <div class="pill-links">
+    <a class="btn" href="https://www.home-assistant.io/integrations/sensor/">Home Assistant: Integration &#8599;</a><a class="btn" href="https://www.home-assistant.io/integrations/sensor.mqtt/">Home Assistant: MQTT discovery &#8599;</a><a class="btn" href="https://contributors.home-assistant.io/core/entities/sensor/">Home Assistant: Entity model (developers) &#8599;</a>
+    <a class="btn" href="https://pkg.go.dev/github.com/taumatix/homeassistant-go/domains/sensor">pkg.go.dev &#8599;</a>
+  </div>
+</div></div>
+<div class="wrap docs">
+<aside class="side" aria-label="Documentation">
+  <details open>
+    <summary>Guides</summary>
+    <ul>
+      <li><a href="/guides/getting-started/">Getting started</a></li>
+      <li><a href="/guides/control/">Control entities</a></li>
+      <li><a href="/guides/devices/">Serve your own devices</a></li>
+      <li><a href="/guides/discovery/">MQTT discovery</a></li>
+      <li><a href="/guides/rest-websocket/">REST and WebSocket</a></li>
+      <li><a href="/guides/operating/">Running in production</a></li>
+      <li><a href="/guides/testing/">Testing your code</a></li>
+    </ul>
+  </details>
+  <details open>
+    <summary>Entities</summary>
+    <ul>
+      <li><a href="/entities/ai_task/">ai_task</a></li>
+      <li><a href="/entities/air_quality/">air_quality</a></li>
+      <li><a href="/entities/alarm_control_panel/">alarm_control_panel</a></li>
+      <li><a href="/entities/assist_satellite/">assist_satellite</a></li>
+      <li><a href="/entities/binary_sensor/">binary_sensor</a></li>
+      <li><a href="/entities/button/">button</a></li>
+      <li><a href="/entities/calendar/">calendar</a></li>
+      <li><a href="/entities/camera/">camera</a></li>
+      <li><a href="/entities/climate/">climate</a></li>
+      <li><a href="/entities/conversation/">conversation</a></li>
+      <li><a href="/entities/cover/">cover</a></li>
+      <li><a href="/entities/date/">date</a></li>
+      <li><a href="/entities/datetime/">datetime</a></li>
+      <li><a href="/entities/device_tracker/">device_tracker</a></li>
+      <li><a href="/entities/device_trigger/">device_trigger</a></li>
+      <li><a href="/entities/event/">event</a></li>
+      <li><a href="/entities/fan/">fan</a></li>
+      <li><a href="/entities/geo_location/">geo_location</a></li>
+      <li><a href="/entities/humidifier/">humidifier</a></li>
+      <li><a href="/entities/image/">image</a></li>
+      <li><a href="/entities/image_processing/">image_processing</a></li>
+      <li><a href="/entities/infrared/">infrared</a></li>
+      <li><a href="/entities/lawn_mower/">lawn_mower</a></li>
+      <li><a href="/entities/light/">light</a></li>
+      <li><a href="/entities/lock/">lock</a></li>
+      <li><a href="/entities/media_player/">media_player</a></li>
+      <li><a href="/entities/notify/">notify</a></li>
+      <li><a href="/entities/number/">number</a></li>
+      <li><a href="/entities/radio_frequency/">radio_frequency</a></li>
+      <li><a href="/entities/remote/">remote</a></li>
+      <li><a href="/entities/scene/">scene</a></li>
+      <li><a href="/entities/select/">select</a></li>
+      <li><a href="/entities/sensor/" aria-current="page">sensor</a></li>
+      <li><a href="/entities/siren/">siren</a></li>
+      <li><a href="/entities/stt/">stt</a></li>
+      <li><a href="/entities/switch/">switch</a></li>
+      <li><a href="/entities/tag/">tag</a></li>
+      <li><a href="/entities/text/">text</a></li>
+      <li><a href="/entities/time/">time</a></li>
+      <li><a href="/entities/todo/">todo</a></li>
+      <li><a href="/entities/tts/">tts</a></li>
+      <li><a href="/entities/update/">update</a></li>
+      <li><a href="/entities/vacuum/">vacuum</a></li>
+      <li><a href="/entities/valve/">valve</a></li>
+      <li><a href="/entities/wake_word/">wake_word</a></li>
+      <li><a href="/entities/water_heater/">water_heater</a></li>
+      <li><a href="/entities/weather/">weather</a></li>
+    </ul>
+  </details>
+</aside>
+  <div class="content">
+    <nav class="toc" aria-label="On this page">
+      <a href="#overview">Overview</a>
+      <a href="#control">Control</a><a href="#serve">Serve over MQTT</a><a href="#state">State and values</a><a href="#config">MQTT discovery config</a>
+    </nav>
+    <section id="overview">
+      <h2>Overview</h2>
+      <p>Package sensor is Home Assistant&apos;s sensor domain: its types and its MQTT
+discovery config.
+<p>Entity controls one sensor entity over HTTP or MQTT.
+Device serves one over MQTT.
+<p>Home Assistant documents the domain here:
+<p>Integration: <a href="https://www.home-assistant.io/integrations/sensor/">https://www.home-assistant.io/integrations/sensor/</a>
+<p>MQTT discovery: <a href="https://www.home-assistant.io/integrations/sensor.mqtt/">https://www.home-assistant.io/integrations/sensor.mqtt/</a>
+<p>Entity model (developers):
+<a href="https://contributors.home-assistant.io/core/entities/sensor/">https://contributors.home-assistant.io/core/entities/sensor/</a>
+      <h4>Control</h4><pre><code>// client is an *api.Client or a connected *mqtt.Client
+target := sensor.Get(client, &#34;my_sensor&#34;)
+state, err := target.State(ctx)</code></pre><h4>Serve</h4><pre><code>// mqttClient is a connected *mqtt.Client
+device, err := sensor.NewDevice(ctx, mqttClient, &#34;my-sensor&#34;,
+	sensor.WithName(&#34;My sensor&#34;),
+)</code></pre>
+    </section>
+    <section id="control">
+      <h2>Control</h2>
+<div class="symbol" id="Entity">
+  <pre><code>type Entity struct</code></pre>
+  <p>Entity controls one sensor entity over HTTP (api.Client) or MQTT
+(mqtt.Client). State and Subscribe come from the embedded Handle.
+  <p>Embeds <a href="https://pkg.go.dev/github.com/taumatix/homeassistant-go/entity#Handle"><code>entity.Handle[Attributes]</code></a>, whose methods it has too.</p>
+  <div class="nested">
+<div class="symbol" id="Get">
+  <pre><code>func Get(transport entity.Transport, id string) *Entity</code></pre>
+  <p>Get returns the sensor entity with the given id: an entity id over HTTP
+(the &quot;sensor.&quot; prefix may be omitted), a discovery object path or
+unique id over MQTT. It does no I/O.
+</div>
+<div class="symbol" id="List">
+  <pre><code>func List(ctx context.Context, transport entity.Transport) ([]*Entity, error)</code></pre>
+  <p>List returns every sensor entity the transport can see: all of Home
+Assistant&apos;s over HTTP, the discovered ones over MQTT.
+</div>
+  </div>
+</div>
+<div class="symbol" id="State">
+  <pre><code>type State = entity.State[Attributes]</code></pre>
+  <p>State is a snapshot of one sensor entity.
+</div>
+    </section>
+    <section id="serve">
+      <h2>Serve over MQTT</h2>
+<div class="symbol" id="Device">
+  <pre><code>type Device struct</code></pre>
+  <p>Device is one sensor entity served by this process over MQTT. Close, Delete
+and ReportAvailability come from the embedded mqtt.Device.
+  <p>Embeds <a href="https://pkg.go.dev/github.com/taumatix/homeassistant-go/mqtt#Device"><code>*mqtt.Device</code></a>, whose methods it has too.</p>
+  <div class="nested">
+<div class="symbol" id="NewDevice">
+  <pre><code>func NewDevice(ctx context.Context, client *mqtt.Client, objectID string, options ...DeviceOption) (*Device, error)</code></pre>
+  <p>NewDevice announces a sensor entity through MQTT discovery and returns
+the device serving it. objectID may carry one &quot;node_id/&quot; prefix. Command,
+state and availability topics default to
+&lt;topic root&gt;/sensor/&lt;objectID&gt;/... and the options can override them.
+The client must be connected.
+</div>
+<div class="symbol" id="Device.Config">
+  <pre><code>func (d *Device) Config() Config</code></pre>
+  <p>Config returns the discovery config announced to Home Assistant.
+</div>
+<div class="symbol" id="Device.ReportState">
+  <pre><code>func (d *Device) ReportState(ctx context.Context, state string, opts ...mqtt.StateOption) error</code></pre>
+  <p>ReportState reports the state on state_topic. opts override the client&apos;s
+state QoS and retain defaults for this publish.
+With ExpireAfter configured pass mqtt.StateRetained(false), or Home
+Assistant restores a retained value after the entity has expired.
+</div>
+  </div>
+</div>
+<div class="symbol" id="DeviceOption">
+  <pre><code>type DeviceOption func(config *Config)</code></pre>
+  <p>DeviceOption customizes the discovery config of a device before it is
+announced. Options run before the default topics are derived, so a topic
+they set is kept.
+  <div class="nested">
+<div class="symbol" id="WithConfig">
+  <pre><code>func WithConfig(fn func(config *Config)) DeviceOption</code></pre>
+  <p>WithConfig applies fn to the discovery config for adjustments not covered by
+the other options.
+</div>
+<div class="symbol" id="WithDeviceDetails">
+  <pre><code>func WithDeviceDetails(details ha.MQTTDeviceDetails) DeviceOption</code></pre>
+  <p>WithDeviceDetails ties the entity to a device in the Home Assistant device
+registry.
+</div>
+<div class="symbol" id="WithName">
+  <pre><code>func WithName(name string) DeviceOption</code></pre>
+  <p>WithName sets the friendly name announced to Home Assistant.
+</div>
+  </div>
+</div>
+    </section>
+    <section id="state">
+      <h2>State and values</h2>
+<div class="symbol" id="Attributes">
+  <pre><code>type Attributes struct</code></pre>
+  <p>Attributes are the state attributes of a sensor entity, under the names
+Home Assistant publishes them with.
+<p>See: <a href="https://www.home-assistant.io/integrations/sensor/">https://www.home-assistant.io/integrations/sensor/</a>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Field</th><th>Type</th><th>Wire key</th><th>Description</th></tr></thead>
+    <tbody>
+    <tr id="Attributes.DeviceClass"><td class="key"><code>DeviceClass</code></td><td><code>*DeviceClass</code></td><td><code>device_class</code></td><td class="desc"><p>Over MQTT it comes from the
+device_class option.
+</td></tr>
+    <tr id="Attributes.LastReset"><td class="key"><code>LastReset</code></td><td><code>*string</code></td><td><code>last_reset</code></td><td class="desc"><p>Last reset.
+</td></tr>
+    <tr id="Attributes.Options"><td class="key"><code>Options</code></td><td><code>*[]string</code></td><td><code>options</code></td><td class="desc"><p>Possible states. Over MQTT it comes
+from the options option.
+</td></tr>
+    <tr id="Attributes.StateClass"><td class="key"><code>StateClass</code></td><td><code>*StateClass</code></td><td><code>state_class</code></td><td class="desc"><p>State class. Over MQTT it comes
+from the state_class option.
+</td></tr>
+    <tr id="Attributes.UnitOfMeasurement"><td class="key"><code>UnitOfMeasurement</code></td><td><code>*string</code></td><td><code>unit_of_measurement</code></td><td class="desc"><p>Over MQTT it
+comes from the unit_of_measurement option.
+</td></tr>
+    </tbody>
+  </table></div>
+</div>
+<div class="symbol" id="DeviceClass">
+  <h3><code>DeviceClass</code></h3>
+  <pre><code>type DeviceClass string</code></pre>
+  <p>DeviceClass is core&apos;s SensorDeviceClass.
+  <div class="table-wrap"><table>
+    <thead><tr><th>Constant</th><th>Value</th></tr></thead>
+    <tbody>
+    <tr id="DeviceClassUnknown"><td><code>DeviceClassUnknown</code></td><td><code>&#34;Unknown&#34;</code></td></tr>
+    <tr id="DeviceClassDate"><td><code>DeviceClassDate</code></td><td><code>&#34;date&#34;</code></td></tr>
+    <tr id="DeviceClassEnum"><td><code>DeviceClassEnum</code></td><td><code>&#34;enum&#34;</code></td></tr>
+    <tr id="DeviceClassTimestamp"><td><code>DeviceClassTimestamp</code></td><td><code>&#34;timestamp&#34;</code></td></tr>
+    <tr id="DeviceClassUptime"><td><code>DeviceClassUptime</code></td><td><code>&#34;uptime&#34;</code></td></tr>
+    <tr id="DeviceClassAbsoluteHumidity"><td><code>DeviceClassAbsoluteHumidity</code></td><td><code>&#34;absolute_humidity&#34;</code></td></tr>
+    <tr id="DeviceClassApparentPower"><td><code>DeviceClassApparentPower</code></td><td><code>&#34;apparent_power&#34;</code></td></tr>
+    <tr id="DeviceClassAqi"><td><code>DeviceClassAqi</code></td><td><code>&#34;aqi&#34;</code></td></tr>
+    <tr id="DeviceClassArea"><td><code>DeviceClassArea</code></td><td><code>&#34;area&#34;</code></td></tr>
+    <tr id="DeviceClassAtmosphericPressure"><td><code>DeviceClassAtmosphericPressure</code></td><td><code>&#34;atmospheric_pressure&#34;</code></td></tr>
+    <tr id="DeviceClassBattery"><td><code>DeviceClassBattery</code></td><td><code>&#34;battery&#34;</code></td></tr>
+    <tr id="DeviceClassBloodGlucoseConcentration"><td><code>DeviceClassBloodGlucoseConcentration</code></td><td><code>&#34;blood_glucose_concentration&#34;</code></td></tr>
+    <tr id="DeviceClassCo"><td><code>DeviceClassCo</code></td><td><code>&#34;carbon_monoxide&#34;</code></td></tr>
+    <tr id="DeviceClassCo2"><td><code>DeviceClassCo2</code></td><td><code>&#34;carbon_dioxide&#34;</code></td></tr>
+    <tr id="DeviceClassConductivity"><td><code>DeviceClassConductivity</code></td><td><code>&#34;conductivity&#34;</code></td></tr>
+    <tr id="DeviceClassCurrent"><td><code>DeviceClassCurrent</code></td><td><code>&#34;current&#34;</code></td></tr>
+    <tr id="DeviceClassDataRate"><td><code>DeviceClassDataRate</code></td><td><code>&#34;data_rate&#34;</code></td></tr>
+    <tr id="DeviceClassDataSize"><td><code>DeviceClassDataSize</code></td><td><code>&#34;data_size&#34;</code></td></tr>
+    <tr id="DeviceClassDistance"><td><code>DeviceClassDistance</code></td><td><code>&#34;distance&#34;</code></td></tr>
+    <tr id="DeviceClassDuration"><td><code>DeviceClassDuration</code></td><td><code>&#34;duration&#34;</code></td></tr>
+    <tr id="DeviceClassEnergy"><td><code>DeviceClassEnergy</code></td><td><code>&#34;energy&#34;</code></td></tr>
+    <tr id="DeviceClassEnergyDistance"><td><code>DeviceClassEnergyDistance</code></td><td><code>&#34;energy_distance&#34;</code></td></tr>
+    <tr id="DeviceClassEnergyStorage"><td><code>DeviceClassEnergyStorage</code></td><td><code>&#34;energy_storage&#34;</code></td></tr>
+    <tr id="DeviceClassFrequency"><td><code>DeviceClassFrequency</code></td><td><code>&#34;frequency&#34;</code></td></tr>
+    <tr id="DeviceClassGas"><td><code>DeviceClassGas</code></td><td><code>&#34;gas&#34;</code></td></tr>
+    <tr id="DeviceClassHumidity"><td><code>DeviceClassHumidity</code></td><td><code>&#34;humidity&#34;</code></td></tr>
+    <tr id="DeviceClassIlluminance"><td><code>DeviceClassIlluminance</code></td><td><code>&#34;illuminance&#34;</code></td></tr>
+    <tr id="DeviceClassIrradiance"><td><code>DeviceClassIrradiance</code></td><td><code>&#34;irradiance&#34;</code></td></tr>
+    <tr id="DeviceClassMoisture"><td><code>DeviceClassMoisture</code></td><td><code>&#34;moisture&#34;</code></td></tr>
+    <tr id="DeviceClassMonetary"><td><code>DeviceClassMonetary</code></td><td><code>&#34;monetary&#34;</code></td></tr>
+    <tr id="DeviceClassNitrogenDioxide"><td><code>DeviceClassNitrogenDioxide</code></td><td><code>&#34;nitrogen_dioxide&#34;</code></td></tr>
+    <tr id="DeviceClassNitrogenMonoxide"><td><code>DeviceClassNitrogenMonoxide</code></td><td><code>&#34;nitrogen_monoxide&#34;</code></td></tr>
+    <tr id="DeviceClassNitrousOxide"><td><code>DeviceClassNitrousOxide</code></td><td><code>&#34;nitrous_oxide&#34;</code></td></tr>
+    <tr id="DeviceClassOzone"><td><code>DeviceClassOzone</code></td><td><code>&#34;ozone&#34;</code></td></tr>
+    <tr id="DeviceClassPh"><td><code>DeviceClassPh</code></td><td><code>&#34;ph&#34;</code></td></tr>
+    <tr id="DeviceClassPm1"><td><code>DeviceClassPm1</code></td><td><code>&#34;pm1&#34;</code></td></tr>
+    <tr id="DeviceClassPm10"><td><code>DeviceClassPm10</code></td><td><code>&#34;pm10&#34;</code></td></tr>
+    <tr id="DeviceClassPm25"><td><code>DeviceClassPm25</code></td><td><code>&#34;pm25&#34;</code></td></tr>
+    <tr id="DeviceClassPm4"><td><code>DeviceClassPm4</code></td><td><code>&#34;pm4&#34;</code></td></tr>
+    <tr id="DeviceClassPowerFactor"><td><code>DeviceClassPowerFactor</code></td><td><code>&#34;power_factor&#34;</code></td></tr>
+    <tr id="DeviceClassPower"><td><code>DeviceClassPower</code></td><td><code>&#34;power&#34;</code></td></tr>
+    <tr id="DeviceClassPrecipitation"><td><code>DeviceClassPrecipitation</code></td><td><code>&#34;precipitation&#34;</code></td></tr>
+    <tr id="DeviceClassPrecipitationIntensity"><td><code>DeviceClassPrecipitationIntensity</code></td><td><code>&#34;precipitation_intensity&#34;</code></td></tr>
+    <tr id="DeviceClassPressure"><td><code>DeviceClassPressure</code></td><td><code>&#34;pressure&#34;</code></td></tr>
+    <tr id="DeviceClassRadon"><td><code>DeviceClassRadon</code></td><td><code>&#34;radon&#34;</code></td></tr>
+    <tr id="DeviceClassReactiveEnergy"><td><code>DeviceClassReactiveEnergy</code></td><td><code>&#34;reactive_energy&#34;</code></td></tr>
+    <tr id="DeviceClassReactivePower"><td><code>DeviceClassReactivePower</code></td><td><code>&#34;reactive_power&#34;</code></td></tr>
+    <tr id="DeviceClassSignalStrength"><td><code>DeviceClassSignalStrength</code></td><td><code>&#34;signal_strength&#34;</code></td></tr>
+    <tr id="DeviceClassSoundPressure"><td><code>DeviceClassSoundPressure</code></td><td><code>&#34;sound_pressure&#34;</code></td></tr>
+    <tr id="DeviceClassSpeed"><td><code>DeviceClassSpeed</code></td><td><code>&#34;speed&#34;</code></td></tr>
+    <tr id="DeviceClassSulphurDioxide"><td><code>DeviceClassSulphurDioxide</code></td><td><code>&#34;sulphur_dioxide&#34;</code></td></tr>
+    <tr id="DeviceClassTemperature"><td><code>DeviceClassTemperature</code></td><td><code>&#34;temperature&#34;</code></td></tr>
+    <tr id="DeviceClassTemperatureDelta"><td><code>DeviceClassTemperatureDelta</code></td><td><code>&#34;temperature_delta&#34;</code></td></tr>
+    <tr id="DeviceClassVolatileOrganicCompounds"><td><code>DeviceClassVolatileOrganicCompounds</code></td><td><code>&#34;volatile_organic_compounds&#34;</code></td></tr>
+    <tr id="DeviceClassVolatileOrganicCompoundsParts"><td><code>DeviceClassVolatileOrganicCompoundsParts</code></td><td><code>&#34;volatile_organic_compounds_parts&#34;</code></td></tr>
+    <tr id="DeviceClassVoltage"><td><code>DeviceClassVoltage</code></td><td><code>&#34;voltage&#34;</code></td></tr>
+    <tr id="DeviceClassVolume"><td><code>DeviceClassVolume</code></td><td><code>&#34;volume&#34;</code></td></tr>
+    <tr id="DeviceClassVolumeStorage"><td><code>DeviceClassVolumeStorage</code></td><td><code>&#34;volume_storage&#34;</code></td></tr>
+    <tr id="DeviceClassVolumeFlowRate"><td><code>DeviceClassVolumeFlowRate</code></td><td><code>&#34;volume_flow_rate&#34;</code></td></tr>
+    <tr id="DeviceClassWater"><td><code>DeviceClassWater</code></td><td><code>&#34;water&#34;</code></td></tr>
+    <tr id="DeviceClassWeight"><td><code>DeviceClassWeight</code></td><td><code>&#34;weight&#34;</code></td></tr>
+    <tr id="DeviceClassWindDirection"><td><code>DeviceClassWindDirection</code></td><td><code>&#34;wind_direction&#34;</code></td></tr>
+    <tr id="DeviceClassWindSpeed"><td><code>DeviceClassWindSpeed</code></td><td><code>&#34;wind_speed&#34;</code></td></tr>
+    </tbody>
+  </table></div>
+  <div class="nested">
+<div class="symbol" id="DeviceClassFromString">
+  <pre><code>func DeviceClassFromString(s string) DeviceClass</code></pre>
+  <p>DeviceClassFromString returns the DeviceClass spelled s, by its value or by the
+name of core&apos;s member, and DeviceClassUnknown for anything else.
+</div>
+<div class="symbol" id="DeviceClass.UnmarshalJSON">
+  <pre><code>func (v *DeviceClass) UnmarshalJSON(data []byte) error</code></pre>
+  <p>UnmarshalJSON reads any spelling DeviceClassFromString accepts.
+</div>
+  </div>
+</div>
+<div class="symbol" id="StateClass">
+  <h3><code>StateClass</code></h3>
+  <pre><code>type StateClass string</code></pre>
+  <p>StateClass is core&apos;s SensorStateClass.
+  <div class="table-wrap"><table>
+    <thead><tr><th>Constant</th><th>Value</th></tr></thead>
+    <tbody>
+    <tr id="StateClassUnknown"><td><code>StateClassUnknown</code></td><td><code>&#34;Unknown&#34;</code></td></tr>
+    <tr id="StateClassMeasurement"><td><code>StateClassMeasurement</code></td><td><code>&#34;measurement&#34;</code></td></tr>
+    <tr id="StateClassMeasurementAngle"><td><code>StateClassMeasurementAngle</code></td><td><code>&#34;measurement_angle&#34;</code></td></tr>
+    <tr id="StateClassTotal"><td><code>StateClassTotal</code></td><td><code>&#34;total&#34;</code></td></tr>
+    <tr id="StateClassTotalIncreasing"><td><code>StateClassTotalIncreasing</code></td><td><code>&#34;total_increasing&#34;</code></td></tr>
+    </tbody>
+  </table></div>
+  <div class="nested">
+<div class="symbol" id="StateClassFromString">
+  <pre><code>func StateClassFromString(s string) StateClass</code></pre>
+  <p>StateClassFromString returns the StateClass spelled s, by its value or by the
+name of core&apos;s member, and StateClassUnknown for anything else.
+</div>
+<div class="symbol" id="StateClass.UnmarshalJSON">
+  <pre><code>func (v *StateClass) UnmarshalJSON(data []byte) error</code></pre>
+  <p>UnmarshalJSON reads any spelling StateClassFromString accepts.
+</div>
+  </div>
+</div>
+<div class="symbol" id="StateValue">
+  <h3><code>StateValue</code></h3>
+  <pre><code>type StateValue string</code></pre>
+  <p>StateValue lists the built-in values of the entity state, as Home Assistant
+translates them.
+Integrations may use others, which are kept as they are.
+  <div class="table-wrap"><table>
+    <thead><tr><th>Constant</th><th>Value</th></tr></thead>
+    <tbody>
+    <tr id="StateValueUnknown"><td><code>StateValueUnknown</code></td><td><code>&#34;Unknown&#34;</code></td></tr>
+    <tr id="StateValueOff"><td><code>StateValueOff</code></td><td><code>&#34;off&#34;</code></td></tr>
+    <tr id="StateValueOn"><td><code>StateValueOn</code></td><td><code>&#34;on&#34;</code></td></tr>
+    </tbody>
+  </table></div>
+  <div class="nested">
+<div class="symbol" id="StateValueFromString">
+  <pre><code>func StateValueFromString(s string) StateValue</code></pre>
+  <p>StateValueFromString returns s as a StateValue.
+</div>
+<div class="symbol" id="StateValue.UnmarshalJSON">
+  <pre><code>func (v *StateValue) UnmarshalJSON(data []byte) error</code></pre>
+  <p>UnmarshalJSON reads any spelling StateValueFromString accepts.
+</div>
+  </div>
+</div>
+    </section>
+    <section id="config">
+      <h2>MQTT discovery config</h2>
+<div class="symbol" id="Config">
+  <pre><code>type Config struct</code></pre>
+  <p>Config is the MQTT discovery config of sensor.
+<p>See: <a href="https://www.home-assistant.io/integrations/sensor.mqtt/">https://www.home-assistant.io/integrations/sensor.mqtt/</a>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Field</th><th>Type</th><th>Wire key</th><th>Description</th></tr></thead>
+    <tbody>
+    <tr id="Config.Availability"><td class="key"><code>Availability</code></td><td><code>[]ha.MQTTAvailability</code></td><td><code>availability</code></td><td class="desc"></td></tr>
+    <tr id="Config.AvailabilityMode"><td class="key"><code>AvailabilityMode</code></td><td><code>*string</code></td><td><code>availability_mode</code></td><td class="desc"><p>Allowed: &quot;all&quot;, &quot;any&quot;,
+&quot;latest&quot;.
+<p>Default: &quot;latest&quot;
+</td></tr>
+    <tr id="Config.AvailabilityTemplate"><td class="key"><code>AvailabilityTemplate</code></td><td><code>*ha.Template</code></td><td><code>availability_template</code></td><td class="desc"></td></tr>
+    <tr id="Config.AvailabilityTopic"><td class="key"><code>AvailabilityTopic</code></td><td><code>*string</code></td><td><code>availability_topic</code></td><td class="desc"><p>Topic to receive the
+availability payload on. NewDevice defaults it to &lt;base&gt;/availability.
+</td></tr>
+    <tr id="Config.DefaultEntityId"><td class="key"><code>DefaultEntityId</code></td><td><code>*string</code></td><td><code>default_entity_id</code></td><td class="desc"></td></tr>
+    <tr id="Config.Device"><td class="key"><code>Device</code></td><td><code>*ha.MQTTDeviceDetails</code></td><td><code>device</code></td><td class="desc"></td></tr>
+    <tr id="Config.DeviceClass"><td class="key"><code>DeviceClass</code></td><td><code>DeviceClass</code></td><td><code>device_class</code></td><td class="desc"><p>Allowed: &quot;date&quot;, &quot;enum&quot;,
+&quot;timestamp&quot;, &quot;uptime&quot;, &quot;absolute_humidity&quot;, &quot;apparent_power&quot;, &quot;aqi&quot;,
+&quot;area&quot;, &quot;atmospheric_pressure&quot;, &quot;battery&quot;, &quot;blood_glucose_concentration&quot;,
+&quot;carbon_monoxide&quot;, &quot;carbon_dioxide&quot;, &quot;conductivity&quot;, &quot;current&quot;,
+&quot;data_rate&quot;, &quot;data_size&quot;, &quot;distance&quot;, &quot;duration&quot;, &quot;energy&quot;,
+&quot;energy_distance&quot;, &quot;energy_storage&quot;, &quot;frequency&quot;, &quot;gas&quot;, &quot;humidity&quot;,
+&quot;illuminance&quot;, &quot;irradiance&quot;, &quot;moisture&quot;, &quot;monetary&quot;, &quot;nitrogen_dioxide&quot;,
+&quot;nitrogen_monoxide&quot;, &quot;nitrous_oxide&quot;, &quot;ozone&quot;, &quot;ph&quot;, &quot;pm1&quot;, &quot;pm10&quot;, &quot;pm25&quot;,
+&quot;pm4&quot;, &quot;power_factor&quot;, &quot;power&quot;, &quot;precipitation&quot;, &quot;precipitation_intensity&quot;,
+&quot;pressure&quot;, &quot;radon&quot;, &quot;reactive_energy&quot;, &quot;reactive_power&quot;,
+&quot;signal_strength&quot;, &quot;sound_pressure&quot;, &quot;speed&quot;, &quot;sulphur_dioxide&quot;,
+&quot;temperature&quot;, &quot;temperature_delta&quot;, &quot;volatile_organic_compounds&quot;,
+&quot;volatile_organic_compounds_parts&quot;, &quot;voltage&quot;, &quot;volume&quot;, &quot;volume_storage&quot;,
+&quot;volume_flow_rate&quot;, &quot;water&quot;, &quot;weight&quot;, &quot;wind_direction&quot;, &quot;wind_speed&quot;. Over
+MQTT, Entity reports it as the &quot;device_class&quot; attribute.
+</td></tr>
+    <tr id="Config.EnabledByDefault"><td class="key"><code>EnabledByDefault</code></td><td><code>*bool</code></td><td><code>enabled_by_default</code></td><td class="desc"><p>Default: true
+</td></tr>
+    <tr id="Config.Encoding"><td class="key"><code>Encoding</code></td><td><code>*string</code></td><td><code>encoding</code></td><td class="desc"><p>Default: &quot;utf-8&quot;
+</td></tr>
+    <tr id="Config.EntityCategory"><td class="key"><code>EntityCategory</code></td><td><code>*string</code></td><td><code>entity_category</code></td><td class="desc"></td></tr>
+    <tr id="Config.EntityPicture"><td class="key"><code>EntityPicture</code></td><td><code>*string</code></td><td><code>entity_picture</code></td><td class="desc"><p>An URL to a picture to be
+assigned.
+</td></tr>
+    <tr id="Config.ExpireAfter"><td class="key"><code>ExpireAfter</code></td><td><code>*int</code></td><td><code>expire_after</code></td><td class="desc"></td></tr>
+    <tr id="Config.ForceUpdate"><td class="key"><code>ForceUpdate</code></td><td><code>*bool</code></td><td><code>force_update</code></td><td class="desc"><p>Default: false
+</td></tr>
+    <tr id="Config.Group"><td class="key"><code>Group</code></td><td><code>[]string</code></td><td><code>group</code></td><td class="desc"></td></tr>
+    <tr id="Config.Icon"><td class="key"><code>Icon</code></td><td><code>*ha.Icon</code></td><td><code>icon</code></td><td class="desc"></td></tr>
+    <tr id="Config.JsonAttributesTemplate"><td class="key"><code>JsonAttributesTemplate</code></td><td><code>*ha.Template</code></td><td><code>json_attributes_template</code></td><td class="desc"></td></tr>
+    <tr id="Config.JsonAttributesTopic"><td class="key"><code>JsonAttributesTopic</code></td><td><code>*string</code></td><td><code>json_attributes_topic</code></td><td class="desc"><p>The library does
+not use it: extra attributes in a JSON document, which is not offered yet.
+</td></tr>
+    <tr id="Config.LastResetValueTemplate"><td class="key"><code>LastResetValueTemplate</code></td><td><code>*ha.Template</code></td><td><code>last_reset_value_template</code></td><td class="desc"></td></tr>
+    <tr id="Config.MessageExpiryInterval"><td class="key"><code>MessageExpiryInterval</code></td><td><code>*map[string]any</code></td><td><code>message_expiry_interval</code></td><td class="desc"><p>Retention
+time interval for published message.
+</td></tr>
+    <tr id="Config.Name"><td class="key"><code>Name</code></td><td><code>*string</code></td><td><code>name</code></td><td class="desc"></td></tr>
+    <tr id="Config.Options"><td class="key"><code>Options</code></td><td><code>[]string</code></td><td><code>options</code></td><td class="desc"><p>Over MQTT, Entity reports it as the
+&quot;options&quot; attribute.
+</td></tr>
+    <tr id="Config.Origin"><td class="key"><code>Origin</code></td><td><code>*ha.DeviceOrigin</code></td><td><code>origin</code></td><td class="desc"></td></tr>
+    <tr id="Config.PayloadAvailable"><td class="key"><code>PayloadAvailable</code></td><td><code>*string</code></td><td><code>payload_available</code></td><td class="desc"><p>The payload that
+indicates the device is available (defaults to &apos;online&apos;).
+<p>Default: &quot;online&quot;
+</td></tr>
+    <tr id="Config.PayloadNotAvailable"><td class="key"><code>PayloadNotAvailable</code></td><td><code>*string</code></td><td><code>payload_not_available</code></td><td class="desc"><p>The payload that
+indicates the device is not available (defaults to &apos;offline&apos;).
+<p>Default: &quot;offline&quot;
+</td></tr>
+    <tr id="Config.Qos"><td class="key"><code>Qos</code></td><td><code>*int</code></td><td><code>qos</code></td><td class="desc"><p>Default: 0
+</td></tr>
+    <tr id="Config.StateClass"><td class="key"><code>StateClass</code></td><td><code>*string</code></td><td><code>state_class</code></td><td class="desc"><p>Allowed: &quot;measurement&quot;,
+&quot;measurement_angle&quot;, &quot;total&quot;, &quot;total_increasing&quot;. Over MQTT, Entity reports
+it as the &quot;state_class&quot; attribute.
+</td></tr>
+    <tr id="Config.StateTopic"><td class="key"><code>StateTopic</code></td><td><code>string</code></td><td><code>state_topic</code></td><td class="desc"><p>Required. Over MQTT, Entity reads
+the entity state from it. Device.ReportState publishes to it. NewDevice
+defaults it to &lt;base&gt;/state.
+</td></tr>
+    <tr id="Config.SuggestedDisplayPrecision"><td class="key"><code>SuggestedDisplayPrecision</code></td><td><code>*int</code></td><td><code>suggested_display_precision</code></td><td class="desc"></td></tr>
+    <tr id="Config.UniqueId"><td class="key"><code>UniqueId</code></td><td><code>*string</code></td><td><code>unique_id</code></td><td class="desc"></td></tr>
+    <tr id="Config.UnitOfMeasurement"><td class="key"><code>UnitOfMeasurement</code></td><td><code>*string</code></td><td><code>unit_of_measurement</code></td><td class="desc"><p>Defines the unit of
+measurement, if any. Over MQTT, Entity reports it as the
+&quot;unit_of_measurement&quot; attribute.
+</td></tr>
+    <tr id="Config.ValueTemplate"><td class="key"><code>ValueTemplate</code></td><td><code>*ha.Template</code></td><td><code>value_template</code></td><td class="desc"><p>Only Home Assistant renders
+templates: with it set, Entity skips state_topic when reading state. It
+applies to every state topic without a template of its own; Entity skips
+those topics when reading state.
+</td></tr>
+    <tr id="Config.VisibleByDefault"><td class="key"><code>VisibleByDefault</code></td><td><code>*bool</code></td><td><code>visible_by_default</code></td><td class="desc"><p>Default: true
+</td></tr>
+    </tbody>
+  </table></div>
+  <div class="nested">
+<div class="symbol" id="Config.IsMQTTDiscoverySchema">
+  <pre><code>func (*Config) IsMQTTDiscoverySchema()</code></pre>
+  <p>IsMQTTDiscoverySchema marks Config as a discovery payload
+(ha.MQTTDiscoverySchema).
+</div>
+  </div>
+</div>
+    </section>
+  </div>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div>&copy; 2026 Taumatix. Apache-2.0. Built against Home Assistant 2026.11.3. Not affiliated with Home Assistant or the Open Home Foundation; entity descriptions come from Home Assistant core (Apache-2.0).</div>
+    <nav aria-label="Footer">
+      <a href="https://github.com/taumatix/homeassistant-go">Source</a>
+      <a href="https://github.com/taumatix/homeassistant-go/blob/main/UPSTREAM.md">Upstream pins</a>
+      <a href="https://github.com/taumatix/homeassistant-go/blob/main/ROADMAP.md">Roadmap</a>
+      <a href="https://taumatix.dev/">taumatix.dev</a>
+    </nav>
+  </div>
+</footer>
+<script src="/assets/site.js"></script>
+<script src="/assets/docs.js"></script>
+</body>
+</html>
