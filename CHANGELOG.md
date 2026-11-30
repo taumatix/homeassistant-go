@@ -7,6 +7,14 @@ major version.
 
 ## [Unreleased]
 
+- Documentation at <https://homeassistant-go.taumatix.dev>: guides, and a page per entity domain
+  with its commands on each transport, every exported name, and links to Home Assistant's own
+  documentation.
+- Doc comments say what the library does with each MQTT discovery option (who publishes to it, who
+  reads it, what a template or default does) and where each attribute comes from over MQTT.
+- Fixed documentation links to Home Assistant pages that do not exist, and doc comments on
+  `api.Client` and `mqtt.Client` that named types from before v1.0.0.
+
 ## [1.0.0] - 2026-11-30
 
 The first release. It replaces the private tags `v0.1.0` to `v1.1.0`, which were removed: if you

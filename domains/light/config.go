@@ -23,7 +23,7 @@ type Config struct {
 	// AvailabilityTemplate is the "availability_template" option.
 	AvailabilityTemplate *ha.Template `json:"availability_template,omitempty"`
 	// AvailabilityTopic is the "availability_topic" option. Topic to receive the
-	// availability payload on.
+	// availability payload on. NewDevice defaults it to <base>/availability.
 	AvailabilityTopic *string `json:"availability_topic,omitempty"`
 	// BlueTemplate is the "blue_template" option. Only in the template variant.
 	BlueTemplate *ha.Template `json:"blue_template,omitempty"`
@@ -34,10 +34,13 @@ type Config struct {
 	// Default: false
 	Brightness *bool `json:"brightness,omitempty"`
 	// BrightnessCommandTemplate is the "brightness_command_template" option. Only
-	// in the basic variant.
+	// in the basic variant. Only Home Assistant renders templates: with it set,
+	// Entity refuses to publish to brightness_command_topic.
 	BrightnessCommandTemplate *ha.Template `json:"brightness_command_template,omitempty"`
 	// BrightnessCommandTopic is the "brightness_command_topic" option. Only in
-	// the basic variant.
+	// the basic variant. Entity.SetBrightness publishes to it.
+	// Device.OnBrightnessCommand receives what is published to it. NewDevice
+	// defaults it to <base>/brightness/set.
 	BrightnessCommandTopic *string `json:"brightness_command_topic,omitempty"`
 	// BrightnessScale is the "brightness_scale" option. Defines the maximum
 	// brightness value (i.e., 100%) of the maximum brightness. Only in the basic
@@ -46,40 +49,52 @@ type Config struct {
 	// Default: 255
 	BrightnessScale *int `json:"brightness_scale,omitempty"`
 	// BrightnessStateTopic is the "brightness_state_topic" option. Only in the
-	// basic variant.
+	// basic variant. Over MQTT, Entity reads the "brightness" attribute from it.
+	// Device.ReportBrightness publishes to it. NewDevice defaults it to
+	// <base>/brightness/state.
 	BrightnessStateTopic *string `json:"brightness_state_topic,omitempty"`
 	// BrightnessTemplate is the "brightness_template" option. Only in the
 	// template variant.
 	BrightnessTemplate *ha.Template `json:"brightness_template,omitempty"`
 	// BrightnessValueTemplate is the "brightness_value_template" option. Only in
-	// the basic variant.
+	// the basic variant. Only Home Assistant renders templates: with it set,
+	// Entity skips brightness_state_topic when reading state.
 	BrightnessValueTemplate *ha.Template `json:"brightness_value_template,omitempty"`
 	// ColorModeStateTopic is the "color_mode_state_topic" option. The MQTT topic
 	// subscribed to receive color mode updates. If this is not configured, the
 	// color mode will be automatically set according to the last received valid
-	// color or color temperature. Only in the basic variant.
+	// color or color temperature. Only in the basic variant. Over MQTT, Entity
+	// reads the "color_mode" attribute from it. Device.ReportColorMode publishes
+	// to it. NewDevice defaults it to <base>/color_mode/state.
 	ColorModeStateTopic *string `json:"color_mode_state_topic,omitempty"`
 	// ColorModeValueTemplate is the "color_mode_value_template" option. Only in
-	// the basic variant.
+	// the basic variant. Only Home Assistant renders templates: with it set,
+	// Entity skips color_mode_state_topic when reading state.
 	ColorModeValueTemplate *ha.Template `json:"color_mode_value_template,omitempty"`
 	// ColorTempCommandTemplate is the "color_temp_command_template" option. Only
-	// in the basic variant.
+	// in the basic variant. Only Home Assistant renders templates: with it set,
+	// Entity refuses to publish to color_temp_command_topic.
 	ColorTempCommandTemplate *ha.Template `json:"color_temp_command_template,omitempty"`
 	// ColorTempCommandTopic is the "color_temp_command_topic" option. Only in the
-	// basic variant.
+	// basic variant. Entity.SetColorTemp publishes to it.
+	// Device.OnColorTempCommand receives what is published to it. NewDevice
+	// defaults it to <base>/color_temp/set.
 	ColorTempCommandTopic *string `json:"color_temp_command_topic,omitempty"`
 	// ColorTempKelvin is the "color_temp_kelvin" option.
 	//
 	// Default: false
 	ColorTempKelvin *bool `json:"color_temp_kelvin,omitempty"`
 	// ColorTempStateTopic is the "color_temp_state_topic" option. Only in the
-	// basic variant.
+	// basic variant. Over MQTT, Entity reads the "color_temp_kelvin" attribute
+	// from it. Device.ReportColorTempKelvin publishes to it. NewDevice defaults
+	// it to <base>/color_temp/state.
 	ColorTempStateTopic *string `json:"color_temp_state_topic,omitempty"`
 	// ColorTempTemplate is the "color_temp_template" option. Only in the template
 	// variant.
 	ColorTempTemplate *ha.Template `json:"color_temp_template,omitempty"`
 	// ColorTempValueTemplate is the "color_temp_value_template" option. Only in
-	// the basic variant.
+	// the basic variant. Only Home Assistant renders templates: with it set,
+	// Entity skips color_temp_state_topic when reading state.
 	ColorTempValueTemplate *ha.Template `json:"color_temp_value_template,omitempty"`
 	// CommandOffTemplate is the "command_off_template" option. Only in the
 	// template variant.
@@ -87,7 +102,9 @@ type Config struct {
 	// CommandOnTemplate is the "command_on_template" option. Only in the template
 	// variant.
 	CommandOnTemplate *ha.Template `json:"command_on_template,omitempty"`
-	// CommandTopic is the "command_topic" option. Required.
+	// CommandTopic is the "command_topic" option. Required. Entity.TurnOff
+	// publishes to it. Entity.TurnOn publishes to it. Device.OnPowerCommand
+	// receives what is published to it. NewDevice defaults it to <base>/set.
 	CommandTopic string `json:"command_topic,omitempty"`
 	// DefaultEntityId is the "default_entity_id" option.
 	DefaultEntityId *string `json:"default_entity_id,omitempty"`
@@ -99,22 +116,27 @@ type Config struct {
 	// Default: false
 	Effect *bool `json:"effect,omitempty"`
 	// EffectCommandTemplate is the "effect_command_template" option. Only in the
-	// basic variant.
+	// basic variant. Only Home Assistant renders templates: with it set, Entity
+	// refuses to publish to effect_command_topic.
 	EffectCommandTemplate *ha.Template `json:"effect_command_template,omitempty"`
 	// EffectCommandTopic is the "effect_command_topic" option. Only in the basic
-	// variant.
+	// variant. Entity.SetEffect publishes to it. Device.OnEffectCommand receives
+	// what is published to it. NewDevice defaults it to <base>/effect/set.
 	EffectCommandTopic *string `json:"effect_command_topic,omitempty"`
 	// EffectList is the "effect_list" option. The list of effects the light
-	// supports.
+	// supports. Over MQTT, Entity reports it as the "effect_list" attribute.
 	EffectList []string `json:"effect_list,omitempty"`
 	// EffectStateTopic is the "effect_state_topic" option. Only in the basic
-	// variant.
+	// variant. Over MQTT, Entity reads the "effect" attribute from it.
+	// Device.ReportEffect publishes to it. NewDevice defaults it to
+	// <base>/effect/state.
 	EffectStateTopic *string `json:"effect_state_topic,omitempty"`
 	// EffectTemplate is the "effect_template" option. Only in the template
 	// variant.
 	EffectTemplate *ha.Template `json:"effect_template,omitempty"`
 	// EffectValueTemplate is the "effect_value_template" option. Only in the
-	// basic variant.
+	// basic variant. Only Home Assistant renders templates: with it set, Entity
+	// skips effect_state_topic when reading state.
 	EffectValueTemplate *ha.Template `json:"effect_value_template,omitempty"`
 	// EnabledByDefault is the "enabled_by_default" option.
 	//
@@ -153,8 +175,12 @@ type Config struct {
 	// variant.
 	HsCommandTemplate *ha.Template `json:"hs_command_template,omitempty"`
 	// HsCommandTopic is the "hs_command_topic" option. Only in the basic variant.
+	// The library does not use it: the color subsystems publish compound
+	// payloads, not offered yet.
 	HsCommandTopic *string `json:"hs_command_topic,omitempty"`
-	// HsStateTopic is the "hs_state_topic" option. Only in the basic variant.
+	// HsStateTopic is the "hs_state_topic" option. Only in the basic variant. The
+	// library does not use it: the color subsystems publish compound payloads,
+	// not offered yet.
 	HsStateTopic *string `json:"hs_state_topic,omitempty"`
 	// HsValueTemplate is the "hs_value_template" option. Only in the basic
 	// variant.
@@ -163,7 +189,8 @@ type Config struct {
 	Icon *ha.Icon `json:"icon,omitempty"`
 	// JsonAttributesTemplate is the "json_attributes_template" option.
 	JsonAttributesTemplate *ha.Template `json:"json_attributes_template,omitempty"`
-	// JsonAttributesTopic is the "json_attributes_topic" option.
+	// JsonAttributesTopic is the "json_attributes_topic" option. The library does
+	// not use it: extra attributes in a JSON document, which is not offered yet.
 	JsonAttributesTopic *string `json:"json_attributes_topic,omitempty"`
 	// MaxKelvin is the "max_kelvin" option. The maximum color temperature in
 	// Kelvin.
@@ -207,12 +234,16 @@ type Config struct {
 	// Default: "offline"
 	PayloadNotAvailable *string `json:"payload_not_available,omitempty"`
 	// PayloadOff is the "payload_off" option. The payload that represents the
-	// "off" state. Only in the basic variant.
+	// "off" state. Only in the basic variant. Entity.TurnOff publishes it. Entity
+	// compares what state_topic says with it. Device.OnPowerCommand matches the
+	// received payload against it. Device.ReportState publishes it.
 	//
 	// Default: "OFF"
 	PayloadOff *string `json:"payload_off,omitempty"`
 	// PayloadOn is the "payload_on" option. The payload that represents the "on"
-	// state. Only in the basic variant.
+	// state. Only in the basic variant. Entity.TurnOn publishes it. Entity
+	// compares what state_topic says with it. Device.OnPowerCommand matches the
+	// received payload against it. Device.ReportState publishes it.
 	//
 	// Default: "ON"
 	PayloadOn *string `json:"payload_on,omitempty"`
@@ -230,9 +261,12 @@ type Config struct {
 	// variant.
 	RgbCommandTemplate *ha.Template `json:"rgb_command_template,omitempty"`
 	// RgbCommandTopic is the "rgb_command_topic" option. Only in the basic
-	// variant.
+	// variant. The library does not use it: the color subsystems publish compound
+	// payloads, not offered yet.
 	RgbCommandTopic *string `json:"rgb_command_topic,omitempty"`
 	// RgbStateTopic is the "rgb_state_topic" option. Only in the basic variant.
+	// The library does not use it: the color subsystems publish compound
+	// payloads, not offered yet.
 	RgbStateTopic *string `json:"rgb_state_topic,omitempty"`
 	// RgbValueTemplate is the "rgb_value_template" option. Only in the basic
 	// variant.
@@ -241,9 +275,12 @@ type Config struct {
 	// basic variant.
 	RgbwCommandTemplate *ha.Template `json:"rgbw_command_template,omitempty"`
 	// RgbwCommandTopic is the "rgbw_command_topic" option. Only in the basic
-	// variant.
+	// variant. The library does not use it: the color subsystems publish compound
+	// payloads, not offered yet.
 	RgbwCommandTopic *string `json:"rgbw_command_topic,omitempty"`
 	// RgbwStateTopic is the "rgbw_state_topic" option. Only in the basic variant.
+	// The library does not use it: the color subsystems publish compound
+	// payloads, not offered yet.
 	RgbwStateTopic *string `json:"rgbw_state_topic,omitempty"`
 	// RgbwValueTemplate is the "rgbw_value_template" option. Only in the basic
 	// variant.
@@ -252,10 +289,12 @@ type Config struct {
 	// basic variant.
 	RgbwwCommandTemplate *ha.Template `json:"rgbww_command_template,omitempty"`
 	// RgbwwCommandTopic is the "rgbww_command_topic" option. Only in the basic
-	// variant.
+	// variant. The library does not use it: the color subsystems publish compound
+	// payloads, not offered yet.
 	RgbwwCommandTopic *string `json:"rgbww_command_topic,omitempty"`
 	// RgbwwStateTopic is the "rgbww_state_topic" option. Only in the basic
-	// variant.
+	// variant. The library does not use it: the color subsystems publish compound
+	// payloads, not offered yet.
 	RgbwwStateTopic *string `json:"rgbww_state_topic,omitempty"`
 	// RgbwwValueTemplate is the "rgbww_value_template" option. Only in the basic
 	// variant.
@@ -266,10 +305,13 @@ type Config struct {
 	Schema *string `json:"schema,omitempty"`
 	// StateTemplate is the "state_template" option. Only in the template variant.
 	StateTemplate *ha.Template `json:"state_template,omitempty"`
-	// StateTopic is the "state_topic" option.
+	// StateTopic is the "state_topic" option. Over MQTT, Entity reads the entity
+	// state from it. Device.ReportState publishes to it. NewDevice defaults it to
+	// <base>/state.
 	StateTopic *string `json:"state_topic,omitempty"`
 	// StateValueTemplate is the "state_value_template" option. Only in the basic
-	// variant.
+	// variant. Only Home Assistant renders templates: with it set, Entity skips
+	// state_topic when reading state.
 	StateValueTemplate *ha.Template `json:"state_value_template,omitempty"`
 	// SupportedColorModes is the "supported_color_modes" option. Only in the json
 	// variant. Allowed: "brightness", "color_temp", "hs", "onoff", "rgb", "rgbw",
@@ -287,7 +329,8 @@ type Config struct {
 	// Default: true
 	VisibleByDefault *bool `json:"visible_by_default,omitempty"`
 	// WhiteCommandTopic is the "white_command_topic" option. Only in the basic
-	// variant.
+	// variant. The library does not use it: the color subsystems publish compound
+	// payloads, not offered yet.
 	WhiteCommandTopic *string `json:"white_command_topic,omitempty"`
 	// WhiteScale is the "white_scale" option. Defines the maximum white level
 	// (i.e., 100%) of the maximum. Only in the basic and json variant.
@@ -298,8 +341,12 @@ type Config struct {
 	// variant.
 	XyCommandTemplate *ha.Template `json:"xy_command_template,omitempty"`
 	// XyCommandTopic is the "xy_command_topic" option. Only in the basic variant.
+	// The library does not use it: the color subsystems publish compound
+	// payloads, not offered yet.
 	XyCommandTopic *string `json:"xy_command_topic,omitempty"`
-	// XyStateTopic is the "xy_state_topic" option. Only in the basic variant.
+	// XyStateTopic is the "xy_state_topic" option. Only in the basic variant. The
+	// library does not use it: the color subsystems publish compound payloads,
+	// not offered yet.
 	XyStateTopic *string `json:"xy_state_topic,omitempty"`
 	// XyValueTemplate is the "xy_value_template" option. Only in the basic
 	// variant.

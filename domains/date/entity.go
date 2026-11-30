@@ -5,6 +5,15 @@
 //
 // Entity controls one date entity over HTTP or MQTT.
 // Device serves one over MQTT.
+//
+// Home Assistant documents the domain here:
+//
+// Integration: https://www.home-assistant.io/integrations/date/
+//
+// MQTT discovery: https://www.home-assistant.io/integrations/date.mqtt/
+//
+// Entity model (developers):
+// https://contributors.home-assistant.io/core/entities/date/
 package date
 
 import (

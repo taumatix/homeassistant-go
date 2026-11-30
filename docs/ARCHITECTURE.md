@@ -263,6 +263,18 @@ another, and a topic both follow is not sent again. Trackers are never released,
 hold grows with the entities followed, not with the handles taken. A subscription that fails
 partway takes back the ones before it.
 
+## The documentation site
+
+`internal/docsite` builds it (`make docs`) with the standard library only, so the module gains no
+dependency. An entity page is the generated package read with `go/doc`, plus what only the model
+knows: the links, each command's transports, and each service left without a method (the ledger
+in `model/outcomes.go`). The same ledger and derivation write the per-option and per-attribute
+sentences into the doc comments (`model/crossref.go`), so pkg.go.dev says it too. A test fails
+when an exported name has no anchor on its page. Guides are HTML fragments which quote tested Go.
+
+Home Assistant's pages are linked by URL pattern; `curate.NoIntegrationPage` and
+`NoDeveloperPage` record the ones it does not publish. `make docs-links` fetches them all.
+
 ## Verification
 
 - `internal/wirecontract` records, for every method of every domain, what reaches a real MQTT

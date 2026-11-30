@@ -6,6 +6,13 @@
 //
 // No method for tts.clear_cache, tts.cloud_say and tts.demo_say, which target
 // no entity: call api.Client.CallService.
+//
+// Home Assistant documents the domain here:
+//
+// Integration: https://www.home-assistant.io/integrations/tts/
+//
+// Entity model (developers):
+// https://contributors.home-assistant.io/core/entities/tts/
 package tts
 
 import (

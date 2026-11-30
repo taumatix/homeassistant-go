@@ -1,0 +1,27 @@
+<p>A served device is an entity your program owns. It announces itself through <a href="https://www.home-assistant.io/integrations/mqtt/#mqtt-discovery">MQTT discovery</a>, receives Home Assistant's commands and reports its state. It needs a connected <code>*mqtt.Client</code>, and a broker that Home Assistant's MQTT integration uses too.</p>
+
+<h2 id="serve">Announce a device and answer commands</h2>
+{{snippet "serve-device"}}
+<p>Callbacks of one command topic run one at a time, in order. The context of a callback is cancelled when the client closes. An error it returns goes to the client's logger and <code>WithOnError</code>, not back to Home Assistant, so report the state that is actually true.</p>
+
+<h2 id="options">Options</h2>
+<p>Every <code>Device</code> has <code>WithName</code> and <code>WithConfig</code>. Most also have <code>WithDeviceDetails</code> and options for their lists of modes or limits. The domain page lists them with the discovery option each one sets.</p>
+{{snippet "device-details"}}
+
+<h2 id="topics">Topics</h2>
+<pre><code>Discovery: &lt;discovery prefix&gt;/&lt;component&gt;/[&lt;node_id&gt;/]&lt;object_id&gt;/config
+State:     &lt;topic root&gt;/&lt;component&gt;/[&lt;node_id&gt;/]&lt;object_id&gt;/.../state
+Command:   &lt;topic root&gt;/&lt;component&gt;/[&lt;node_id&gt;/]&lt;object_id&gt;/.../set</code></pre>
+<p><code>mqtt.WithDiscoveryPrefix</code> (default <code>homeassistant</code>) moves the discovery topics. <code>mqtt.WithTopicRoot</code> (default <code>homeassistant-go</code>) moves the others, for devices announced afterwards. A broker with access rules has to allow both. Object and node ids must match <code>^[a-zA-Z0-9_-]*$</code>.</p>
+<p>Defaults are filled after your options run, so a topic you set is kept. The <em>discovery config</em> table of each domain page says which options get a default topic, and when.</p>
+
+<h2 id="lifecycle">Close or delete</h2>
+<ul>
+  <li><code>device.Close(ctx)</code> reports the entity offline and stops listening. The discovery config stays on the broker, so the entity comes back when you serve it again.</li>
+  <li><code>device.Delete(ctx)</code> removes it from Home Assistant: it clears the retained config, state and availability topics.</li>
+  <li>Close or delete devices before <code>client.Close</code>: they need the connection to publish.</li>
+</ul>
+<p>A process that is killed runs neither. Register a <a href="/guides/operating/#will">Last Will</a> so the broker can say it is gone.</p>
+
+<h2 id="anything-else">Platforms and options the packages do not cover</h2>
+<p><code>mqtt.Client.Announce</code> serves a device from your own discovery config and command routes. It subscribes to the command topics, publishes the config, then reports the device online, in that order.</p>

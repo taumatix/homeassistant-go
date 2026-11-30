@@ -20,11 +20,13 @@ type Config struct {
 	// AvailabilityTemplate is the "availability_template" option.
 	AvailabilityTemplate *ha.Template `json:"availability_template,omitempty"`
 	// AvailabilityTopic is the "availability_topic" option. Topic to receive the
-	// availability payload on.
+	// availability payload on. NewDevice defaults it to <base>/availability.
 	AvailabilityTopic *string `json:"availability_topic,omitempty"`
 	// CommandTemplate is the "command_template" option.
 	CommandTemplate *ha.Template `json:"command_template,omitempty"`
-	// CommandTopic is the "command_topic" option. Required.
+	// CommandTopic is the "command_topic" option. Required. NewDevice defaults it
+	// to <base>/set. The library does not use it: carries the free-text message;
+	// not offered yet.
 	CommandTopic string `json:"command_topic,omitempty"`
 	// DefaultEntityId is the "default_entity_id" option.
 	DefaultEntityId *string `json:"default_entity_id,omitempty"`
@@ -50,7 +52,8 @@ type Config struct {
 	Icon *ha.Icon `json:"icon,omitempty"`
 	// JsonAttributesTemplate is the "json_attributes_template" option.
 	JsonAttributesTemplate *ha.Template `json:"json_attributes_template,omitempty"`
-	// JsonAttributesTopic is the "json_attributes_topic" option.
+	// JsonAttributesTopic is the "json_attributes_topic" option. The library does
+	// not use it: extra attributes in a JSON document, which is not offered yet.
 	JsonAttributesTopic *string `json:"json_attributes_topic,omitempty"`
 	// MessageExpiryInterval is the "message_expiry_interval" option. Retention
 	// time interval for published message.

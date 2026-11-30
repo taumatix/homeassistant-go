@@ -6,6 +6,13 @@
 //
 // No method for todo.get_items, which only answer with data: call
 // api.Client.CallServiceForResponse.
+//
+// Home Assistant documents the domain here:
+//
+// Integration: https://www.home-assistant.io/integrations/todo/
+//
+// Entity model (developers):
+// https://contributors.home-assistant.io/core/entities/todo/
 package todo
 
 import (

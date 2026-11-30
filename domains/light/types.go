@@ -93,16 +93,20 @@ func FeatureFromString(s string) Feature {
 //
 // See: https://www.home-assistant.io/integrations/light/
 type Attributes struct {
-	// Brightness is the "brightness" attribute (Brightness).
+	// Brightness is the "brightness" attribute (Brightness). Over MQTT it comes
+	// from brightness_state_topic.
 	Brightness *int `json:"brightness,omitempty"`
-	// ColorMode is the "color_mode" attribute (Color mode).
+	// ColorMode is the "color_mode" attribute (Color mode). Over MQTT it comes
+	// from color_mode_state_topic.
 	ColorMode *ColorMode `json:"color_mode,omitempty"`
 	// ColorTempKelvin is the "color_temp_kelvin" attribute (Color temperature
-	// (Kelvin)).
+	// (Kelvin)). Over MQTT it comes from color_temp_state_topic.
 	ColorTempKelvin *int `json:"color_temp_kelvin,omitempty"`
-	// Effect is the "effect" attribute (Effect).
+	// Effect is the "effect" attribute (Effect). Over MQTT it comes from
+	// effect_state_topic.
 	Effect *string `json:"effect,omitempty"`
-	// EffectList is the "effect_list" attribute (Available effects).
+	// EffectList is the "effect_list" attribute (Available effects). Over MQTT it
+	// comes from the effect_list option.
 	EffectList *[]string `json:"effect_list,omitempty"`
 	// HsColor is the "hs_color" attribute.
 	HsColor *[]float64 `json:"hs_color,omitempty"`
@@ -121,7 +125,8 @@ type Attributes struct {
 	// SupportedColorModes is the "supported_color_modes" attribute (Available
 	// color modes).
 	SupportedColorModes *[]ColorMode `json:"supported_color_modes,omitempty"`
-	// SupportedFeatures is the "supported_features" attribute.
+	// SupportedFeatures is the "supported_features" attribute. A set of Feature
+	// flags.
 	SupportedFeatures Feature `json:"supported_features,omitempty"`
 	// XyColor is the "xy_color" attribute.
 	XyColor *[]float64 `json:"xy_color,omitempty"`

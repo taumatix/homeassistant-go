@@ -10,9 +10,13 @@ import (
 //
 // See: https://www.home-assistant.io/integrations/lawn_mower.mqtt/
 type Config struct {
-	// ActivityStateTopic is the "activity_state_topic" option.
+	// ActivityStateTopic is the "activity_state_topic" option. Over MQTT, Entity
+	// reads the entity state from it. Device.ReportState publishes to it.
+	// NewDevice defaults it to <base>/activity/state.
 	ActivityStateTopic *string `json:"activity_state_topic,omitempty"`
-	// ActivityValueTemplate is the "activity_value_template" option.
+	// ActivityValueTemplate is the "activity_value_template" option. Only Home
+	// Assistant renders templates: with it set, Entity skips activity_state_topic
+	// when reading state.
 	ActivityValueTemplate *ha.Template `json:"activity_value_template,omitempty"`
 	// Availability is the "availability" option.
 	Availability []ha.MQTTAvailability `json:"availability,omitempty"`
@@ -24,15 +28,19 @@ type Config struct {
 	// AvailabilityTemplate is the "availability_template" option.
 	AvailabilityTemplate *ha.Template `json:"availability_template,omitempty"`
 	// AvailabilityTopic is the "availability_topic" option. Topic to receive the
-	// availability payload on.
+	// availability payload on. NewDevice defaults it to <base>/availability.
 	AvailabilityTopic *string `json:"availability_topic,omitempty"`
 	// DefaultEntityId is the "default_entity_id" option.
 	DefaultEntityId *string `json:"default_entity_id,omitempty"`
 	// Device is the "device" option.
 	Device *ha.MQTTDeviceDetails `json:"device,omitempty"`
-	// DockCommandTemplate is the "dock_command_template" option.
+	// DockCommandTemplate is the "dock_command_template" option. Only Home
+	// Assistant renders templates: with it set, Entity refuses to publish to
+	// dock_command_topic.
 	DockCommandTemplate *ha.Template `json:"dock_command_template,omitempty"`
-	// DockCommandTopic is the "dock_command_topic" option.
+	// DockCommandTopic is the "dock_command_topic" option. Entity.Dock publishes
+	// to it. Device.OnDockCommand receives what is published to it. NewDevice
+	// defaults it to <base>/dock/set.
 	DockCommandTopic *string `json:"dock_command_topic,omitempty"`
 	// EnabledByDefault is the "enabled_by_default" option.
 	//
@@ -54,7 +62,8 @@ type Config struct {
 	Icon *ha.Icon `json:"icon,omitempty"`
 	// JsonAttributesTemplate is the "json_attributes_template" option.
 	JsonAttributesTemplate *ha.Template `json:"json_attributes_template,omitempty"`
-	// JsonAttributesTopic is the "json_attributes_topic" option.
+	// JsonAttributesTopic is the "json_attributes_topic" option. The library does
+	// not use it: extra attributes in a JSON document, which is not offered yet.
 	JsonAttributesTopic *string `json:"json_attributes_topic,omitempty"`
 	// MessageExpiryInterval is the "message_expiry_interval" option. Retention
 	// time interval for published message.
@@ -67,9 +76,13 @@ type Config struct {
 	Optimistic *bool `json:"optimistic,omitempty"`
 	// Origin is the "origin" option.
 	Origin *ha.DeviceOrigin `json:"origin,omitempty"`
-	// PauseCommandTemplate is the "pause_command_template" option.
+	// PauseCommandTemplate is the "pause_command_template" option. Only Home
+	// Assistant renders templates: with it set, Entity refuses to publish to
+	// pause_command_topic.
 	PauseCommandTemplate *ha.Template `json:"pause_command_template,omitempty"`
-	// PauseCommandTopic is the "pause_command_topic" option.
+	// PauseCommandTopic is the "pause_command_topic" option. Entity.Pause
+	// publishes to it. Device.OnPauseCommand receives what is published to it.
+	// NewDevice defaults it to <base>/pause/set.
 	PauseCommandTopic *string `json:"pause_command_topic,omitempty"`
 	// PayloadAvailable is the "payload_available" option. The payload that
 	// indicates the device is available (defaults to 'online').
@@ -90,12 +103,20 @@ type Config struct {
 	// Default: false
 	Retain *bool `json:"retain,omitempty"`
 	// StartMowingCommandTemplate is the "start_mowing_command_template" option.
+	// Only Home Assistant renders templates: with it set, Entity refuses to
+	// publish to start_mowing_command_topic.
 	StartMowingCommandTemplate *ha.Template `json:"start_mowing_command_template,omitempty"`
 	// StartMowingCommandTopic is the "start_mowing_command_topic" option.
+	// Entity.StartMowing publishes to it. Device.OnStartMowingCommand receives
+	// what is published to it. NewDevice defaults it to <base>/start_mowing/set.
 	StartMowingCommandTopic *string `json:"start_mowing_command_topic,omitempty"`
-	// StopCommandTemplate is the "stop_command_template" option.
+	// StopCommandTemplate is the "stop_command_template" option. Only Home
+	// Assistant renders templates: with it set, Entity refuses to publish to
+	// stop_command_topic.
 	StopCommandTemplate *ha.Template `json:"stop_command_template,omitempty"`
-	// StopCommandTopic is the "stop_command_topic" option.
+	// StopCommandTopic is the "stop_command_topic" option. Entity.Stop publishes
+	// to it. Device.OnStopCommand receives what is published to it. NewDevice
+	// defaults it to <base>/stop/set.
 	StopCommandTopic *string `json:"stop_command_topic,omitempty"`
 	// UniqueId is the "unique_id" option.
 	UniqueId *string `json:"unique_id,omitempty"`

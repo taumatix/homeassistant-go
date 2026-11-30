@@ -81,8 +81,10 @@ func (v *StateValue) UnmarshalJSON(data []byte) error {
 type Attributes struct {
 	// ChangedBy is the "changed_by" attribute (Changed by).
 	ChangedBy *string `json:"changed_by,omitempty"`
-	// CodeFormat is the "code_format" attribute (Code format).
+	// CodeFormat is the "code_format" attribute (Code format). Over MQTT it comes
+	// from the code_format option.
 	CodeFormat *string `json:"code_format,omitempty"`
-	// SupportedFeatures is the "supported_features" attribute.
+	// SupportedFeatures is the "supported_features" attribute. A set of Feature
+	// flags.
 	SupportedFeatures Feature `json:"supported_features,omitempty"`
 }

@@ -1,0 +1,75 @@
+{{define "main"}}
+<div class="hero">
+  <div class="wrap">
+    <div class="hero-copy">
+      <span class="eyebrow"><span class="dot"></span> Built against Home Assistant {{.HomeAssistant}}</span>
+      <h1>Home Assistant, <span class="grad">typed</span>, in Go.</h1>
+      <p class="lede">Control Home Assistant over REST, WebSocket or MQTT, and serve your own devices through MQTT discovery. One package per entity domain, generated from Home Assistant's own code.</p>
+      <div class="hero-actions">
+        <a class="btn primary" href="/guides/getting-started/">Get started</a>
+        <a class="btn" href="/entities/">Browse the {{len .Domains}} domains</a>
+      </div>
+      <div class="install-chip mono"><span class="prompt">$</span> go get github.com/taumatix/homeassistant-go</div>
+    </div>
+    <img class="hero-logo" src="/assets/logo.png" width="360" height="360" alt="Taumatix logo: a robot at the centre of a circuit, with language logos around it">
+  </div>
+</div>
+
+<div class="stats">
+  <div class="stats-inner">
+    <div class="stat"><b>{{len .Domains}}</b><span>domain packages</span></div>
+    <div class="stat"><b>{{.Controllable}}</b><span>with typed control</span></div>
+    <div class="stat"><b>{{.Servable}}</b><span>you can serve over MQTT</span></div>
+    <div class="stat"><b>{{.HomeAssistant}}</b><span>Home Assistant release</span></div>
+  </div>
+</div>
+
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Two directions, one set of types</h2>
+      <p>The same <code>climate</code> package drives a thermostat Home Assistant already has, and creates one that Home Assistant discovers.</p>
+    </div>
+    <div class="split">
+      <div><h3>Control an entity</h3><pre><code>thermostat := climate.Get(client, "living_room")
+
+state, err := thermostat.State(ctx)
+err = thermostat.SetHVACMode(ctx, climate.HVACModeHeat)
+err = thermostat.SetTemperature(ctx, 21.5)</code></pre></div>
+      <div><h3>Serve a device</h3><pre><code>device, err := climate.NewDevice(ctx, mqttClient, "hvac",
+    climate.WithName("Living Room HVAC"),
+)
+device.OnTemperatureCommand(func(ctx context.Context, t float64) error {
+    return device.ReportTargetTemperature(ctx, t)
+})</code></pre></div>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Guides</h2>
+      <p>The code in them is compiled and run by the test suite.</p>
+    </div>
+    <div class="cards">
+      {{range .Guides}}<article class="card"><div class="card-top"><h3><a href="/guides/{{.Slug}}/">{{.Title}}</a></h3></div><p>{{.Summary}}</p></article>
+      {{end}}
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <h2>How the reference stays true</h2>
+      <p>The entity pages are built from the generated Go code on every change.</p>
+    </div>
+    <div class="cols">
+      <div class="col"><div class="num">1</div><h3>From Home Assistant's code</h3><p>The packages are generated from what Home Assistant core declares, at one pinned release. A nightly job reports where the newest release differs.</p></div>
+      <div class="col"><div class="num">2</div><h3>Nothing left off</h3><p>The build fails if an exported name is missing from its page. Each page also lists the services that have no method, with the reason.</p></div>
+      <div class="col"><div class="num">3</div><h3>Official pages linked</h3><p>Home Assistant's documentation is linked, not copied. A check fetches those links on every change.</p></div>
+    </div>
+  </div>
+</section>
+{{end}}

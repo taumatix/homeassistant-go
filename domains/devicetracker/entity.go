@@ -8,6 +8,16 @@
 //
 // No method for device_tracker.see, which target no entity: call
 // api.Client.CallService.
+//
+// Home Assistant documents the domain here:
+//
+// Integration: https://www.home-assistant.io/integrations/device_tracker/
+//
+// MQTT discovery:
+// https://www.home-assistant.io/integrations/device_tracker.mqtt/
+//
+// Entity model (developers):
+// https://contributors.home-assistant.io/core/entities/device-tracker/
 package devicetracker
 
 import (

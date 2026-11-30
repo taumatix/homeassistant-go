@@ -46,6 +46,7 @@ func (v *DeviceClass) UnmarshalJSON(data []byte) error {
 //
 // See: https://www.home-assistant.io/integrations/button/
 type Attributes struct {
-	// DeviceClass is the "device_class" attribute.
+	// DeviceClass is the "device_class" attribute. Over MQTT it comes from the
+	// device_class option.
 	DeviceClass *DeviceClass `json:"device_class,omitempty"`
 }

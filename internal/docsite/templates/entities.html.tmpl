@@ -1,0 +1,27 @@
+{{define "main"}}
+<div class="hero compact"><div class="wrap">
+  <h1>Entities</h1>
+  <p class="lede">Every entity domain of Home Assistant {{.HomeAssistant}}, and what the library offers for each. A dash means Home Assistant or the library has nothing there; the domain's page says which, and why.</p>
+</div></div>
+<div class="wrap docs">
+  {{template "side" .}}
+  <div class="content">
+    <p><label for="filter">Filter by name</label><br><input class="filter" id="filter" type="search" placeholder="climate, water heater, …" autocomplete="off"></p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Domain</th><th>Go package</th><th>Control over HTTP</th><th>Control over MQTT</th><th>Serve a device</th></tr></thead>
+        <tbody>
+          {{range .Domains}}<tr data-name="{{.Kind}}">
+            <td><a href="/entities/{{.Kind}}/">{{.Kind}}</a></td>
+            <td><code>domains/{{.Package}}</code></td>
+            <td>{{if .HTTP}}<span class="yes" aria-label="yes">&#10003;</span>{{else}}<span class="no" aria-label="no">&ndash;</span>{{end}}</td>
+            <td>{{if .MQTT}}<span class="yes" aria-label="yes">&#10003;</span>{{else}}<span class="no" aria-label="no">&ndash;</span>{{end}}</td>
+            <td>{{if .Serves}}<span class="yes" aria-label="yes">&#10003;</span>{{else}}<span class="no" aria-label="no">&ndash;</span>{{end}}</td>
+          </tr>
+          {{end}}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{{end}}

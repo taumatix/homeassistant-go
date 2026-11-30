@@ -7,6 +7,7 @@ package selects
 //
 // See: https://www.home-assistant.io/integrations/select/
 type Attributes struct {
-	// Options is the "options" attribute (Options).
+	// Options is the "options" attribute (Options). Over MQTT it comes from the
+	// options option.
 	Options []string `json:"options,omitempty"`
 }

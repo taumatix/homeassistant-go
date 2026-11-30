@@ -20,17 +20,21 @@ type Config struct {
 	// AvailabilityTemplate is the "availability_template" option.
 	AvailabilityTemplate *ha.Template `json:"availability_template,omitempty"`
 	// AvailabilityTopic is the "availability_topic" option. Topic to receive the
-	// availability payload on.
+	// availability payload on. NewDevice defaults it to <base>/availability.
 	AvailabilityTopic *string `json:"availability_topic,omitempty"`
-	// CommandTopic is the "command_topic" option.
+	// CommandTopic is the "command_topic" option. Entity.Install publishes to it.
+	// Device.OnInstallCommand receives what is published to it. NewDevice
+	// defaults it to <base>/install/set.
 	CommandTopic *string `json:"command_topic,omitempty"`
 	// DefaultEntityId is the "default_entity_id" option.
 	DefaultEntityId *string `json:"default_entity_id,omitempty"`
 	// Device is the "device" option.
 	Device *ha.MQTTDeviceDetails `json:"device,omitempty"`
-	// DeviceClass is the "device_class" option. Allowed: "firmware".
+	// DeviceClass is the "device_class" option. Allowed: "firmware". Over MQTT,
+	// Entity reports it as the "device_class" attribute.
 	DeviceClass DeviceClass `json:"device_class,omitempty"`
-	// DisplayPrecision is the "display_precision" option.
+	// DisplayPrecision is the "display_precision" option. Over MQTT, Entity
+	// reports it as the "display_precision" attribute.
 	//
 	// Default: 0
 	DisplayPrecision *int `json:"display_precision,omitempty"`
@@ -54,11 +58,13 @@ type Config struct {
 	Icon *ha.Icon `json:"icon,omitempty"`
 	// JsonAttributesTemplate is the "json_attributes_template" option.
 	JsonAttributesTemplate *ha.Template `json:"json_attributes_template,omitempty"`
-	// JsonAttributesTopic is the "json_attributes_topic" option.
+	// JsonAttributesTopic is the "json_attributes_topic" option. The library does
+	// not use it: extra attributes in a JSON document, which is not offered yet.
 	JsonAttributesTopic *string `json:"json_attributes_topic,omitempty"`
 	// LatestVersionTemplate is the "latest_version_template" option.
 	LatestVersionTemplate *ha.Template `json:"latest_version_template,omitempty"`
-	// LatestVersionTopic is the "latest_version_topic" option.
+	// LatestVersionTopic is the "latest_version_topic" option. The library does
+	// not use it: the latest version is reported in the state document.
 	LatestVersionTopic *string `json:"latest_version_topic,omitempty"`
 	// MessageExpiryInterval is the "message_expiry_interval" option. Retention
 	// time interval for published message.
@@ -72,7 +78,8 @@ type Config struct {
 	//
 	// Default: "online"
 	PayloadAvailable *string `json:"payload_available,omitempty"`
-	// PayloadInstall is the "payload_install" option.
+	// PayloadInstall is the "payload_install" option. Entity.Install publishes
+	// it. Device.OnInstallCommand matches the received payload against it.
 	PayloadInstall *string `json:"payload_install,omitempty"`
 	// PayloadNotAvailable is the "payload_not_available" option. The payload that
 	// indicates the device is not available (defaults to 'offline').
@@ -83,21 +90,29 @@ type Config struct {
 	//
 	// Default: 0
 	Qos *int `json:"qos,omitempty"`
-	// ReleaseSummary is the "release_summary" option.
+	// ReleaseSummary is the "release_summary" option. Over MQTT, Entity reports
+	// it as the "release_summary" attribute.
 	ReleaseSummary *string `json:"release_summary,omitempty"`
-	// ReleaseUrl is the "release_url" option.
+	// ReleaseUrl is the "release_url" option. Over MQTT, Entity reports it as the
+	// "release_url" attribute.
 	ReleaseUrl *string `json:"release_url,omitempty"`
 	// Retain is the "retain" option.
 	//
 	// Default: false
 	Retain *bool `json:"retain,omitempty"`
-	// StateTopic is the "state_topic" option. Required.
+	// StateTopic is the "state_topic" option. Required. Over MQTT, Entity reads
+	// the entity state from it. Device.ReportState publishes to it. NewDevice
+	// defaults it to <base>/state.
 	StateTopic string `json:"state_topic,omitempty"`
-	// Title is the "title" option.
+	// Title is the "title" option. Over MQTT, Entity reports it as the "title"
+	// attribute.
 	Title *string `json:"title,omitempty"`
 	// UniqueId is the "unique_id" option.
 	UniqueId *string `json:"unique_id,omitempty"`
-	// ValueTemplate is the "value_template" option.
+	// ValueTemplate is the "value_template" option. Only Home Assistant renders
+	// templates: with it set, Entity skips state_topic when reading state. It
+	// applies to every state topic without a template of its own; Entity skips
+	// those topics when reading state.
 	ValueTemplate *ha.Template `json:"value_template,omitempty"`
 	// VisibleByDefault is the "visible_by_default" option.
 	//

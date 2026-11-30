@@ -337,43 +337,58 @@ func (v *SwingMode) UnmarshalJSON(data []byte) error {
 // See: https://www.home-assistant.io/integrations/climate/
 type Attributes struct {
 	// CurrentHumidity is the "current_humidity" attribute (Current humidity).
+	// Over MQTT it comes from current_humidity_topic.
 	CurrentHumidity *float64 `json:"current_humidity,omitempty"`
 	// CurrentTemperature is the "current_temperature" attribute (Current
-	// temperature).
+	// temperature). Over MQTT it comes from current_temperature_topic.
 	CurrentTemperature *float64 `json:"current_temperature,omitempty"`
-	// FanMode is the "fan_mode" attribute (Fan mode).
+	// FanMode is the "fan_mode" attribute (Fan mode). Over MQTT it comes from
+	// fan_mode_state_topic.
 	FanMode *string `json:"fan_mode,omitempty"`
-	// FanModes is the "fan_modes" attribute (Fan modes).
+	// FanModes is the "fan_modes" attribute (Fan modes). Over MQTT it comes from
+	// the fan_modes option.
 	FanModes *[]string `json:"fan_modes,omitempty"`
-	// TargetHumidity is the "humidity" attribute (Target humidity).
+	// TargetHumidity is the "humidity" attribute (Target humidity). Over MQTT it
+	// comes from target_humidity_state_topic.
 	TargetHumidity *float64 `json:"humidity,omitempty"`
-	// HVACAction is the "hvac_action" attribute (Current action).
+	// HVACAction is the "hvac_action" attribute (Current action). Over MQTT it
+	// comes from action_topic.
 	HVACAction *HVACAction `json:"hvac_action,omitempty"`
-	// HVACModes is the "hvac_modes" attribute (HVAC modes).
+	// HVACModes is the "hvac_modes" attribute (HVAC modes). Over MQTT it comes
+	// from the modes option.
 	HVACModes []HVACMode `json:"hvac_modes,omitempty"`
-	// MaxHumidity is the "max_humidity" attribute (Max target humidity).
+	// MaxHumidity is the "max_humidity" attribute (Max target humidity). Over
+	// MQTT it comes from the max_humidity option.
 	MaxHumidity float64 `json:"max_humidity,omitempty"`
-	// MaxTemp is the "max_temp" attribute (Max target temperature).
+	// MaxTemp is the "max_temp" attribute (Max target temperature). Over MQTT it
+	// comes from the max_temp option.
 	MaxTemp float64 `json:"max_temp,omitempty"`
-	// MinHumidity is the "min_humidity" attribute (Min target humidity).
+	// MinHumidity is the "min_humidity" attribute (Min target humidity). Over
+	// MQTT it comes from the min_humidity option.
 	MinHumidity float64 `json:"min_humidity,omitempty"`
-	// MinTemp is the "min_temp" attribute (Min target temperature).
+	// MinTemp is the "min_temp" attribute (Min target temperature). Over MQTT it
+	// comes from the min_temp option.
 	MinTemp float64 `json:"min_temp,omitempty"`
-	// PresetMode is the "preset_mode" attribute (Preset).
+	// PresetMode is the "preset_mode" attribute (Preset). Over MQTT it comes from
+	// preset_mode_state_topic.
 	PresetMode *string `json:"preset_mode,omitempty"`
-	// PresetModes is the "preset_modes" attribute (Presets).
+	// PresetModes is the "preset_modes" attribute (Presets). Over MQTT it comes
+	// from the preset_modes option.
 	PresetModes *[]string `json:"preset_modes,omitempty"`
-	// SupportedFeatures is the "supported_features" attribute.
+	// SupportedFeatures is the "supported_features" attribute. A set of Feature
+	// flags.
 	SupportedFeatures Feature `json:"supported_features,omitempty"`
 	// SwingHorizontalMode is the "swing_horizontal_mode" attribute (Horizontal
-	// swing mode).
+	// swing mode). Over MQTT it comes from swing_horizontal_mode_state_topic.
 	SwingHorizontalMode *string `json:"swing_horizontal_mode,omitempty"`
 	// SwingHorizontalModes is the "swing_horizontal_modes" attribute (Horizontal
-	// swing modes).
+	// swing modes). Over MQTT it comes from the swing_horizontal_modes option.
 	SwingHorizontalModes *[]string `json:"swing_horizontal_modes,omitempty"`
-	// SwingMode is the "swing_mode" attribute (Swing mode).
+	// SwingMode is the "swing_mode" attribute (Swing mode). Over MQTT it comes
+	// from swing_mode_state_topic.
 	SwingMode *string `json:"swing_mode,omitempty"`
-	// SwingModes is the "swing_modes" attribute (Swing modes).
+	// SwingModes is the "swing_modes" attribute (Swing modes). Over MQTT it comes
+	// from the swing_modes option.
 	SwingModes *[]string `json:"swing_modes,omitempty"`
 	// TargetHumidityStep is the "target_humidity_step" attribute.
 	TargetHumidityStep *int `json:"target_humidity_step,omitempty"`
@@ -384,10 +399,12 @@ type Attributes struct {
 	// temperature).
 	TargetTemperatureLow *float64 `json:"target_temp_low,omitempty"`
 	// TargetTemperatureStep is the "target_temp_step" attribute (Target
-	// temperature step).
+	// temperature step). Over MQTT it comes from the temp_step option.
 	TargetTemperatureStep *float64 `json:"target_temp_step,omitempty"`
-	// TargetTemperature is the "temperature" attribute (Target temperature).
+	// TargetTemperature is the "temperature" attribute (Target temperature). Over
+	// MQTT it comes from temperature_state_topic.
 	TargetTemperature *float64 `json:"temperature,omitempty"`
-	// TemperatureUnit is the "temperature_unit" attribute.
+	// TemperatureUnit is the "temperature_unit" attribute. Over MQTT it comes
+	// from the temperature_unit option.
 	TemperatureUnit string `json:"temperature_unit,omitempty"`
 }

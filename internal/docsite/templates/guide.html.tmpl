@@ -1,0 +1,17 @@
+{{define "main"}}
+<div class="hero compact"><div class="wrap">
+  <div class="crumbs"><a href="/guides/">Guides</a></div>
+  <h1>{{.Guide.Title}}</h1>
+  <p class="lede">{{.Guide.Summary}}</p>
+</div></div>
+<div class="wrap docs">
+  {{template "side" .}}
+  <div class="content">
+    {{.Body}}
+    <nav class="pager" aria-label="Guides">
+      <span>{{with .Previous}}<a class="btn" href="/guides/{{.Slug}}/">&larr; {{.Title}}</a>{{end}}</span>
+      <span>{{with .Next}}<a class="btn" href="/guides/{{.Slug}}/">{{.Title}} &rarr;</a>{{end}}</span>
+    </nav>
+  </div>
+</div>
+{{end}}

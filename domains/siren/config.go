@@ -20,15 +20,18 @@ type Config struct {
 	// AvailabilityTemplate is the "availability_template" option.
 	AvailabilityTemplate *ha.Template `json:"availability_template,omitempty"`
 	// AvailabilityTopic is the "availability_topic" option. Topic to receive the
-	// availability payload on.
+	// availability payload on. NewDevice defaults it to <base>/availability.
 	AvailabilityTopic *string `json:"availability_topic,omitempty"`
 	// AvailableTones is the "available_tones" option.
 	AvailableTones []string `json:"available_tones,omitempty"`
 	// CommandOffTemplate is the "command_off_template" option.
 	CommandOffTemplate *ha.Template `json:"command_off_template,omitempty"`
-	// CommandTemplate is the "command_template" option.
+	// CommandTemplate is the "command_template" option. Only Home Assistant
+	// renders templates: with it set, Entity refuses to publish to command_topic.
 	CommandTemplate *ha.Template `json:"command_template,omitempty"`
-	// CommandTopic is the "command_topic" option. Required.
+	// CommandTopic is the "command_topic" option. Required. Entity.TurnOff
+	// publishes to it. Entity.TurnOn publishes to it. Device.OnPowerCommand
+	// receives what is published to it. NewDevice defaults it to <base>/set.
 	CommandTopic string `json:"command_topic,omitempty"`
 	// DefaultEntityId is the "default_entity_id" option.
 	DefaultEntityId *string `json:"default_entity_id,omitempty"`
@@ -54,7 +57,8 @@ type Config struct {
 	Icon *ha.Icon `json:"icon,omitempty"`
 	// JsonAttributesTemplate is the "json_attributes_template" option.
 	JsonAttributesTemplate *ha.Template `json:"json_attributes_template,omitempty"`
-	// JsonAttributesTopic is the "json_attributes_topic" option.
+	// JsonAttributesTopic is the "json_attributes_topic" option. The library does
+	// not use it: extra attributes in a JSON document, which is not offered yet.
 	JsonAttributesTopic *string `json:"json_attributes_topic,omitempty"`
 	// MessageExpiryInterval is the "message_expiry_interval" option. Retention
 	// time interval for published message.
@@ -78,12 +82,15 @@ type Config struct {
 	// Default: "offline"
 	PayloadNotAvailable *string `json:"payload_not_available,omitempty"`
 	// PayloadOff is the "payload_off" option. The payload that represents the
-	// "off" state.
+	// "off" state. Entity.TurnOff publishes it. Entity compares what state_topic
+	// says with it. Device.OnPowerCommand matches the received payload against
+	// it.
 	//
 	// Default: "OFF"
 	PayloadOff *string `json:"payload_off,omitempty"`
 	// PayloadOn is the "payload_on" option. The payload that represents the "on"
-	// state.
+	// state. Entity.TurnOn publishes it. Entity compares what state_topic says
+	// with it. Device.OnPowerCommand matches the received payload against it.
 	//
 	// Default: "ON"
 	PayloadOn *string `json:"payload_on,omitempty"`
@@ -98,16 +105,22 @@ type Config struct {
 	// StateOff is the "state_off" option. The incoming payload that represents
 	// the "off" state. Use only when the value that represents "off" state in the
 	// state topic is different from value that should be sent to the command
-	// topic to turn the device off.
+	// topic to turn the device off. Entity compares what state_topic says with
+	// it. Device.ReportState publishes it.
 	StateOff *string `json:"state_off,omitempty"`
 	// StateOn is the "state_on" option. The incoming payload that represents the
 	// "on" state. Use only when the value that represents "on" state in the state
 	// topic is different from value that should be sent to the command topic to
-	// turn the device on.
+	// turn the device on. Entity compares what state_topic says with it.
+	// Device.ReportState publishes it.
 	StateOn *string `json:"state_on,omitempty"`
-	// StateTopic is the "state_topic" option.
+	// StateTopic is the "state_topic" option. Over MQTT, Entity reads the entity
+	// state from it. Device.ReportState publishes to it. NewDevice defaults it to
+	// <base>/state.
 	StateTopic *string `json:"state_topic,omitempty"`
-	// StateValueTemplate is the "state_value_template" option.
+	// StateValueTemplate is the "state_value_template" option. Only Home
+	// Assistant renders templates: with it set, Entity skips state_topic when
+	// reading state.
 	StateValueTemplate *ha.Template `json:"state_value_template,omitempty"`
 	// SupportDuration is the "support_duration" option.
 	//

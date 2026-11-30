@@ -4,6 +4,13 @@
 // types.
 //
 // Entity controls one radio_frequency entity over HTTP.
+//
+// Home Assistant documents the domain here:
+//
+// Integration: https://www.home-assistant.io/integrations/radio_frequency/
+//
+// Entity model (developers):
+// https://contributors.home-assistant.io/core/entities/radio-frequency/
 package radiofrequency
 
 import (

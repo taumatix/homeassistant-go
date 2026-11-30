@@ -20,7 +20,7 @@ type Config struct {
 	// AvailabilityTemplate is the "availability_template" option.
 	AvailabilityTemplate *ha.Template `json:"availability_template,omitempty"`
 	// AvailabilityTopic is the "availability_topic" option. Topic to receive the
-	// availability payload on.
+	// availability payload on. NewDevice defaults it to <base>/availability.
 	AvailabilityTopic *string `json:"availability_topic,omitempty"`
 	// DefaultEntityId is the "default_entity_id" option.
 	DefaultEntityId *string `json:"default_entity_id,omitempty"`
@@ -49,7 +49,8 @@ type Config struct {
 	ImageEncoding *string `json:"image_encoding,omitempty"`
 	// JsonAttributesTemplate is the "json_attributes_template" option.
 	JsonAttributesTemplate *ha.Template `json:"json_attributes_template,omitempty"`
-	// JsonAttributesTopic is the "json_attributes_topic" option.
+	// JsonAttributesTopic is the "json_attributes_topic" option. The library does
+	// not use it: extra attributes in a JSON document, which is not offered yet.
 	JsonAttributesTopic *string `json:"json_attributes_topic,omitempty"`
 	// MessageExpiryInterval is the "message_expiry_interval" option. Retention
 	// time interval for published message.
@@ -72,7 +73,9 @@ type Config struct {
 	//
 	// Default: 0
 	Qos *int `json:"qos,omitempty"`
-	// Topic is the "topic" option. Required.
+	// Topic is the "topic" option. Required. NewDevice defaults it to
+	// <base>/image. The library does not use it: carries image bytes, which have
+	// no state representation.
 	Topic string `json:"topic,omitempty"`
 	// UniqueId is the "unique_id" option.
 	UniqueId *string `json:"unique_id,omitempty"`

@@ -1,0 +1,14 @@
+<p>Controlling an entity over MQTT starts from what its integration announced. Home Assistant defines the format in its <a href="https://www.home-assistant.io/integrations/mqtt/#mqtt-discovery">MQTT discovery documentation</a>.</p>
+
+<h2 id="forms">What the client reads</h2>
+<p>All the forms Home Assistant accepts: abbreviated keys, the <code>~</code> topic base, and one payload describing a whole device with several components. Publishing always uses the full form.</p>
+
+<h2 id="acl">Topics your broker must allow</h2>
+<p>The client subscribes to <code>&lt;prefix&gt;/&lt;domain&gt;/...</code> for the domains you use, and to <code>&lt;prefix&gt;/device/...</code> for device payloads. A broker access rule that refuses either makes discovery fail.</p>
+
+<h2 id="expand">Read a payload yourself</h2>
+{{snippet "expand"}}
+<p>Each domain's <code>Config</code> type reads the full form only. For a payload from a <code>.../device/...</code> topic, <code>mqtt.ExpandDeviceDiscovery</code> returns one full config per component.</p>
+
+<h2 id="limits">Size limits</h2>
+<p>A discovery payload comes from whoever can publish on the broker, and the short forms multiply it. So the library has limits Home Assistant does not: 1 MiB per payload, 1000 components per device payload and 8 MiB in full form (the <code>mqtt.MaxDiscovery…</code> constants). A payload past one is not discovered: the error is <code>mqtt.ErrDiscoveryTooLarge</code>, and the client logs it.</p>

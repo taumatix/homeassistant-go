@@ -3,6 +3,10 @@
 // Package wakeword is Home Assistant's wake_word domain: its types.
 //
 // Entity controls one wake_word entity over HTTP.
+//
+// Home Assistant documents the domain here:
+//
+// Integration: https://www.home-assistant.io/integrations/wake_word/
 package wakeword
 
 import (

@@ -156,23 +156,32 @@ func (v *Mode) UnmarshalJSON(data []byte) error {
 //
 // See: https://www.home-assistant.io/integrations/humidifier/
 type Attributes struct {
-	// Action is the "action" attribute (Action).
+	// Action is the "action" attribute (Action). Over MQTT it comes from
+	// action_topic.
 	Action *Action `json:"action,omitempty"`
-	// AvailableModes is the "available_modes" attribute (Available modes).
+	// AvailableModes is the "available_modes" attribute (Available modes). Over
+	// MQTT it comes from the modes option.
 	AvailableModes *[]string `json:"available_modes,omitempty"`
 	// CurrentHumidity is the "current_humidity" attribute (Current humidity).
+	// Over MQTT it comes from current_humidity_topic.
 	CurrentHumidity *float64 `json:"current_humidity,omitempty"`
-	// DeviceClass is the "device_class" attribute.
+	// DeviceClass is the "device_class" attribute. Over MQTT it comes from the
+	// device_class option.
 	DeviceClass *DeviceClass `json:"device_class,omitempty"`
-	// TargetHumidity is the "humidity" attribute (Target humidity).
+	// TargetHumidity is the "humidity" attribute (Target humidity). Over MQTT it
+	// comes from target_humidity_state_topic.
 	TargetHumidity *float64 `json:"humidity,omitempty"`
-	// MaxHumidity is the "max_humidity" attribute (Max target humidity).
+	// MaxHumidity is the "max_humidity" attribute (Max target humidity). Over
+	// MQTT it comes from the max_humidity option.
 	MaxHumidity float64 `json:"max_humidity,omitempty"`
-	// MinHumidity is the "min_humidity" attribute (Min target humidity).
+	// MinHumidity is the "min_humidity" attribute (Min target humidity). Over
+	// MQTT it comes from the min_humidity option.
 	MinHumidity float64 `json:"min_humidity,omitempty"`
-	// Mode is the "mode" attribute (Mode).
+	// Mode is the "mode" attribute (Mode). Over MQTT it comes from
+	// mode_state_topic.
 	Mode *string `json:"mode,omitempty"`
-	// SupportedFeatures is the "supported_features" attribute.
+	// SupportedFeatures is the "supported_features" attribute. A set of Feature
+	// flags.
 	SupportedFeatures Feature `json:"supported_features,omitempty"`
 	// TargetHumidityStep is the "target_humidity_step" attribute.
 	TargetHumidityStep *float64 `json:"target_humidity_step,omitempty"`

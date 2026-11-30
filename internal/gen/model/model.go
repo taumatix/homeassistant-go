@@ -22,6 +22,10 @@ type Package struct {
 	Name string
 	// Doc is the package documentation, one line per element.
 	Doc []string
+	// Links are Home Assistant's own pages about the domain.
+	Links []Link
+	// Services says what became of each service in the catalog.
+	Services []ServiceOutcome
 
 	// Enums are the enum and feature flag types, sorted by name.
 	Enums []Enum
@@ -53,6 +57,17 @@ type Field struct {
 	Doc  string
 	// Default is the schema's default, "" for none.
 	Default string
+	// Usage says what the library does with a discovery option, one sentence
+	// per element.
+	Usage []string
+}
+
+// ServiceOutcome is what became of one service Home Assistant offers: the
+// methods which call it, or why none does.
+type ServiceOutcome struct {
+	Service string
+	Methods []string
+	LeftOut string
 }
 
 // Enum is a string enum, or a set of feature flags.

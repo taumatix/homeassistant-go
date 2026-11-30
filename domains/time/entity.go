@@ -5,6 +5,15 @@
 //
 // Entity controls one time entity over HTTP or MQTT.
 // Device serves one over MQTT.
+//
+// Home Assistant documents the domain here:
+//
+// Integration: https://www.home-assistant.io/integrations/time/
+//
+// MQTT discovery: https://www.home-assistant.io/integrations/time.mqtt/
+//
+// Entity model (developers):
+// https://contributors.home-assistant.io/core/entities/time/
 package time
 
 import (

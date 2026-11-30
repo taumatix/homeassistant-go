@@ -61,6 +61,11 @@ type Domain struct {
 
 	// Notes are added to the package documentation.
 	Notes []string
+
+	// NoIntegrationPage and NoDeveloperPage say why Home Assistant publishes no
+	// such page about the domain, so that nothing links to it.
+	NoIntegrationPage string
+	NoDeveloperPage   string
 }
 
 // Field decides one attribute or service field.

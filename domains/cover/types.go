@@ -185,16 +185,19 @@ func (v *StateValue) UnmarshalJSON(data []byte) error {
 //
 // See: https://www.home-assistant.io/integrations/cover/
 type Attributes struct {
-	// CurrentCoverPosition is the "current_position" attribute (Position).
+	// CurrentCoverPosition is the "current_position" attribute (Position). Over
+	// MQTT it comes from position_topic.
 	CurrentCoverPosition *int `json:"current_position,omitempty"`
 	// CurrentCoverTiltPosition is the "current_tilt_position" attribute (Tilt
-	// position).
+	// position). Over MQTT it comes from tilt_status_topic.
 	CurrentCoverTiltPosition *int `json:"current_tilt_position,omitempty"`
-	// DeviceClass is the "device_class" attribute.
+	// DeviceClass is the "device_class" attribute. Over MQTT it comes from the
+	// device_class option.
 	DeviceClass *DeviceClass `json:"device_class,omitempty"`
 	// IsClosed is the "is_closed" attribute.
 	IsClosed *bool `json:"is_closed,omitempty"`
-	// SupportedFeatures is the "supported_features" attribute.
+	// SupportedFeatures is the "supported_features" attribute. A set of Feature
+	// flags.
 	SupportedFeatures Feature `json:"supported_features,omitempty"`
 	// SupportedSpeeds is the "supported_speeds" attribute.
 	SupportedSpeeds *[]string `json:"supported_speeds,omitempty"`

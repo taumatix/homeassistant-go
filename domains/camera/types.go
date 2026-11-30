@@ -111,7 +111,8 @@ type Attributes struct {
 	// MotionDetectionEnabled is the "motion_detection" attribute (Motion
 	// detection).
 	MotionDetectionEnabled bool `json:"motion_detection,omitempty"`
-	// SupportedFeatures is the "supported_features" attribute.
+	// SupportedFeatures is the "supported_features" attribute. A set of Feature
+	// flags.
 	SupportedFeatures Feature `json:"supported_features,omitempty"`
 }
 

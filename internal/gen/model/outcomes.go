@@ -67,8 +67,9 @@ func isTopicOption(specType string) bool { return strings.Contains(specType, "-t
 
 // account records what became of every service and topic option core has, and
 // fails for one with no outcome or with two. It reads only what the steps
-// returned, so that nothing a step forgets to return goes unnoticed.
-func account(src source, omitted omissions, reserved reservations, dropped map[string]string, derived interactions) error {
+// returned, so that nothing a step forgets to return goes unnoticed. It returns
+// the outcomes the documentation lists.
+func account(src source, omitted omissions, reserved reservations, dropped map[string]string, derived interactions) (ledgerReport, error) {
 	l := newLedger(src.kind)
 	for _, service := range sortedKeys(omitted.reasons) {
 		l.service(service, asSkipped, omitted.reasons[service])
@@ -107,7 +108,38 @@ func account(src source, omitted omissions, reserved reservations, dropped map[s
 		l.unindexed(src)
 		l.failures = append(l.failures, unappliedFallbacks(src, derived)...)
 	}
-	return l.complete(src)
+	return ledgerReport{services: l.serviceOutcomes(), unusedTopics: l.unusedTopics()}, l.complete(src)
+}
+
+// ledgerReport is what the ledger found.
+type ledgerReport struct {
+	services []ServiceOutcome
+	// unusedTopics maps each topic option no method or state reads to why.
+	unusedTopics map[string]string
+}
+
+func (l *ledger) unusedTopics() map[string]string {
+	unused := map[string]string{}
+	for name, o := range l.topics {
+		if o.kind == asSkipped {
+			unused[name] = strings.Join(o.why, "; ")
+		}
+	}
+	return unused
+}
+
+func (l *ledger) serviceOutcomes() []ServiceOutcome {
+	outcomes := []ServiceOutcome{}
+	for _, name := range sortedKeys(l.services) {
+		decided := ServiceOutcome{Service: name}
+		if o := l.services[name]; o.kind == asSkipped {
+			decided.LeftOut = strings.Join(o.why, "; ")
+		} else {
+			decided.Methods = o.why
+		}
+		outcomes = append(outcomes, decided)
+	}
+	return outcomes
 }
 
 // unappliedFallbacks fails for each option core's platform reads in place of

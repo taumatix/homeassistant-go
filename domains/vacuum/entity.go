@@ -7,6 +7,15 @@
 // Device serves one over MQTT.
 //
 // The MQTT vacuum state topic carries a JSON document and is not decoded yet.
+//
+// Home Assistant documents the domain here:
+//
+// Integration: https://www.home-assistant.io/integrations/vacuum/
+//
+// MQTT discovery: https://www.home-assistant.io/integrations/vacuum.mqtt/
+//
+// Entity model (developers):
+// https://contributors.home-assistant.io/core/entities/vacuum/
 package vacuum
 
 import (

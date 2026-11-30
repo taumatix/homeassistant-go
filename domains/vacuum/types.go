@@ -117,9 +117,11 @@ func FeatureFromString(s string) Feature {
 type Attributes struct {
 	// FanSpeed is the "fan_speed" attribute.
 	FanSpeed *string `json:"fan_speed,omitempty"`
-	// FanSpeedList is the "fan_speed_list" attribute.
+	// FanSpeedList is the "fan_speed_list" attribute. Over MQTT it comes from the
+	// fan_speed_list option.
 	FanSpeedList []string `json:"fan_speed_list,omitempty"`
-	// SupportedFeatures is the "supported_features" attribute.
+	// SupportedFeatures is the "supported_features" attribute. A set of Feature
+	// flags.
 	SupportedFeatures Feature `json:"supported_features,omitempty"`
 }
 

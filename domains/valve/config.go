@@ -20,17 +20,24 @@ type Config struct {
 	// AvailabilityTemplate is the "availability_template" option.
 	AvailabilityTemplate *ha.Template `json:"availability_template,omitempty"`
 	// AvailabilityTopic is the "availability_topic" option. Topic to receive the
-	// availability payload on.
+	// availability payload on. NewDevice defaults it to <base>/availability.
 	AvailabilityTopic *string `json:"availability_topic,omitempty"`
-	// CommandTemplate is the "command_template" option.
+	// CommandTemplate is the "command_template" option. Only Home Assistant
+	// renders templates: with it set, Entity refuses to publish to command_topic.
 	CommandTemplate *ha.Template `json:"command_template,omitempty"`
-	// CommandTopic is the "command_topic" option.
+	// CommandTopic is the "command_topic" option. Entity.SetPosition publishes to
+	// it. Entity.CloseValve publishes to it. Entity.OpenValve publishes to it.
+	// Entity.StopValve publishes to it. Device.OnCloseValveCommand receives what
+	// is published to it. Device.OnOpenValveCommand receives what is published to
+	// it. Device.OnStopValveCommand receives what is published to it. NewDevice
+	// defaults it to <base>/close_valve/set.
 	CommandTopic *string `json:"command_topic,omitempty"`
 	// DefaultEntityId is the "default_entity_id" option.
 	DefaultEntityId *string `json:"default_entity_id,omitempty"`
 	// Device is the "device" option.
 	Device *ha.MQTTDeviceDetails `json:"device,omitempty"`
-	// DeviceClass is the "device_class" option. Allowed: "water", "gas".
+	// DeviceClass is the "device_class" option. Allowed: "water", "gas". Over
+	// MQTT, Entity reports it as the "device_class" attribute.
 	DeviceClass DeviceClass `json:"device_class,omitempty"`
 	// EnabledByDefault is the "enabled_by_default" option.
 	//
@@ -52,7 +59,8 @@ type Config struct {
 	Icon *ha.Icon `json:"icon,omitempty"`
 	// JsonAttributesTemplate is the "json_attributes_template" option.
 	JsonAttributesTemplate *ha.Template `json:"json_attributes_template,omitempty"`
-	// JsonAttributesTopic is the "json_attributes_topic" option.
+	// JsonAttributesTopic is the "json_attributes_topic" option. The library does
+	// not use it: extra attributes in a JSON document, which is not offered yet.
 	JsonAttributesTopic *string `json:"json_attributes_topic,omitempty"`
 	// MessageExpiryInterval is the "message_expiry_interval" option. Retention
 	// time interval for published message.
@@ -71,16 +79,19 @@ type Config struct {
 	// Default: "online"
 	PayloadAvailable *string `json:"payload_available,omitempty"`
 	// PayloadClose is the "payload_close" option. The payload sent when a "close"
-	// command is issued.
+	// command is issued. Entity.CloseValve publishes it.
+	// Device.OnCloseValveCommand matches the received payload against it.
 	PayloadClose *string `json:"payload_close,omitempty"`
 	// PayloadNotAvailable is the "payload_not_available" option. The payload that
 	// indicates the device is not available (defaults to 'offline').
 	//
 	// Default: "offline"
 	PayloadNotAvailable *string `json:"payload_not_available,omitempty"`
-	// PayloadOpen is the "payload_open" option.
+	// PayloadOpen is the "payload_open" option. Entity.OpenValve publishes it.
+	// Device.OnOpenValveCommand matches the received payload against it.
 	PayloadOpen *string `json:"payload_open,omitempty"`
-	// PayloadStop is the "payload_stop" option.
+	// PayloadStop is the "payload_stop" option. Entity.StopValve publishes it.
+	// Device.OnStopValveCommand matches the received payload against it.
 	PayloadStop *string `json:"payload_stop,omitempty"`
 	// PositionClosed is the "position_closed" option.
 	//
@@ -123,11 +134,16 @@ type Config struct {
 	//
 	// Default: "opening"
 	StateOpening *string `json:"state_opening,omitempty"`
-	// StateTopic is the "state_topic" option.
+	// StateTopic is the "state_topic" option. Over MQTT, Entity reads the entity
+	// state from it. Device.ReportState publishes to it. NewDevice defaults it to
+	// <base>/state.
 	StateTopic *string `json:"state_topic,omitempty"`
 	// UniqueId is the "unique_id" option.
 	UniqueId *string `json:"unique_id,omitempty"`
-	// ValueTemplate is the "value_template" option.
+	// ValueTemplate is the "value_template" option. Only Home Assistant renders
+	// templates: with it set, Entity skips state_topic when reading state. It
+	// applies to every state topic without a template of its own; Entity skips
+	// those topics when reading state.
 	ValueTemplate *ha.Template `json:"value_template,omitempty"`
 	// VisibleByDefault is the "visible_by_default" option.
 	//

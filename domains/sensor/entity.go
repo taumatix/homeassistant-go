@@ -5,6 +5,15 @@
 //
 // Entity controls one sensor entity over HTTP or MQTT.
 // Device serves one over MQTT.
+//
+// Home Assistant documents the domain here:
+//
+// Integration: https://www.home-assistant.io/integrations/sensor/
+//
+// MQTT discovery: https://www.home-assistant.io/integrations/sensor.mqtt/
+//
+// Entity model (developers):
+// https://contributors.home-assistant.io/core/entities/sensor/
 package sensor
 
 import (

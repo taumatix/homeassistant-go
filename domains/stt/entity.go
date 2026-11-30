@@ -3,6 +3,13 @@
 // Package stt is Home Assistant's stt domain: its types.
 //
 // Entity controls one stt entity over HTTP.
+//
+// Home Assistant documents the domain here:
+//
+// Integration: https://www.home-assistant.io/integrations/stt/
+//
+// Entity model (developers):
+// https://contributors.home-assistant.io/core/entities/stt/
 package stt
 
 import (

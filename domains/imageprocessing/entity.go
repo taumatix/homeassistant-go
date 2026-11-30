@@ -4,6 +4,10 @@
 // types.
 //
 // Entity controls one image_processing entity over HTTP.
+//
+// Home Assistant documents the domain here:
+//
+// Integration: https://www.home-assistant.io/integrations/image_processing/
 package imageprocessing
 
 import (

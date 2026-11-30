@@ -5,6 +5,15 @@
 //
 // Entity controls one select entity over HTTP or MQTT.
 // Device serves one over MQTT.
+//
+// Home Assistant documents the domain here:
+//
+// Integration: https://www.home-assistant.io/integrations/select/
+//
+// MQTT discovery: https://www.home-assistant.io/integrations/select.mqtt/
+//
+// Entity model (developers):
+// https://contributors.home-assistant.io/core/entities/select/
 package selects
 
 import (

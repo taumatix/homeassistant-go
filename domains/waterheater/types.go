@@ -173,17 +173,21 @@ type Attributes struct {
 	// IsAwayModeOn is the "away_mode" attribute (Away mode).
 	IsAwayModeOn *string `json:"away_mode,omitempty"`
 	// CurrentTemperature is the "current_temperature" attribute (Current
-	// temperature).
+	// temperature). Over MQTT it comes from current_temperature_topic.
 	CurrentTemperature *float64 `json:"current_temperature,omitempty"`
-	// MaxTemp is the "max_temp" attribute (Max target temperature).
+	// MaxTemp is the "max_temp" attribute (Max target temperature). Over MQTT it
+	// comes from the max_temp option.
 	MaxTemp float64 `json:"max_temp,omitempty"`
-	// MinTemp is the "min_temp" attribute (Min target temperature).
+	// MinTemp is the "min_temp" attribute (Min target temperature). Over MQTT it
+	// comes from the min_temp option.
 	MinTemp float64 `json:"min_temp,omitempty"`
-	// OperationList is the "operation_list" attribute.
+	// OperationList is the "operation_list" attribute. Over MQTT it comes from
+	// the modes option.
 	OperationList *[]string `json:"operation_list,omitempty"`
 	// CurrentOperation is the "operation_mode" attribute (Operation mode).
 	CurrentOperation *string `json:"operation_mode,omitempty"`
-	// SupportedFeatures is the "supported_features" attribute.
+	// SupportedFeatures is the "supported_features" attribute. A set of Feature
+	// flags.
 	SupportedFeatures Feature `json:"supported_features,omitempty"`
 	// TargetTemperatureHigh is the "target_temp_high" attribute (Upper target
 	// temperature).
@@ -193,8 +197,10 @@ type Attributes struct {
 	TargetTemperatureLow *float64 `json:"target_temp_low,omitempty"`
 	// TargetTemperatureStep is the "target_temp_step" attribute.
 	TargetTemperatureStep *float64 `json:"target_temp_step,omitempty"`
-	// TargetTemperature is the "temperature" attribute.
+	// TargetTemperature is the "temperature" attribute. Over MQTT it comes from
+	// temperature_state_topic.
 	TargetTemperature *float64 `json:"temperature,omitempty"`
-	// TemperatureUnit is the "temperature_unit" attribute.
+	// TemperatureUnit is the "temperature_unit" attribute. Over MQTT it comes
+	// from the temperature_unit option.
 	TemperatureUnit string `json:"temperature_unit,omitempty"`
 }

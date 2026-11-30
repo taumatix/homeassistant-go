@@ -5,6 +5,15 @@
 //
 // Entity controls one fan entity over HTTP or MQTT.
 // Device serves one over MQTT.
+//
+// Home Assistant documents the domain here:
+//
+// Integration: https://www.home-assistant.io/integrations/fan/
+//
+// MQTT discovery: https://www.home-assistant.io/integrations/fan.mqtt/
+//
+// Entity model (developers):
+// https://contributors.home-assistant.io/core/entities/fan/
 package fan
 
 import (

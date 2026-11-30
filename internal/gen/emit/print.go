@@ -14,6 +14,7 @@ var printers = template.FuncMap{
 	"comment":        func(lines ...string) string { return comment(lines...) },
 	"commentLines":   func(lines []string) string { return comment(lines...) },
 	"fieldDoc":       fieldDoc,
+	"described":      described,
 	"quote":          strconv.Quote,
 	"quoteAll":       quoteAll,
 	"payload":        payload,
@@ -63,6 +64,11 @@ func comment(lines ...string) string {
 		out = append(out, current)
 	}
 	return strings.Join(out, "\n")
+}
+
+// described appends to a field's description what the library does with it.
+func described(doc string, usage []string) string {
+	return strings.Join(append([]string{doc}, usage...), " ")
 }
 
 // fieldDoc documents a struct field or constant.

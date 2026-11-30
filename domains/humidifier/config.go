@@ -10,9 +10,12 @@ import (
 //
 // See: https://www.home-assistant.io/integrations/humidifier.mqtt/
 type Config struct {
-	// ActionTemplate is the "action_template" option.
+	// ActionTemplate is the "action_template" option. Only Home Assistant renders
+	// templates: with it set, Entity skips action_topic when reading state.
 	ActionTemplate *ha.Template `json:"action_template,omitempty"`
-	// ActionTopic is the "action_topic" option.
+	// ActionTopic is the "action_topic" option. Over MQTT, Entity reads the
+	// "action" attribute from it. Device.ReportAction publishes to it. NewDevice
+	// defaults it to <base>/action/state.
 	ActionTopic *string `json:"action_topic,omitempty"`
 	// Availability is the "availability" option.
 	Availability []ha.MQTTAvailability `json:"availability,omitempty"`
@@ -24,22 +27,31 @@ type Config struct {
 	// AvailabilityTemplate is the "availability_template" option.
 	AvailabilityTemplate *ha.Template `json:"availability_template,omitempty"`
 	// AvailabilityTopic is the "availability_topic" option. Topic to receive the
-	// availability payload on.
+	// availability payload on. NewDevice defaults it to <base>/availability.
 	AvailabilityTopic *string `json:"availability_topic,omitempty"`
-	// CommandTemplate is the "command_template" option.
+	// CommandTemplate is the "command_template" option. Only Home Assistant
+	// renders templates: with it set, Entity refuses to publish to command_topic.
 	CommandTemplate *ha.Template `json:"command_template,omitempty"`
-	// CommandTopic is the "command_topic" option. Required.
+	// CommandTopic is the "command_topic" option. Required. Entity.TurnOff
+	// publishes to it. Entity.TurnOn publishes to it. Device.OnPowerCommand
+	// receives what is published to it. NewDevice defaults it to <base>/set.
 	CommandTopic string `json:"command_topic,omitempty"`
-	// CurrentHumidityTemplate is the "current_humidity_template" option.
+	// CurrentHumidityTemplate is the "current_humidity_template" option. Only
+	// Home Assistant renders templates: with it set, Entity skips
+	// current_humidity_topic when reading state.
 	CurrentHumidityTemplate *ha.Template `json:"current_humidity_template,omitempty"`
-	// CurrentHumidityTopic is the "current_humidity_topic" option.
+	// CurrentHumidityTopic is the "current_humidity_topic" option. Over MQTT,
+	// Entity reads the "current_humidity" attribute from it.
+	// Device.ReportCurrentHumidity publishes to it. NewDevice defaults it to
+	// <base>/current_humidity/state.
 	CurrentHumidityTopic *string `json:"current_humidity_topic,omitempty"`
 	// DefaultEntityId is the "default_entity_id" option.
 	DefaultEntityId *string `json:"default_entity_id,omitempty"`
 	// Device is the "device" option.
 	Device *ha.MQTTDeviceDetails `json:"device,omitempty"`
 	// DeviceClass is the "device_class" option. Allowed: "humidifier",
-	// "dehumidifier", null.
+	// "dehumidifier", null. Over MQTT, Entity reports it as the "device_class"
+	// attribute.
 	//
 	// Default: "humidifier"
 	DeviceClass DeviceClass `json:"device_class,omitempty"`
@@ -63,10 +75,11 @@ type Config struct {
 	Icon *ha.Icon `json:"icon,omitempty"`
 	// JsonAttributesTemplate is the "json_attributes_template" option.
 	JsonAttributesTemplate *ha.Template `json:"json_attributes_template,omitempty"`
-	// JsonAttributesTopic is the "json_attributes_topic" option.
+	// JsonAttributesTopic is the "json_attributes_topic" option. The library does
+	// not use it: extra attributes in a JSON document, which is not offered yet.
 	JsonAttributesTopic *string `json:"json_attributes_topic,omitempty"`
 	// MaxHumidity is the "max_humidity" option. The maximum target humidity that
-	// can be set.
+	// can be set. Over MQTT, Entity reports it as the "max_humidity" attribute.
 	//
 	// Default: 100
 	MaxHumidity *float64 `json:"max_humidity,omitempty"`
@@ -74,19 +87,28 @@ type Config struct {
 	// time interval for published message.
 	MessageExpiryInterval *map[string]any `json:"message_expiry_interval,omitempty"`
 	// MinHumidity is the "min_humidity" option. The minimum target humidity that
-	// can be set.
+	// can be set. Over MQTT, Entity reports it as the "min_humidity" attribute.
 	//
 	// Default: 0
 	MinHumidity *float64 `json:"min_humidity,omitempty"`
-	// ModeCommandTemplate is the "mode_command_template" option.
+	// ModeCommandTemplate is the "mode_command_template" option. Only Home
+	// Assistant renders templates: with it set, Entity refuses to publish to
+	// mode_command_topic.
 	ModeCommandTemplate *ha.Template `json:"mode_command_template,omitempty"`
-	// ModeCommandTopic is the "mode_command_topic" option.
+	// ModeCommandTopic is the "mode_command_topic" option. Entity.SetMode
+	// publishes to it. Device.OnModeCommand receives what is published to it.
+	// NewDevice defaults it to <base>/mode/set when modes is set.
 	ModeCommandTopic *string `json:"mode_command_topic,omitempty"`
-	// ModeStateTemplate is the "mode_state_template" option.
+	// ModeStateTemplate is the "mode_state_template" option. Only Home Assistant
+	// renders templates: with it set, Entity skips mode_state_topic when reading
+	// state.
 	ModeStateTemplate *ha.Template `json:"mode_state_template,omitempty"`
-	// ModeStateTopic is the "mode_state_topic" option.
+	// ModeStateTopic is the "mode_state_topic" option. Over MQTT, Entity reads
+	// the "mode" attribute from it. Device.ReportMode publishes to it. NewDevice
+	// defaults it to <base>/mode/state when modes is set.
 	ModeStateTopic *string `json:"mode_state_topic,omitempty"`
-	// Modes is the "modes" option.
+	// Modes is the "modes" option. Over MQTT, Entity reports it as the
+	// "available_modes" attribute. Set it with WithModes.
 	Modes []string `json:"modes,omitempty"`
 	// Name is the "name" option.
 	Name *string `json:"name,omitempty"`
@@ -107,12 +129,16 @@ type Config struct {
 	// Default: "offline"
 	PayloadNotAvailable *string `json:"payload_not_available,omitempty"`
 	// PayloadOff is the "payload_off" option. The payload that represents the
-	// "off" state.
+	// "off" state. Entity.TurnOff publishes it. Entity compares what state_topic
+	// says with it. Device.OnPowerCommand matches the received payload against
+	// it. Device.ReportState publishes it.
 	//
 	// Default: "OFF"
 	PayloadOff *string `json:"payload_off,omitempty"`
 	// PayloadOn is the "payload_on" option. The payload that represents the "on"
-	// state.
+	// state. Entity.TurnOn publishes it. Entity compares what state_topic says
+	// with it. Device.OnPowerCommand matches the received payload against it.
+	// Device.ReportState publishes it.
 	//
 	// Default: "ON"
 	PayloadOn *string `json:"payload_on,omitempty"`
@@ -132,19 +158,31 @@ type Config struct {
 	//
 	// Default: false
 	Retain *bool `json:"retain,omitempty"`
-	// StateTopic is the "state_topic" option.
+	// StateTopic is the "state_topic" option. Over MQTT, Entity reads the entity
+	// state from it. Device.ReportState publishes to it. NewDevice defaults it to
+	// <base>/state.
 	StateTopic *string `json:"state_topic,omitempty"`
-	// StateValueTemplate is the "state_value_template" option.
+	// StateValueTemplate is the "state_value_template" option. Only Home
+	// Assistant renders templates: with it set, Entity skips state_topic when
+	// reading state.
 	StateValueTemplate *ha.Template `json:"state_value_template,omitempty"`
 	// TargetHumidityCommandTemplate is the "target_humidity_command_template"
-	// option.
+	// option. Only Home Assistant renders templates: with it set, Entity refuses
+	// to publish to target_humidity_command_topic.
 	TargetHumidityCommandTemplate *ha.Template `json:"target_humidity_command_template,omitempty"`
 	// TargetHumidityCommandTopic is the "target_humidity_command_topic" option.
-	// Required.
+	// Required. Entity.SetHumidity publishes to it. Device.OnHumidityCommand
+	// receives what is published to it. NewDevice defaults it to
+	// <base>/target_humidity/set.
 	TargetHumidityCommandTopic string `json:"target_humidity_command_topic,omitempty"`
 	// TargetHumidityStateTemplate is the "target_humidity_state_template" option.
+	// Only Home Assistant renders templates: with it set, Entity skips
+	// target_humidity_state_topic when reading state.
 	TargetHumidityStateTemplate *ha.Template `json:"target_humidity_state_template,omitempty"`
-	// TargetHumidityStateTopic is the "target_humidity_state_topic" option.
+	// TargetHumidityStateTopic is the "target_humidity_state_topic" option. Over
+	// MQTT, Entity reads the "humidity" attribute from it.
+	// Device.ReportTargetHumidity publishes to it. NewDevice defaults it to
+	// <base>/target_humidity/state.
 	TargetHumidityStateTopic *string `json:"target_humidity_state_topic,omitempty"`
 	// UniqueId is the "unique_id" option.
 	UniqueId *string `json:"unique_id,omitempty"`

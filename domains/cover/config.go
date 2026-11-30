@@ -20,9 +20,14 @@ type Config struct {
 	// AvailabilityTemplate is the "availability_template" option.
 	AvailabilityTemplate *ha.Template `json:"availability_template,omitempty"`
 	// AvailabilityTopic is the "availability_topic" option. Topic to receive the
-	// availability payload on.
+	// availability payload on. NewDevice defaults it to <base>/availability.
 	AvailabilityTopic *string `json:"availability_topic,omitempty"`
-	// CommandTopic is the "command_topic" option.
+	// CommandTopic is the "command_topic" option. Entity.CloseCover publishes to
+	// it. Entity.OpenCover publishes to it. Entity.StopCover publishes to it.
+	// Device.OnCloseCoverCommand receives what is published to it.
+	// Device.OnOpenCoverCommand receives what is published to it.
+	// Device.OnStopCoverCommand receives what is published to it. NewDevice
+	// defaults it to <base>/close_cover/set.
 	CommandTopic *string `json:"command_topic,omitempty"`
 	// DefaultEntityId is the "default_entity_id" option.
 	DefaultEntityId *string `json:"default_entity_id,omitempty"`
@@ -30,7 +35,7 @@ type Config struct {
 	Device *ha.MQTTDeviceDetails `json:"device,omitempty"`
 	// DeviceClass is the "device_class" option. Allowed: "awning", "blind",
 	// "curtain", "damper", "door", "garage", "gate", "shade", "shutter",
-	// "window".
+	// "window". Over MQTT, Entity reports it as the "device_class" attribute.
 	DeviceClass DeviceClass `json:"device_class,omitempty"`
 	// EnabledByDefault is the "enabled_by_default" option.
 	//
@@ -52,7 +57,8 @@ type Config struct {
 	Icon *ha.Icon `json:"icon,omitempty"`
 	// JsonAttributesTemplate is the "json_attributes_template" option.
 	JsonAttributesTemplate *ha.Template `json:"json_attributes_template,omitempty"`
-	// JsonAttributesTopic is the "json_attributes_topic" option.
+	// JsonAttributesTopic is the "json_attributes_topic" option. The library does
+	// not use it: extra attributes in a JSON document, which is not offered yet.
 	JsonAttributesTopic *string `json:"json_attributes_topic,omitempty"`
 	// MessageExpiryInterval is the "message_expiry_interval" option. Retention
 	// time interval for published message.
@@ -71,7 +77,8 @@ type Config struct {
 	// Default: "online"
 	PayloadAvailable *string `json:"payload_available,omitempty"`
 	// PayloadClose is the "payload_close" option. The payload sent when a "close"
-	// command is issued.
+	// command is issued. Entity.CloseCover publishes it.
+	// Device.OnCloseCoverCommand matches the received payload against it.
 	//
 	// Default: "CLOSE"
 	PayloadClose *string `json:"payload_close,omitempty"`
@@ -80,11 +87,13 @@ type Config struct {
 	//
 	// Default: "offline"
 	PayloadNotAvailable *string `json:"payload_not_available,omitempty"`
-	// PayloadOpen is the "payload_open" option.
+	// PayloadOpen is the "payload_open" option. Entity.OpenCover publishes it.
+	// Device.OnOpenCoverCommand matches the received payload against it.
 	//
 	// Default: "OPEN"
 	PayloadOpen *string `json:"payload_open,omitempty"`
-	// PayloadStop is the "payload_stop" option.
+	// PayloadStop is the "payload_stop" option. Entity.StopCover publishes it.
+	// Device.OnStopCoverCommand matches the received payload against it.
 	//
 	// Default: "STOP"
 	PayloadStop *string `json:"payload_stop,omitempty"`
@@ -101,9 +110,13 @@ type Config struct {
 	//
 	// Default: 100
 	PositionOpen *int `json:"position_open,omitempty"`
-	// PositionTemplate is the "position_template" option.
+	// PositionTemplate is the "position_template" option. Only Home Assistant
+	// renders templates: with it set, Entity skips position_topic when reading
+	// state.
 	PositionTemplate *ha.Template `json:"position_template,omitempty"`
-	// PositionTopic is the "position_topic" option.
+	// PositionTopic is the "position_topic" option. Over MQTT, Entity reads the
+	// "current_position" attribute from it. Device.ReportCurrentCoverPosition
+	// publishes to it. NewDevice defaults it to <base>/position/state.
 	PositionTopic *string `json:"position_topic,omitempty"`
 	// Qos is the "qos" option.
 	//
@@ -113,9 +126,13 @@ type Config struct {
 	//
 	// Default: false
 	Retain *bool `json:"retain,omitempty"`
-	// SetPositionTemplate is the "set_position_template" option.
+	// SetPositionTemplate is the "set_position_template" option. Only Home
+	// Assistant renders templates: with it set, Entity refuses to publish to
+	// set_position_topic.
 	SetPositionTemplate *ha.Template `json:"set_position_template,omitempty"`
-	// SetPositionTopic is the "set_position_topic" option.
+	// SetPositionTopic is the "set_position_topic" option. Entity.SetPosition
+	// publishes to it. Device.OnPositionCommand receives what is published to it.
+	// NewDevice defaults it to <base>/set_position/set.
 	SetPositionTopic *string `json:"set_position_topic,omitempty"`
 	// StateClosed is the "state_closed" option. The payload received at the state
 	// topic that represents the "closed" state.
@@ -143,16 +160,22 @@ type Config struct {
 	//
 	// Default: "stopped"
 	StateStopped *string `json:"state_stopped,omitempty"`
-	// StateTopic is the "state_topic" option.
+	// StateTopic is the "state_topic" option. Over MQTT, Entity reads the entity
+	// state from it. Device.ReportState publishes to it. NewDevice defaults it to
+	// <base>/state.
 	StateTopic *string `json:"state_topic,omitempty"`
 	// TiltClosedValue is the "tilt_closed_value" option. The value that will be
 	// sent to the "tilt command topic" when the cover tilt is closed.
 	//
 	// Default: 0
 	TiltClosedValue *int `json:"tilt_closed_value,omitempty"`
-	// TiltCommandTemplate is the "tilt_command_template" option.
+	// TiltCommandTemplate is the "tilt_command_template" option. Only Home
+	// Assistant renders templates: with it set, Entity refuses to publish to
+	// tilt_command_topic.
 	TiltCommandTemplate *ha.Template `json:"tilt_command_template,omitempty"`
-	// TiltCommandTopic is the "tilt_command_topic" option.
+	// TiltCommandTopic is the "tilt_command_topic" option. Entity.SetTiltPosition
+	// publishes to it. Device.OnTiltPositionCommand receives what is published to
+	// it. NewDevice defaults it to <base>/tilt/set.
 	TiltCommandTopic *string `json:"tilt_command_topic,omitempty"`
 	// TiltMax is the "tilt_max" option. The maximum tilt value.
 	//
@@ -171,13 +194,21 @@ type Config struct {
 	//
 	// Default: false
 	TiltOptimistic *bool `json:"tilt_optimistic,omitempty"`
-	// TiltStatusTemplate is the "tilt_status_template" option.
+	// TiltStatusTemplate is the "tilt_status_template" option. Only Home
+	// Assistant renders templates: with it set, Entity skips tilt_status_topic
+	// when reading state.
 	TiltStatusTemplate *ha.Template `json:"tilt_status_template,omitempty"`
-	// TiltStatusTopic is the "tilt_status_topic" option.
+	// TiltStatusTopic is the "tilt_status_topic" option. Over MQTT, Entity reads
+	// the "current_tilt_position" attribute from it.
+	// Device.ReportCurrentCoverTiltPosition publishes to it. NewDevice defaults
+	// it to <base>/tilt_status/state.
 	TiltStatusTopic *string `json:"tilt_status_topic,omitempty"`
 	// UniqueId is the "unique_id" option.
 	UniqueId *string `json:"unique_id,omitempty"`
-	// ValueTemplate is the "value_template" option.
+	// ValueTemplate is the "value_template" option. Only Home Assistant renders
+	// templates: with it set, Entity skips state_topic when reading state. It
+	// applies to every state topic without a template of its own; Entity skips
+	// those topics when reading state.
 	ValueTemplate *ha.Template `json:"value_template,omitempty"`
 	// VisibleByDefault is the "visible_by_default" option.
 	//

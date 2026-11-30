@@ -8,6 +8,15 @@
 //
 // snapshot, play_stream and record need required parameters and have no
 // method yet.
+//
+// Home Assistant documents the domain here:
+//
+// Integration: https://www.home-assistant.io/integrations/camera/
+//
+// MQTT discovery: https://www.home-assistant.io/integrations/camera.mqtt/
+//
+// Entity model (developers):
+// https://contributors.home-assistant.io/core/entities/camera/
 package camera
 
 import (

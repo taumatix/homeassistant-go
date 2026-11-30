@@ -1,0 +1,20 @@
+<h2 id="install">Install</h2>
+<pre><code>go get github.com/taumatix/homeassistant-go</code></pre>
+<p>The module root is package <code>ha</code>, with the types the others share. <code>api</code> talks to Home Assistant over REST and WebSocket, <code>mqtt</code> over an MQTT broker, and <code>domains/&lt;domain&gt;</code> holds one package per <a href="/entities/">entity domain</a>. <code>switch</code> and <code>select</code> are Go keywords, so those two packages are <code>domains/switches</code> and <code>domains/selects</code>.</p>
+
+<h2 id="token">Get an access token</h2>
+<p>The HTTP client authenticates with a long-lived access token, which you create on your Home Assistant profile page. Home Assistant describes this in its <a href="https://contributors.home-assistant.io/core/internals/auth-api/#long-lived-access-tokens">authentication API documentation</a>.</p>
+
+<h2 id="first-command">Send a first command</h2>
+{{snippet "first-command"}}
+<p><code>BrightnessPct</code> and <code>Transition</code> are service options: optional fields of the service call. Each domain page lists its own.</p>
+
+<h2 id="read">Read a typed state</h2>
+{{snippet "read-state"}}
+<p><a href="/entities/climate/">Every attribute of a thermostat</a> is a field of <code>climate.Attributes</code>, under the name Home Assistant publishes it with.</p>
+
+<h2 id="next">Next</h2>
+<ul>
+  <li><a href="/guides/control/">Control entities</a> over HTTP or MQTT.</li>
+  <li><a href="/guides/devices/">Serve your own devices</a>, which needs an MQTT broker connected to Home Assistant's <a href="https://www.home-assistant.io/integrations/mqtt/">MQTT integration</a>.</li>
+</ul>

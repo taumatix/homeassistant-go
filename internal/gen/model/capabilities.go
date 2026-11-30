@@ -176,7 +176,7 @@ func reserveTopics(src source) (reservations, error) {
 		// service, so its state topic goes too.
 		if prefix, ok := strings.CutSuffix(key, "_command_topic"); ok {
 			if state := prefix + "_state_topic"; src.isState(state) {
-				r.skipped[state] = "reports what only a curated setter sets"
+				r.skipped[state] = "it reports a value only a setter with several parameters sets, which is not decoded yet"
 			}
 		}
 	}

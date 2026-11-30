@@ -10,6 +10,15 @@
 //
 // No method for notify.notify and notify.persistent_notification, which
 // target no entity: call api.Client.CallService.
+//
+// Home Assistant documents the domain here:
+//
+// Integration: https://www.home-assistant.io/integrations/notify/
+//
+// MQTT discovery: https://www.home-assistant.io/integrations/notify.mqtt/
+//
+// Entity model (developers):
+// https://contributors.home-assistant.io/core/entities/notify/
 package notify
 
 import (

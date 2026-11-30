@@ -2,6 +2,11 @@
 
 // Package devicetrigger is Home Assistant's device_trigger domain: its types
 // and its MQTT discovery config.
+//
+// Home Assistant documents the domain here:
+//
+// MQTT discovery:
+// https://www.home-assistant.io/integrations/device_trigger.mqtt/
 package devicetrigger
 
 import (

@@ -6,6 +6,13 @@
 //
 // No method for weather.get_forecasts, which only answer with data: call
 // api.Client.CallServiceForResponse.
+//
+// Home Assistant documents the domain here:
+//
+// Integration: https://www.home-assistant.io/integrations/weather/
+//
+// Entity model (developers):
+// https://contributors.home-assistant.io/core/entities/weather/
 package weather
 
 import (

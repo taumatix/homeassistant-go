@@ -323,5 +323,11 @@ func (b *builder) packageDoc() []string {
 	for _, note := range b.derived.notes {
 		doc = append(doc, "", note)
 	}
+	if len(b.pkg.Links) > 0 {
+		doc = append(doc, "", "Home Assistant documents the domain here:")
+		for _, link := range b.pkg.Links {
+			doc = append(doc, "", link.Title+": "+link.URL)
+		}
+	}
 	return doc
 }

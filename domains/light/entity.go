@@ -9,6 +9,15 @@
 // MQTT support covers the basic (default) schema only; the json and template
 // schemas and the color subsystems are reachable through WithConfig on the
 // device side.
+//
+// Home Assistant documents the domain here:
+//
+// Integration: https://www.home-assistant.io/integrations/light/
+//
+// MQTT discovery: https://www.home-assistant.io/integrations/light.mqtt/
+//
+// Entity model (developers):
+// https://contributors.home-assistant.io/core/entities/light/
 package light
 
 import (

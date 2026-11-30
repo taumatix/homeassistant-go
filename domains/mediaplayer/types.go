@@ -609,7 +609,8 @@ type Attributes struct {
 	Source *string `json:"source,omitempty"`
 	// SourceList is the "source_list" attribute (Available sources).
 	SourceList *[]string `json:"source_list,omitempty"`
-	// SupportedFeatures is the "supported_features" attribute.
+	// SupportedFeatures is the "supported_features" attribute. A set of Feature
+	// flags.
 	SupportedFeatures Feature `json:"supported_features,omitempty"`
 	// VolumeLevel is the "volume_level" attribute (Volume).
 	VolumeLevel *float64 `json:"volume_level,omitempty"`

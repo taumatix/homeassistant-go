@@ -54,12 +54,15 @@ func BuildAll(s *spec.Spec, services spec.Services, curation map[string]curate.D
 // service catalog.
 func Build(domain spec.Domain, services map[string]spec.Service, curation curate.Domain) (*Package, error) {
 	b := newBuilder(domain, services, curation)
+	b.pkg.Links = b.links()
 	steps := []func() error{
 		b.buildEnums,
 		b.buildTypes,
 		b.buildConfig,
 		b.buildController,
 		b.buildDevice,
+		b.documentAttributes,
+		b.documentConfig,
 		b.checkCurationUsed,
 		b.checkIdentifiers,
 	}
@@ -143,6 +146,7 @@ func (b *builder) buildController() error {
 		return err
 	}
 	b.derived = derived
+	b.pkg.Services = derived.ledger.services
 	if err := b.deriveEntity(); err != nil {
 		return err
 	}

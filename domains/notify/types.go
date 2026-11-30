@@ -28,6 +28,7 @@ func FeatureFromString(s string) Feature {
 //
 // See: https://www.home-assistant.io/integrations/notify/
 type Attributes struct {
-	// SupportedFeatures is the "supported_features" attribute.
+	// SupportedFeatures is the "supported_features" attribute. A set of Feature
+	// flags.
 	SupportedFeatures Feature `json:"supported_features,omitempty"`
 }

@@ -54,6 +54,8 @@ type interactions struct {
 	options []ServiceOption
 	// notes are added to the package documentation.
 	notes []string
+	// ledger is what became of every service and topic.
+	ledger ledgerReport
 }
 
 // stateEnum is the enum of the entity state, "" for none.
@@ -156,7 +158,8 @@ func deriveInteractions(src source) (interactions, error) {
 		capabilities: capabilities, actions: actions, power: power.topic,
 		options: options, notes: omitted.notes,
 	}
-	return derived, account(src, omitted, reserved, found.dropped, derived)
+	derived.ledger, err = account(src, omitted, reserved, found.dropped, derived)
+	return derived, err
 }
 
 // merge returns the bindings of both, which are of different services.

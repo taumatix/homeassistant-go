@@ -20,11 +20,16 @@ type Config struct {
 	// AvailabilityTemplate is the "availability_template" option.
 	AvailabilityTemplate *ha.Template `json:"availability_template,omitempty"`
 	// AvailabilityTopic is the "availability_topic" option. Topic to receive the
-	// availability payload on.
+	// availability payload on. NewDevice defaults it to <base>/availability.
 	AvailabilityTopic *string `json:"availability_topic,omitempty"`
 	// CurrentTemperatureTemplate is the "current_temperature_template" option.
+	// Only Home Assistant renders templates: with it set, Entity skips
+	// current_temperature_topic when reading state.
 	CurrentTemperatureTemplate *ha.Template `json:"current_temperature_template,omitempty"`
-	// CurrentTemperatureTopic is the "current_temperature_topic" option.
+	// CurrentTemperatureTopic is the "current_temperature_topic" option. Over
+	// MQTT, Entity reads the "current_temperature" attribute from it.
+	// Device.ReportCurrentTemperature publishes to it. NewDevice defaults it to
+	// <base>/current_temperature/state.
 	CurrentTemperatureTopic *string `json:"current_temperature_topic,omitempty"`
 	// DefaultEntityId is the "default_entity_id" option.
 	DefaultEntityId *string `json:"default_entity_id,omitempty"`
@@ -53,26 +58,36 @@ type Config struct {
 	Initial *float64 `json:"initial,omitempty"`
 	// JsonAttributesTemplate is the "json_attributes_template" option.
 	JsonAttributesTemplate *ha.Template `json:"json_attributes_template,omitempty"`
-	// JsonAttributesTopic is the "json_attributes_topic" option.
+	// JsonAttributesTopic is the "json_attributes_topic" option. The library does
+	// not use it: extra attributes in a JSON document, which is not offered yet.
 	JsonAttributesTopic *string `json:"json_attributes_topic,omitempty"`
 	// MaxTemp is the "max_temp" option. The maximum target temperature that can
-	// be set.
+	// be set. Over MQTT, Entity reports it as the "max_temp" attribute.
 	MaxTemp *float64 `json:"max_temp,omitempty"`
 	// MessageExpiryInterval is the "message_expiry_interval" option. Retention
 	// time interval for published message.
 	MessageExpiryInterval *map[string]any `json:"message_expiry_interval,omitempty"`
 	// MinTemp is the "min_temp" option. The minimum target temperature that can
-	// be set.
+	// be set. Over MQTT, Entity reports it as the "min_temp" attribute.
 	MinTemp *float64 `json:"min_temp,omitempty"`
-	// ModeCommandTemplate is the "mode_command_template" option.
+	// ModeCommandTemplate is the "mode_command_template" option. Only Home
+	// Assistant renders templates: with it set, Entity refuses to publish to
+	// mode_command_topic.
 	ModeCommandTemplate *ha.Template `json:"mode_command_template,omitempty"`
 	// ModeCommandTopic is the "mode_command_topic" option.
+	// Entity.SetOperationMode publishes to it. Device.OnOperationModeCommand
+	// receives what is published to it. NewDevice defaults it to <base>/mode/set.
 	ModeCommandTopic *string `json:"mode_command_topic,omitempty"`
-	// ModeStateTemplate is the "mode_state_template" option.
+	// ModeStateTemplate is the "mode_state_template" option. Only Home Assistant
+	// renders templates: with it set, Entity skips mode_state_topic when reading
+	// state.
 	ModeStateTemplate *ha.Template `json:"mode_state_template,omitempty"`
-	// ModeStateTopic is the "mode_state_topic" option.
+	// ModeStateTopic is the "mode_state_topic" option. Over MQTT, Entity reads
+	// the entity state from it. Device.ReportOperationMode publishes to it.
+	// NewDevice defaults it to <base>/mode/state.
 	ModeStateTopic *string `json:"mode_state_topic,omitempty"`
-	// Modes is the "modes" option.
+	// Modes is the "modes" option. Over MQTT, Entity reports it as the
+	// "operation_list" attribute. Set it with WithOperationModes.
 	//
 	// Default: [ "eco", "electric", "gas", "heat_pump", "high_demand",
 	// "performance", "off" ]
@@ -96,18 +111,25 @@ type Config struct {
 	// Default: "offline"
 	PayloadNotAvailable *string `json:"payload_not_available,omitempty"`
 	// PayloadOff is the "payload_off" option. The payload that represents the
-	// "off" state.
+	// "off" state. Entity.TurnOff publishes it. Device.OnPowerCommand matches the
+	// received payload against it.
 	//
 	// Default: "OFF"
 	PayloadOff *string `json:"payload_off,omitempty"`
 	// PayloadOn is the "payload_on" option. The payload that represents the "on"
-	// state.
+	// state. Entity.TurnOn publishes it. Device.OnPowerCommand matches the
+	// received payload against it.
 	//
 	// Default: "ON"
 	PayloadOn *string `json:"payload_on,omitempty"`
-	// PowerCommandTemplate is the "power_command_template" option.
+	// PowerCommandTemplate is the "power_command_template" option. Only Home
+	// Assistant renders templates: with it set, Entity refuses to publish to
+	// power_command_topic.
 	PowerCommandTemplate *ha.Template `json:"power_command_template,omitempty"`
-	// PowerCommandTopic is the "power_command_topic" option.
+	// PowerCommandTopic is the "power_command_topic" option. Entity.TurnOff
+	// publishes to it. Entity.TurnOn publishes to it. Device.OnPowerCommand
+	// receives what is published to it. NewDevice defaults it to
+	// <base>/power/set.
 	PowerCommandTopic *string `json:"power_command_topic,omitempty"`
 	// Precision is the "precision" option. The precision in degrees the
 	// thermostat is working at. Allowed: 0.1, 0.5, 1.
@@ -121,19 +143,31 @@ type Config struct {
 	// Default: false
 	Retain *bool `json:"retain,omitempty"`
 	// TemperatureCommandTemplate is the "temperature_command_template" option.
+	// Only Home Assistant renders templates: with it set, Entity refuses to
+	// publish to temperature_command_topic.
 	TemperatureCommandTemplate *ha.Template `json:"temperature_command_template,omitempty"`
 	// TemperatureCommandTopic is the "temperature_command_topic" option.
+	// Entity.SetTemperature publishes to it. Device.OnTemperatureCommand receives
+	// what is published to it. NewDevice defaults it to <base>/temperature/set.
 	TemperatureCommandTopic *string `json:"temperature_command_topic,omitempty"`
-	// TemperatureStateTemplate is the "temperature_state_template" option.
+	// TemperatureStateTemplate is the "temperature_state_template" option. Only
+	// Home Assistant renders templates: with it set, Entity skips
+	// temperature_state_topic when reading state.
 	TemperatureStateTemplate *ha.Template `json:"temperature_state_template,omitempty"`
-	// TemperatureStateTopic is the "temperature_state_topic" option.
+	// TemperatureStateTopic is the "temperature_state_topic" option. Over MQTT,
+	// Entity reads the "temperature" attribute from it.
+	// Device.ReportTargetTemperature publishes to it. NewDevice defaults it to
+	// <base>/temperature/state.
 	TemperatureStateTopic *string `json:"temperature_state_topic,omitempty"`
 	// TemperatureUnit is the "temperature_unit" option. This determines the
-	// native unit of measurement the MQTT device works with.
+	// native unit of measurement the MQTT device works with. Over MQTT, Entity
+	// reports it as the "temperature_unit" attribute.
 	TemperatureUnit *string `json:"temperature_unit,omitempty"`
 	// UniqueId is the "unique_id" option.
 	UniqueId *string `json:"unique_id,omitempty"`
-	// ValueTemplate is the "value_template" option.
+	// ValueTemplate is the "value_template" option. It applies to every state
+	// topic without a template of its own; Entity skips those topics when reading
+	// state.
 	ValueTemplate *ha.Template `json:"value_template,omitempty"`
 	// VisibleByDefault is the "visible_by_default" option.
 	//

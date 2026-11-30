@@ -128,7 +128,8 @@ type Attributes struct {
 	Pressure *float64 `json:"pressure,omitempty"`
 	// PressureUnit is the "pressure_unit" attribute (Pressure unit).
 	PressureUnit *string `json:"pressure_unit,omitempty"`
-	// SupportedFeatures is the "supported_features" attribute.
+	// SupportedFeatures is the "supported_features" attribute. A set of Feature
+	// flags.
 	SupportedFeatures Feature `json:"supported_features,omitempty"`
 	// Temperature is the "temperature" attribute (Temperature).
 	Temperature *float64 `json:"temperature,omitempty"`
