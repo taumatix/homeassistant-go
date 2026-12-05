@@ -207,6 +207,27 @@ func Resilient(ctx context.Context, broker string, logger *slog.Logger, republis
 	return client, err
 }
 
+// Secured connects with a client certificate and a password, files given as
+// Home Assistant's MQTT integration asks for them.
+func Secured(ctx context.Context, broker, caFile, certFile, keyFile, username, password string) (*mqtt.Client, error) {
+	// docs:begin secured-client
+	// caFile is the authority that signed the broker's certificate ("" trusts
+	// the system's); certFile and keyFile are for mutual TLS ("" for neither).
+	tlsConfig, err := mqtt.LoadTLSConfig(caFile, certFile, keyFile)
+	if err != nil {
+		return nil, err
+	}
+	client := mqtt.NewClient(
+		mqtt.WithBroker(broker), // mqtts://broker:8883
+		mqtt.WithClientID("my-device"),
+		mqtt.WithTLSConfig(tlsConfig),
+	)
+	// Pass nil instead for a broker that authenticates by certificate alone.
+	err = client.Connect(ctx, mqtt.Credentials{Username: username, Password: password})
+	// docs:end
+	return client, err
+}
+
 // Expand reads a short discovery payload into a typed config.
 func Expand(payload []byte) (light.Config, error) {
 	var config light.Config

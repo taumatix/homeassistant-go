@@ -52,6 +52,13 @@ type Harness struct {
 	WSURL string
 	// BrokerURL is the MQTT broker URL, e.g. "tcp://localhost:11883".
 	BrokerURL string
+	// MTLSPasswordBrokerURL is the same Mosquitto's listener requiring a
+	// client certificate and MQTTUsername's password, e.g.
+	// "mqtts://localhost:18883".
+	MTLSPasswordBrokerURL string
+	// MTLSBrokerURL is its listener requiring a client certificate alone,
+	// whose common name becomes the user name, e.g. "mqtts://localhost:18884".
+	MTLSBrokerURL string
 	// Token is a Home Assistant access token for the harness user.
 	Token string
 }
@@ -121,6 +128,10 @@ func start() (*Harness, error) {
 		}
 	}
 
+	if err := h.addTLSBrokers(); err != nil {
+		return nil, err
+	}
+
 	if err := waitForHTTP(ctx, h.BaseURL); err != nil {
 		return nil, err
 	}
@@ -178,6 +189,30 @@ func externalHarnessFrom(haURL, broker string) (*Harness, error) {
 		WSURL:     fmt.Sprintf("%s://%s/api/websocket", ws, u.Host),
 		BrokerURL: broker,
 	}, nil
+}
+
+// addTLSBrokers derives the TLS listeners' URLs from BrokerURL's host: compose
+// and container.sh publish all three ports of the one Mosquitto.
+func (h *Harness) addTLSBrokers() error {
+	u, err := url.Parse(h.BrokerURL)
+	if err != nil || u.Hostname() == "" {
+		return fmt.Errorf("broker URL %q has no host", h.BrokerURL)
+	}
+	h.MTLSPasswordBrokerURL = "mqtts://" + net.JoinHostPort(u.Hostname(), envOr("HA_GO_TEST_MQTTS_PORT", "18883"))
+	h.MTLSBrokerURL = "mqtts://" + net.JoinHostPort(u.Hostname(), envOr("HA_GO_TEST_MQTTS_CERT_PORT", "18884"))
+	return nil
+}
+
+// CertsDir holds the test PKI the TLS listeners use: ca.crt, client.crt,
+// client.key, and untrusted.crt and untrusted.key from an authority the broker
+// does not trust. Their certificate is for localhost.
+func CertsDir() string { return filepath.Join(testdataDir(), "mosquitto", "certs") }
+
+func envOr(name, fallback string) string {
+	if v := os.Getenv(name); v != "" {
+		return v
+	}
+	return fallback
 }
 
 func haPort() string {

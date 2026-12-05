@@ -1,6 +1,7 @@
 package mqtttest
 
 import (
+	"crypto/tls"
 	"log/slog"
 	"net"
 	"sync"
@@ -14,6 +15,8 @@ import (
 // those is a data race under `go test -race`.
 type trackedListener struct {
 	id, address string
+	// tlsConfig, when set, makes every accepted connection a *tls.Conn.
+	tlsConfig *tls.Config
 
 	listen   net.Listener
 	accepted sync.WaitGroup
@@ -22,12 +25,15 @@ type trackedListener struct {
 	closed   bool
 }
 
-func newTrackedListener(id, address string) *trackedListener {
-	return &trackedListener{id: id, address: address, loopDone: make(chan struct{})}
+func newTrackedListener(id, address string, tlsConfig *tls.Config) *trackedListener {
+	return &trackedListener{id: id, address: address, tlsConfig: tlsConfig, loopDone: make(chan struct{})}
 }
 
 func (l *trackedListener) Init(*slog.Logger) (err error) {
 	l.listen, err = net.Listen("tcp", l.address)
+	if err == nil && l.tlsConfig != nil {
+		l.listen = tls.NewListener(l.listen, l.tlsConfig)
+	}
 	return err
 }
 

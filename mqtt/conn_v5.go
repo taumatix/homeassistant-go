@@ -5,6 +5,7 @@ import (
 	"crypto/tls"
 	"errors"
 	"fmt"
+	"math"
 	"net/url"
 	"sync"
 	"time"
@@ -27,6 +28,8 @@ type pahoV5Conn struct {
 	deliver       func(topic string, payload []byte) error
 	topics        func() []string
 	connectionUp  func()
+	tlsConfig     *tls.Config
+	attempts      lastAttempt
 
 	// firstUp is closed once the connection-up handler has finished for the
 	// first time, so Connect does not return while it may still resubscribe.
@@ -67,7 +70,7 @@ func (m *pahoV5Conn) connect(lifetime, dialCtx context.Context) error {
 	m.connectionManager = cm
 
 	if err := cm.AwaitConnection(dialCtx); err != nil {
-		return err
+		return m.attempts.explain(err)
 	}
 	select {
 	case <-m.firstUp:
@@ -136,10 +139,8 @@ func (m *pahoV5Conn) unsubscribe(ctx context.Context, topics []string) error {
 
 func (m *pahoV5Conn) autopahoConfig() autopaho.ClientConfig {
 	return autopaho.ClientConfig{
-		ServerUrls: []*url.URL{m.brokerURL},
-		TlsCfg: &tls.Config{
-			MinVersion: tls.VersionTLS12,
-		},
+		ServerUrls:                    []*url.URL{m.brokerURL},
+		TlsCfg:                        tlsOrFloor(m.tlsConfig),
 		KeepAlive:                     20,
 		ReconnectBackoff:              m.handlePahoReconnectBackoff,
 		CleanStartOnInitialConnection: false,
@@ -182,6 +183,7 @@ func (m *pahoV5Conn) handlePahoConnectError(err error) {
 	if connackErr, ok := err.(*autopaho.ConnackError); ok {
 		err = MQTTError(connackErr.ReasonCode)
 	}
+	m.attempts.record(err)
 	m.diag.log.Warn("mqtt: connection attempt failed", "error", err)
 }
 
@@ -241,8 +243,16 @@ func (m *pahoV5Conn) buildPahoConnectPacket(connect *paho.Connect, url *url.URL)
 	connect.PasswordFlag = true
 	connect.Username = auth.Username
 	connect.Password = []byte(auth.Password)
-	connect.Properties = &paho.ConnectProperties{
-		SessionExpiryInterval: ha.P(uint32(time.Until(auth.ExpiresAt).Seconds())),
+	// Only credentials with an expiry still ahead bound the session; the rest
+	// keep the interval autopaho already set, as an anonymous client does. A
+	// zero ExpiresAt means they do not expire, and a negative duration
+	// converted to uint32 is implementation-defined (amd64 sent 0x80000000,
+	// about 68 years).
+	if remaining := time.Until(auth.ExpiresAt); !auth.ExpiresAt.IsZero() && remaining > 0 {
+		if connect.Properties == nil {
+			connect.Properties = &paho.ConnectProperties{}
+		}
+		connect.Properties.SessionExpiryInterval = ha.P(uint32(min(remaining.Seconds(), math.MaxUint32)))
 	}
 	return connect, nil
 }

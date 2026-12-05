@@ -7,6 +7,23 @@ major version.
 
 ## [Unreleased]
 
+- MQTT over TLS with a private certificate authority, and mutual TLS with a client certificate, on
+  MQTT 5.0 and 3.1.1: `mqtt.WithTLSConfig`, and `mqtt.LoadTLSConfig` to build one from the CA,
+  certificate and key files Home Assistant's MQTT integration asks for. `Connect` refuses a TLS
+  configuration with a clear-text broker URL.
+- `mqtt.Credentials` for a fixed user name and password, without writing an authenticator.
+- A refused `Connect` now says why: the error carries the last attempt's failure (a bad password,
+  `tls: certificate required`, a broker certificate that does not verify) after the context's own
+  error, which `errors.Is` still finds. It used to be the bare deadline, with the reason only in
+  the log.
+- Fixed: MQTT 5.0 credentials without an `ExpiresAt`, or already expired, sent an undefined
+  session expiry interval (on amd64 about 68 years, so the broker kept the session). They now keep
+  the interval an anonymous client sends.
+- Fixed: `api.WithEntityID` sent `entity_id`, which Home Assistant's logbook ignores, so
+  `GetLogbookEntries` returned every entity's entries. It now sends `entity`.
+- `mqtttest`: `NewTLS` starts a TLS broker, `RequireCredentials` checks a user name and password,
+  and `Username` and `PeerCertificate` report what a client presented.
+
 - Documentation at <https://homeassistant-go.taumatix.dev>: guides, and a page per entity domain
   with its commands on each transport, every exported name, and links to Home Assistant's own
   documentation.
