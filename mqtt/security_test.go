@@ -87,10 +87,16 @@ func TestMutualTLSRefusesAMissingOrUntrustedClientCertificate(t *testing.T) {
 
 			// Go's client sends no certificate the broker's CertificateRequest
 			// does not name an issuer of, so the untrusted one is also "required".
+			// In TLS 1.3 the broker checks the client's certificate after the
+			// client has finished its half of the handshake, so the client may
+			// write its CONNECT into a connection the broker has already closed
+			// before it reads the alert: the reason is the alert or the closed
+			// connection, depending on timing (Linux in CI saw the second).
 			for name, client := range map[string]*testpki.Pair{"none": nil, "untrusted": &p.Untrusted} {
 				err := connectErr(t, broker, version, nil, WithTLSConfig(clientTLS(t, p, client)))
 				assert.ErrorIs(t, err, context.DeadlineExceeded, name)
-				assert.ErrorContains(t, err, "tls: certificate required", name)
+				require.Error(t, err)
+				assert.Regexp(t, `last attempt: .*(tls: certificate required|broken pipe|connection reset by peer|EOF)`, err.Error(), name)
 			}
 		})
 	}
