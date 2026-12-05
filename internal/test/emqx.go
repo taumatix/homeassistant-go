@@ -87,7 +87,7 @@ func (e *EMQX) AddSCRAMUser(t testing.TB, algorithm, username, password string) 
 	if err != nil {
 		t.Fatalf("EMQX add user: %v", err)
 	}
-	defer resp.Body.Close()
+	defer func() { _ = resp.Body.Close() }()
 	answer, _ := io.ReadAll(resp.Body)
 	if resp.StatusCode != http.StatusCreated && resp.StatusCode != http.StatusConflict {
 		t.Fatalf("EMQX add user: %s: %s", resp.Status, answer)
@@ -102,7 +102,7 @@ func emqxLogin(t testing.TB, api string) string {
 	if err != nil {
 		t.Fatalf("EMQX login: %v", err)
 	}
-	defer resp.Body.Close()
+	defer func() { _ = resp.Body.Close() }()
 	var answer struct {
 		Token string `json:"token"`
 	}

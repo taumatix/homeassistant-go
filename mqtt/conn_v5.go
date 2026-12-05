@@ -177,7 +177,7 @@ func (m *pahoV5Conn) autopahoConfig() autopaho.ClientConfig {
 	// Set only when used: a nil *enhancedAuth in the interface field would
 	// look configured to paho.
 	if m.enhanced != nil {
-		cfg.ClientConfig.AuthHandler = m.enhanced
+		cfg.AuthHandler = m.enhanced
 	}
 	return cfg
 }
