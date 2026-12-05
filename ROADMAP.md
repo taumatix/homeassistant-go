@@ -44,9 +44,12 @@ first, then things a deployment cannot do, then ergonomics.
 
 ## 3. Not decoded or not offered over MQTT
 
-- **MQTT 5.0 enhanced authentication** (the AUTH exchange, MQTT 5.0 §4.12): an authenticator hook
-  for challenge and response, and SCRAM-SHA-256 on it, tested end to end against EMQX, which
-  implements the broker side (mochi and Mosquitto without a plugin do not). Being built now.
+- **Re-authentication (MQTT 5.0 §4.12.1) is not offered:** enhanced authentication runs at each
+  connect only; a long-lived session whose credentials rotate cannot renew them without
+  reconnecting. paho has `ConnectionManager.Authenticate`; expose it, tested against EMQX.
+- **A broker that fails enhanced authentication's proof on a reconnect is only logged:** the
+  first `Connect` returns the error, but after a later reconnect the connection stops with an
+  `Error` log and nothing reaches `WithOnError` or `Client.Err()`.
 - **A refusal that cannot change is retried until `Connect`'s context ends:** a bad password or a
   refused certificate costs the caller its whole timeout. Return as soon as the broker refuses
   with a reason that a retry cannot fix, keeping the retry for network errors.

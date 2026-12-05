@@ -8,6 +8,7 @@
 {{snippet "secured-client"}}
 <p>TLS is used for the <code>mqtts</code>, <code>ssl</code>, <code>tls</code>, <code>mqtt+ssl</code>, <code>tcps</code> and <code>wss</code> schemes. <code>Connect</code> refuses <code>WithTLSConfig</code> with any other scheme instead of connecting in clear text. For credentials that change or expire, implement <code>mqtt.AuthenticatorInterface</code> instead of <code>mqtt.Credentials</code>: it is asked again on every reconnect.</p>
 <p>A broker that refuses the connection is retried until the context given to <code>Connect</code> ends. The error then carries the last refusal, such as <code>Bad User Name or Password</code> or <code>tls: certificate required</code>, after the context's own error.</p>
+<p>MQTT 5.0 adds enhanced authentication, a challenge and response instead of a password sent as is. <code>mqtt.WithEnhancedAuth(mqtt.SCRAMSHA256(user, password))</code> authenticates with SCRAM-SHA-256, and <code>mqtt.SCRAMSHA512</code> with SCRAM-SHA-512; EMQX is a broker that offers them. The broker must also prove that it knows the password: one that does not is disconnected and <code>Connect</code> fails, without retrying. Other mechanisms implement <code>mqtt.EnhancedAuthenticator</code>. <code>Connect</code> refuses enhanced authentication with <code>mqtt.V311</code>, which has none.</p>
 
 <h2 id="errors">Errors with no caller</h2>
 <p>The library writes nothing to standard output. Without <code>WithLogger</code> its diagnostics are discarded.</p>

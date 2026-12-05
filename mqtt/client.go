@@ -104,11 +104,12 @@ type MessageCallback func(message Message) error
 // the next publish or log record, never retroactively to what is already
 // announced.
 type Client struct {
-	clientID  string
-	will      *Will
-	brokerURL *url.URL
-	brokerErr error
-	tlsConfig *tls.Config
+	clientID     string
+	will         *Will
+	brokerURL    *url.URL
+	brokerErr    error
+	tlsConfig    *tls.Config
+	enhancedAuth EnhancedAuthenticator
 	// resubscribeBackoff is the first delay of the resubscribe retry; zero
 	// means one second. Tests shorten it.
 	resubscribeBackoff time.Duration
@@ -301,6 +302,7 @@ type streamingManager struct {
 	Authenticator   AuthenticatorInterface
 	will            *Will
 	tlsConfig       *tls.Config
+	enhancedAuth    EnhancedAuthenticator
 	protocolVersion ProtocolVersion
 	onConnectionUp  func()
 	log             *slog.Logger
@@ -516,6 +518,9 @@ func (c *Client) Connect(ctx context.Context, authenticator AuthenticatorInterfa
 	if err != nil {
 		return err
 	}
+	if c.enhancedAuth != nil && c.protocolVersion == V311 {
+		return errEnhancedAuthNeedsV5
+	}
 	// The connection's own lifetime is detached from ctx; Close ends it.
 	lifetime, stop := context.WithCancel(context.WithoutCancel(ctx))
 
@@ -529,6 +534,7 @@ func (c *Client) Connect(ctx context.Context, authenticator AuthenticatorInterfa
 		Authenticator:   authenticator,
 		will:            c.will,
 		tlsConfig:       tlsConfig,
+		enhancedAuth:    c.enhancedAuth,
 		protocolVersion: c.protocolVersion,
 		onConnectionUp:  c.onConnectionUp,
 		log:             slog.New(&liveHandler{store: c.settings}),
@@ -616,6 +622,7 @@ func (m *streamingManager) connect(dialCtx context.Context) error {
 		v5 := newPahoV5Conn(m.streamingURL, m.ClientID, m.will, m.Authenticator, m.dispatch, m.currentTopics, m.notifyConnectionUp)
 		v5.diag = diag
 		v5.tlsConfig = m.tlsConfig
+		v5.setEnhancedAuth(m.enhancedAuth)
 		conn = v5
 	}
 

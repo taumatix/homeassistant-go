@@ -7,6 +7,11 @@ major version.
 
 ## [Unreleased]
 
+- MQTT 5.0 enhanced authentication: `mqtt.WithEnhancedAuth` runs an `mqtt.EnhancedAuthenticator`
+  over the CONNECT, AUTH and CONNACK packets, and `mqtt.SCRAMSHA256` and `mqtt.SCRAMSHA512`
+  implement SCRAM. The client checks the broker's final SCRAM message, and a broker that fails it
+  is disconnected and `Connect` fails. Tested against EMQX 5.8.9.
+
 - MQTT over TLS with a private certificate authority, and mutual TLS with a client certificate, on
   MQTT 5.0 and 3.1.1: `mqtt.WithTLSConfig`, and `mqtt.LoadTLSConfig` to build one from the CA,
   certificate and key files Home Assistant's MQTT integration asks for. `Connect` refuses a TLS

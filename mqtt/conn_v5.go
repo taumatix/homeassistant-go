@@ -8,6 +8,7 @@ import (
 	"math"
 	"net/url"
 	"sync"
+	"sync/atomic"
 	"time"
 
 	ha "github.com/taumatix/homeassistant-go"
@@ -30,6 +31,11 @@ type pahoV5Conn struct {
 	connectionUp  func()
 	tlsConfig     *tls.Config
 	attempts      lastAttempt
+	// enhanced runs WithEnhancedAuth's exchange; nil without it.
+	enhanced *enhancedAuth
+	// brokerUnproven is set when a broker accepted the connection but failed
+	// the enhanced authentication's check of the broker itself.
+	brokerUnproven atomic.Pointer[error]
 
 	// firstUp is closed once the connection-up handler has finished for the
 	// first time, so Connect does not return while it may still resubscribe.
@@ -77,7 +83,17 @@ func (m *pahoV5Conn) connect(lifetime, dialCtx context.Context) error {
 	case <-dialCtx.Done():
 		return dialCtx.Err()
 	}
+	if err := m.brokerUnproven.Load(); err != nil {
+		return *err
+	}
 	return nil
+}
+
+// setEnhancedAuth makes connection attempts run a's exchange.
+func (m *pahoV5Conn) setEnhancedAuth(a EnhancedAuthenticator) {
+	if a != nil {
+		m.enhanced = &enhancedAuth{authenticator: a, attempts: &m.attempts}
+	}
 }
 
 func (m *pahoV5Conn) disconnect(ctx context.Context) error {
@@ -138,7 +154,7 @@ func (m *pahoV5Conn) unsubscribe(ctx context.Context, topics []string) error {
 }
 
 func (m *pahoV5Conn) autopahoConfig() autopaho.ClientConfig {
-	return autopaho.ClientConfig{
+	cfg := autopaho.ClientConfig{
 		ServerUrls:                    []*url.URL{m.brokerURL},
 		TlsCfg:                        tlsOrFloor(m.tlsConfig),
 		KeepAlive:                     20,
@@ -158,6 +174,12 @@ func (m *pahoV5Conn) autopahoConfig() autopaho.ClientConfig {
 			OnServerDisconnect: m.handlePahoServerDisconnect,
 		},
 	}
+	// Set only when used: a nil *enhancedAuth in the interface field would
+	// look configured to paho.
+	if m.enhanced != nil {
+		cfg.AuthHandler = m.enhanced
+	}
+	return cfg
 }
 
 func (m *pahoV5Conn) handlePahoPublishReceived(pr paho.PublishReceived) (bool, error) {
@@ -211,6 +233,18 @@ func (m *pahoV5Conn) handlePahoConnectionDown() bool {
 // such a client needs the news for.
 func (m *pahoV5Conn) handlePahoConnectionUp(cm *autopaho.ConnectionManager, connAck *paho.Connack) {
 	defer m.firstUpOnce.Do(func() { close(m.firstUp) })
+	if m.enhanced != nil {
+		// The broker accepted us; with SCRAM it must also prove it knows the
+		// password. One that does not is not talked to, and not retried:
+		// retrying would reach the same broker.
+		if err := m.enhanced.finish(connAck); err != nil {
+			m.brokerUnproven.Store(&err)
+			m.diag.log.Error("mqtt: broker failed enhanced authentication; disconnecting", "error", err)
+			// Disconnect waits for autopaho, whose goroutine is running this.
+			go func() { _ = cm.Disconnect(context.WithoutCancel(m.ctx)) }()
+			return
+		}
+	}
 	if topics := m.topics(); len(topics) > 0 {
 		m.diag.resubscribed(m, topics, subscribeV5(m.ctx, cm, topics))
 	}
@@ -229,6 +263,12 @@ func (m *pahoV5Conn) buildPahoConnectPacket(connect *paho.Connect, url *url.URL)
 			Payload: m.will.Payload,
 			QoS:     m.will.QoS,
 			Retain:  m.will.Retain,
+		}
+	}
+
+	if m.enhanced != nil {
+		if err := m.enhanced.start(m.ctx, connect); err != nil {
+			return nil, err
 		}
 	}
 

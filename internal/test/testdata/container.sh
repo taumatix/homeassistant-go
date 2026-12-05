@@ -15,11 +15,15 @@ ha_port=${HA_GO_TEST_HA_PORT:-18123}
 mqtt_port=${HA_GO_TEST_MQTT_PORT:-11883}
 mqtts_port=${HA_GO_TEST_MQTTS_PORT:-18883}
 mqtts_cert_port=${HA_GO_TEST_MQTTS_CERT_PORT:-18884}
+emqx_port=${HA_GO_TEST_EMQX_PORT:-11885}
+emqx_sha512_port=${HA_GO_TEST_EMQX_SHA512_PORT:-11886}
+emqx_api_port=${HA_GO_TEST_EMQX_API_PORT:-18093}
+emqx_sha512_api_port=${HA_GO_TEST_EMQX_SHA512_API_PORT:-18094}
 ha_tag=${HA_GO_TEST_HA_TAG:-2026.11.3}
 state=${TMPDIR:-/tmp}/ha-go-container
 
 down() {
-	container rm -f ha-go-ha ha-go-mqtt >/dev/null 2>&1 || true
+	container rm -f ha-go-ha ha-go-mqtt ha-go-emqx ha-go-emqx-sha512 >/dev/null 2>&1 || true
 	rm -rf "$state"
 }
 
@@ -36,6 +40,14 @@ up() {
 		-v "$state/mosquitto/password.txt:/mosquitto/config/password.txt" \
 		-v "$state/mosquitto/certs:/mosquitto/config/certs" \
 		docker.io/library/eclipse-mosquitto:2 >/dev/null
+
+	# Keep in step with the emqx services of docker-compose.yaml.
+	container run -d --name ha-go-emqx -p "$emqx_port:1883" -p "$emqx_api_port:18083" \
+		-e 'EMQX_AUTHENTICATION=[{mechanism=scram,backend=built_in_database,algorithm=sha256}]' \
+		docker.io/emqx/emqx:5.8.9 >/dev/null
+	container run -d --name ha-go-emqx-sha512 -p "$emqx_sha512_port:1883" -p "$emqx_sha512_api_port:18083" \
+		-e 'EMQX_AUTHENTICATION=[{mechanism=scram,backend=built_in_database,algorithm=sha512}]' \
+		docker.io/emqx/emqx:5.8.9 >/dev/null
 
 	broker_ip=$(container inspect ha-go-mqtt | sed -n 's/.*"ipv4Address" *: *"\([0-9.]*\)\/.*/\1/p' | head -n 1)
 	[ -n "$broker_ip" ] || { echo "cannot find the broker address" >&2; exit 1; }
