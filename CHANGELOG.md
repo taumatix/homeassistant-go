@@ -7,6 +7,13 @@ major version.
 
 ## [Unreleased]
 
+- Fixed: over MQTT 3.1.1, an authenticator that returned an error made the client connect with no
+  credentials, which a broker admitting anonymous clients accepted. The attempt now fails, as on
+  MQTT 5.0, and `Connect` reports the authenticator's error.
+- A broker that fails enhanced authentication's proof on a reconnect is now reported to
+  `WithOnError` and `Client.Err()`, not only logged.
+- `mqtttest.Broker.ReceivedConnect` tells whether a client's CONNECT reached the broker.
+
 - MQTT 5.0 enhanced authentication: `mqtt.WithEnhancedAuth` runs an `mqtt.EnhancedAuthenticator`
   over the CONNECT, AUTH and CONNACK packets, and `mqtt.SCRAMSHA256` and `mqtt.SCRAMSHA512`
   implement SCRAM. The client checks the broker's final SCRAM message, and a broker that fails it

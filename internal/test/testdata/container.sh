@@ -15,6 +15,7 @@ ha_port=${HA_GO_TEST_HA_PORT:-18123}
 mqtt_port=${HA_GO_TEST_MQTT_PORT:-11883}
 mqtts_port=${HA_GO_TEST_MQTTS_PORT:-18883}
 mqtts_cert_port=${HA_GO_TEST_MQTTS_CERT_PORT:-18884}
+mqtt_ws_port=${HA_GO_TEST_MQTT_WS_PORT:-19001}
 emqx_port=${HA_GO_TEST_EMQX_PORT:-11885}
 emqx_sha512_port=${HA_GO_TEST_EMQX_SHA512_PORT:-11886}
 emqx_api_port=${HA_GO_TEST_EMQX_API_PORT:-18093}
@@ -35,7 +36,7 @@ up() {
 	cp -R "$here/mosquitto/certs" "$state/mosquitto/"
 	chmod 0644 "$state/mosquitto/password.txt" "$state/mosquitto/certs/"*
 	container run -d --name ha-go-mqtt -p "$mqtt_port:1883" \
-		-p "$mqtts_port:8883" -p "$mqtts_cert_port:8884" \
+		-p "$mqtts_port:8883" -p "$mqtts_cert_port:8884" -p "$mqtt_ws_port:9001" \
 		-v "$state/mosquitto/mosquitto.conf:/mosquitto/config/mosquitto.conf" \
 		-v "$state/mosquitto/password.txt:/mosquitto/config/password.txt" \
 		-v "$state/mosquitto/certs:/mosquitto/config/certs" \

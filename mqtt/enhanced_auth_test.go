@@ -116,6 +116,40 @@ func TestEnhancedAuthKeepsAFailedChallengeForConnect(t *testing.T) {
 	assert.ErrorContains(t, m.attempts.explain(context.DeadlineExceeded), "SCRAM-SHA-256")
 }
 
+// A broker failing the proof on a reconnect has nobody waiting in Connect,
+// so the failure goes to the client's health; on the first connection
+// Connect returns it and health stays clear.
+func TestUnprovenBrokerOnReconnectIsReported(t *testing.T) {
+	for name, reconnect := range map[string]bool{"first connection": false, "reconnect": true} {
+		t.Run(name, func(t *testing.T) {
+			m := pahoV5ConnFor(t)
+			var reported []error
+			m.diag.unhealthy = func(err error) { reported = append(reported, err) }
+			upCalls := 0
+			m.connectionUp = func() { upCalls++ }
+			m.topics = func() []string { return nil }
+			m.setEnhancedAuth(rfc7677Authenticator())
+			if reconnect {
+				m.firstUpOnce.Do(func() { close(m.firstUp) })
+			}
+			_, err := m.buildPahoConnectPacket(&paho.Connect{}, &url.URL{})
+			require.NoError(t, err)
+			m.enhanced.Authenticate(&paho.Auth{ReasonCode: 0x18, Properties: &paho.AuthProperties{AuthData: []byte(rfc7677ServerFirst)}})
+
+			m.handlePahoConnectionUp(nil, &paho.Connack{Properties: &paho.ConnackProperties{AuthData: []byte("v=AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=")}})
+
+			assert.Zero(t, upCalls, "an unproven broker is not announced as up")
+			require.NotNil(t, m.brokerUnproven.Load())
+			if reconnect {
+				require.Len(t, reported, 1)
+				assert.ErrorContains(t, reported[0], "does not verify")
+			} else {
+				assert.Empty(t, reported)
+			}
+		})
+	}
+}
+
 type failingStart struct{}
 
 func (failingStart) Method() string { return "X" }

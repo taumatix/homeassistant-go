@@ -18,6 +18,7 @@ services:
       - "${HA_GO_TEST_MQTT_PORT:-11883}:1883"
       - "${HA_GO_TEST_MQTTS_PORT:-18883}:8883"
       - "${HA_GO_TEST_MQTTS_CERT_PORT:-18884}:8884"
+      - "${HA_GO_TEST_MQTT_WS_PORT:-19001}:9001"
     healthcheck:
       test: ["CMD", "mosquitto_sub", "-h", "localhost", "-t", "$$SYS/#", "-C", "1", "-W", "3"]
       interval: 3s

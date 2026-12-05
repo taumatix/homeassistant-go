@@ -25,6 +25,7 @@ type pahoV311Conn struct {
 	connectionUp  func()
 	tlsConfig     *tls.Config
 	attempts      lastAttempt
+	gate          authGate
 	diag          connDiagnostics
 
 	// ctx is stashed at connect time so the credentials provider (called
@@ -94,6 +95,7 @@ func (m *pahoV311Conn) connect(lifetime, dialCtx context.Context) error {
 
 	if m.authenticator != nil {
 		opts.SetCredentialsProvider(m.credentials)
+		m.gate.install(opts)
 	}
 
 	client := paho311.NewClient(opts)
@@ -244,15 +246,18 @@ func (m *pahoV311Conn) handleConnectionLost(_ paho311.Client, err error) {
 }
 
 // credentials is read again on every (re)connect attempt, mirroring the v5
-// side's ConnectPacketBuilder calling the authenticator on each connect.
+// side's ConnectPacketBuilder calling the authenticator on each connect. paho
+// calls it before it dials; a failure closes the gate, so that dial refuses
+// the attempt rather than connect without credentials (see authGate).
 func (m *pahoV311Conn) credentials() (string, string) {
 	if m.authenticator == nil {
 		return "", ""
 	}
 	auth, err := m.authenticator.GetAuthentication(m.ctx)
 	if err != nil {
-		m.diag.log.Warn("mqtt: authenticator failed", "error", err)
+		m.gate.set(authenticatorError(err))
 		return "", ""
 	}
+	m.gate.set(nil)
 	return auth.Username, auth.Password
 }

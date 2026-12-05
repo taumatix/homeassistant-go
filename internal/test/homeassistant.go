@@ -59,6 +59,9 @@ type Harness struct {
 	// MTLSBrokerURL is its listener requiring a client certificate alone,
 	// whose common name becomes the user name, e.g. "mqtts://localhost:18884".
 	MTLSBrokerURL string
+	// WebSocketBrokerURL is its MQTT-over-WebSocket listener, which like
+	// BrokerURL admits anonymous clients, e.g. "ws://localhost:19001".
+	WebSocketBrokerURL string
 	// Token is a Home Assistant access token for the harness user.
 	Token string
 }
@@ -200,6 +203,7 @@ func (h *Harness) addTLSBrokers() error {
 	}
 	h.MTLSPasswordBrokerURL = "mqtts://" + net.JoinHostPort(u.Hostname(), envOr("HA_GO_TEST_MQTTS_PORT", "18883"))
 	h.MTLSBrokerURL = "mqtts://" + net.JoinHostPort(u.Hostname(), envOr("HA_GO_TEST_MQTTS_CERT_PORT", "18884"))
+	h.WebSocketBrokerURL = "ws://" + net.JoinHostPort(u.Hostname(), envOr("HA_GO_TEST_MQTT_WS_PORT", "19001"))
 	return nil
 }
 

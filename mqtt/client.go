@@ -611,7 +611,7 @@ func (m *streamingManager) getConn() brokerConn {
 // terms after a reconnect.
 func (m *streamingManager) connect(dialCtx context.Context) error {
 	var conn brokerConn
-	diag := connDiagnostics{log: m.log, resubscribed: m.resubscribed}
+	diag := connDiagnostics{log: m.log, resubscribed: m.resubscribed, unhealthy: m.setHealth}
 	switch m.protocolVersion {
 	case V311:
 		v311 := newPahoV311Conn(m.streamingURL, m.ClientID, m.will, m.Authenticator, m.dispatch, m.currentTopics, m.notifyConnectionUp)
@@ -645,12 +645,19 @@ func (m *streamingManager) connect(dialCtx context.Context) error {
 type connDiagnostics struct {
 	log          *slog.Logger
 	resubscribed func(conn brokerConn, topics []string, err error)
+	// unhealthy reports a failure no caller is waiting for, to Client.Err
+	// and WithOnError.
+	unhealthy func(error)
 }
 
 // discardDiagnostics is a brokerConn's state before connect hands it the
 // client's own: silent, so a conn built directly (as tests do) cannot panic.
 func discardDiagnostics() connDiagnostics {
-	return connDiagnostics{log: slog.New(slog.DiscardHandler), resubscribed: func(brokerConn, []string, error) {}}
+	return connDiagnostics{
+		log:          slog.New(slog.DiscardHandler),
+		resubscribed: func(brokerConn, []string, error) {},
+		unhealthy:    func(error) {},
+	}
 }
 
 // resubscribed records the outcome of restoring subscriptions after a

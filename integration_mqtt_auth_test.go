@@ -5,6 +5,7 @@ package ha_test
 import (
 	"context"
 	"crypto/tls"
+	"errors"
 	"path/filepath"
 	"testing"
 	"time"
@@ -62,6 +63,7 @@ func TestMQTTAuthenticationReachesHomeAssistant(t *testing.T) {
 		options []mqtt.Option
 	}{
 		{"password", h.BrokerURL, password, nil},
+		{"password over websocket", h.WebSocketBrokerURL, password, nil},
 		{"mtls and password", h.MTLSPasswordBrokerURL, password, []mqtt.Option{mqtt.WithTLSConfig(mosquittoTLS(t, "client"))}},
 		{"mtls", h.MTLSBrokerURL, nil, []mqtt.Option{mqtt.WithTLSConfig(mosquittoTLS(t, "client"))}},
 	}
@@ -83,6 +85,31 @@ func TestMQTTAuthenticationReachesHomeAssistant(t *testing.T) {
 				entityID := e.findEntity(t, "sensor")
 				e.retain(t, stateTopic, "42")
 				e.waitState(t, entityID, func(s *api.StateEntry) bool { return s.State == "42" }, "the state published over the secured connection should reach Home Assistant")
+			})
+		}
+	}
+}
+
+type failingAuthenticator struct{}
+
+func (failingAuthenticator) GetAuthentication(context.Context) (*mqtt.AuthenticationData, error) {
+	return nil, errors.New("token service unreachable")
+}
+
+// An authenticator that fails must not leave the client connecting with no
+// credentials, which a listener admitting anonymous clients would accept.
+// Over 3.1.1 it did. tcp and ws reach the network through different paths
+// of paho.mqtt.golang, so both are driven.
+func TestMQTTFailingAuthenticatorNeverConnectsAnonymously(t *testing.T) {
+	h := hatest.Start(t)
+	for transport, broker := range map[string]string{"tcp": h.BrokerURL, "ws": h.WebSocketBrokerURL} {
+		for versionName, version := range authProtocols {
+			t.Run(transport+"/"+versionName, func(t *testing.T) {
+				ctx, cancel := context.WithTimeout(context.Background(), 3*time.Second)
+				defer cancel()
+				_, err := connectTo(t, ctx, broker, version, failingAuthenticator{})
+				require.Error(t, err, "connected although the authenticator failed")
+				assert.ErrorContains(t, err, "token service unreachable")
 			})
 		}
 	}

@@ -166,6 +166,15 @@ func (b *Broker) PeerCertificate(t testing.TB, clientID string) *x509.Certificat
 	return b.awaitConnection(t, clientID).peerCertificate
 }
 
+// ReceivedConnect reports, without waiting, whether a CONNECT from the named
+// client has reached the broker, whether or not the broker then accepted it.
+func (b *Broker) ReceivedConnect(clientID string) bool {
+	b.mu.Lock()
+	defer b.mu.Unlock()
+	_, ok := b.connections[clientID]
+	return ok
+}
+
 func (b *Broker) awaitConnection(t testing.TB, clientID string) connectionInfo {
 	t.Helper()
 	var info connectionInfo
