@@ -24,11 +24,6 @@ first, then things a deployment cannot do, then ergonomics.
 - **State topics shared between entities:** a second entity on the same topic, or a config change
   that moves only some topics, misses the retained value. This needs a client-wide last value per
   topic. State trackers are also never released; counting their users would allow it.
-- **An authenticator that fails connects anonymously over MQTT 3.1.1:** paho.mqtt.golang's
-  credentials provider cannot return an error, so `conn_v311.go` logs it and sends no credentials;
-  a broker that admits anonymous clients then accepts the connection under the wrong identity.
-  MQTT 5.0 fails the attempt instead. Make 3.1.1 fail it too (for example from a
-  `CustomOpenConnectionFn`), with an end-to-end test against Mosquitto's anonymous listener.
 - **`waterheater.Attributes.IsAwayModeOn` is never filled:** Home Assistant sends `away_mode` as
   `"on"` or `"off"`.
 
@@ -47,9 +42,6 @@ first, then things a deployment cannot do, then ergonomics.
 - **Re-authentication (MQTT 5.0 §4.12.1) is not offered:** enhanced authentication runs at each
   connect only; a long-lived session whose credentials rotate cannot renew them without
   reconnecting. paho has `ConnectionManager.Authenticate`; expose it, tested against EMQX.
-- **A broker that fails enhanced authentication's proof on a reconnect is only logged:** the
-  first `Connect` returns the error, but after a later reconnect the connection stops with an
-  `Error` log and nothing reaches `WithOnError` or `Client.Err()`.
 - **A refusal that cannot change is retried until `Connect`'s context ends:** a bad password or a
   refused certificate costs the caller its whole timeout. Return as soon as the broker refuses
   with a reason that a retry cannot fix, keeping the retry for network errors.

@@ -89,6 +89,16 @@ func (m *pahoV5Conn) connect(lifetime, dialCtx context.Context) error {
 	return nil
 }
 
+// isUp reports whether the first connection has come up already.
+func (m *pahoV5Conn) isUp() bool {
+	select {
+	case <-m.firstUp:
+		return true
+	default:
+		return false
+	}
+}
+
 // setEnhancedAuth makes connection attempts run a's exchange.
 func (m *pahoV5Conn) setEnhancedAuth(a EnhancedAuthenticator) {
 	if a != nil {
@@ -232,6 +242,7 @@ func (m *pahoV5Conn) handlePahoConnectionDown() bool {
 // connection came back — and republishing retained state is precisely what
 // such a client needs the news for.
 func (m *pahoV5Conn) handlePahoConnectionUp(cm *autopaho.ConnectionManager, connAck *paho.Connack) {
+	reconnect := m.isUp()
 	defer m.firstUpOnce.Do(func() { close(m.firstUp) })
 	if m.enhanced != nil {
 		// The broker accepted us; with SCRAM it must also prove it knows the
@@ -240,8 +251,15 @@ func (m *pahoV5Conn) handlePahoConnectionUp(cm *autopaho.ConnectionManager, conn
 		if err := m.enhanced.finish(connAck); err != nil {
 			m.brokerUnproven.Store(&err)
 			m.diag.log.Error("mqtt: broker failed enhanced authentication; disconnecting", "error", err)
+			// Connect returns the error on the first connection. On a later
+			// one nobody is waiting, so it goes to Client.Err and WithOnError.
+			if reconnect {
+				m.diag.unhealthy(err)
+			}
 			// Disconnect waits for autopaho, whose goroutine is running this.
-			go func() { _ = cm.Disconnect(context.WithoutCancel(m.ctx)) }()
+			if cm != nil {
+				go func() { _ = cm.Disconnect(context.WithoutCancel(m.ctx)) }()
+			}
 			return
 		}
 	}

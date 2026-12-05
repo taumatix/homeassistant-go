@@ -83,8 +83,13 @@ built and checked against.
   kind: go-module
   module: github.com/eclipse/paho.mqtt.golang
   version: v1.5.2
-  checked: 2026-11-27
-  note: the MQTT 3.1.1 client, used for brokers that do not speak 5 (WithProtocolVersion(V311))
+  checked: 2026-12-05
+  note: >-
+    the MQTT 3.1.1 client, used for brokers that do not speak 5 (WithProtocolVersion(V311)).
+    mqtt/conn_v311_auth.go fails an attempt whose authenticator failed from the three places
+    v1.5.2 reaches the network (its net.Dialer, the websocket proxy function, the TLS handshake;
+    netconn.go and websocket.go). Re-read those two files when moving this pin: a new dial path
+    would connect without credentials again, and the end-to-end test covers tcp and ws only
 
 - name: xdg-go-scram
   kind: go-module
