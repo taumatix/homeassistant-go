@@ -73,8 +73,9 @@ err = hvac.SetFanMode(ctx, climate.FanModeLow)
 MQTT 5.0 is the default; `mqtt.WithProtocolVersion(mqtt.V311)` speaks 3.1.1. Both take a user name
 and password (`mc.Connect(ctx, mqtt.Credentials{Username: u, Password: p})`), TLS with a private
 certificate authority, and mutual TLS (`mqtt.WithTLSConfig`, built from files by
-`mqtt.LoadTLSConfig`); see
-[authentication and TLS](https://homeassistant-go.taumatix.dev/guides/operating/#authentication).
+`mqtt.LoadTLSConfig`). MQTT 5.0 also takes enhanced authentication: SCRAM-SHA-256 and -512 through
+`mqtt.WithEnhancedAuth(mqtt.SCRAMSHA256(user, password))`, or your own `mqtt.EnhancedAuthenticator`.
+See [authentication and TLS](https://homeassistant-go.taumatix.dev/guides/operating/#authentication).
 
 A command that does not exist over MQTT returns `ha.ErrNotSupportedOverMQTT`. A topic that has a
 Jinja template is refused for commands and skipped for state, because only Home Assistant can

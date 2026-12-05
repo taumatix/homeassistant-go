@@ -23,3 +23,34 @@ services:
       interval: 3s
       timeout: 5s
       retries: 20
+
+  # MQTT 5.0 enhanced authentication (SCRAM), which Mosquitto has no broker
+  # side for. 5.8.9 is the last release before EMQX moved to the Business
+  # Source License in 5.9.0. Keep in step with container.sh and UPSTREAM.md.
+  # One broker per algorithm: a chain holds one SCRAM authenticator, and 5.8
+  # has no REST API for the users of a listener's own chain.
+  emqx:
+    image: emqx/emqx:5.8.9
+    environment:
+      EMQX_AUTHENTICATION: '[{mechanism=scram,backend=built_in_database,algorithm=sha256}]'
+    ports:
+      - "${HA_GO_TEST_EMQX_PORT:-11885}:1883"
+      - "${HA_GO_TEST_EMQX_API_PORT:-18093}:18083"
+    healthcheck:
+      test: ["CMD", "emqx", "ctl", "status"]
+      interval: 5s
+      timeout: 10s
+      retries: 30
+
+  emqx-sha512:
+    image: emqx/emqx:5.8.9
+    environment:
+      EMQX_AUTHENTICATION: '[{mechanism=scram,backend=built_in_database,algorithm=sha512}]'
+    ports:
+      - "${HA_GO_TEST_EMQX_SHA512_PORT:-11886}:1883"
+      - "${HA_GO_TEST_EMQX_SHA512_API_PORT:-18094}:18083"
+    healthcheck:
+      test: ["CMD", "emqx", "ctl", "status"]
+      interval: 5s
+      timeout: 10s
+      retries: 30

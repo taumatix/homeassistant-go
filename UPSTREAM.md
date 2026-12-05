@@ -38,8 +38,31 @@ built and checked against.
 - name: mosquitto-image
   kind: literal
   value: "eclipse-mosquitto:2"
-  checked: 2026-11-27
-  note: the broker the integration suite runs against (internal/test/testdata/mosquitto/Dockerfile)
+  checked: 2026-12-05
+  note: >-
+    the broker the integration suite runs against (internal/test/testdata/mosquitto/Dockerfile),
+    resolving to Mosquitto 2.1.4 on 2026-12-05: anonymous and password on 1883, mutual TLS and a
+    password on 8883, mutual TLS alone on 8884, from mosquitto.conf and the test PKI in certs/
+
+- name: emqx-image
+  kind: literal
+  value: "emqx/emqx:5.8.9"
+  checked: 2026-12-05
+  note: >-
+    the broker side of MQTT 5.0 enhanced authentication (SCRAM-SHA-256 and SCRAM-SHA-512), which
+    Mosquitto lacks without a plugin; two instances, one per algorithm
+    (internal/test/testdata/docker-compose.yaml and container.sh, internal/test/emqx.go). Its
+    SCRAM flow was read from emqx_utils_scram.erl and emqx_channel.erl on EMQX master. 5.8.9 is
+    the newest tag before EMQX moved to the Business Source License 1.1 in 5.9.0; only the tests
+    run it, nothing of it ships
+
+- name: rfc7677
+  kind: literal
+  value: "RFC 7677 §3, the SCRAM-SHA-256 example exchange"
+  checked: 2026-12-05
+  note: >-
+    copied from https://www.rfc-editor.org/rfc/rfc7677.txt into mqtt/enhanced_auth_test.go, which
+    asserts the client produces it byte for byte
 
 - name: mdi-icons
   kind: literal
@@ -62,6 +85,13 @@ built and checked against.
   version: v1.5.2
   checked: 2026-11-27
   note: the MQTT 3.1.1 client, used for brokers that do not speak 5 (WithProtocolVersion(V311))
+
+- name: xdg-go-scram
+  kind: go-module
+  module: github.com/xdg-go/scram
+  version: v1.4.0
+  checked: 2026-12-05
+  note: the SCRAM client behind mqtt.SCRAMSHA256 and mqtt.SCRAMSHA512 (Apache-2.0)
 ```
 
 ## What each pin means
@@ -76,4 +106,5 @@ library cannot carry.
 
 **MDI** only feeds the icon constants.
 
-**paho** is in the shipped build, not only the tests.
+**paho** and **xdg-go/scram** are in the shipped build, not only the tests. **EMQX** only runs in
+the tests.
