@@ -199,4 +199,16 @@ func TestHTTP(t *testing.T) {
 			return c.GetLogbookEntries(context.Background(), time.Now().Add(-24*time.Hour), WithEntityID("switch.test_switch"))
 		}, options...)
 	})
+
+	// Home Assistant reads the filter from "entity" (logbook/rest_api.py);
+	// under any other name it returns every entity's entries.
+	t.Run("LogbookFilter", func(t *testing.T) {
+		client := NewClient(options...)
+		entries, err := client.GetLogbookEntries(context.Background(), time.Now().Add(-24*time.Hour), WithEntityID("switch.test_switch"))
+		require.NoError(t, err)
+		require.NotEmpty(t, entries, "the switch was toggled above")
+		for _, entry := range entries {
+			require.Equal(t, "switch.test_switch", entry.EntityID, "an entry of another entity came back")
+		}
+	})
 }
