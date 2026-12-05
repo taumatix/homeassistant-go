@@ -5,7 +5,7 @@ entity domain. The packages are generated from Home Assistant's own code, at the
 [UPSTREAM.md](UPSTREAM.md).
 
 ```
-go get github.com/taumatix/homeassistant-go@v1.0.0
+go get github.com/taumatix/homeassistant-go@v1.2.0
 ```
 
 **Documentation: [homeassistant-go.taumatix.dev](https://homeassistant-go.taumatix.dev)**, with
