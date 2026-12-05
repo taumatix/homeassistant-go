@@ -7,6 +7,15 @@ major version.
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-12-05
+
+Every MQTT authentication, on MQTT 5.0 and 3.1.1: user name and password, TLS with a private
+certificate authority, mutual TLS, and on MQTT 5.0 enhanced authentication with SCRAM. All of it
+is covered by the v1 compatibility promise, and tested end to end against Mosquitto, EMQX and a
+real Home Assistant. There is no v1.1.0: a private tag of that name existed before v1.0.0 (see
+[MIGRATION.md](MIGRATION.md)), and reusing it would fail checksum verification wherever it was
+downloaded.
+
 - Fixed: over MQTT 3.1.1, an authenticator that returned an error made the client connect with no
   credentials, which a broker admitting anonymous clients accepted. The attempt now fails, as on
   MQTT 5.0, and `Connect` reports the authenticator's error.
