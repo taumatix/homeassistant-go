@@ -2,6 +2,7 @@ package mqtt
 
 import (
 	"context"
+	"crypto/tls"
 	"encoding/json"
 	"errors"
 	"fmt"
@@ -107,6 +108,7 @@ type Client struct {
 	will      *Will
 	brokerURL *url.URL
 	brokerErr error
+	tlsConfig *tls.Config
 	// resubscribeBackoff is the first delay of the resubscribe retry; zero
 	// means one second. Tests shorten it.
 	resubscribeBackoff time.Duration
@@ -298,6 +300,7 @@ type streamingManager struct {
 	ClientID        string
 	Authenticator   AuthenticatorInterface
 	will            *Will
+	tlsConfig       *tls.Config
 	protocolVersion ProtocolVersion
 	onConnectionUp  func()
 	log             *slog.Logger
@@ -509,6 +512,10 @@ func (c *Client) Connect(ctx context.Context, authenticator AuthenticatorInterfa
 	if c.brokerURL == nil {
 		return errors.New("mqtt: no broker configured; use WithBroker")
 	}
+	tlsConfig, err := connectionTLS(c.tlsConfig, c.brokerURL)
+	if err != nil {
+		return err
+	}
 	// The connection's own lifetime is detached from ctx; Close ends it.
 	lifetime, stop := context.WithCancel(context.WithoutCancel(ctx))
 
@@ -521,6 +528,7 @@ func (c *Client) Connect(ctx context.Context, authenticator AuthenticatorInterfa
 		ClientID:        clientID,
 		Authenticator:   authenticator,
 		will:            c.will,
+		tlsConfig:       tlsConfig,
 		protocolVersion: c.protocolVersion,
 		onConnectionUp:  c.onConnectionUp,
 		log:             slog.New(&liveHandler{store: c.settings}),
@@ -602,10 +610,12 @@ func (m *streamingManager) connect(dialCtx context.Context) error {
 	case V311:
 		v311 := newPahoV311Conn(m.streamingURL, m.ClientID, m.will, m.Authenticator, m.dispatch, m.currentTopics, m.notifyConnectionUp)
 		v311.diag = diag
+		v311.tlsConfig = m.tlsConfig
 		conn = v311
 	default:
 		v5 := newPahoV5Conn(m.streamingURL, m.ClientID, m.will, m.Authenticator, m.dispatch, m.currentTopics, m.notifyConnectionUp)
 		v5.diag = diag
+		v5.tlsConfig = m.tlsConfig
 		conn = v5
 	}
 

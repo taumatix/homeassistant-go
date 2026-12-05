@@ -13,6 +13,8 @@ set -eu
 here=$(cd "$(dirname "$0")" && pwd)
 ha_port=${HA_GO_TEST_HA_PORT:-18123}
 mqtt_port=${HA_GO_TEST_MQTT_PORT:-11883}
+mqtts_port=${HA_GO_TEST_MQTTS_PORT:-18883}
+mqtts_cert_port=${HA_GO_TEST_MQTTS_CERT_PORT:-18884}
 ha_tag=${HA_GO_TEST_HA_TAG:-2026.11.3}
 state=${TMPDIR:-/tmp}/ha-go-container
 
@@ -26,10 +28,13 @@ up() {
 	mkdir -p "$state/mosquitto" "$state/config"
 
 	cp "$here/mosquitto/mosquitto.conf" "$here/mosquitto/password.txt" "$state/mosquitto/"
-	chmod 0644 "$state/mosquitto/password.txt"
+	cp -R "$here/mosquitto/certs" "$state/mosquitto/"
+	chmod 0644 "$state/mosquitto/password.txt" "$state/mosquitto/certs/"*
 	container run -d --name ha-go-mqtt -p "$mqtt_port:1883" \
+		-p "$mqtts_port:8883" -p "$mqtts_cert_port:8884" \
 		-v "$state/mosquitto/mosquitto.conf:/mosquitto/config/mosquitto.conf" \
 		-v "$state/mosquitto/password.txt:/mosquitto/config/password.txt" \
+		-v "$state/mosquitto/certs:/mosquitto/config/certs" \
 		docker.io/library/eclipse-mosquitto:2 >/dev/null
 
 	broker_ip=$(container inspect ha-go-mqtt | sed -n 's/.*"ipv4Address" *: *"\([0-9.]*\)\/.*/\1/p' | head -n 1)

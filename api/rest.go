@@ -276,10 +276,11 @@ type LogbookEntry struct {
 	Attributes map[string]any `json:"attributes,omitempty"`
 }
 
-// WithEntityID limits the logbook to one entity.
+// WithEntityID limits the logbook to one entity. Home Assistant reads it from
+// the "entity" query parameter (logbook/rest_api.py) and ignores any other.
 func WithEntityID(entityID string) APIParam {
 	return func(params *url.Values) {
-		params.Set("entity_id", entityID)
+		params.Set("entity", entityID)
 	}
 }
 

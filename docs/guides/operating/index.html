@@ -129,6 +129,23 @@
 err := client.Connect(ctx, nil)</code></pre>
 <p><code>WithOnConnectionUp</code> runs on its own goroutine, so it may publish. It runs more than once, so make it safe to repeat.</p>
 <p>The context given to <code>Connect</code> bounds only the dial. The connection then lasts until <code>Close</code>, so a cancelled context does not stop a device from reporting itself offline.</p>
+<h2 id="authentication">Authentication and TLS</h2>
+<p>Both protocol versions, MQTT 5.0 and 3.1.1, support a user name and password, TLS against a private certificate authority, and mutual TLS with a client certificate, alone or together.</p>
+<pre><code>// caFile is the authority that signed the broker&#39;s certificate (&#34;&#34; trusts
+// the system&#39;s); certFile and keyFile are for mutual TLS (&#34;&#34; for neither).
+tlsConfig, err := mqtt.LoadTLSConfig(caFile, certFile, keyFile)
+if err != nil {
+	return nil, err
+}
+client := mqtt.NewClient(
+	mqtt.WithBroker(broker), // mqtts://broker:8883
+	mqtt.WithClientID(&#34;my-device&#34;),
+	mqtt.WithTLSConfig(tlsConfig),
+)
+// Pass nil instead for a broker that authenticates by certificate alone.
+err = client.Connect(ctx, mqtt.Credentials{Username: username, Password: password})</code></pre>
+<p>TLS is used for the <code>mqtts</code>, <code>ssl</code>, <code>tls</code>, <code>mqtt+ssl</code>, <code>tcps</code> and <code>wss</code> schemes. <code>Connect</code> refuses <code>WithTLSConfig</code> with any other scheme instead of connecting in clear text. For credentials that change or expire, implement <code>mqtt.AuthenticatorInterface</code> instead of <code>mqtt.Credentials</code>: it is asked again on every reconnect.</p>
+<p>A broker that refuses the connection is retried until the context given to <code>Connect</code> ends. The error then carries the last refusal, such as <code>Bad User Name or Password</code> or <code>tls: certificate required</code>, after the context's own error.</p>
 <h2 id="errors">Errors with no caller</h2>
 <p>The library writes nothing to standard output. Without <code>WithLogger</code> its diagnostics are discarded.</p>
 <ul>

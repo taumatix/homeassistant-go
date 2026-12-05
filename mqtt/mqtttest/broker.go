@@ -33,6 +33,9 @@
 package mqtttest
 
 import (
+	"crypto/subtle"
+	"crypto/tls"
+	"crypto/x509"
 	"fmt"
 	"io"
 	"log/slog"
@@ -49,11 +52,13 @@ import (
 // Broker is an MQTT broker recording everything published to it, and every
 // client's own CONNECT packet.
 type Broker struct {
-	server   *mqttbroker.Server
-	stopOnce sync.Once
-	addr     string
+	server    *mqttbroker.Server
+	stopOnce  sync.Once
+	addr      string
+	tlsConfig *tls.Config
 
 	mu          sync.Mutex
+	credentials *[2]string
 	published   map[string]string
 	retained    map[string]string
 	connections map[string]connectionInfo
@@ -65,13 +70,32 @@ type Broker struct {
 type connectionInfo struct {
 	protocolVersion byte
 	conn            net.Conn
+	username        string
+	peerCertificate *x509.Certificate
 }
 
 // New starts a broker on a free port and stops it when the test ends.
 func New(t testing.TB) *Broker {
 	t.Helper()
+	return start(t, nil)
+}
+
+// NewTLS starts a broker that accepts only TLS connections, configured by
+// cfg, and stops it when the test ends. Its URL uses the mqtts scheme. For
+// mutual TLS, set cfg.ClientAuth to tls.RequireAndVerifyClientCert and
+// cfg.ClientCAs to the authority that signs client certificates; then
+// PeerCertificate tells which one a client presented.
+func NewTLS(t testing.TB, cfg *tls.Config) *Broker {
+	t.Helper()
+	require.NotNil(t, cfg, "NewTLS needs a TLS configuration with a server certificate")
+	return start(t, cfg)
+}
+
+func start(t testing.TB, tlsConfig *tls.Config) *Broker {
+	t.Helper()
 
 	b := &Broker{
+		tlsConfig: tlsConfig,
 		server: mqttbroker.New(&mqttbroker.Options{
 			InlineClient: true,
 			// mochi logs to stdout by default, which would spill into a consumer's test output.
@@ -87,7 +111,7 @@ func New(t testing.TB) *Broker {
 
 	require.NoError(t, b.server.AddHook(&connectHook{b: b}, nil))
 	require.NoError(t, b.server.AddListener(
-		newTrackedListener("mqtttest", b.addr),
+		newTrackedListener("mqtttest", b.addr, tlsConfig),
 	))
 
 	go func() { _ = b.server.Serve() }()
@@ -108,8 +132,52 @@ func New(t testing.TB) *Broker {
 // Stop shuts the broker down early, leaving its URL pointing at a closed port.
 func (b *Broker) Stop() { b.stopOnce.Do(func() { _ = b.server.Close() }) }
 
-// URL is the broker's address in the form homeassistant-go's client expects.
-func (b *Broker) URL() string { return "tcp://" + b.addr }
+// URL is the broker's address in the form homeassistant-go's client expects:
+// tcp://, or mqtts:// for a broker started by NewTLS.
+func (b *Broker) URL() string {
+	if b.tlsConfig != nil {
+		return "mqtts://" + b.addr
+	}
+	return "tcp://" + b.addr
+}
+
+// RequireCredentials makes the broker refuse every later CONNECT that does
+// not carry exactly this user name and password, with the CONNACK code for
+// bad credentials (0x86 on v5, 0x04 on v3.1.1). Without it, the broker admits
+// everyone.
+func (b *Broker) RequireCredentials(username, password string) {
+	b.mu.Lock()
+	defer b.mu.Unlock()
+	b.credentials = &[2]string{username, password}
+}
+
+// Username returns the user name the named client's CONNECT carried, empty
+// when it sent none, waiting for the connection if it has not landed yet.
+func (b *Broker) Username(t testing.TB, clientID string) string {
+	t.Helper()
+	return b.awaitConnection(t, clientID).username
+}
+
+// PeerCertificate returns the certificate the named client presented during
+// the TLS handshake, nil when it presented none or the broker is not TLS,
+// waiting for the connection if it has not landed yet.
+func (b *Broker) PeerCertificate(t testing.TB, clientID string) *x509.Certificate {
+	t.Helper()
+	return b.awaitConnection(t, clientID).peerCertificate
+}
+
+func (b *Broker) awaitConnection(t testing.TB, clientID string) connectionInfo {
+	t.Helper()
+	var info connectionInfo
+	require.Eventually(t, func() bool {
+		b.mu.Lock()
+		defer b.mu.Unlock()
+		var ok bool
+		info, ok = b.connections[clientID]
+		return ok
+	}, 10*time.Second, 5*time.Millisecond, "client %q never connected to the broker", clientID)
+	return info
+}
 
 // ProtocolVersion returns the MQTT protocol level byte the named client's
 // CONNECT packet carried -- 4 for 3.1.1, 5 for 5.0 -- waiting for the
@@ -117,17 +185,7 @@ func (b *Broker) URL() string { return "tcp://" + b.addr }
 // test assert the actual wire protocol rather than homeassistant-go's own bookkeeping.
 func (b *Broker) ProtocolVersion(t testing.TB, clientID string) byte {
 	t.Helper()
-	var version byte
-	require.Eventually(t, func() bool {
-		b.mu.Lock()
-		defer b.mu.Unlock()
-		info, ok := b.connections[clientID]
-		if ok {
-			version = info.protocolVersion
-		}
-		return ok
-	}, 10*time.Second, 5*time.Millisecond, "client %q never connected to the broker", clientID)
-	return version
+	return b.awaitConnection(t, clientID).protocolVersion
 }
 
 // DenySubscribe makes the broker refuse every later SUBSCRIBE for exactly
@@ -296,8 +354,19 @@ func (h *connectHook) Provides(b byte) bool {
 	return false
 }
 
-// OnConnectAuthenticate admits everyone: the broker has no users.
-func (h *connectHook) OnConnectAuthenticate(*mqttbroker.Client, packets.Packet) bool { return true }
+// OnConnectAuthenticate admits everyone until RequireCredentials names the
+// one user name and password to accept.
+func (h *connectHook) OnConnectAuthenticate(_ *mqttbroker.Client, pk packets.Packet) bool {
+	h.b.mu.Lock()
+	defer h.b.mu.Unlock()
+	want := h.b.credentials
+	if want == nil {
+		return true
+	}
+	return pk.Connect.UsernameFlag && pk.Connect.PasswordFlag &&
+		subtle.ConstantTimeCompare(pk.Connect.Username, []byte(want[0])) == 1 &&
+		subtle.ConstantTimeCompare(pk.Connect.Password, []byte(want[1])) == 1
+}
 
 // OnACLCheck allows everything except subscribing to a filter named by
 // DenySubscribe. It replaces mochi's allow-all hook, because mochi grants
@@ -352,10 +421,17 @@ func (h *connectHook) OnSubscribed(cl *mqttbroker.Client, pk packets.Packet, rea
 func (h *connectHook) OnConnect(cl *mqttbroker.Client, pk packets.Packet) error {
 	h.b.mu.Lock()
 	defer h.b.mu.Unlock()
-	h.b.connections[cl.ID] = connectionInfo{
+	info := connectionInfo{
 		protocolVersion: pk.ProtocolVersion,
 		conn:            cl.Net.Conn,
+		username:        string(pk.Connect.Username),
 	}
+	if tlsConn, ok := cl.Net.Conn.(*tls.Conn); ok {
+		if certs := tlsConn.ConnectionState().PeerCertificates; len(certs) > 0 {
+			info.peerCertificate = certs[0]
+		}
+	}
+	h.b.connections[cl.ID] = info
 	return nil
 }
 

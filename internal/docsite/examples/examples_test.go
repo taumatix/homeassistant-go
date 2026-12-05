@@ -6,6 +6,7 @@ import (
 	"log/slog"
 	"net/http"
 	"net/http/httptest"
+	"path/filepath"
 	"sync/atomic"
 	"testing"
 	"time"
@@ -18,6 +19,7 @@ import (
 	"github.com/taumatix/homeassistant-go/api/apitest"
 	"github.com/taumatix/homeassistant-go/domains/climate"
 	"github.com/taumatix/homeassistant-go/internal/docsite/examples"
+	"github.com/taumatix/homeassistant-go/internal/testpki"
 	"github.com/taumatix/homeassistant-go/mqtt"
 	"github.com/taumatix/homeassistant-go/mqtt/mqtttest"
 )
@@ -164,6 +166,25 @@ func TestResilientClientRepublishesOnConnection(t *testing.T) {
 	t.Cleanup(func() { _ = client.Close(context.Background()) })
 
 	require.Eventually(t, republished.Load, 5*time.Second, 10*time.Millisecond)
+}
+
+func TestSecuredClientUsesCertificateAndPassword(t *testing.T) {
+	p, err := testpki.Generate(time.Hour)
+	require.NoError(t, err)
+	dir := t.TempDir()
+	require.NoError(t, p.WriteFiles(dir))
+	broker := mqtttest.NewTLS(t, p.ServerTLS(true))
+	broker.RequireCredentials("ha", "s3cret")
+
+	client, err := examples.Secured(context10s(t), broker.URL(),
+		filepath.Join(dir, "ca.crt"), filepath.Join(dir, "client.crt"), filepath.Join(dir, "client.key"), "ha", "s3cret")
+	require.NoError(t, err)
+	t.Cleanup(func() { _ = client.Close(context.Background()) })
+
+	cert := broker.PeerCertificate(t, "my-device")
+	require.NotNil(t, cert)
+	assert.Equal(t, testpki.ClientCommonName, cert.Subject.CommonName)
+	assert.Equal(t, "ha", broker.Username(t, "my-device"))
 }
 
 func TestExpandReadsAnAbbreviatedPayload(t *testing.T) {

@@ -23,6 +23,8 @@ type pahoV311Conn struct {
 	deliver       func(topic string, payload []byte) error
 	topics        func() []string
 	connectionUp  func()
+	tlsConfig     *tls.Config
+	attempts      lastAttempt
 	diag          connDiagnostics
 
 	// ctx is stashed at connect time so the credentials provider (called
@@ -76,14 +78,15 @@ func (m *pahoV311Conn) connect(lifetime, dialCtx context.Context) error {
 		SetAutoReconnect(true).
 		SetConnectRetry(true).
 		SetKeepAlive(20 * time.Second).
-		// Only consulted for the ssl/tls/mqtts schemes; ignored for tcp. Set
-		// explicitly to match the v5 side rather than relying on the nil-config
-		// default, which happens to floor at TLS 1.2 today but says so nowhere
-		// a reader comparing the two implementations would see.
-		SetTLSConfig(&tls.Config{MinVersion: tls.VersionTLS12}).
+		// Only consulted for the TLS schemes (usesTLS); ignored for tcp. Never
+		// nil, to match the v5 side rather than rely on the nil-config default,
+		// which happens to floor at TLS 1.2 today but says so nowhere a reader
+		// comparing the two implementations would see.
+		SetTLSConfig(tlsOrFloor(m.tlsConfig)).
 		SetDefaultPublishHandler(m.handleMessage).
 		SetOnConnectHandler(m.handleConnected).
-		SetConnectionLostHandler(m.handleConnectionLost)
+		SetConnectionLostHandler(m.handleConnectionLost).
+		SetConnectionNotificationHandler(m.handleNotification)
 
 	if m.will != nil {
 		opts.SetBinaryWill(m.will.Topic, m.will.Payload, m.will.QoS, m.will.Retain)
@@ -100,7 +103,7 @@ func (m *pahoV311Conn) connect(lifetime, dialCtx context.Context) error {
 	select {
 	case <-token.Done():
 	case <-dialCtx.Done():
-		return dialCtx.Err()
+		return m.attempts.explain(dialCtx.Err())
 	}
 	if err := token.Error(); err != nil {
 		return err
@@ -215,6 +218,25 @@ func (m *pahoV311Conn) handleConnected(_ paho311.Client) {
 	if m.connectionUp != nil {
 		m.connectionUp()
 	}
+}
+
+// handleNotification keeps the reason of each failed connection attempt, which
+// paho otherwise only logs to its own logger while ConnectRetry tries again.
+// BrokerFailed reports a dial that failed (a broker certificate that does not
+// verify); Failed reports the attempt as a whole, which covers a CONNACK
+// refusal and a TLS alert the broker sends once the dial has succeeded.
+func (m *pahoV311Conn) handleNotification(_ paho311.Client, n paho311.ConnectionNotification) {
+	var reason error
+	switch n := n.(type) {
+	case paho311.ConnectionNotificationBrokerFailed:
+		reason = n.Reason
+	case paho311.ConnectionNotificationFailed:
+		reason = n.Reason
+	default:
+		return
+	}
+	m.attempts.record(reason)
+	m.diag.log.Warn("mqtt: connection attempt failed", "error", reason)
 }
 
 func (m *pahoV311Conn) handleConnectionLost(_ paho311.Client, err error) {

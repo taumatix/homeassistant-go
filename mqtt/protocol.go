@@ -1,6 +1,36 @@
 package mqtt
 
-import "context"
+import (
+	"context"
+	"fmt"
+	"sync"
+)
+
+// lastAttempt keeps the reason the latest connection attempt failed. Both
+// Paho clients retry the first connection until Connect's context ends, so
+// without it a wrong password, a refused client certificate and an unreachable
+// broker would all come back as a bare context deadline.
+type lastAttempt struct {
+	mu  sync.Mutex
+	err error
+}
+
+func (a *lastAttempt) record(err error) {
+	a.mu.Lock()
+	defer a.mu.Unlock()
+	a.err = err
+}
+
+// explain wraps err, the reason waiting ended, with the last attempt's
+// failure. Both stay visible to errors.Is and errors.As.
+func (a *lastAttempt) explain(err error) error {
+	a.mu.Lock()
+	defer a.mu.Unlock()
+	if a.err == nil || err == nil {
+		return err
+	}
+	return fmt.Errorf("%w; last attempt: %w", err, a.err)
+}
 
 // ProtocolVersion selects the MQTT wire protocol used to talk to the broker.
 // The numeric values are the protocol levels the wire format itself uses, so
