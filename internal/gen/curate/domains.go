@@ -139,7 +139,7 @@ var Domains = map[string]Domain{
 	"vacuum": {
 		IgnoredTopics: merged(
 			because("carries a JSON document, which is not decoded yet", "state_topic"),
-			because("not offered yet; adding it is additive", "clean_segments_command_topic", "send_command_topic"),
+			because("not offered yet", "clean_segments_command_topic", "send_command_topic"),
 		),
 		SkipServices: because("needs required parameters; not offered yet", "send_command"),
 		Notes:        []string{"The MQTT vacuum state topic carries a JSON document and is not decoded yet."},

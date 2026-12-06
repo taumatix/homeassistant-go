@@ -101,7 +101,7 @@ built and checked against.
 
 ## What each pin means
 
-**The Home Assistant image** fixes the behaviour the REST types are verified against: the
+**The Home Assistant image** fixes the behaviour the REST types are tested against: the
 integration tests assert that re-marshaling every parsed response reproduces the raw JSON byte
 for byte, so a Home Assistant release that adds a field breaks that test before it breaks a user.
 
