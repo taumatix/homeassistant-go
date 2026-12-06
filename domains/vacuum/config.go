@@ -26,7 +26,7 @@ type Config struct {
 	// option.
 	CleanSegmentsCommandTemplate *ha.Template `json:"clean_segments_command_template,omitempty"`
 	// CleanSegmentsCommandTopic is the "clean_segments_command_topic" option. The
-	// library does not use it: not offered yet; adding it is additive.
+	// library does not use it: not offered yet.
 	CleanSegmentsCommandTopic *string `json:"clean_segments_command_topic,omitempty"`
 	// CommandTopic is the "command_topic" option. Entity.CleanSpot publishes to
 	// it. Entity.Locate publishes to it. Entity.Pause publishes to it.
@@ -127,7 +127,7 @@ type Config struct {
 	// Default: false
 	Retain *bool `json:"retain,omitempty"`
 	// SendCommandTopic is the "send_command_topic" option. The library does not
-	// use it: not offered yet; adding it is additive.
+	// use it: not offered yet.
 	SendCommandTopic *string `json:"send_command_topic,omitempty"`
 	// SetFanSpeedTopic is the "set_fan_speed_topic" option. Entity.SetFanSpeed
 	// publishes to it. Device.OnFanSpeedCommand receives what is published to it.
