@@ -7,6 +7,9 @@ major version.
 
 ## [Unreleased]
 
+- Fixed: an entity subscription over the HTTP client (`Subscribe`) went silent for good when the
+  WebSocket connection dropped, as on a Home Assistant restart. It is now made again, and
+  `api.WithOnError` is told that changes in between are not delivered.
 - Added: `mqtt.Client.SubscribeUnbounded`, which drops nothing. `Subscribe` keeps 256 waiting
   messages and drops the oldest, and a broker sends a retained message only once.
 - Added: `mqtt.WithOnDrop`, told what `Subscribe` drops. Before, the only sign was a log line.
