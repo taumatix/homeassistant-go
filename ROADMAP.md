@@ -5,14 +5,6 @@ first, then things a deployment cannot do, then ergonomics.
 
 ## 1. Commands and state that can act wrongly
 
-- **`Subscribe` cannot be lossless:** each subscription queues 256 messages and drops the oldest
-  when full. A broker sends a retained message once, so a burst of them on a wildcard loses state
-  until it next changes. The only sign is a `Warn` log, discarded without `WithLogger`;
-  `WithOnError` is not told. One consumer reports losses even with a callback that only writes to
-  a map, with `GOMAXPROCS` at 2 or less, and opened a second connection with its own client to
-  avoid it (their report; not reproduced here, so start there). Offer delivery that drops nothing,
-  additively (discovery already has it internally, `subscribeInline`, where a slow callback holds
-  back receiving and must not wait on the same connection), and report drops to `WithOnError`.
 - **HTTP `Subscribe` goes silent when the WebSocket drops:** the shared connection is replaced only
   by the next `Watch`; existing subscriptions are not restored and nothing reports it. Re-subscribe
   on reconnect and report the gap to `WithOnError`. Found by reading the code; reproduce first.

@@ -156,7 +156,7 @@ err = client.Connect(ctx, mqtt.Credentials{Username: username, Password: passwor
   <li>An error from a device's command callback, and a state change that does not decode, go to the same path.</li>
 </ul>
 <h2 id="ordering">Ordering and slow callbacks</h2>
-<p>Each MQTT subscription has one worker and a queue of 256 messages. A callback never races itself, and a slow one stalls only its own subscription. When the queue is full the oldest message is dropped and logged. Discovery has no queue and drops nothing: it runs on the receive path.</p>
+<p>Each MQTT subscription has one worker and a queue of 256 messages. A callback never races itself, and a slow one stalls only its own subscription. When the queue is full the oldest message is dropped and logged, and <code>WithOnDrop</code> is told. A broker sends a retained message once, so where a burst of them must all arrive use <code>SubscribeUnbounded</code>, which has no limit and holds what is waiting in memory; both are newer than v1.3.0. Discovery has no queue and drops nothing: it runs on the receive path.</p>
 <h2 id="http-subscriptions">HTTP subscriptions and a dropped connection</h2>
 <p>Over HTTP, <code>Subscribe</code> uses one WebSocket shared by the client. <strong>If that connection drops, existing subscriptions stop and are not restored, and the callback is not told.</strong> The client opens a new connection only for the next <code>Subscribe</code>. Where that matters, <a href="/guides/rest-websocket/#websocket">use <code>ConnectWebSocket</code> directly</a>, wait on <code>conn.Done()</code>, then reconnect, subscribe again and re-read the state. This is on the <a href="https://github.com/taumatix/homeassistant-go/blob/main/ROADMAP.md">roadmap</a>.</p>
 <h2 id="will">Last Will</h2>

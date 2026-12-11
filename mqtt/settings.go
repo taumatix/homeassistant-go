@@ -33,6 +33,8 @@ type Settings struct {
 	Logger *slog.Logger
 	// OnError receives failures that have no caller to return to; may be nil.
 	OnError func(error)
+	// OnDrop is told of messages Subscribe discards; may be nil.
+	OnDrop func(Drop)
 	// DiscoveryPrefix is the Home Assistant discovery prefix.
 	DiscoveryPrefix string
 	// StateQoS and StateRetain are the defaults state is published with.
@@ -88,6 +90,11 @@ func (c *Client) SetLogger(logger *slog.Logger) {
 // SetOnError replaces the WithOnError callback; nil removes it.
 func (c *Client) SetOnError(fn func(error)) {
 	c.settings.update(func(s *Settings) { s.OnError = fn })
+}
+
+// SetOnDrop replaces the WithOnDrop callback; nil removes it.
+func (c *Client) SetOnDrop(fn func(Drop)) {
+	c.settings.update(func(s *Settings) { s.OnDrop = fn })
 }
 
 // SetDiscoveryPrefix changes the discovery prefix used from now on; a trailing

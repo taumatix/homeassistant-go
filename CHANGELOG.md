@@ -7,6 +7,10 @@ major version.
 
 ## [Unreleased]
 
+- Added: `mqtt.Client.SubscribeUnbounded`, which drops nothing. `Subscribe` keeps 256 waiting
+  messages and drops the oldest, and a broker sends a retained message only once.
+- Added: `mqtt.WithOnDrop`, told what `Subscribe` drops. Before, the only sign was a log line.
+
 ## [1.3.0] - 2026-12-11
 
 - Generated from Home Assistant 2026.12.2, up from 2026.11.3, and tested against it.

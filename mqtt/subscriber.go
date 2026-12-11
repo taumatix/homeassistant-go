@@ -29,12 +29,16 @@ const subscriberQueueSize = 256
 type subscriber struct {
 	cb     MessageCallback
 	inline bool
+	// unbounded never drops; onDrop is told when a bounded one does.
+	unbounded bool
+	onDrop    func(Drop)
 
-	mu      sync.Mutex
-	queue   []Message
-	running bool
-	closed  bool
-	dropped uint64
+	mu        sync.Mutex
+	queue     []Message
+	running   bool
+	closed    bool
+	dropped   uint64
+	reporting bool
 }
 
 // deliver runs an inline callback for m now, and queues m for any other.
@@ -64,12 +68,16 @@ func (s *subscriber) enqueue(m Message, log *slog.Logger) {
 		s.mu.Unlock()
 		return
 	}
-	if len(s.queue) >= subscriberQueueSize {
+	if !s.unbounded && len(s.queue) >= subscriberQueueSize {
 		s.queue[0] = Message{}
 		s.queue = s.queue[1:]
 		s.dropped++
 		log.Warn("mqtt: subscription callback too slow, dropped the oldest queued message",
 			"topic", m.Topic, "queue", subscriberQueueSize, "dropped_total", s.dropped)
+		if s.onDrop != nil && !s.reporting {
+			s.reporting = true
+			go s.report(m.Topic)
+		}
 	}
 	s.queue = append(s.queue, m)
 	start := !s.running
@@ -77,6 +85,23 @@ func (s *subscriber) enqueue(m Message, log *slog.Logger) {
 	s.mu.Unlock()
 	if start {
 		go s.run(log)
+	}
+}
+
+// report tells onDrop the total until no drop has happened since it was last told.
+func (s *subscriber) report(topic string) {
+	var told uint64
+	for {
+		s.mu.Lock()
+		total := s.dropped
+		if total == told {
+			s.reporting = false
+			s.mu.Unlock()
+			return
+		}
+		s.mu.Unlock()
+		s.onDrop(Drop{Topic: topic, Total: total})
+		told = total
 	}
 }
 
