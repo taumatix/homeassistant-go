@@ -5,8 +5,6 @@ first, then things a deployment cannot do, then ergonomics.
 
 ## 1. Commands and state that can act wrongly
 
-- **Siren `command_off_template` is ignored**, so with only that option set `TurnOff` sends the raw
-  payload instead of refusing. Found by reading the code; reproduce first.
 - **A half-open HTTP WebSocket is not noticed:** the connection is not pinged, so a drop that closes
   nothing (a NAT timeout) leaves subscriptions silent. Ping on an interval and close on no pong.
   Found by reading the code; reproduce first.

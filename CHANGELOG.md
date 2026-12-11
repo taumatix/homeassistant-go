@@ -7,6 +7,8 @@ major version.
 
 ## [Unreleased]
 
+- Fixed: over MQTT, a siren with only `command_off_template` was sent the raw off payload. `TurnOff`
+  now returns the same error as for other command templates.
 - Fixed: an entity subscription over the HTTP client (`Subscribe`) went silent for good when the
   WebSocket connection dropped, as on a Home Assistant restart. It is now made again, and
   `api.WithOnError` is told that changes in between are not delivered.

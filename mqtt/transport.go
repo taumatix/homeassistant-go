@@ -73,7 +73,11 @@ func (l *link) publish(ctx context.Context, config entity.Config, command string
 	if topic == "" {
 		return fmt.Errorf("%s %q: no %s command topic configured", l.domain.Domain, l.id, name)
 	}
-	if template, _ := config.String(publish.TemplateKey); template != "" {
+	template, _ := config.String(publish.TemplateKey)
+	if off, _ := config.String("command_off_template"); off != "" && publish.PayloadKey == "payload_off" {
+		template = off
+	}
+	if template != "" {
 		return fmt.Errorf("%s %q: %s uses a command template, which cannot be rendered over MQTT; use the HTTP client instead", l.domain.Domain, l.id, name)
 	}
 	payload := publish.Payload
