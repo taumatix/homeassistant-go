@@ -502,6 +502,8 @@ func (v *RepeatValue) UnmarshalJSON(data []byte) error {
 }
 
 // StateValue is core's MediaPlayerState.
+// Core removed StateValueStandby in 2026.12; older servers still send it, so
+// it is kept.
 type StateValue string
 
 // The StateValue values.
@@ -512,8 +514,8 @@ const (
 	StateValueIdle      StateValue = "idle"
 	StateValuePlaying   StateValue = "playing"
 	StateValuePaused    StateValue = "paused"
-	StateValueStandby   StateValue = "standby"
 	StateValueBuffering StateValue = "buffering"
+	StateValueStandby   StateValue = "standby"
 )
 
 // StateValueFromString returns the StateValue spelled s, by its value or by the
@@ -530,10 +532,10 @@ func StateValueFromString(s string) StateValue {
 		return StateValuePlaying
 	case "paused", "PAUSED", "MediaPlayerState.PAUSED":
 		return StateValuePaused
-	case "standby", "STANDBY", "MediaPlayerState.STANDBY":
-		return StateValueStandby
 	case "buffering", "BUFFERING", "MediaPlayerState.BUFFERING":
 		return StateValueBuffering
+	case "standby", "STANDBY", "MediaPlayerState.STANDBY":
+		return StateValueStandby
 	}
 	return StateValueUnknown
 }

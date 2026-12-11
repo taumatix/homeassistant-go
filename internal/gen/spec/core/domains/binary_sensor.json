@@ -229,7 +229,7 @@
         "type": "string"
       },
       {
-        "description": "An URL to a picture to be assigned.",
+        "description": "A URL to a picture to be assigned.",
         "name": "entity_picture",
         "type": "string"
       },

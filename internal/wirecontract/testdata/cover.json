@@ -23,6 +23,7 @@
     ],
     "icon": "cfg-icon",
     "name": "full",
+    "open_tilt_position": 5,
     "position_closed": 5,
     "position_open": 5,
     "position_topic": "homeassistant-go/cover/full/position/state",
@@ -34,9 +35,11 @@
     "state_topic": "homeassistant-go/cover/full/state",
     "tilt_closed_value": 5,
     "tilt_command_topic": "homeassistant-go/cover/full/tilt/set",
+    "tilt_end_angle": 5,
     "tilt_max": 5,
     "tilt_min": 5,
     "tilt_opened_value": 5,
+    "tilt_start_angle": 5,
     "tilt_status_topic": "homeassistant-go/cover/full/tilt_status/state",
     "unique_id": "full"
   },
@@ -105,19 +108,19 @@
     ]
   },
   "controllerStates": [
-    "initial {\"EntityID\":\"ctl\",\"State\":\"unknown\",\"Attributes\":{}}",
-    "position_topic=21 {\"EntityID\":\"ctl\",\"State\":\"unknown\",\"Attributes\":{\"current_position\":21}}",
-    "position_topic=heat {\"EntityID\":\"ctl\",\"State\":\"unknown\",\"Attributes\":{}}",
-    "position_topic=ON {\"EntityID\":\"ctl\",\"State\":\"unknown\",\"Attributes\":{}}",
-    "position_topic=None {\"EntityID\":\"ctl\",\"State\":\"unknown\",\"Attributes\":{}}",
-    "state_topic=21 {\"EntityID\":\"ctl\",\"State\":\"21\",\"Attributes\":{}}",
-    "state_topic=heat {\"EntityID\":\"ctl\",\"State\":\"heat\",\"Attributes\":{}}",
-    "state_topic=ON {\"EntityID\":\"ctl\",\"State\":\"on\",\"Attributes\":{}}",
-    "state_topic=None {\"EntityID\":\"ctl\",\"State\":\"none\",\"Attributes\":{}}",
-    "tilt_status_topic=21 {\"EntityID\":\"ctl\",\"State\":\"none\",\"Attributes\":{\"current_tilt_position\":21}}",
-    "tilt_status_topic=heat {\"EntityID\":\"ctl\",\"State\":\"none\",\"Attributes\":{}}",
-    "tilt_status_topic=ON {\"EntityID\":\"ctl\",\"State\":\"none\",\"Attributes\":{}}",
-    "tilt_status_topic=None {\"EntityID\":\"ctl\",\"State\":\"none\",\"Attributes\":{}}"
+    "initial {\"EntityID\":\"ctl\",\"State\":\"unknown\",\"Attributes\":{\"open_tilt_position\":5,\"tilt_end_angle\":5,\"tilt_start_angle\":5}}",
+    "position_topic=21 {\"EntityID\":\"ctl\",\"State\":\"unknown\",\"Attributes\":{\"current_position\":21,\"open_tilt_position\":5,\"tilt_end_angle\":5,\"tilt_start_angle\":5}}",
+    "position_topic=heat {\"EntityID\":\"ctl\",\"State\":\"unknown\",\"Attributes\":{\"open_tilt_position\":5,\"tilt_end_angle\":5,\"tilt_start_angle\":5}}",
+    "position_topic=ON {\"EntityID\":\"ctl\",\"State\":\"unknown\",\"Attributes\":{\"open_tilt_position\":5,\"tilt_end_angle\":5,\"tilt_start_angle\":5}}",
+    "position_topic=None {\"EntityID\":\"ctl\",\"State\":\"unknown\",\"Attributes\":{\"open_tilt_position\":5,\"tilt_end_angle\":5,\"tilt_start_angle\":5}}",
+    "state_topic=21 {\"EntityID\":\"ctl\",\"State\":\"21\",\"Attributes\":{\"open_tilt_position\":5,\"tilt_end_angle\":5,\"tilt_start_angle\":5}}",
+    "state_topic=heat {\"EntityID\":\"ctl\",\"State\":\"heat\",\"Attributes\":{\"open_tilt_position\":5,\"tilt_end_angle\":5,\"tilt_start_angle\":5}}",
+    "state_topic=ON {\"EntityID\":\"ctl\",\"State\":\"on\",\"Attributes\":{\"open_tilt_position\":5,\"tilt_end_angle\":5,\"tilt_start_angle\":5}}",
+    "state_topic=None {\"EntityID\":\"ctl\",\"State\":\"none\",\"Attributes\":{\"open_tilt_position\":5,\"tilt_end_angle\":5,\"tilt_start_angle\":5}}",
+    "tilt_status_topic=21 {\"EntityID\":\"ctl\",\"State\":\"none\",\"Attributes\":{\"current_tilt_position\":21,\"open_tilt_position\":5,\"tilt_end_angle\":5,\"tilt_start_angle\":5}}",
+    "tilt_status_topic=heat {\"EntityID\":\"ctl\",\"State\":\"none\",\"Attributes\":{\"open_tilt_position\":5,\"tilt_end_angle\":5,\"tilt_start_angle\":5}}",
+    "tilt_status_topic=ON {\"EntityID\":\"ctl\",\"State\":\"none\",\"Attributes\":{\"open_tilt_position\":5,\"tilt_end_angle\":5,\"tilt_start_angle\":5}}",
+    "tilt_status_topic=None {\"EntityID\":\"ctl\",\"State\":\"none\",\"Attributes\":{\"open_tilt_position\":5,\"tilt_end_angle\":5,\"tilt_start_angle\":5}}"
   ],
   "httpCalls": {
     "CloseCover": [

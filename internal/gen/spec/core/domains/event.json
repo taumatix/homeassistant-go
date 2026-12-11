@@ -41,6 +41,14 @@
             "value": "long_press_end"
           },
           {
+            "name": "SINGLE_PRESS",
+            "value": "single_press"
+          },
+          {
+            "name": "MULTI_PRESS",
+            "value": "multi_press"
+          },
+          {
             "name": "MULTI_PRESS_ONGOING",
             "value": "multi_press_ongoing"
           },
@@ -148,7 +156,7 @@
         ]
       },
       {
-        "description": "An URL to a picture to be assigned.",
+        "description": "A URL to a picture to be assigned.",
         "name": "entity_picture",
         "type": "string"
       },

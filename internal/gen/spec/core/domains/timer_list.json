@@ -1,0 +1,158 @@
+{
+  "entity": {
+    "attributes": [
+      {
+        "name": "supported_features",
+        "property": "supported_features",
+        "type": "flags"
+      }
+    ],
+    "enums": [
+      {
+        "flags": true,
+        "members": [
+          {
+            "name": "CREATE_TIMER",
+            "value": 1
+          },
+          {
+            "name": "PAUSE_TIMER",
+            "value": 2
+          },
+          {
+            "name": "CANCEL_TIMER",
+            "value": 4
+          },
+          {
+            "name": "ADD_TIME",
+            "value": 8
+          },
+          {
+            "name": "REMOVE_TIMER",
+            "value": 16
+          },
+          {
+            "name": "FINISH_TIMER",
+            "value": 32
+          }
+        ],
+        "name": "TimerListEntityFeature"
+      },
+      {
+        "members": [
+          {
+            "name": "CREATED",
+            "value": "created"
+          },
+          {
+            "name": "PAUSED",
+            "value": "paused"
+          },
+          {
+            "name": "UNPAUSED",
+            "value": "unpaused"
+          },
+          {
+            "name": "TIME_CHANGED",
+            "value": "time_changed"
+          },
+          {
+            "name": "FINISHED",
+            "value": "finished"
+          },
+          {
+            "name": "CANCELLED",
+            "value": "cancelled"
+          },
+          {
+            "name": "REMOVED",
+            "value": "removed"
+          }
+        ],
+        "name": "TimerListEventType"
+      },
+      {
+        "members": [
+          {
+            "name": "ACTIVE",
+            "value": "active"
+          },
+          {
+            "name": "PAUSED",
+            "value": "paused"
+          },
+          {
+            "name": "FINISHED",
+            "value": "finished"
+          },
+          {
+            "name": "CANCELLED",
+            "value": "cancelled"
+          }
+        ],
+        "name": "TimerStatus"
+      }
+    ],
+    "state": {
+      "reads": [
+        "timers"
+      ]
+    },
+    "structs": [
+      {
+        "fields": [
+          {
+            "name": "timer_id",
+            "type": "string"
+          },
+          {
+            "name": "name",
+            "nullable": true,
+            "type": "string"
+          },
+          {
+            "name": "status",
+            "type": "enum:TimerStatus"
+          },
+          {
+            "name": "created_duration"
+          },
+          {
+            "name": "created_at",
+            "type": "datetime"
+          },
+          {
+            "name": "total_duration"
+          },
+          {
+            "name": "finishes_at",
+            "nullable": true,
+            "type": "datetime"
+          },
+          {
+            "name": "paused_remaining"
+          },
+          {
+            "name": "ended_at",
+            "nullable": true,
+            "type": "datetime"
+          }
+        ],
+        "name": "TimerItem",
+        "notOnTheWire": "paused_remaining: <class 'datetime.timedelta'>"
+      }
+    ]
+  },
+  "kind": "timer_list",
+  "serviceDescriptions": {
+    "add_time": "Adds time to a timer.",
+    "cancel_timer": "Cancels a timer without finishing it.",
+    "create_timer": "Creates a new timer on a timer list and starts it counting down.",
+    "finish_timer": "Finishes a timer early, as if its remaining time had elapsed.",
+    "get_timers": "Gets the timers on a timer list.",
+    "pause_timer": "Pauses an active timer.",
+    "remove_timer": "Removes a timer from a timer list.",
+    "subtract_time": "Subtracts time from a timer.",
+    "unpause_timer": "Resumes a paused timer."
+  }
+}

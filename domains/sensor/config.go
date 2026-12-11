@@ -52,7 +52,7 @@ type Config struct {
 	Encoding *string `json:"encoding,omitempty"`
 	// EntityCategory is the "entity_category" option.
 	EntityCategory *string `json:"entity_category,omitempty"`
-	// EntityPicture is the "entity_picture" option. An URL to a picture to be
+	// EntityPicture is the "entity_picture" option. A URL to a picture to be
 	// assigned.
 	EntityPicture *string `json:"entity_picture,omitempty"`
 	// ExpireAfter is the "expire_after" option.

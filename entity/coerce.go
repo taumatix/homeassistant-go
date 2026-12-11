@@ -126,6 +126,27 @@ func asTextList(value any) ([]string, bool) {
 	return texts, true
 }
 
+// asIntegerList is cv.ensure_list of cv.positive_int and friends: one number is
+// a list of one.
+func asIntegerList(value any) ([]int, bool) {
+	items, ok := value.([]any)
+	if !ok {
+		if numbers, ok := value.([]int); ok {
+			return numbers, true
+		}
+		items = []any{value}
+	}
+	numbers := make([]int, 0, len(items))
+	for _, item := range items {
+		number, ok := asInteger(item)
+		if !ok {
+			return nil, false
+		}
+		numbers = append(numbers, number)
+	}
+	return numbers, true
+}
+
 // Value is what the seed copies from config into its attribute, coerced to
 // Type. It reports false when the option is unset or cannot be coerced.
 func (s Seed) Value(config Config) (any, bool) {
@@ -144,6 +165,8 @@ func (s Seed) Value(config Config) (any, bool) {
 		return asBool(value)
 	case SeedTextList:
 		return asTextList(value)
+	case SeedIntegerList:
+		return asIntegerList(value)
 	}
 	return value, true
 }

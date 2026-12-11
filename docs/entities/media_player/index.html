@@ -109,6 +109,7 @@
       <li><a href="/entities/tag/">tag</a></li>
       <li><a href="/entities/text/">text</a></li>
       <li><a href="/entities/time/">time</a></li>
+      <li><a href="/entities/timer_list/">timer_list</a></li>
       <li><a href="/entities/todo/">todo</a></li>
       <li><a href="/entities/tts/">tts</a></li>
       <li><a href="/entities/update/">update</a></li>
@@ -761,6 +762,8 @@ Integrations may use others, which are kept as they are.
   <h3><code>StateValue</code></h3>
   <pre><code>type StateValue string</code></pre>
   <p>StateValue is core&apos;s MediaPlayerState.
+Core removed StateValueStandby in 2026.12; older servers still send it, so
+it is kept.
   <div class="table-wrap"><table>
     <thead><tr><th>Constant</th><th>Value</th></tr></thead>
     <tbody>
@@ -770,8 +773,8 @@ Integrations may use others, which are kept as they are.
     <tr id="StateValueIdle"><td><code>StateValueIdle</code></td><td><code>&#34;idle&#34;</code></td></tr>
     <tr id="StateValuePlaying"><td><code>StateValuePlaying</code></td><td><code>&#34;playing&#34;</code></td></tr>
     <tr id="StateValuePaused"><td><code>StateValuePaused</code></td><td><code>&#34;paused&#34;</code></td></tr>
-    <tr id="StateValueStandby"><td><code>StateValueStandby</code></td><td><code>&#34;standby&#34;</code></td></tr>
     <tr id="StateValueBuffering"><td><code>StateValueBuffering</code></td><td><code>&#34;buffering&#34;</code></td></tr>
+    <tr id="StateValueStandby"><td><code>StateValueStandby</code></td><td><code>&#34;standby&#34;</code></td></tr>
     </tbody>
   </table></div>
   <div class="nested">
@@ -792,7 +795,7 @@ name of core&apos;s member, and StateValueUnknown for anything else.
 </main>
 <footer class="site-footer">
   <div class="wrap">
-    <div>&copy; 2026 Taumatix. Apache-2.0. Built against Home Assistant 2026.11.3. Not affiliated with Home Assistant or the Open Home Foundation; entity descriptions come from Home Assistant core (Apache-2.0).</div>
+    <div>&copy; 2026 Taumatix. Apache-2.0. Built against Home Assistant 2026.12.2. Not affiliated with Home Assistant or the Open Home Foundation; entity descriptions come from Home Assistant core (Apache-2.0).</div>
     <nav aria-label="Footer">
       <a href="https://github.com/taumatix/homeassistant-go">Source</a>
       <a href="https://github.com/taumatix/homeassistant-go/blob/main/UPSTREAM.md">Upstream pins</a>

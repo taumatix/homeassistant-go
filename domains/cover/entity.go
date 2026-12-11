@@ -168,7 +168,11 @@ var description = entity.Description{
 	Domain: Domain,
 	MQTT: entity.MQTTState{
 		Seeds: []entity.Seed{
+			{ConfigKey: "closed_tilt_positions", Attribute: "closed_tilt_positions", Type: entity.SeedIntegerList},
 			{ConfigKey: "device_class", Attribute: "device_class", Type: entity.SeedText},
+			{ConfigKey: "open_tilt_position", Attribute: "open_tilt_position", Type: entity.SeedInteger},
+			{ConfigKey: "tilt_end_angle", Attribute: "tilt_end_angle", Type: entity.SeedInteger},
+			{ConfigKey: "tilt_start_angle", Attribute: "tilt_start_angle", Type: entity.SeedInteger},
 		},
 		Topics: []entity.StateTopic{
 			{TopicKey: "position_topic", TemplateKey: "position_template", Decode: entity.Integer("current_position")},

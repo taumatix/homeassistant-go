@@ -114,6 +114,23 @@
           }
         ],
         "name": "UpdateEntityFeature"
+      },
+      {
+        "members": [
+          {
+            "name": "INFO",
+            "value": "info"
+          },
+          {
+            "name": "WARNING",
+            "value": "warning"
+          },
+          {
+            "name": "ERROR",
+            "value": "error"
+          }
+        ],
+        "name": "UpdateReleaseNotesMessageSeverity"
       }
     ],
     "state": {
@@ -128,7 +145,31 @@
         "off",
         "on"
       ]
-    }
+    },
+    "structs": [
+      {
+        "fields": [
+          {
+            "name": "translation_domain",
+            "type": "string"
+          },
+          {
+            "name": "translation_key",
+            "type": "string"
+          },
+          {
+            "name": "severity",
+            "type": "enum:UpdateReleaseNotesMessageSeverity"
+          },
+          {
+            "name": "translation_placeholders",
+            "nullable": true,
+            "type": "map[string]"
+          }
+        ],
+        "name": "UpdateReleaseNotesMessage"
+      }
+    ]
   },
   "kind": "update",
   "mqtt": {
@@ -202,7 +243,7 @@
         ]
       },
       {
-        "description": "An URL to a picture to be assigned.",
+        "description": "A URL to a picture to be assigned.",
         "name": "entity_picture",
         "type": "string"
       },

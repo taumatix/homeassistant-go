@@ -49,6 +49,7 @@
     "render_template",
     "slugify",
     "subscribe_bootstrap_integrations",
+    "subscribe_bootstrap_progress",
     "subscribe_condition",
     "subscribe_entities",
     "subscribe_events",

@@ -245,6 +245,8 @@ func seedType(t curate.Type) (SeedType, bool) {
 	switch {
 	case t.Map:
 		return "", false
+	case t.Slice && t.Name == "int":
+		return SeedIntegerList, true
 	case t.Slice:
 		return SeedTextList, enum || t.Name == "string"
 	case t.Name == "int":

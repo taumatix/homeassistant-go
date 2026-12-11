@@ -52,6 +52,7 @@ var Domains = map[string]Domain{
 			"play_media.media": forced(Any.Dict(), "a media selector: media_content_id, media_content_type and metadata"),
 		},
 		SkipStructs: skipped(pythonOnly, "SearchMedia"),
+		Retired:     map[string][]RetiredMember{"MediaPlayerState": {{Name: "STANDBY", Value: "standby", Since: "2026.12"}}},
 	},
 	"remote": {ServiceFields: map[string]Field{
 		"send_command.command":   remoteCommand,
@@ -159,6 +160,11 @@ var Domains = map[string]Domain{
 
 	"ai_task":      {SkipStructs: skipped(pythonOnly, "GenImageTaskResult")},
 	"conversation": {SkipStructs: skipped(pythonOnly, "ConversationResult")},
+	"timer_list": {
+		SkipStructs: skipped("holds a duration, which has no Go type yet", "TimerItem"),
+		ServiceFields: omitted("a duration has no Go type yet; use CallService",
+			"add_time.duration", "create_timer.duration", "subtract_time.duration"),
+	},
 	"wake_word": {
 		NoServices:      "wake word engines define no services",
 		SkipStructs:     skipped(pythonOnly, "DetectionResult"),

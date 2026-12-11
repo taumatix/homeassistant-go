@@ -2,6 +2,12 @@
   "entity": {
     "attributes": [
       {
+        "name": "closed_tilt_positions",
+        "nullable": true,
+        "property": "closed_tilt_positions",
+        "type": "list[int]"
+      },
+      {
         "description": "Position",
         "name": "current_position",
         "nullable": true,
@@ -28,6 +34,12 @@
         "type": "bool"
       },
       {
+        "name": "open_tilt_position",
+        "nullable": true,
+        "property": "open_tilt_position",
+        "type": "int"
+      },
+      {
         "name": "supported_features",
         "property": "supported_features",
         "type": "flags"
@@ -37,6 +49,18 @@
         "nullable": true,
         "property": "supported_speeds",
         "type": "list[string]"
+      },
+      {
+        "name": "tilt_end_angle",
+        "nullable": true,
+        "property": "tilt_end_angle",
+        "type": "int"
+      },
+      {
+        "name": "tilt_start_angle",
+        "nullable": true,
+        "property": "tilt_start_angle",
+        "type": "int"
       }
     ],
     "enums": [
@@ -212,6 +236,14 @@
         "type": "subscribe-topic"
       },
       {
+        "name": "closed_tilt_positions",
+        "type": "list[int]",
+        "values": [
+          0,
+          100
+        ]
+      },
+      {
         "name": "command_topic",
         "type": "publish-topic"
       },
@@ -259,7 +291,7 @@
         ]
       },
       {
-        "description": "An URL to a picture to be assigned.",
+        "description": "A URL to a picture to be assigned.",
         "name": "entity_picture",
         "type": "string"
       },
@@ -288,6 +320,10 @@
         "name": "name",
         "nullable": true,
         "type": "string"
+      },
+      {
+        "name": "open_tilt_position",
+        "type": "int"
       },
       {
         "default": false,
@@ -407,7 +443,6 @@
         "type": "subscribe-topic"
       },
       {
-        "default": 0,
         "description": "The value that will be sent to the \"tilt command topic\" when the cover tilt is closed.",
         "name": "tilt_closed_value",
         "type": "int"
@@ -419,6 +454,10 @@
       {
         "name": "tilt_command_topic",
         "type": "publish-topic"
+      },
+      {
+        "name": "tilt_end_angle",
+        "type": "int"
       },
       {
         "default": 100,
@@ -433,7 +472,6 @@
         "type": "int"
       },
       {
-        "default": 100,
         "description": "The value that will be sent to the \"tilt command topic\" when the cover tilt is opened.",
         "name": "tilt_opened_value",
         "type": "int"
@@ -442,6 +480,10 @@
         "default": false,
         "name": "tilt_optimistic",
         "type": "bool"
+      },
+      {
+        "name": "tilt_start_angle",
+        "type": "int"
       },
       {
         "name": "tilt_status_template",
@@ -473,6 +515,8 @@
           "position_topic"
         ],
         "close_cover_tilt": [
+          "tilt_start_angle",
+          "tilt_end_angle",
           "tilt_closed_value",
           "position_open",
           "position_closed",
@@ -518,7 +562,11 @@
       },
       "fallbacks": {},
       "seeds": {
-        "device_class": "device_class"
+        "closed_tilt_positions": "closed_tilt_positions",
+        "device_class": "device_class",
+        "open_tilt_position": "open_tilt_position",
+        "tilt_end_angle": "tilt_end_angle",
+        "tilt_start_angle": "tilt_start_angle"
       },
       "subscriptions": {
         "position_topic": [

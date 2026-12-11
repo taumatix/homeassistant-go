@@ -7,6 +7,17 @@ major version.
 
 ## [Unreleased]
 
+## [1.3.0] - 2026-12-11
+
+- Generated from Home Assistant 2026.12.2, up from 2026.11.3, and tested against it.
+- Added: the cover options `closed_tilt_positions`, `open_tilt_position`, `tilt_start_angle` and
+  `tilt_end_angle`, with the matching attributes; the `single_press` and `multi_press` button
+  events; `tts.TextToSpeechCommonOption`; `update.ReleaseNotesMessage`.
+- Added: `domains/timerlist` for the new `timer_list` domain. Its three services that take a
+  duration have no method yet; use `CallService`.
+- `mediaplayer.StateValueStandby` stays although Home Assistant 2026.12 removed the state, so
+  programs that name it still compile and older servers still decode.
+
 ## [1.2.0] - 2026-12-05
 
 Every MQTT authentication, on MQTT 5.0 and 3.1.1: user name and password, TLS with a private

@@ -112,6 +112,7 @@
       <li><a href="/entities/tag/">tag</a></li>
       <li><a href="/entities/text/">text</a></li>
       <li><a href="/entities/time/">time</a></li>
+      <li><a href="/entities/timer_list/">timer_list</a></li>
       <li><a href="/entities/todo/">todo</a></li>
       <li><a href="/entities/tts/">tts</a></li>
       <li><a href="/entities/update/" aria-current="page">update</a></li>
@@ -369,6 +370,45 @@ name of core&apos;s member, and FeatureUnknown for anything else.
 </div>
   </div>
 </div>
+<div class="symbol" id="ReleaseNotesMessage">
+  <pre><code>type ReleaseNotesMessage struct</code></pre>
+  <p>ReleaseNotesMessage is core&apos;s UpdateReleaseNotesMessage.
+<p>See: <a href="https://www.home-assistant.io/integrations/update/">https://www.home-assistant.io/integrations/update/</a>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Field</th><th>Type</th><th>Wire key</th><th>Description</th></tr></thead>
+    <tbody>
+    <tr id="ReleaseNotesMessage.Severity"><td class="key"><code>Severity</code></td><td><code>ReleaseNotesMessageSeverity</code></td><td><code>severity</code></td><td class="desc"></td></tr>
+    <tr id="ReleaseNotesMessage.TranslationDomain"><td class="key"><code>TranslationDomain</code></td><td><code>string</code></td><td><code>translation_domain</code></td><td class="desc"></td></tr>
+    <tr id="ReleaseNotesMessage.TranslationKey"><td class="key"><code>TranslationKey</code></td><td><code>string</code></td><td><code>translation_key</code></td><td class="desc"></td></tr>
+    <tr id="ReleaseNotesMessage.TranslationPlaceholders"><td class="key"><code>TranslationPlaceholders</code></td><td><code>*map[string]string</code></td><td><code>translation_placeholders</code></td><td class="desc"></td></tr>
+    </tbody>
+  </table></div>
+</div>
+<div class="symbol" id="ReleaseNotesMessageSeverity">
+  <h3><code>ReleaseNotesMessageSeverity</code></h3>
+  <pre><code>type ReleaseNotesMessageSeverity string</code></pre>
+  <p>ReleaseNotesMessageSeverity is core&apos;s UpdateReleaseNotesMessageSeverity.
+  <div class="table-wrap"><table>
+    <thead><tr><th>Constant</th><th>Value</th></tr></thead>
+    <tbody>
+    <tr id="ReleaseNotesMessageSeverityUnknown"><td><code>ReleaseNotesMessageSeverityUnknown</code></td><td><code>&#34;Unknown&#34;</code></td></tr>
+    <tr id="ReleaseNotesMessageSeverityInfo"><td><code>ReleaseNotesMessageSeverityInfo</code></td><td><code>&#34;info&#34;</code></td></tr>
+    <tr id="ReleaseNotesMessageSeverityWarning"><td><code>ReleaseNotesMessageSeverityWarning</code></td><td><code>&#34;warning&#34;</code></td></tr>
+    <tr id="ReleaseNotesMessageSeverityError"><td><code>ReleaseNotesMessageSeverityError</code></td><td><code>&#34;error&#34;</code></td></tr>
+    </tbody>
+  </table></div>
+  <div class="nested">
+<div class="symbol" id="ReleaseNotesMessageSeverityFromString">
+  <pre><code>func ReleaseNotesMessageSeverityFromString(s string) ReleaseNotesMessageSeverity</code></pre>
+  <p>ReleaseNotesMessageSeverityFromString returns the ReleaseNotesMessageSeverity spelled s, by its value or by the
+name of core&apos;s member, and ReleaseNotesMessageSeverityUnknown for anything else.
+</div>
+<div class="symbol" id="ReleaseNotesMessageSeverity.UnmarshalJSON">
+  <pre><code>func (v *ReleaseNotesMessageSeverity) UnmarshalJSON(data []byte) error</code></pre>
+  <p>UnmarshalJSON reads any spelling ReleaseNotesMessageSeverityFromString accepts.
+</div>
+  </div>
+</div>
     </section>
     <section id="config">
       <h2>MQTT discovery config</h2>
@@ -408,7 +448,7 @@ reports it as the &quot;display_precision&quot; attribute.
     <tr id="Config.EntityCategory"><td class="key"><code>EntityCategory</code></td><td><code>*string</code></td><td><code>entity_category</code></td><td class="desc"><p>Allowed: &quot;config&quot;,
 &quot;diagnostic&quot;.
 </td></tr>
-    <tr id="Config.EntityPicture"><td class="key"><code>EntityPicture</code></td><td><code>*string</code></td><td><code>entity_picture</code></td><td class="desc"><p>An URL to a picture to be
+    <tr id="Config.EntityPicture"><td class="key"><code>EntityPicture</code></td><td><code>*string</code></td><td><code>entity_picture</code></td><td class="desc"><p>A URL to a picture to be
 assigned.
 </td></tr>
     <tr id="Config.Group"><td class="key"><code>Group</code></td><td><code>[]string</code></td><td><code>group</code></td><td class="desc"></td></tr>
@@ -478,7 +518,7 @@ those topics when reading state.
 </main>
 <footer class="site-footer">
   <div class="wrap">
-    <div>&copy; 2026 Taumatix. Apache-2.0. Built against Home Assistant 2026.11.3. Not affiliated with Home Assistant or the Open Home Foundation; entity descriptions come from Home Assistant core (Apache-2.0).</div>
+    <div>&copy; 2026 Taumatix. Apache-2.0. Built against Home Assistant 2026.12.2. Not affiliated with Home Assistant or the Open Home Foundation; entity descriptions come from Home Assistant core (Apache-2.0).</div>
     <nav aria-label="Footer">
       <a href="https://github.com/taumatix/homeassistant-go">Source</a>
       <a href="https://github.com/taumatix/homeassistant-go/blob/main/UPSTREAM.md">Upstream pins</a>

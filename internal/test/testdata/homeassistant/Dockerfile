@@ -6,6 +6,6 @@
 # The tag is pinned; docker-compose.yaml, container.sh and UPSTREAM.md name the
 # same one (pins_test.go). HA_GO_TEST_HA_TAG overrides it: the nightly CI run
 # uses "stable" to notice a new release.
-ARG HA_VERSION=2026.11.3
+ARG HA_VERSION=2026.12.2
 FROM ghcr.io/home-assistant/home-assistant:${HA_VERSION}
 COPY config/ /config/

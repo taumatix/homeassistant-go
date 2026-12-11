@@ -4,7 +4,7 @@ package mqtt
 // names, a "~" topic base and one payload for a whole device. This file reads
 // them the way core does, so that configs are only ever stored and handed out
 // in their full form. The rules are those of homeassistant/components/mqtt/
-// discovery.py and schemas.py at the release pinned in UPSTREAM.md (2026.11.3);
+// discovery.py and schemas.py at the release pinned in UPSTREAM.md (2026.12.2);
 // each function names the one it follows. The tables are generated from core.
 
 import (

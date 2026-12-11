@@ -46,6 +46,8 @@ first, then things a deployment cannot do, then ergonomics.
   refused certificate costs the caller its whole timeout. Return as soon as the broker refuses
   with a reason that a retry cannot fix, keeping the retry for network errors.
 
+- **A duration has no Go type:** `timerlist` has no `AddTime`, `CreateTimer` or `SubtractTime`
+  method, and `TimerItem` is not generated (new in Home Assistant 2026.12).
 - The vacuum, update and event JSON state documents; light color modes and the `json` and
   `template` schemas; notify messages; infrared commands; camera and image bytes.
 

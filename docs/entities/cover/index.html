@@ -112,6 +112,7 @@
       <li><a href="/entities/tag/">tag</a></li>
       <li><a href="/entities/text/">text</a></li>
       <li><a href="/entities/time/">time</a></li>
+      <li><a href="/entities/timer_list/">timer_list</a></li>
       <li><a href="/entities/todo/">todo</a></li>
       <li><a href="/entities/tts/">tts</a></li>
       <li><a href="/entities/update/">update</a></li>
@@ -380,6 +381,9 @@ Assistant publishes them with.
   <div class="table-wrap"><table>
     <thead><tr><th>Field</th><th>Type</th><th>Wire key</th><th>Description</th></tr></thead>
     <tbody>
+    <tr id="Attributes.ClosedTiltPositions"><td class="key"><code>ClosedTiltPositions</code></td><td><code>*[]int</code></td><td><code>closed_tilt_positions</code></td><td class="desc"><p>Over MQTT it
+comes from the closed_tilt_positions option.
+</td></tr>
     <tr id="Attributes.CurrentCoverPosition"><td class="key"><code>CurrentCoverPosition</code></td><td><code>*int</code></td><td><code>current_position</code></td><td class="desc"><p>Position. Over
 MQTT it comes from position_topic.
 </td></tr>
@@ -390,10 +394,19 @@ position. Over MQTT it comes from tilt_status_topic.
 device_class option.
 </td></tr>
     <tr id="Attributes.IsClosed"><td class="key"><code>IsClosed</code></td><td><code>*bool</code></td><td><code>is_closed</code></td><td class="desc"></td></tr>
+    <tr id="Attributes.OpenTiltPosition"><td class="key"><code>OpenTiltPosition</code></td><td><code>*int</code></td><td><code>open_tilt_position</code></td><td class="desc"><p>Over MQTT it comes
+from the open_tilt_position option.
+</td></tr>
     <tr id="Attributes.SupportedFeatures"><td class="key"><code>SupportedFeatures</code></td><td><code>Feature</code></td><td><code>supported_features</code></td><td class="desc"><p>A set of Feature
 flags.
 </td></tr>
     <tr id="Attributes.SupportedSpeeds"><td class="key"><code>SupportedSpeeds</code></td><td><code>*[]string</code></td><td><code>supported_speeds</code></td><td class="desc"></td></tr>
+    <tr id="Attributes.TiltEndAngle"><td class="key"><code>TiltEndAngle</code></td><td><code>*int</code></td><td><code>tilt_end_angle</code></td><td class="desc"><p>Over MQTT it comes from the
+tilt_end_angle option.
+</td></tr>
+    <tr id="Attributes.TiltStartAngle"><td class="key"><code>TiltStartAngle</code></td><td><code>*int</code></td><td><code>tilt_start_angle</code></td><td class="desc"><p>Over MQTT it comes from
+the tilt_start_angle option.
+</td></tr>
     </tbody>
   </table></div>
 </div>
@@ -528,6 +541,9 @@ name of core&apos;s member, and StateValueUnknown for anything else.
     <tr id="Config.AvailabilityTopic"><td class="key"><code>AvailabilityTopic</code></td><td><code>*string</code></td><td><code>availability_topic</code></td><td class="desc"><p>Topic to receive the
 availability payload on. NewDevice defaults it to &lt;base&gt;/availability.
 </td></tr>
+    <tr id="Config.ClosedTiltPositions"><td class="key"><code>ClosedTiltPositions</code></td><td><code>[]int</code></td><td><code>closed_tilt_positions</code></td><td class="desc"><p>Allowed: 0, 100.
+Over MQTT, Entity reports it as the &quot;closed_tilt_positions&quot; attribute.
+</td></tr>
     <tr id="Config.CommandTopic"><td class="key"><code>CommandTopic</code></td><td><code>*string</code></td><td><code>command_topic</code></td><td class="desc"><p>Entity.CloseCover publishes to
 it. Entity.OpenCover publishes to it. Entity.StopCover publishes to it.
 Device.OnCloseCoverCommand receives what is published to it.
@@ -548,7 +564,7 @@ defaults it to &lt;base&gt;/close_cover/set.
     <tr id="Config.EntityCategory"><td class="key"><code>EntityCategory</code></td><td><code>*string</code></td><td><code>entity_category</code></td><td class="desc"><p>Allowed: &quot;config&quot;,
 &quot;diagnostic&quot;.
 </td></tr>
-    <tr id="Config.EntityPicture"><td class="key"><code>EntityPicture</code></td><td><code>*string</code></td><td><code>entity_picture</code></td><td class="desc"><p>An URL to a picture to be
+    <tr id="Config.EntityPicture"><td class="key"><code>EntityPicture</code></td><td><code>*string</code></td><td><code>entity_picture</code></td><td class="desc"><p>A URL to a picture to be
 assigned.
 </td></tr>
     <tr id="Config.Group"><td class="key"><code>Group</code></td><td><code>[]string</code></td><td><code>group</code></td><td class="desc"></td></tr>
@@ -561,6 +577,9 @@ not use it: extra attributes in a JSON document, which is not offered yet.
 time interval for published message.
 </td></tr>
     <tr id="Config.Name"><td class="key"><code>Name</code></td><td><code>*string</code></td><td><code>name</code></td><td class="desc"></td></tr>
+    <tr id="Config.OpenTiltPosition"><td class="key"><code>OpenTiltPosition</code></td><td><code>*int</code></td><td><code>open_tilt_position</code></td><td class="desc"><p>Over MQTT, Entity
+reports it as the &quot;open_tilt_position&quot; attribute.
+</td></tr>
     <tr id="Config.Optimistic"><td class="key"><code>Optimistic</code></td><td><code>*bool</code></td><td><code>optimistic</code></td><td class="desc"><p>Default: false
 </td></tr>
     <tr id="Config.Origin"><td class="key"><code>Origin</code></td><td><code>*ha.DeviceOrigin</code></td><td><code>origin</code></td><td class="desc"></td></tr>
@@ -640,7 +659,6 @@ state from it. Device.ReportState publishes to it. NewDevice defaults it to
 </td></tr>
     <tr id="Config.TiltClosedValue"><td class="key"><code>TiltClosedValue</code></td><td><code>*int</code></td><td><code>tilt_closed_value</code></td><td class="desc"><p>The value that will be
 sent to the &quot;tilt command topic&quot; when the cover tilt is closed.
-<p>Default: 0
 </td></tr>
     <tr id="Config.TiltCommandTemplate"><td class="key"><code>TiltCommandTemplate</code></td><td><code>*ha.Template</code></td><td><code>tilt_command_template</code></td><td class="desc"><p>Only Home
 Assistant renders templates: with it set, Entity refuses to publish to
@@ -650,6 +668,9 @@ tilt_command_topic.
 publishes to it. Device.OnTiltPositionCommand receives what is published to
 it. NewDevice defaults it to &lt;base&gt;/tilt/set.
 </td></tr>
+    <tr id="Config.TiltEndAngle"><td class="key"><code>TiltEndAngle</code></td><td><code>*int</code></td><td><code>tilt_end_angle</code></td><td class="desc"><p>Over MQTT, Entity reports it
+as the &quot;tilt_end_angle&quot; attribute.
+</td></tr>
     <tr id="Config.TiltMax"><td class="key"><code>TiltMax</code></td><td><code>*int</code></td><td><code>tilt_max</code></td><td class="desc"><p>The maximum tilt value.
 <p>Default: 100
 </td></tr>
@@ -658,9 +679,11 @@ it. NewDevice defaults it to &lt;base&gt;/tilt/set.
 </td></tr>
     <tr id="Config.TiltOpenedValue"><td class="key"><code>TiltOpenedValue</code></td><td><code>*int</code></td><td><code>tilt_opened_value</code></td><td class="desc"><p>The value that will be
 sent to the &quot;tilt command topic&quot; when the cover tilt is opened.
-<p>Default: 100
 </td></tr>
     <tr id="Config.TiltOptimistic"><td class="key"><code>TiltOptimistic</code></td><td><code>*bool</code></td><td><code>tilt_optimistic</code></td><td class="desc"><p>Default: false
+</td></tr>
+    <tr id="Config.TiltStartAngle"><td class="key"><code>TiltStartAngle</code></td><td><code>*int</code></td><td><code>tilt_start_angle</code></td><td class="desc"><p>Over MQTT, Entity reports
+it as the &quot;tilt_start_angle&quot; attribute.
 </td></tr>
     <tr id="Config.TiltStatusTemplate"><td class="key"><code>TiltStatusTemplate</code></td><td><code>*ha.Template</code></td><td><code>tilt_status_template</code></td><td class="desc"><p>Only Home
 Assistant renders templates: with it set, Entity skips tilt_status_topic
@@ -695,7 +718,7 @@ those topics when reading state.
 </main>
 <footer class="site-footer">
   <div class="wrap">
-    <div>&copy; 2026 Taumatix. Apache-2.0. Built against Home Assistant 2026.11.3. Not affiliated with Home Assistant or the Open Home Foundation; entity descriptions come from Home Assistant core (Apache-2.0).</div>
+    <div>&copy; 2026 Taumatix. Apache-2.0. Built against Home Assistant 2026.12.2. Not affiliated with Home Assistant or the Open Home Foundation; entity descriptions come from Home Assistant core (Apache-2.0).</div>
     <nav aria-label="Footer">
       <a href="https://github.com/taumatix/homeassistant-go">Source</a>
       <a href="https://github.com/taumatix/homeassistant-go/blob/main/UPSTREAM.md">Upstream pins</a>
