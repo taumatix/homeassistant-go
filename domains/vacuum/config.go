@@ -54,7 +54,7 @@ type Config struct {
 	// EntityCategory is the "entity_category" option. Allowed: "config",
 	// "diagnostic".
 	EntityCategory *string `json:"entity_category,omitempty"`
-	// EntityPicture is the "entity_picture" option. An URL to a picture to be
+	// EntityPicture is the "entity_picture" option. A URL to a picture to be
 	// assigned.
 	EntityPicture *string `json:"entity_picture,omitempty"`
 	// FanSpeedList is the "fan_speed_list" option. Over MQTT, Entity reports it

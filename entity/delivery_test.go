@@ -54,6 +54,9 @@ func TestSeedsAreCoercedAsCoresValidatorsDo(t *testing.T) {
 		{entity.SeedTextList, "eco", []string{"eco"}},
 		{entity.SeedTextList, []any{1.0, "b"}, []string{"1", "b"}},
 		{entity.SeedTextList, []any{map[string]any{}}, nil},
+		{entity.SeedIntegerList, []any{0.0, "100"}, []int{0, 100}},
+		{entity.SeedIntegerList, 50.0, []int{50}},
+		{entity.SeedIntegerList, []any{"x"}, nil},
 		{entity.SeedVerbatim, []any{"a"}, []any{"a"}},
 		{entity.SeedText, nil, nil},
 	}

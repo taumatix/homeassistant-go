@@ -414,7 +414,7 @@
         ]
       },
       {
-        "description": "An URL to a picture to be assigned.",
+        "description": "A URL to a picture to be assigned.",
         "name": "entity_picture",
         "type": "string"
       },
@@ -519,7 +519,16 @@
           "fan_only"
         ],
         "name": "modes",
-        "type": "list[string]"
+        "type": "list[string]",
+        "values": [
+          "off",
+          "heat",
+          "cool",
+          "heat_cool",
+          "auto",
+          "dry",
+          "fan_only"
+        ]
       },
       {
         "name": "name",

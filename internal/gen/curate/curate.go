@@ -24,6 +24,10 @@ type Domain struct {
 	// Every such structure needs an entry, so that none disappears unseen.
 	SkipStructs map[string]string
 
+	// Retired lists, by core enum class, members core has removed which the
+	// package keeps: older servers still send them, and programs name them.
+	Retired map[string][]RetiredMember
+
 	// NoServices says why the service catalog has none for this domain. It is
 	// required for an entity domain the catalog does not mention.
 	NoServices string
@@ -66,6 +70,15 @@ type Domain struct {
 	// such page about the domain, so that nothing links to it.
 	NoIntegrationPage string
 	NoDeveloperPage   string
+}
+
+// RetiredMember is an enum member core no longer declares.
+type RetiredMember struct {
+	// Name and Value are core's, as they were.
+	Name  string
+	Value string
+	// Since is the release which removed it.
+	Since string
 }
 
 // Field decides one attribute or service field.

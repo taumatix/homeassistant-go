@@ -4,8 +4,8 @@
 //
 // Entity controls one tts entity over HTTP.
 //
-// No method for tts.clear_cache, tts.cloud_say and tts.demo_say, which target
-// no entity: call api.Client.CallService.
+// No method for tts.clear_cache and tts.cloud_say, which target no entity:
+// call api.Client.CallService.
 //
 // Home Assistant documents the domain here:
 //

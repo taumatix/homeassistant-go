@@ -201,6 +201,8 @@ const (
 	SeedInteger  SeedType = "SeedInteger"
 	SeedBool     SeedType = "SeedBool"
 	SeedTextList SeedType = "SeedTextList"
+	// SeedIntegerList is a list of whole numbers, such as tilt positions.
+	SeedIntegerList SeedType = "SeedIntegerList"
 )
 
 // StateTopic is a state topic; a nil Decoder only records activity.

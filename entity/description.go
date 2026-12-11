@@ -45,6 +45,7 @@ const (
 	SeedInteger
 	SeedBool
 	SeedTextList
+	SeedIntegerList
 )
 
 // StateTopic is one state topic of a discovery config.

@@ -68,6 +68,41 @@ func FeatureFromString(s string) Feature {
 	return FeatureUnknown
 }
 
+// ReleaseNotesMessageSeverity is core's UpdateReleaseNotesMessageSeverity.
+type ReleaseNotesMessageSeverity string
+
+// The ReleaseNotesMessageSeverity values.
+const (
+	ReleaseNotesMessageSeverityUnknown ReleaseNotesMessageSeverity = "Unknown"
+	ReleaseNotesMessageSeverityInfo    ReleaseNotesMessageSeverity = "info"
+	ReleaseNotesMessageSeverityWarning ReleaseNotesMessageSeverity = "warning"
+	ReleaseNotesMessageSeverityError   ReleaseNotesMessageSeverity = "error"
+)
+
+// ReleaseNotesMessageSeverityFromString returns the ReleaseNotesMessageSeverity spelled s, by its value or by the
+// name of core's member, and ReleaseNotesMessageSeverityUnknown for anything else.
+func ReleaseNotesMessageSeverityFromString(s string) ReleaseNotesMessageSeverity {
+	switch s {
+	case "info", "INFO", "UpdateReleaseNotesMessageSeverity.INFO":
+		return ReleaseNotesMessageSeverityInfo
+	case "warning", "WARNING", "UpdateReleaseNotesMessageSeverity.WARNING":
+		return ReleaseNotesMessageSeverityWarning
+	case "error", "ERROR", "UpdateReleaseNotesMessageSeverity.ERROR":
+		return ReleaseNotesMessageSeverityError
+	}
+	return ReleaseNotesMessageSeverityUnknown
+}
+
+// UnmarshalJSON reads any spelling ReleaseNotesMessageSeverityFromString accepts.
+func (v *ReleaseNotesMessageSeverity) UnmarshalJSON(data []byte) error {
+	var s string
+	if err := json.Unmarshal(data, &s); err != nil {
+		return err
+	}
+	*v = ReleaseNotesMessageSeverityFromString(s)
+	return nil
+}
+
 // Attributes are the state attributes of a update entity, under the names
 // Home Assistant publishes them with.
 //
@@ -103,4 +138,18 @@ type Attributes struct {
 	Title *string `json:"title,omitempty"`
 	// UpdatePercentage is the "update_percentage" attribute.
 	UpdatePercentage *float64 `json:"update_percentage,omitempty"`
+}
+
+// ReleaseNotesMessage is core's UpdateReleaseNotesMessage.
+//
+// See: https://www.home-assistant.io/integrations/update/
+type ReleaseNotesMessage struct {
+	// Severity is the "severity" key.
+	Severity ReleaseNotesMessageSeverity `json:"severity,omitempty"`
+	// TranslationDomain is the "translation_domain" key.
+	TranslationDomain string `json:"translation_domain,omitempty"`
+	// TranslationKey is the "translation_key" key.
+	TranslationKey string `json:"translation_key,omitempty"`
+	// TranslationPlaceholders is the "translation_placeholders" key.
+	TranslationPlaceholders *map[string]string `json:"translation_placeholders,omitempty"`
 }

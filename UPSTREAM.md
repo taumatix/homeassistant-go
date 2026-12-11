@@ -7,8 +7,8 @@ built and checked against.
 ```yaml
 - name: home-assistant-image
   kind: literal
-  value: "ghcr.io/home-assistant/home-assistant:2026.11.3"
-  checked: 2026-11-30
+  value: "ghcr.io/home-assistant/home-assistant:2026.12.2"
+  checked: 2026-12-11
   note: >-
     the Home Assistant the integration suite runs against
     (internal/test/testdata/homeassistant/Dockerfile; docker-compose.yaml and container.sh name
@@ -22,8 +22,8 @@ built and checked against.
 
 - name: home-assistant-core
   kind: literal
-  value: "home-assistant/core 2026.11.3, read from ghcr.io/home-assistant/home-assistant:2026.11.3"
-  checked: 2026-11-30
+  value: "home-assistant/core 2026.12.2, read from ghcr.io/home-assistant/home-assistant:2026.12.2"
+  checked: 2026-12-11
   note: >-
     the source of the generator's spec (internal/gen/spec/core/, written by `make fetch-spec`;
     its manifest.json records the image digest and the version, and a test holds that version

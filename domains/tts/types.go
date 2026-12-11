@@ -2,6 +2,57 @@
 
 package tts
 
+import (
+	"encoding/json"
+)
+
+// TextToSpeechCommonOption is core's TextToSpeechCommonOption.
+type TextToSpeechCommonOption string
+
+// The TextToSpeechCommonOption values.
+const (
+	TextToSpeechCommonOptionUnknown                 TextToSpeechCommonOption = "Unknown"
+	TextToSpeechCommonOptionAudioOutput             TextToSpeechCommonOption = "audio_output"
+	TextToSpeechCommonOptionPreferredBitrate        TextToSpeechCommonOption = "preferred_bitrate"
+	TextToSpeechCommonOptionPreferredFormat         TextToSpeechCommonOption = "preferred_format"
+	TextToSpeechCommonOptionPreferredSampleBytes    TextToSpeechCommonOption = "preferred_sample_bytes"
+	TextToSpeechCommonOptionPreferredSampleChannels TextToSpeechCommonOption = "preferred_sample_channels"
+	TextToSpeechCommonOptionPreferredSampleRate     TextToSpeechCommonOption = "preferred_sample_rate"
+	TextToSpeechCommonOptionVoice                   TextToSpeechCommonOption = "voice"
+)
+
+// TextToSpeechCommonOptionFromString returns the TextToSpeechCommonOption spelled s, by its value or by the
+// name of core's member, and TextToSpeechCommonOptionUnknown for anything else.
+func TextToSpeechCommonOptionFromString(s string) TextToSpeechCommonOption {
+	switch s {
+	case "audio_output", "AUDIO_OUTPUT", "TextToSpeechCommonOption.AUDIO_OUTPUT":
+		return TextToSpeechCommonOptionAudioOutput
+	case "preferred_bitrate", "PREFERRED_BITRATE", "TextToSpeechCommonOption.PREFERRED_BITRATE":
+		return TextToSpeechCommonOptionPreferredBitrate
+	case "preferred_format", "PREFERRED_FORMAT", "TextToSpeechCommonOption.PREFERRED_FORMAT":
+		return TextToSpeechCommonOptionPreferredFormat
+	case "preferred_sample_bytes", "PREFERRED_SAMPLE_BYTES", "TextToSpeechCommonOption.PREFERRED_SAMPLE_BYTES":
+		return TextToSpeechCommonOptionPreferredSampleBytes
+	case "preferred_sample_channels", "PREFERRED_SAMPLE_CHANNELS", "TextToSpeechCommonOption.PREFERRED_SAMPLE_CHANNELS":
+		return TextToSpeechCommonOptionPreferredSampleChannels
+	case "preferred_sample_rate", "PREFERRED_SAMPLE_RATE", "TextToSpeechCommonOption.PREFERRED_SAMPLE_RATE":
+		return TextToSpeechCommonOptionPreferredSampleRate
+	case "voice", "VOICE", "TextToSpeechCommonOption.VOICE":
+		return TextToSpeechCommonOptionVoice
+	}
+	return TextToSpeechCommonOptionUnknown
+}
+
+// UnmarshalJSON reads any spelling TextToSpeechCommonOptionFromString accepts.
+func (v *TextToSpeechCommonOption) UnmarshalJSON(data []byte) error {
+	var s string
+	if err := json.Unmarshal(data, &s); err != nil {
+		return err
+	}
+	*v = TextToSpeechCommonOptionFromString(s)
+	return nil
+}
+
 // Attributes are the state attributes of a tts entity, under the names Home
 // Assistant publishes them with.
 //

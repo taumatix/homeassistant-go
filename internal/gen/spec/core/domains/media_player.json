@@ -473,10 +473,6 @@
             "value": "paused"
           },
           {
-            "name": "STANDBY",
-            "value": "standby"
-          },
-          {
             "name": "BUFFERING",
             "value": "buffering"
           }
@@ -602,8 +598,7 @@
         "off",
         "on",
         "paused",
-        "playing",
-        "standby"
+        "playing"
       ]
     },
     "structs": [

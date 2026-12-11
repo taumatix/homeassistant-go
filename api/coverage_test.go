@@ -90,6 +90,7 @@ var websocketCoverage = map[string]covered{
 	"manifest/list":                    {unsupported: forTheFrontend},
 	"slugify":                          {unsupported: forTheFrontend},
 	"subscribe_bootstrap_integrations": {unsupported: forTheFrontend},
+	"subscribe_bootstrap_progress":     {unsupported: forTheFrontend},
 	"subscribe_system_state":           {unsupported: forTheFrontend},
 	"trigger_platforms/subscribe":      {unsupported: forTheFrontend},
 }

@@ -53,6 +53,7 @@ func (b *builder) checkCurationUsed() error {
 		"ServiceFields":   keysOf(c.ServiceFields),
 		"SkipServices":    keysOf(c.SkipServices),
 		"SkipStructs":     keysOf(c.SkipStructs),
+		"Retired":         keysOf(c.Retired),
 		"IgnoredTopics":   keysOf(c.IgnoredTopics),
 		"DeviceGates":     keysOf(c.DeviceGates),
 		"DeviceSkip":      slices.Clone(c.DeviceSkip),

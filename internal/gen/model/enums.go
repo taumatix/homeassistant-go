@@ -6,6 +6,8 @@ import (
 	"math/bits"
 	"slices"
 	"strings"
+
+	"github.com/taumatix/homeassistant-go/internal/gen/curate"
 )
 
 // featureType is the Go type of a domain's supported-feature flags.
@@ -66,6 +68,12 @@ func (b *builder) buildEnums() error {
 				return err
 			}
 		}
+		retired, _ := lookup(b.used, "Retired", b.curation.Retired, declared.Name)
+		for _, member := range retired {
+			if err := addRetired(&enum, declared.Name, member); err != nil {
+				return err
+			}
+		}
 		b.enumNames[declared.Name] = name
 		b.addEnum(enum)
 	}
@@ -111,6 +119,25 @@ func addMember(enum *Enum, class, member string, raw json.RawMessage) error {
 	}
 	value.Spellings = spellings(value.Wire, member, class+"."+member)
 	enum.Values = append(enum.Values, value)
+	return nil
+}
+
+// addRetired keeps a member core has removed, and says so on the type.
+func addRetired(enum *Enum, class string, member curate.RetiredMember) error {
+	for _, v := range enum.Values {
+		if v.Wire == member.Value {
+			return fmt.Errorf("curate Retired: core still declares %s.%s: remove the entry", class, member.Name)
+		}
+	}
+	raw, err := json.Marshal(member.Value)
+	if err != nil {
+		return err
+	}
+	if err := addMember(enum, class, member.Name, raw); err != nil {
+		return err
+	}
+	enum.Doc = append(enum.Doc, fmt.Sprintf("Core removed %s in %s; older servers still send it, so it is kept.",
+		enum.Name+camelCase(member.Name), member.Since))
 	return nil
 }
 

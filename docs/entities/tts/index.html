@@ -109,6 +109,7 @@
       <li><a href="/entities/tag/">tag</a></li>
       <li><a href="/entities/text/">text</a></li>
       <li><a href="/entities/time/">time</a></li>
+      <li><a href="/entities/timer_list/">timer_list</a></li>
       <li><a href="/entities/todo/">todo</a></li>
       <li><a href="/entities/tts/" aria-current="page">tts</a></li>
       <li><a href="/entities/update/">update</a></li>
@@ -130,8 +131,8 @@
       <h2>Overview</h2>
       <p>Package tts is Home Assistant&apos;s tts domain: its types.
 <p>Entity controls one tts entity over HTTP.
-<p>No method for tts.clear_cache, tts.cloud_say and tts.demo_say, which target
-no entity: call api.Client.CallService.
+<p>No method for tts.clear_cache and tts.cloud_say, which target no entity:
+call api.Client.CallService.
 <p>Home Assistant documents the domain here:
 <p>Integration: <a href="https://www.home-assistant.io/integrations/tts/">https://www.home-assistant.io/integrations/tts/</a>
 <p>Entity model (developers):
@@ -158,7 +159,7 @@ err = target.Speak(ctx)</code></pre>
       <div class="table-wrap"><table>
         <thead><tr><th>Service</th><th>Why</th></tr></thead>
         <tbody>
-        <tr><td><code>tts.clear_cache</code></td><td class="desc">it targets no entity</td></tr><tr><td><code>tts.cloud_say</code></td><td class="desc">it targets no entity</td></tr><tr><td><code>tts.demo_say</code></td><td class="desc">it targets no entity</td></tr>
+        <tr><td><code>tts.clear_cache</code></td><td class="desc">it targets no entity</td></tr><tr><td><code>tts.cloud_say</code></td><td class="desc">it targets no entity</td></tr>
         </tbody>
       </table></div>
     </section>
@@ -219,6 +220,35 @@ service: Speaks something using text-to-speech on a media player.
 Assistant publishes them with.
 <p>See: <a href="https://www.home-assistant.io/integrations/tts/">https://www.home-assistant.io/integrations/tts/</a>
 </div>
+<div class="symbol" id="TextToSpeechCommonOption">
+  <h3><code>TextToSpeechCommonOption</code></h3>
+  <pre><code>type TextToSpeechCommonOption string</code></pre>
+  <p>TextToSpeechCommonOption is core&apos;s TextToSpeechCommonOption.
+  <div class="table-wrap"><table>
+    <thead><tr><th>Constant</th><th>Value</th></tr></thead>
+    <tbody>
+    <tr id="TextToSpeechCommonOptionUnknown"><td><code>TextToSpeechCommonOptionUnknown</code></td><td><code>&#34;Unknown&#34;</code></td></tr>
+    <tr id="TextToSpeechCommonOptionAudioOutput"><td><code>TextToSpeechCommonOptionAudioOutput</code></td><td><code>&#34;audio_output&#34;</code></td></tr>
+    <tr id="TextToSpeechCommonOptionPreferredBitrate"><td><code>TextToSpeechCommonOptionPreferredBitrate</code></td><td><code>&#34;preferred_bitrate&#34;</code></td></tr>
+    <tr id="TextToSpeechCommonOptionPreferredFormat"><td><code>TextToSpeechCommonOptionPreferredFormat</code></td><td><code>&#34;preferred_format&#34;</code></td></tr>
+    <tr id="TextToSpeechCommonOptionPreferredSampleBytes"><td><code>TextToSpeechCommonOptionPreferredSampleBytes</code></td><td><code>&#34;preferred_sample_bytes&#34;</code></td></tr>
+    <tr id="TextToSpeechCommonOptionPreferredSampleChannels"><td><code>TextToSpeechCommonOptionPreferredSampleChannels</code></td><td><code>&#34;preferred_sample_channels&#34;</code></td></tr>
+    <tr id="TextToSpeechCommonOptionPreferredSampleRate"><td><code>TextToSpeechCommonOptionPreferredSampleRate</code></td><td><code>&#34;preferred_sample_rate&#34;</code></td></tr>
+    <tr id="TextToSpeechCommonOptionVoice"><td><code>TextToSpeechCommonOptionVoice</code></td><td><code>&#34;voice&#34;</code></td></tr>
+    </tbody>
+  </table></div>
+  <div class="nested">
+<div class="symbol" id="TextToSpeechCommonOptionFromString">
+  <pre><code>func TextToSpeechCommonOptionFromString(s string) TextToSpeechCommonOption</code></pre>
+  <p>TextToSpeechCommonOptionFromString returns the TextToSpeechCommonOption spelled s, by its value or by the
+name of core&apos;s member, and TextToSpeechCommonOptionUnknown for anything else.
+</div>
+<div class="symbol" id="TextToSpeechCommonOption.UnmarshalJSON">
+  <pre><code>func (v *TextToSpeechCommonOption) UnmarshalJSON(data []byte) error</code></pre>
+  <p>UnmarshalJSON reads any spelling TextToSpeechCommonOptionFromString accepts.
+</div>
+  </div>
+</div>
 <div class="symbol" id="Voice">
   <pre><code>type Voice struct</code></pre>
   <p>Voice is core&apos;s Voice.
@@ -237,7 +267,7 @@ Assistant publishes them with.
 </main>
 <footer class="site-footer">
   <div class="wrap">
-    <div>&copy; 2026 Taumatix. Apache-2.0. Built against Home Assistant 2026.11.3. Not affiliated with Home Assistant or the Open Home Foundation; entity descriptions come from Home Assistant core (Apache-2.0).</div>
+    <div>&copy; 2026 Taumatix. Apache-2.0. Built against Home Assistant 2026.12.2. Not affiliated with Home Assistant or the Open Home Foundation; entity descriptions come from Home Assistant core (Apache-2.0).</div>
     <nav aria-label="Footer">
       <a href="https://github.com/taumatix/homeassistant-go">Source</a>
       <a href="https://github.com/taumatix/homeassistant-go/blob/main/UPSTREAM.md">Upstream pins</a>

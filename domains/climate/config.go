@@ -61,7 +61,7 @@ type Config struct {
 	// EntityCategory is the "entity_category" option. Allowed: "config",
 	// "diagnostic".
 	EntityCategory *string `json:"entity_category,omitempty"`
-	// EntityPicture is the "entity_picture" option. An URL to a picture to be
+	// EntityPicture is the "entity_picture" option. A URL to a picture to be
 	// assigned.
 	EntityPicture *string `json:"entity_picture,omitempty"`
 	// FanModeCommandTemplate is the "fan_mode_command_template" option. Only Home
@@ -140,8 +140,9 @@ type Config struct {
 	// the entity state from it. Device.ReportHVACMode publishes to it. NewDevice
 	// defaults it to <base>/mode/state.
 	ModeStateTopic *string `json:"mode_state_topic,omitempty"`
-	// Modes is the "modes" option. Over MQTT, Entity reports it as the
-	// "hvac_modes" attribute. Set it with WithHVACModes.
+	// Modes is the "modes" option. Allowed: "off", "heat", "cool", "heat_cool",
+	// "auto", "dry", "fan_only". Over MQTT, Entity reports it as the "hvac_modes"
+	// attribute. Set it with WithHVACModes.
 	//
 	// Default: [ "auto", "off", "cool", "heat", "dry", "fan_only" ]
 	Modes []string `json:"modes,omitempty"`

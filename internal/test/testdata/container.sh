@@ -20,7 +20,7 @@ emqx_port=${HA_GO_TEST_EMQX_PORT:-11885}
 emqx_sha512_port=${HA_GO_TEST_EMQX_SHA512_PORT:-11886}
 emqx_api_port=${HA_GO_TEST_EMQX_API_PORT:-18093}
 emqx_sha512_api_port=${HA_GO_TEST_EMQX_SHA512_API_PORT:-18094}
-ha_tag=${HA_GO_TEST_HA_TAG:-2026.11.3}
+ha_tag=${HA_GO_TEST_HA_TAG:-2026.12.2}
 state=${TMPDIR:-/tmp}/ha-go-container
 
 down() {

@@ -185,6 +185,9 @@ func (v *StateValue) UnmarshalJSON(data []byte) error {
 //
 // See: https://www.home-assistant.io/integrations/cover/
 type Attributes struct {
+	// ClosedTiltPositions is the "closed_tilt_positions" attribute. Over MQTT it
+	// comes from the closed_tilt_positions option.
+	ClosedTiltPositions *[]int `json:"closed_tilt_positions,omitempty"`
 	// CurrentCoverPosition is the "current_position" attribute (Position). Over
 	// MQTT it comes from position_topic.
 	CurrentCoverPosition *int `json:"current_position,omitempty"`
@@ -196,9 +199,18 @@ type Attributes struct {
 	DeviceClass *DeviceClass `json:"device_class,omitempty"`
 	// IsClosed is the "is_closed" attribute.
 	IsClosed *bool `json:"is_closed,omitempty"`
+	// OpenTiltPosition is the "open_tilt_position" attribute. Over MQTT it comes
+	// from the open_tilt_position option.
+	OpenTiltPosition *int `json:"open_tilt_position,omitempty"`
 	// SupportedFeatures is the "supported_features" attribute. A set of Feature
 	// flags.
 	SupportedFeatures Feature `json:"supported_features,omitempty"`
 	// SupportedSpeeds is the "supported_speeds" attribute.
 	SupportedSpeeds *[]string `json:"supported_speeds,omitempty"`
+	// TiltEndAngle is the "tilt_end_angle" attribute. Over MQTT it comes from the
+	// tilt_end_angle option.
+	TiltEndAngle *int `json:"tilt_end_angle,omitempty"`
+	// TiltStartAngle is the "tilt_start_angle" attribute. Over MQTT it comes from
+	// the tilt_start_angle option.
+	TiltStartAngle *int `json:"tilt_start_angle,omitempty"`
 }

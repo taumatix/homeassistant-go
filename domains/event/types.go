@@ -16,6 +16,8 @@ const (
 	ButtonEventTypePressEnd          ButtonEventType = "press_end"
 	ButtonEventTypeLongPressStart    ButtonEventType = "long_press_start"
 	ButtonEventTypeLongPressEnd      ButtonEventType = "long_press_end"
+	ButtonEventTypeSinglePress       ButtonEventType = "single_press"
+	ButtonEventTypeMultiPress        ButtonEventType = "multi_press"
 	ButtonEventTypeMultiPressOngoing ButtonEventType = "multi_press_ongoing"
 	ButtonEventTypeMultiPressEnd     ButtonEventType = "multi_press_end"
 )
@@ -32,6 +34,10 @@ func ButtonEventTypeFromString(s string) ButtonEventType {
 		return ButtonEventTypeLongPressStart
 	case "long_press_end", "LONG_PRESS_END", "ButtonEventType.LONG_PRESS_END":
 		return ButtonEventTypeLongPressEnd
+	case "single_press", "SINGLE_PRESS", "ButtonEventType.SINGLE_PRESS":
+		return ButtonEventTypeSinglePress
+	case "multi_press", "MULTI_PRESS", "ButtonEventType.MULTI_PRESS":
+		return ButtonEventTypeMultiPress
 	case "multi_press_ongoing", "MULTI_PRESS_ONGOING", "ButtonEventType.MULTI_PRESS_ONGOING":
 		return ButtonEventTypeMultiPressOngoing
 	case "multi_press_end", "MULTI_PRESS_END", "ButtonEventType.MULTI_PRESS_END":

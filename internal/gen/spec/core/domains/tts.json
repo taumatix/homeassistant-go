@@ -1,7 +1,41 @@
 {
   "entity": {
     "attributes": [],
-    "enums": [],
+    "enums": [
+      {
+        "members": [
+          {
+            "name": "AUDIO_OUTPUT",
+            "value": "audio_output"
+          },
+          {
+            "name": "PREFERRED_BITRATE",
+            "value": "preferred_bitrate"
+          },
+          {
+            "name": "PREFERRED_FORMAT",
+            "value": "preferred_format"
+          },
+          {
+            "name": "PREFERRED_SAMPLE_BYTES",
+            "value": "preferred_sample_bytes"
+          },
+          {
+            "name": "PREFERRED_SAMPLE_CHANNELS",
+            "value": "preferred_sample_channels"
+          },
+          {
+            "name": "PREFERRED_SAMPLE_RATE",
+            "value": "preferred_sample_rate"
+          },
+          {
+            "name": "VOICE",
+            "value": "voice"
+          }
+        ],
+        "name": "TextToSpeechCommonOption"
+      }
+    ],
     "state": {
       "reads": [
         "__last_tts_loaded"

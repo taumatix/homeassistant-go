@@ -112,6 +112,7 @@
       <li><a href="/entities/tag/">tag</a></li>
       <li><a href="/entities/text/">text</a></li>
       <li><a href="/entities/time/">time</a></li>
+      <li><a href="/entities/timer_list/">timer_list</a></li>
       <li><a href="/entities/todo/">todo</a></li>
       <li><a href="/entities/tts/">tts</a></li>
       <li><a href="/entities/update/">update</a></li>
@@ -256,6 +257,8 @@ from the event_types option.
     <tr id="ButtonEventTypePressEnd"><td><code>ButtonEventTypePressEnd</code></td><td><code>&#34;press_end&#34;</code></td></tr>
     <tr id="ButtonEventTypeLongPressStart"><td><code>ButtonEventTypeLongPressStart</code></td><td><code>&#34;long_press_start&#34;</code></td></tr>
     <tr id="ButtonEventTypeLongPressEnd"><td><code>ButtonEventTypeLongPressEnd</code></td><td><code>&#34;long_press_end&#34;</code></td></tr>
+    <tr id="ButtonEventTypeSinglePress"><td><code>ButtonEventTypeSinglePress</code></td><td><code>&#34;single_press&#34;</code></td></tr>
+    <tr id="ButtonEventTypeMultiPress"><td><code>ButtonEventTypeMultiPress</code></td><td><code>&#34;multi_press&#34;</code></td></tr>
     <tr id="ButtonEventTypeMultiPressOngoing"><td><code>ButtonEventTypeMultiPressOngoing</code></td><td><code>&#34;multi_press_ongoing&#34;</code></td></tr>
     <tr id="ButtonEventTypeMultiPressEnd"><td><code>ButtonEventTypeMultiPressEnd</code></td><td><code>&#34;multi_press_end&#34;</code></td></tr>
     </tbody>
@@ -351,7 +354,7 @@ availability payload on. NewDevice defaults it to &lt;base&gt;/availability.
     <tr id="Config.EntityCategory"><td class="key"><code>EntityCategory</code></td><td><code>*string</code></td><td><code>entity_category</code></td><td class="desc"><p>Allowed: &quot;config&quot;,
 &quot;diagnostic&quot;.
 </td></tr>
-    <tr id="Config.EntityPicture"><td class="key"><code>EntityPicture</code></td><td><code>*string</code></td><td><code>entity_picture</code></td><td class="desc"><p>An URL to a picture to be
+    <tr id="Config.EntityPicture"><td class="key"><code>EntityPicture</code></td><td><code>*string</code></td><td><code>entity_picture</code></td><td class="desc"><p>A URL to a picture to be
 assigned.
 </td></tr>
     <tr id="Config.EventTypes"><td class="key"><code>EventTypes</code></td><td><code>[]string</code></td><td><code>event_types</code></td><td class="desc"><p>Required. Over MQTT, Entity reports
@@ -406,7 +409,7 @@ those topics when reading state.
 </main>
 <footer class="site-footer">
   <div class="wrap">
-    <div>&copy; 2026 Taumatix. Apache-2.0. Built against Home Assistant 2026.11.3. Not affiliated with Home Assistant or the Open Home Foundation; entity descriptions come from Home Assistant core (Apache-2.0).</div>
+    <div>&copy; 2026 Taumatix. Apache-2.0. Built against Home Assistant 2026.12.2. Not affiliated with Home Assistant or the Open Home Foundation; entity descriptions come from Home Assistant core (Apache-2.0).</div>
     <nav aria-label="Footer">
       <a href="https://github.com/taumatix/homeassistant-go">Source</a>
       <a href="https://github.com/taumatix/homeassistant-go/blob/main/UPSTREAM.md">Upstream pins</a>

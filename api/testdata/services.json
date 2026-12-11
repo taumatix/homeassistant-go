@@ -1044,6 +1044,7 @@
       "set_hvac_mode": {
         "fields": {
           "hvac_mode": {
+            "required": true,
             "selector": {
               "state": {
                 "hide_states": [
@@ -3736,7 +3737,7 @@
                 },
                 "selector": {
                   "number": {
-                    "min": -225.0,
+                    "min": -255.0,
                     "max": 255.0,
                     "step": 1.0,
                     "mode": "slider"
@@ -4319,6 +4320,7 @@
       "select_sound_mode": {
         "fields": {
           "sound_mode": {
+            "required": true,
             "example": "Music",
             "selector": {
               "state": {
@@ -4538,6 +4540,7 @@
       "dump": {
         "fields": {
           "topic": {
+            "required": true,
             "example": "OpenZWave/#",
             "selector": {
               "text": {
@@ -4826,6 +4829,46 @@
       },
       "enable": {
         "fields": {}
+      },
+      "get_history": {
+        "fields": {
+          "start_time": {
+            "required": true,
+            "example": "2025-01-01 00:00:00",
+            "selector": {
+              "datetime": {}
+            }
+          },
+          "end_time": {
+            "required": false,
+            "example": "2025-01-02 00:00:00",
+            "selector": {
+              "datetime": {}
+            }
+          },
+          "entity_id": {
+            "required": true,
+            "example": [
+              "sensor.hvac_action",
+              "sensor.temperature"
+            ],
+            "selector": {
+              "entity": {
+                "multiple": true,
+                "reorder": false
+              }
+            }
+          },
+          "allow_truncation": {
+            "required": false,
+            "selector": {
+              "boolean": {}
+            }
+          }
+        },
+        "response": {
+          "optional": false
+        }
       },
       "get_statistics": {
         "fields": {
@@ -5798,6 +5841,281 @@
     }
   },
   {
+    "domain": "timer_list",
+    "services": {
+      "add_time": {
+        "fields": {
+          "timer_id": {
+            "required": true,
+            "example": "01HZ8ABCDEF0123456789ABCDE",
+            "selector": {
+              "text": {
+                "multiline": false,
+                "multiple": false
+              }
+            }
+          },
+          "duration": {
+            "required": true,
+            "example": "00:01:00",
+            "selector": {
+              "duration": {
+                "enable_second": true
+              }
+            }
+          }
+        },
+        "target": {
+          "entity": [
+            {
+              "domain": [
+                "timer_list"
+              ],
+              "supported_features": [
+                8
+              ]
+            }
+          ]
+        }
+      },
+      "cancel_timer": {
+        "fields": {
+          "timer_id": {
+            "required": true,
+            "example": "01HZ8ABCDEF0123456789ABCDE",
+            "selector": {
+              "text": {
+                "multiline": false,
+                "multiple": false
+              }
+            }
+          }
+        },
+        "target": {
+          "entity": [
+            {
+              "domain": [
+                "timer_list"
+              ],
+              "supported_features": [
+                4
+              ]
+            }
+          ]
+        }
+      },
+      "create_timer": {
+        "fields": {
+          "name": {
+            "example": "Pasta",
+            "selector": {
+              "text": {
+                "multiline": false,
+                "multiple": false
+              }
+            }
+          },
+          "duration": {
+            "required": true,
+            "example": "00:05:00",
+            "selector": {
+              "duration": {
+                "enable_second": true
+              }
+            }
+          }
+        },
+        "target": {
+          "entity": [
+            {
+              "domain": [
+                "timer_list"
+              ],
+              "supported_features": [
+                1
+              ]
+            }
+          ]
+        },
+        "response": {
+          "optional": true
+        }
+      },
+      "finish_timer": {
+        "fields": {
+          "timer_id": {
+            "required": true,
+            "example": "01HZ8ABCDEF0123456789ABCDE",
+            "selector": {
+              "text": {
+                "multiline": false,
+                "multiple": false
+              }
+            }
+          }
+        },
+        "target": {
+          "entity": [
+            {
+              "domain": [
+                "timer_list"
+              ],
+              "supported_features": [
+                32
+              ]
+            }
+          ]
+        }
+      },
+      "get_timers": {
+        "fields": {
+          "status": {
+            "example": "active",
+            "selector": {
+              "select": {
+                "translation_key": "status",
+                "multiple": true,
+                "options": [
+                  "active",
+                  "paused",
+                  "finished",
+                  "cancelled"
+                ],
+                "custom_value": false,
+                "sort": false
+              }
+            }
+          }
+        },
+        "target": {
+          "entity": [
+            {
+              "domain": [
+                "timer_list"
+              ]
+            }
+          ]
+        },
+        "response": {
+          "optional": false
+        }
+      },
+      "pause_timer": {
+        "fields": {
+          "timer_id": {
+            "required": true,
+            "example": "01HZ8ABCDEF0123456789ABCDE",
+            "selector": {
+              "text": {
+                "multiline": false,
+                "multiple": false
+              }
+            }
+          }
+        },
+        "target": {
+          "entity": [
+            {
+              "domain": [
+                "timer_list"
+              ],
+              "supported_features": [
+                2
+              ]
+            }
+          ]
+        }
+      },
+      "remove_timer": {
+        "fields": {
+          "timer_id": {
+            "required": true,
+            "example": "01HZ8ABCDEF0123456789ABCDE",
+            "selector": {
+              "text": {
+                "multiline": false,
+                "multiple": false
+              }
+            }
+          }
+        },
+        "target": {
+          "entity": [
+            {
+              "domain": [
+                "timer_list"
+              ],
+              "supported_features": [
+                16
+              ]
+            }
+          ]
+        }
+      },
+      "subtract_time": {
+        "fields": {
+          "timer_id": {
+            "required": true,
+            "example": "01HZ8ABCDEF0123456789ABCDE",
+            "selector": {
+              "text": {
+                "multiline": false,
+                "multiple": false
+              }
+            }
+          },
+          "duration": {
+            "required": true,
+            "example": "00:01:00",
+            "selector": {
+              "duration": {
+                "enable_second": true
+              }
+            }
+          }
+        },
+        "target": {
+          "entity": [
+            {
+              "domain": [
+                "timer_list"
+              ],
+              "supported_features": [
+                8
+              ]
+            }
+          ]
+        }
+      },
+      "unpause_timer": {
+        "fields": {
+          "timer_id": {
+            "required": true,
+            "example": "01HZ8ABCDEF0123456789ABCDE",
+            "selector": {
+              "text": {
+                "multiline": false,
+                "multiple": false
+              }
+            }
+          }
+        },
+        "target": {
+          "entity": [
+            {
+              "domain": [
+                "timer_list"
+              ],
+              "supported_features": [
+                2
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
     "domain": "todo",
     "services": {
       "add_item": {
@@ -6027,50 +6345,24 @@
     "domain": "tts",
     "services": {
       "clear_cache": {
-        "fields": {}
-      },
-      "cloud_say": {
-        "name": "Say a TTS message with cloud",
-        "description": "Say something using text-to-speech on a media player with cloud.",
         "fields": {
-          "entity_id": {
-            "required": true,
+          "days": {
+            "example": 30,
             "selector": {
-              "entity": {
-                "domain": "media_player"
+              "number": {
+                "min": 1.0,
+                "max": 3650.0,
+                "mode": "box",
+                "unit_of_measurement": "days",
+                "step": 1.0
               }
-            }
-          },
-          "message": {
-            "example": "My name is hanna",
-            "required": true,
-            "selector": {
-              "text": null
-            }
-          },
-          "cache": {
-            "default": false,
-            "selector": {
-              "boolean": null
-            }
-          },
-          "language": {
-            "example": "ru",
-            "selector": {
-              "text": null
-            }
-          },
-          "options": {
-            "example": "platform specific",
-            "selector": {
-              "object": null
             }
           }
         }
       },
-      "demo_say": {
-        "name": "Say a TTS message with demo",
-        "description": "Say something using text-to-speech on a media player with demo.",
+      "cloud_say": {
+        "name": "Say a TTS message with cloud",
+        "description": "Say something using text-to-speech on a media player with cloud.",
         "fields": {
           "entity_id": {
             "required": true,

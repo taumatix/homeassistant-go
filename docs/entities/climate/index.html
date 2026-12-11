@@ -112,6 +112,7 @@
       <li><a href="/entities/tag/">tag</a></li>
       <li><a href="/entities/text/">text</a></li>
       <li><a href="/entities/time/">time</a></li>
+      <li><a href="/entities/timer_list/">timer_list</a></li>
       <li><a href="/entities/todo/">todo</a></li>
       <li><a href="/entities/tts/">tts</a></li>
       <li><a href="/entities/update/">update</a></li>
@@ -806,7 +807,7 @@ Device.ReportCurrentTemperature publishes to it. NewDevice defaults it to
     <tr id="Config.EntityCategory"><td class="key"><code>EntityCategory</code></td><td><code>*string</code></td><td><code>entity_category</code></td><td class="desc"><p>Allowed: &quot;config&quot;,
 &quot;diagnostic&quot;.
 </td></tr>
-    <tr id="Config.EntityPicture"><td class="key"><code>EntityPicture</code></td><td><code>*string</code></td><td><code>entity_picture</code></td><td class="desc"><p>An URL to a picture to be
+    <tr id="Config.EntityPicture"><td class="key"><code>EntityPicture</code></td><td><code>*string</code></td><td><code>entity_picture</code></td><td class="desc"><p>A URL to a picture to be
 assigned.
 </td></tr>
     <tr id="Config.FanModeCommandTemplate"><td class="key"><code>FanModeCommandTemplate</code></td><td><code>*ha.Template</code></td><td><code>fan_mode_command_template</code></td><td class="desc"><p>Only Home
@@ -878,8 +879,9 @@ state.
 the entity state from it. Device.ReportHVACMode publishes to it. NewDevice
 defaults it to &lt;base&gt;/mode/state.
 </td></tr>
-    <tr id="Config.Modes"><td class="key"><code>Modes</code></td><td><code>[]string</code></td><td><code>modes</code></td><td class="desc"><p>Over MQTT, Entity reports it as the
-&quot;hvac_modes&quot; attribute. Set it with WithHVACModes.
+    <tr id="Config.Modes"><td class="key"><code>Modes</code></td><td><code>[]string</code></td><td><code>modes</code></td><td class="desc"><p>Allowed: &quot;off&quot;, &quot;heat&quot;, &quot;cool&quot;, &quot;heat_cool&quot;,
+&quot;auto&quot;, &quot;dry&quot;, &quot;fan_only&quot;. Over MQTT, Entity reports it as the &quot;hvac_modes&quot;
+attribute. Set it with WithHVACModes.
 <p>Default: [ &quot;auto&quot;, &quot;off&quot;, &quot;cool&quot;, &quot;heat&quot;, &quot;dry&quot;, &quot;fan_only&quot; ]
 </td></tr>
     <tr id="Config.Name"><td class="key"><code>Name</code></td><td><code>*string</code></td><td><code>name</code></td><td class="desc"></td></tr>
@@ -1064,7 +1066,7 @@ state.
 </main>
 <footer class="site-footer">
   <div class="wrap">
-    <div>&copy; 2026 Taumatix. Apache-2.0. Built against Home Assistant 2026.11.3. Not affiliated with Home Assistant or the Open Home Foundation; entity descriptions come from Home Assistant core (Apache-2.0).</div>
+    <div>&copy; 2026 Taumatix. Apache-2.0. Built against Home Assistant 2026.12.2. Not affiliated with Home Assistant or the Open Home Foundation; entity descriptions come from Home Assistant core (Apache-2.0).</div>
     <nav aria-label="Footer">
       <a href="https://github.com/taumatix/homeassistant-go">Source</a>
       <a href="https://github.com/taumatix/homeassistant-go/blob/main/UPSTREAM.md">Upstream pins</a>

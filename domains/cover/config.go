@@ -22,6 +22,9 @@ type Config struct {
 	// AvailabilityTopic is the "availability_topic" option. Topic to receive the
 	// availability payload on. NewDevice defaults it to <base>/availability.
 	AvailabilityTopic *string `json:"availability_topic,omitempty"`
+	// ClosedTiltPositions is the "closed_tilt_positions" option. Allowed: 0, 100.
+	// Over MQTT, Entity reports it as the "closed_tilt_positions" attribute.
+	ClosedTiltPositions []int `json:"closed_tilt_positions,omitempty"`
 	// CommandTopic is the "command_topic" option. Entity.CloseCover publishes to
 	// it. Entity.OpenCover publishes to it. Entity.StopCover publishes to it.
 	// Device.OnCloseCoverCommand receives what is published to it.
@@ -48,7 +51,7 @@ type Config struct {
 	// EntityCategory is the "entity_category" option. Allowed: "config",
 	// "diagnostic".
 	EntityCategory *string `json:"entity_category,omitempty"`
-	// EntityPicture is the "entity_picture" option. An URL to a picture to be
+	// EntityPicture is the "entity_picture" option. A URL to a picture to be
 	// assigned.
 	EntityPicture *string `json:"entity_picture,omitempty"`
 	// Group is the "group" option.
@@ -65,6 +68,9 @@ type Config struct {
 	MessageExpiryInterval *map[string]any `json:"message_expiry_interval,omitempty"`
 	// Name is the "name" option.
 	Name *string `json:"name,omitempty"`
+	// OpenTiltPosition is the "open_tilt_position" option. Over MQTT, Entity
+	// reports it as the "open_tilt_position" attribute.
+	OpenTiltPosition *int `json:"open_tilt_position,omitempty"`
 	// Optimistic is the "optimistic" option.
 	//
 	// Default: false
@@ -166,8 +172,6 @@ type Config struct {
 	StateTopic *string `json:"state_topic,omitempty"`
 	// TiltClosedValue is the "tilt_closed_value" option. The value that will be
 	// sent to the "tilt command topic" when the cover tilt is closed.
-	//
-	// Default: 0
 	TiltClosedValue *int `json:"tilt_closed_value,omitempty"`
 	// TiltCommandTemplate is the "tilt_command_template" option. Only Home
 	// Assistant renders templates: with it set, Entity refuses to publish to
@@ -177,6 +181,9 @@ type Config struct {
 	// publishes to it. Device.OnTiltPositionCommand receives what is published to
 	// it. NewDevice defaults it to <base>/tilt/set.
 	TiltCommandTopic *string `json:"tilt_command_topic,omitempty"`
+	// TiltEndAngle is the "tilt_end_angle" option. Over MQTT, Entity reports it
+	// as the "tilt_end_angle" attribute.
+	TiltEndAngle *int `json:"tilt_end_angle,omitempty"`
 	// TiltMax is the "tilt_max" option. The maximum tilt value.
 	//
 	// Default: 100
@@ -187,13 +194,14 @@ type Config struct {
 	TiltMin *int `json:"tilt_min,omitempty"`
 	// TiltOpenedValue is the "tilt_opened_value" option. The value that will be
 	// sent to the "tilt command topic" when the cover tilt is opened.
-	//
-	// Default: 100
 	TiltOpenedValue *int `json:"tilt_opened_value,omitempty"`
 	// TiltOptimistic is the "tilt_optimistic" option.
 	//
 	// Default: false
 	TiltOptimistic *bool `json:"tilt_optimistic,omitempty"`
+	// TiltStartAngle is the "tilt_start_angle" option. Over MQTT, Entity reports
+	// it as the "tilt_start_angle" attribute.
+	TiltStartAngle *int `json:"tilt_start_angle,omitempty"`
 	// TiltStatusTemplate is the "tilt_status_template" option. Only Home
 	// Assistant renders templates: with it set, Entity skips tilt_status_topic
 	// when reading state.
