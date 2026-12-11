@@ -5,11 +5,11 @@ first, then things a deployment cannot do, then ergonomics.
 
 ## 1. Commands and state that can act wrongly
 
-- **HTTP `Subscribe` goes silent when the WebSocket drops:** the shared connection is replaced only
-  by the next `Watch`; existing subscriptions are not restored and nothing reports it. Re-subscribe
-  on reconnect and report the gap to `WithOnError`. Found by reading the code; reproduce first.
 - **Siren `command_off_template` is ignored**, so with only that option set `TurnOff` sends the raw
   payload instead of refusing. Found by reading the code; reproduce first.
+- **A half-open HTTP WebSocket is not noticed:** the connection is not pinged, so a drop that closes
+  nothing (a NAT timeout) leaves subscriptions silent. Ping on an interval and close on no pong.
+  Found by reading the code; reproduce first.
 - **Concurrent `Subscribe` calls:** the subscription list is copied before the update lock is
   taken, so an older copy applied last could drop a newer subscription. Found by reading the code;
   reproduce first.

@@ -33,6 +33,11 @@ type Client struct {
 
 	wsM sync.Mutex
 	ws  *WSConn
+
+	watchM    sync.Mutex
+	watches   map[*entityWatch]struct{}
+	restoring bool
+	closed    chan struct{} // closed by Close to wake the restore loop
 }
 
 // sharedWS returns the WebSocket connection shared by the high-level entity
@@ -40,6 +45,10 @@ type Client struct {
 func (c *Client) sharedWS(ctx context.Context) (*WSConn, error) {
 	c.wsM.Lock()
 	defer c.wsM.Unlock()
+	return c.sharedWSLocked(ctx)
+}
+
+func (c *Client) sharedWSLocked(ctx context.Context) (*WSConn, error) {
 	if c.ws != nil {
 		select {
 		case <-c.ws.Done():
@@ -53,14 +62,16 @@ func (c *Client) sharedWS(ctx context.Context) (*WSConn, error) {
 		return nil, err
 	}
 	c.ws = ws
+	go c.connectionEnded(ws)
 	return ws, nil
 }
 
 // Close terminates the shared WebSocket connection, if any. Active entity
-// subscriptions stop receiving updates.
+// subscriptions end and are not made again.
 func (c *Client) Close() error {
 	c.wsM.Lock()
 	defer c.wsM.Unlock()
+	c.forgetWatches()
 	if c.ws == nil {
 		return nil
 	}

@@ -65,13 +65,10 @@ func (l *httpLink) Execute(ctx context.Context, command entity.Command) error {
 }
 
 // Watch follows the entity's state_changed events on the client's shared
-// WebSocket connection.
+// WebSocket connection. If the connection drops, the subscription is made again
+// on a new one; changes in between are not delivered, and WithOnError is told.
 func (l *httpLink) Watch(ctx context.Context, fn func(old, new *entity.Snapshot)) (ha.Unsubscribe, error) {
-	ws, err := l.c.sharedWS(ctx)
-	if err != nil {
-		return nil, err
-	}
-	subscription, err := ws.SubscribeEvents(ctx, "state_changed", func(event WSEvent) {
+	return l.c.watchStateChanges(ctx, func(event WSEvent) {
 		changed, err := event.StateChanged()
 		if err != nil {
 			l.ReportDeliveryError(fmt.Errorf("unreadable state_changed event: %w", err))
@@ -82,12 +79,6 @@ func (l *httpLink) Watch(ctx context.Context, fn func(old, new *entity.Snapshot)
 		}
 		fn(snapshotOf(changed.OldState), snapshotOf(changed.NewState))
 	})
-	if err != nil {
-		return nil, err
-	}
-	return func(ctx context.Context) error {
-		return ws.UnsubscribeEvents(ctx, subscription)
-	}, nil
 }
 
 // ReportDeliveryError makes the link an entity.DeliveryReporter: the error goes
