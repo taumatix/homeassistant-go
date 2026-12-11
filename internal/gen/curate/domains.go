@@ -162,6 +162,8 @@ var Domains = map[string]Domain{
 	"conversation": {SkipStructs: skipped(pythonOnly, "ConversationResult")},
 	"timer_list": {
 		SkipStructs: skipped("holds a duration, which has no Go type yet", "TimerItem"),
+		// Checked 2026-12-11: contributors.home-assistant.io answers 404.
+		NoDeveloperPage: "new in 2026.12; not published yet",
 		ServiceFields: omitted("a duration has no Go type yet; use CallService",
 			"add_time.duration", "create_timer.duration", "subtract_time.duration"),
 	},

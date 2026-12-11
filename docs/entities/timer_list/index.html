@@ -49,7 +49,7 @@
   </div>
   <div class="install-chip mono">import "github.com/taumatix/homeassistant-go/domains/timerlist"</div>
   <div class="pill-links">
-    <a class="btn" href="https://www.home-assistant.io/integrations/timer_list/">Home Assistant: Integration &#8599;</a><a class="btn" href="https://contributors.home-assistant.io/core/entities/timer-list/">Home Assistant: Entity model (developers) &#8599;</a>
+    <a class="btn" href="https://www.home-assistant.io/integrations/timer_list/">Home Assistant: Integration &#8599;</a>
     <a class="btn" href="https://pkg.go.dev/github.com/taumatix/homeassistant-go/domains/timerlist">pkg.go.dev &#8599;</a>
   </div>
 </div></div>
@@ -135,8 +135,6 @@
 api.Client.CallServiceForResponse.
 <p>Home Assistant documents the domain here:
 <p>Integration: <a href="https://www.home-assistant.io/integrations/timer_list/">https://www.home-assistant.io/integrations/timer_list/</a>
-<p>Entity model (developers):
-<a href="https://contributors.home-assistant.io/core/entities/timer-list/">https://contributors.home-assistant.io/core/entities/timer-list/</a>
       <h4>Control</h4><pre><code>// client is an *api.Client
 target := timerlist.Get(client, &#34;my_timer_list&#34;)
 state, err := target.State(ctx)

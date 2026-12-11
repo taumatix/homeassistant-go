@@ -10,9 +10,6 @@
 // Home Assistant documents the domain here:
 //
 // Integration: https://www.home-assistant.io/integrations/timer_list/
-//
-// Entity model (developers):
-// https://contributors.home-assistant.io/core/entities/timer-list/
 package timerlist
 
 import (
