@@ -276,6 +276,13 @@ func (c *Client) setHealth(err error) {
 	}
 }
 
+// reportDrop hands d to the WithOnDrop callback, if there is one.
+func (c *Client) reportDrop(d Drop) {
+	if onDrop := c.settings.get().OnDrop; onDrop != nil {
+		onDrop(d)
+	}
+}
+
 func NewClient(options ...Option) *Client {
 	c := &Client{protocolVersion: V5, settings: newSettingsStore()}
 	for _, option := range options {
@@ -307,6 +314,7 @@ type streamingManager struct {
 	onConnectionUp  func()
 	log             *slog.Logger
 	setHealth       func(error)
+	reportDrop      func(Drop)
 	connMu          sync.RWMutex
 	conn            brokerConn
 	subscriptions   registry
@@ -354,6 +362,36 @@ func (c *Client) Subscribe(ctx context.Context, topic string, callback MessageCa
 		return nil, fmt.Errorf("callback must not be nil")
 	}
 	return c.subscribe(ctx, topic, registration{callback: callback})
+}
+
+// SubscribeUnbounded is Subscribe with a queue that has no limit, for messages
+// which must not be lost: a broker sends a retained message once, and Subscribe
+// drops the oldest waiting one past 256. Delivery is otherwise the same, so the
+// callback may block and may call the client. While it is behind, what is
+// waiting is held in memory.
+func (c *Client) SubscribeUnbounded(ctx context.Context, topic string, callback MessageCallback) (*Subscription, error) {
+	if callback == nil {
+		return nil, fmt.Errorf("callback must not be nil")
+	}
+	return c.subscribe(ctx, topic, registration{callback: callback, unbounded: true})
+}
+
+// Drop says that a subscription made with Subscribe discarded a message because
+// its callback was behind.
+type Drop struct {
+	// Topic is the topic of the message that arrived at the full queue.
+	Topic string
+	// Total is how many the subscription has dropped so far.
+	Total uint64
+}
+
+// WithOnDrop registers a callback for messages Subscribe discards. Calls for one
+// subscription do not overlap, and drops made while one runs are reported by
+// Total in the next.
+func WithOnDrop(fn func(Drop)) Option {
+	return func(c *Client) {
+		c.SetOnDrop(fn)
+	}
 }
 
 // subscribeInline is Subscribe for a callback which loses nothing: it runs on
@@ -428,6 +466,8 @@ type registration struct {
 	callback MessageCallback
 	// inline delivers on the receive path; see subscribeInline.
 	inline bool
+	// unbounded queues without dropping; see SubscribeUnbounded.
+	unbounded bool
 }
 
 // registry holds the registrations by topic filter and subscription ID.
@@ -539,6 +579,7 @@ func (c *Client) Connect(ctx context.Context, authenticator AuthenticatorInterfa
 		onConnectionUp:  c.onConnectionUp,
 		log:             slog.New(&liveHandler{store: c.settings}),
 		setHealth:       c.setHealth,
+		reportDrop:      c.reportDrop,
 		streamingURL:    c.brokerURL,
 		subscriptions:   c.snapshotSubscriptions(),
 		ctx:             lifetime,
@@ -849,7 +890,7 @@ func (m *streamingManager) getSubscribers(topic string) []*subscriber {
 				if m.subscribers == nil {
 					m.subscribers = map[string]*subscriber{}
 				}
-				sub = &subscriber{cb: how.callback, inline: how.inline}
+				sub = &subscriber{cb: how.callback, inline: how.inline, unbounded: how.unbounded, onDrop: m.reportDrop}
 				m.subscribers[id] = sub
 			}
 			subs = append(subs, sub)
