@@ -7,6 +7,11 @@ major version.
 
 ## [Unreleased]
 
+- Added: a WebSocket connection pings Home Assistant every 30 seconds and closes itself if there is
+  no answer within 10. A connection the network had dropped without closing (a NAT timeout) used to
+  stay open and silent for ever, so `Done` never fired and entity subscriptions were never restored.
+  `api.WithWebSocketKeepAlive(interval, timeout)` changes the times; an interval of zero turns the
+  ping off.
 - Fixed: two `mqtt.Client.Subscribe` or `Unsubscribe` calls at once could take a subscription away
   again: the list each applied was copied before it waited its turn, so an older copy applied last
   undid a newer one. The copy is now made when its turn comes. Found by reading the code; it did

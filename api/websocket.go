@@ -8,6 +8,7 @@ import (
 	ha "github.com/taumatix/homeassistant-go"
 	"strings"
 	"sync"
+	"time"
 
 	"github.com/gorilla/websocket"
 )
@@ -142,7 +143,40 @@ func (c *Client) ConnectWebSocket(ctx context.Context) (*WSConn, error) {
 		done:          make(chan struct{}),
 	}
 	go ws.readLoop()
+	if c.keepAliveInterval > 0 {
+		go ws.keepAlive(c.keepAliveInterval, c.keepAliveTimeout)
+	}
 	return ws, nil
+}
+
+const (
+	defaultKeepAliveInterval = 30 * time.Second
+	defaultKeepAliveTimeout  = 10 * time.Second
+)
+
+// keepAlive pings every interval and closes the connection when an answer takes longer than
+// timeout, which ends readLoop and so Done.
+func (c *WSConn) keepAlive(interval, timeout time.Duration) {
+	ticker := time.NewTicker(interval)
+	defer ticker.Stop()
+	for {
+		select {
+		case <-c.done:
+			return
+		case <-ticker.C:
+		}
+		ctx, cancel := context.WithTimeout(context.Background(), timeout)
+		err := c.Ping(ctx)
+		cancel()
+		if err != nil {
+			select {
+			case <-c.done:
+			default:
+				_ = c.conn.Close()
+			}
+			return
+		}
+	}
 }
 
 // closeConn closes conn and joins its close error (if any) with err, so a
