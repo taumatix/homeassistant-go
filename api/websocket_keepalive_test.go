@@ -24,7 +24,7 @@ func silentHAWebSocket(t *testing.T, pings *atomic.Int32) *httptest.Server {
 		if err != nil {
 			return
 		}
-		defer conn.Close()
+		defer func() { _ = conn.Close() }()
 		_ = conn.WriteJSON(map[string]any{"type": "auth_required", "ha_version": "2025.12.0"})
 		auth := map[string]any{}
 		if conn.ReadJSON(&auth) != nil {
@@ -71,7 +71,7 @@ func TestAConnectionThatAnswersIsKept(t *testing.T) {
 	defer cancel()
 	conn, err := client.ConnectWebSocket(ctx)
 	require.NoError(t, err)
-	defer conn.Close()
+	defer func() { _ = conn.Close() }()
 
 	select {
 	case <-conn.Done():
@@ -91,7 +91,7 @@ func TestKeepAliveCanBeTurnedOff(t *testing.T) {
 	defer cancel()
 	conn, err := client.ConnectWebSocket(ctx)
 	require.NoError(t, err)
-	defer conn.Close()
+	defer func() { _ = conn.Close() }()
 
 	select {
 	case <-conn.Done():
