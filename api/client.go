@@ -5,6 +5,7 @@ import (
 	"net/http"
 	"strings"
 	"sync"
+	"time"
 )
 
 // authTransport adds the bearer token to every request.
@@ -30,6 +31,9 @@ type Client struct {
 	baseURL   string
 	authToken string
 	onError   func(error)
+
+	// keepAliveInterval and keepAliveTimeout drive the WebSocket ping; an interval of zero sends none.
+	keepAliveInterval, keepAliveTimeout time.Duration
 
 	wsM sync.Mutex
 	ws  *WSConn
@@ -102,6 +106,17 @@ func WithOnError(fn func(error)) ClientOption {
 	}
 }
 
+// WithWebSocketKeepAlive sets how often a WebSocket connection pings Home Assistant and how long it
+// waits for the answer before closing the connection. A connection whose network path has been
+// dropped without a close (a NAT timeout, say) otherwise stays open and silent for ever; closing it
+// ends Done and lets a Client restore its entity watches. The default is a ping every 30 seconds
+// with 10 seconds to answer; an interval of zero turns it off.
+func WithWebSocketKeepAlive(interval, timeout time.Duration) ClientOption {
+	return func(c *Client) {
+		c.keepAliveInterval, c.keepAliveTimeout = interval, timeout
+	}
+}
+
 func WithBaseURL(baseURL string) ClientOption {
 	return func(c *Client) {
 		c.baseURL = strings.TrimSuffix(baseURL, "/")
@@ -132,7 +147,7 @@ func (c *Client) httpClient() *http.Client {
 }
 
 func NewClient(options ...ClientOption) *Client {
-	c := &Client{}
+	c := &Client{keepAliveInterval: defaultKeepAliveInterval, keepAliveTimeout: defaultKeepAliveTimeout}
 	// Always start with the default client
 	c.client = c.httpClient()
 	for _, option := range options {
