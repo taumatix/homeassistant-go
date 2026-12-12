@@ -11,8 +11,6 @@ first, then things a deployment cannot do, then ergonomics.
 - **State topics shared between entities:** a second entity on the same topic, or a config change
   that moves only some topics, misses the retained value. This needs a client-wide last value per
   topic. State trackers are also never released; counting their users would allow it.
-- **`waterheater.Attributes.IsAwayModeOn` is never filled:** Home Assistant sends `away_mode` as
-  `"on"` or `"off"`.
 
 ## 2. Values the types let you leave out
 
