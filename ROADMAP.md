@@ -8,9 +8,6 @@ first, then things a deployment cannot do, then ergonomics.
 - **A half-open HTTP WebSocket is not noticed:** the connection is not pinged, so a drop that closes
   nothing (a NAT timeout) leaves subscriptions silent. Ping on an interval and close on no pong.
   Found by reading the code; reproduce first.
-- **Concurrent `Subscribe` calls:** the subscription list is copied before the update lock is
-  taken, so an older copy applied last could drop a newer subscription. Found by reading the code;
-  reproduce first.
 - **State topics shared between entities:** a second entity on the same topic, or a config change
   that moves only some topics, misses the retained value. This needs a client-wide last value per
   topic. State trackers are also never released; counting their users would allow it.

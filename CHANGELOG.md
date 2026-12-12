@@ -7,6 +7,10 @@ major version.
 
 ## [Unreleased]
 
+- Fixed: two `mqtt.Client.Subscribe` or `Unsubscribe` calls at once could take a subscription away
+  again: the list each applied was copied before it waited its turn, so an older copy applied last
+  undid a newer one. The copy is now made when its turn comes. Found by reading the code; it did
+  not show in stress runs.
 - Fixed: over MQTT, a siren with only `command_off_template` was sent the raw off payload. `TurnOff`
   now returns the same error as for other command templates.
 - Fixed: an entity subscription over the HTTP client (`Subscribe`) went silent for good when the

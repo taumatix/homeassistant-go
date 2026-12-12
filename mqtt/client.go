@@ -412,10 +412,9 @@ func (c *Client) subscribe(ctx context.Context, topic string, how registration) 
 
 	ctx, cancel := context.WithTimeout(ctx, c.settings.get().SubscribeTimeout)
 	defer cancel()
-	err := manager.updateSubscriptions(ctx, c.snapshotSubscriptions())
+	// The broker did not grant it if this fails, so nothing will ever call it back.
+	err := manager.update(ctx, c.snapshotSubscriptions, func() { c.unregisterCallback(&subscription) })
 	if err != nil {
-		// The broker did not grant it, so nothing will ever call it back.
-		c.unregisterCallback(&subscription)
 		return nil, err
 	}
 	return &subscription, nil
@@ -430,11 +429,7 @@ func (c *Client) Unsubscribe(ctx context.Context, subscription *Subscription) er
 	if manager == nil {
 		return nil
 	}
-	err := manager.updateSubscriptions(ctx, c.snapshotSubscriptions())
-	if err != nil {
-		return err
-	}
-	return nil
+	return manager.update(ctx, c.snapshotSubscriptions, nil)
 }
 
 // Publish publishes a message to the specified MQTT topic
@@ -916,12 +911,29 @@ func (m *streamingManager) pruneSubscribers() {
 	}
 }
 
+// updateSubscriptions makes newSubscriptions the registrations in place.
 func (m *streamingManager) updateSubscriptions(ctx context.Context, newSubscriptions registry) error {
+	return m.update(ctx, func() registry { return newSubscriptions }, nil)
+}
+
+// update makes what current returns the registrations in place. current is
+// called with the update lock held: a copy taken before queueing for it can be
+// older than one applied before it, and applying that takes a newer
+// subscription away. onError, if set, runs under the lock when the update fails,
+// so the next update does not copy what this one failed to establish.
+func (m *streamingManager) update(ctx context.Context, current func() registry, onError func()) error {
 	if m == nil {
 		return nil
 	}
 	m.updating.Lock()
 	defer m.updating.Unlock()
+	newSubscriptions := current()
+	fail := func(err error) error {
+		if onError != nil {
+			onError()
+		}
+		return err
+	}
 	if conn := m.getConn(); conn != nil {
 		previous, dirty := m.registered()
 		var unsubscribeTopics []string
@@ -933,7 +945,7 @@ func (m *streamingManager) updateSubscriptions(ctx context.Context, newSubscript
 		if len(unsubscribeTopics) > 0 {
 			if err := conn.unsubscribe(ctx, unsubscribeTopics); err != nil {
 				m.log.Error("mqtt: failed to unsubscribe", "topics", unsubscribeTopics, "error", err)
-				return err
+				return fail(err)
 			}
 		}
 		// Normally only the new filters go out. After a failed attempt every
@@ -953,7 +965,7 @@ func (m *streamingManager) updateSubscriptions(ctx context.Context, newSubscript
 			if err := conn.subscribe(ctx, subscribeTopics); err != nil {
 				m.install(previous, true)
 				m.log.Error("mqtt: subscribe failed", "topics", subscribeTopics, "error", err)
-				return err
+				return fail(err)
 			}
 		}
 	}
