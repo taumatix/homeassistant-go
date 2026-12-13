@@ -76,14 +76,14 @@ built and checked against.
   kind: go-module
   module: github.com/eclipse/paho.golang
   version: v0.24.0
-  checked: 2026-11-27
+  checked: 2026-12-14
   note: the MQTT 5 client (autopaho)
 
 - name: paho-mqtt-golang
   kind: go-module
   module: github.com/eclipse/paho.mqtt.golang
   version: v1.5.2
-  checked: 2026-12-05
+  checked: 2026-12-14
   note: >-
     the MQTT 3.1.1 client, used for brokers that do not speak 5 (WithProtocolVersion(V311)).
     mqtt/conn_v311_auth.go fails an attempt whose authenticator failed from the three places
@@ -95,7 +95,7 @@ built and checked against.
   kind: go-module
   module: github.com/xdg-go/scram
   version: v1.4.1
-  checked: 2026-12-13
+  checked: 2026-12-14
   note: the SCRAM client behind mqtt.SCRAMSHA256 and mqtt.SCRAMSHA512 (Apache-2.0)
 ```
 
