@@ -94,8 +94,8 @@ built and checked against.
 - name: xdg-go-scram
   kind: go-module
   module: github.com/xdg-go/scram
-  version: v1.4.0
-  checked: 2026-12-05
+  version: v1.4.1
+  checked: 2026-12-13
   note: the SCRAM client behind mqtt.SCRAMSHA256 and mqtt.SCRAMSHA512 (Apache-2.0)
 ```
 
