@@ -7,6 +7,7 @@ major version.
 
 ## [Unreleased]
 
+- Changed: `github.com/xdg-go/scram` v1.4.0 to v1.4.1, which only raises its `stringprep` dependency to v1.0.5. The SCRAM tests pass; the EMQX end-to-end test was not run here.
 - Added: a WebSocket connection pings Home Assistant every 30 seconds and closes itself if there is
   no answer within 10. A connection the network had dropped without closing (a NAT timeout) used to
   stay open and silent for ever, so `Done` never fired and entity subscriptions were never restored.
