@@ -87,6 +87,10 @@ type WSConn struct {
 	closeErr      error
 
 	done chan struct{}
+
+	// endCounted is set by Client.connectionEnded once it has counted the subscriptions on this
+	// connection. Guarded by Client.watchM.
+	endCounted bool
 }
 
 // HAVersion returns the Home Assistant version reported during the handshake.
