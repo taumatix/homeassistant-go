@@ -209,7 +209,8 @@ func TestTheGapIsReportedInEitherOrder(t *testing.T) {
 		assert.Zero(t, count(reports))
 		c.connectionEnded(ws)
 		select {
-		case <-reports:
+		case err := <-reports:
+			assert.ErrorContains(t, err, "changes in between are not delivered")
 		case <-time.After(5 * time.Second):
 			t.Fatal("the gap was not reported")
 		}
