@@ -71,6 +71,7 @@ func (c *Client) watchStateChanges(ctx context.Context, callback WSEventCallback
 func (c *Client) connectionEnded(ws *WSConn) {
 	<-ws.Done()
 	c.watchM.Lock()
+	ws.endCounted = true
 	affected := 0
 	for w := range c.watches {
 		if w.conn == ws {
@@ -81,10 +82,33 @@ func (c *Client) connectionEnded(ws *WSConn) {
 	if affected == 0 {
 		return
 	}
-	if c.onError != nil {
-		go c.onError(fmt.Errorf("websocket connection lost; resubscribing %d entity subscriptions, changes in between are not delivered", affected))
-	}
+	c.reportGap(affected)
 	c.restore()
+}
+
+// reportGap tells WithOnError that n subscriptions lost their connection.
+func (c *Client) reportGap(n int) {
+	if c.onError != nil {
+		go c.onError(fmt.Errorf("websocket connection lost; resubscribing %d entity subscriptions, changes in between are not delivered", n))
+	}
+}
+
+// adopt records that w now lives on ws, unless w was unsubscribed meanwhile, and says whether it did.
+// If ws has already ended and connectionEnded has already counted its subscriptions, it counted
+// none of this one, so the gap is reported here instead.
+func (c *Client) adopt(w *entityWatch, ws *WSConn, subscription *WSSubscription) bool {
+	c.watchM.Lock()
+	_, active := c.watches[w]
+	missed := false
+	if active {
+		w.conn, w.subscription = ws, subscription
+		missed = ws.endCounted
+	}
+	c.watchM.Unlock()
+	if missed {
+		c.reportGap(1)
+	}
+	return active
 }
 
 // restore starts the goroutine that resubscribes lost watches, unless it runs.
@@ -152,13 +176,7 @@ func (c *Client) resubscribe(lost []*entityWatch) error {
 		if err != nil {
 			return err
 		}
-		c.watchM.Lock()
-		_, active := c.watches[w]
-		if active {
-			w.conn, w.subscription = ws, subscription
-		}
-		c.watchM.Unlock()
-		if !active {
+		if !c.adopt(w, ws, subscription) {
 			if err := ws.UnsubscribeEvents(ctx, subscription); err != nil {
 				return err
 			}
