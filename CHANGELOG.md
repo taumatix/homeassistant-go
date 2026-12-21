@@ -7,6 +7,8 @@ major version.
 
 ## [Unreleased]
 
+## [1.4.0] - 2026-12-21
+
 - Fixed: when a restored entity subscription's new connection dropped before the client had recorded
   the subscription on it, `WithOnError` was not told about the gap in changes and the subscription was
   restored without a word. It is reported now, once per drop.
