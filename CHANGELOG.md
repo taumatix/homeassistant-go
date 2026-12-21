@@ -11,7 +11,8 @@ major version.
 
 - Fixed: when a restored entity subscription's new connection dropped before the client had recorded
   the subscription on it, `WithOnError` was not told about the gap in changes and the subscription was
-  restored without a word. It is reported now, once per drop.
+  restored without a word. It is reported now, once per drop, and the same holds for the first connection when
+  its first change drops it before `Subscribe` has returned.
 - Changed: `github.com/xdg-go/scram` v1.4.0 to v1.4.1, which only raises its `stringprep` dependency to v1.0.5. The SCRAM tests pass; the EMQX end-to-end test was not run here.
 - Added: a WebSocket connection pings Home Assistant every 30 seconds and closes itself if there is
   no answer within 10. A connection the network had dropped without closing (a NAT timeout) used to
