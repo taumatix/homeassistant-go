@@ -217,3 +217,54 @@ func TestTheGapIsReportedInEitherOrder(t *testing.T) {
 		assert.Zero(t, count(reports), "reported once")
 	})
 }
+
+// The first connection has the same two orders as a restored one: it can end before Subscribe has
+// recorded the subscription on it (the first change can cut it at once), and then connectionEnded
+// finds nothing on it. Whichever comes second reports, and the pair reports once.
+func TestTheFirstConnectionsGapIsReportedInEitherOrder(t *testing.T) {
+	ended := func() *WSConn {
+		ws := &WSConn{done: make(chan struct{})}
+		close(ws.done)
+		return ws
+	}
+	count := func(reports chan error) int {
+		time.Sleep(200 * time.Millisecond)
+		return len(reports)
+	}
+	setup := func() (*Client, *entityWatch, chan error) {
+		reports := make(chan error, 4)
+		return &Client{onError: func(err error) { reports <- err }}, &entityWatch{}, reports
+	}
+
+	t.Run("the connection ends before Subscribe records the subscription", func(t *testing.T) {
+		c, w, reports := setup()
+		ws := ended()
+		w.conn = ws
+		c.connectionEnded(ws) // finds no subscription on ws yet
+		assert.Zero(t, count(reports))
+		c.register(w, ws)
+		select {
+		case err := <-reports:
+			assert.ErrorContains(t, err, "changes in between are not delivered")
+		case <-time.After(5 * time.Second):
+			t.Fatal("the gap was not reported")
+		}
+		assert.Zero(t, count(reports), "reported once")
+	})
+
+	t.Run("Subscribe records the subscription before the connection ends", func(t *testing.T) {
+		c, w, reports := setup()
+		ws := ended()
+		w.conn = ws
+		c.register(w, ws)
+		assert.Zero(t, count(reports))
+		c.connectionEnded(ws)
+		select {
+		case err := <-reports:
+			assert.ErrorContains(t, err, "changes in between are not delivered")
+		case <-time.After(5 * time.Second):
+			t.Fatal("the gap was not reported")
+		}
+		assert.Zero(t, count(reports), "reported once")
+	})
+}

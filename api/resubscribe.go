@@ -44,12 +44,7 @@ func (c *Client) watchStateChanges(ctx context.Context, callback WSEventCallback
 		return nil, err
 	}
 	w := &entityWatch{callback: callback, conn: ws, subscription: subscription}
-	c.watchM.Lock()
-	if c.watches == nil {
-		c.watches = map[*entityWatch]struct{}{}
-	}
-	c.watches[w] = struct{}{}
-	c.watchM.Unlock()
+	c.register(w, ws)
 	if w.lost() {
 		c.restore()
 	}
@@ -65,6 +60,22 @@ func (c *Client) watchStateChanges(ctx context.Context, callback WSEventCallback
 		}
 		return conn.UnsubscribeEvents(ctx, subscription)
 	}, nil
+}
+
+// register records a new subscription as living on ws. If ws has already ended and connectionEnded
+// has already counted its subscriptions, it counted none of this one (the first change on a
+// connection can cut it before Subscribe gets here), so the gap is reported here instead.
+func (c *Client) register(w *entityWatch, ws *WSConn) {
+	c.watchM.Lock()
+	if c.watches == nil {
+		c.watches = map[*entityWatch]struct{}{}
+	}
+	c.watches[w] = struct{}{}
+	missed := ws.endCounted
+	c.watchM.Unlock()
+	if missed {
+		c.reportGap(1)
+	}
 }
 
 // connectionEnded is run once for each shared connection, when it terminates.
